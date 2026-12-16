@@ -109,10 +109,6 @@ static float rng_signed(wf_inst_t* inst) {
     return rng01(inst) * 2.0f - 1.0f;
 }
 
-static float rng_range(wf_inst_t* inst, float lo, float hi) {
-    return lo + rng01(inst) * (hi - lo);
-}
-
 static void wf_spawn_bubble(wf_inst_t* inst, float power_norm, float spray_norm, float stereo_norm) {
     uint32_t slot = 0u;
     int found = 0;

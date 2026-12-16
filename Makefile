@@ -17,11 +17,21 @@ TECTONIC_SO := modules/tectonic.synapsdsp/bin/linux_x86_64/libtectonic.so
 
 .PHONY: all run clean
 
+PLAITS_VOICE_SO := modules/plaits_voice.synapsdsp/bin/linux_x86_64/libplaits_voice.so
+DEEP_KICK_SO := modules/deep_kick.synapsdsp/bin/linux_x86_64/libdeep_kick.so
+DEEP_SUB_SO  := modules/deep_sub.synapsdsp/bin/linux_x86_64/libdeep_sub.so
+DEEP_HAT_SO  := modules/deep_hat.synapsdsp/bin/linux_x86_64/libdeep_hat.so
+DEEP_PERC_SO := modules/deep_perc.synapsdsp/bin/linux_x86_64/libdeep_perc.so
+DEEP_DRUMS_TARGETS := $(DEEP_KICK_SO) $(DEEP_SUB_SO) $(DEEP_HAT_SO) $(DEEP_PERC_SO)
+
+
 SUBTERRANEA_SO := modules/subterranea.synapsdsp/bin/linux_x86_64/libsubterranea.so
 JUNGLE_SO := modules/jungle.synapsdsp/bin/linux_x86_64/libjungle.so
 GLACIER_SO := modules/glacier.synapsdsp/bin/linux_x86_64/libglacier.so
 MECHANICA_SO := modules/mechanica.synapsdsp/bin/linux_x86_64/libmechanica.so
 PLANETENSYNTH_SO := modules/planetensynth.synapsdsp/bin/linux_x86_64/libplanetensynth.so
+PLANET_SO := modules/planet.synapsdsp/bin/linux_x86_64/libplanet.so
+RESONATOR_BANK_SO := modules/resonator_bank.synapsdsp/bin/linux_x86_64/libresonator_bank.so
 BIRD_SO := modules/bird.synapsdsp/bin/linux_x86_64/libbird.so
 CANTOR_GITTER_SO := modules/cantor_gitter.synapsdsp/bin/linux_x86_64/libcantor_gitter.so
 CHAOS_LAB_SO := modules/chaos_lab.synapsdsp/bin/linux_x86_64/libchaos_lab.so
@@ -83,6 +93,8 @@ all:  \
 	$(GLACIER_SO) \
 	$(MECHANICA_SO) \
 	$(PLANETENSYNTH_SO) \
+	$(PLANET_SO) \
+	$(RESONATOR_BANK_SO) \
 	$(BIRD_SO) \
 	$(CANTOR_GITTER_SO) \
 	$(CHAOS_LAB_SO) \
@@ -139,7 +151,7 @@ run: all
 	./$(HOST_BIN) ./$(AIR_SO) $(TEST_WAV)
 
 clean:
-	rm -rf build $(PLAITS_VOICE_SO) modules/air_synth.synapsdsp/bin/linux_x86_64/*.so modules/stereo_delay.synapsdsp/bin/linux_x86_64/*.so
+	rm -rf build $(PLAITS_VOICE_SO) modules/*.synapsdsp/bin/linux_x86_64/*.so
 
 $(AETHER_SO): src/modules/aether/aether_mod.c include/synaps_dsp.h | modules/aether.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
@@ -214,6 +226,12 @@ modules/mechanica.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
 $(PLANETENSYNTH_SO): src/modules/planetensynth/planetensynth_mod.c include/synaps_dsp.h | modules/planetensynth.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+$(PLANET_SO): src/modules/planet/planet_mod.c include/synaps_dsp.h | modules/planet.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+$(RESONATOR_BANK_SO): src/modules/resonator_bank/resonator_bank_mod.c include/synaps_dsp.h | modules/resonator_bank.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/planetensynth.synapsdsp/bin/linux_x86_64:
