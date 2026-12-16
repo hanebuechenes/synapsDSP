@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.deep_kick",
+  "name": "Deep Kick",
+  "version": "0.1.0",
+  "category": "drum",
+  "tags": [
+    "kick",
+    "bassdrum",
+    "deep",
+    "techno",
+    "sub"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [],
+    "mod_outputs": [],
+    "events": [
+      "note_on"
+    ]
+  },
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libdeep_kick.so"
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "note",
+      "name": "Note",
+      "group": "deep_kick",
+      "unit": "midi",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 33.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "decay",
+      "name": "Decay",
+      "group": "deep_kick",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.55,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "pitch_env",
+      "name": "Pitch Env",
+      "group": "deep_kick",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.55,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "pitch_decay",
+      "name": "Pitch Decay",
+      "group": "deep_kick",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.3,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "tone",
+      "name": "Tone",
+      "group": "deep_kick",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "drive",
+      "name": "Drive",
+      "group": "deep_kick",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.25,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "click",
+      "name": "Click",
+      "group": "deep_kick",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.2,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "level",
+      "name": "Level",
+      "group": "deep_kick",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.5,
+      "default": 0.85,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

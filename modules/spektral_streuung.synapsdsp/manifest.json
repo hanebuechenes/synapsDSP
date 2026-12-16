@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.spektral_streuung",
+  "name": "SpektralStreuung",
+  "version": "0.1.0",
+  "category": "generator",
+  "tags": [
+    "spektral_streuung",
+    "synapsdsp",
+    "procedural"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_pitch",
+        "name": "Pitch Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_rate",
+        "name": "Rate Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_timbre",
+        "name": "Timbre Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_space",
+        "name": "Space Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "center_hz",
+      "name": "Center Hz",
+      "group": "Filter",
+      "unit": "Hz",
+      "min": 160.0,
+      "max": 2600.0,
+      "default": 880.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "spread_rt",
+      "name": "Spread Rt",
+      "group": "Spec",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.54,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "chaos_mod",
+      "name": "Chaos Mod",
+      "group": "Spec",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "res_q",
+      "name": "Res Q",
+      "group": "Filter",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.46,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "space",
+      "name": "Space",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.66,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "stereo_w",
+      "name": "Stereo W",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.86,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libspektral_streuung.so"
+  },
+  "presets_dir": "presets"
+}

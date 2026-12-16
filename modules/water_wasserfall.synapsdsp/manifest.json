@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.water_wasserfall",
+  "name": "WaterWasserfall",
+  "version": "0.1.0",
+  "category": "generator",
+  "tags": [
+    "water_wasserfall",
+    "synapsdsp",
+    "procedural"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_pitch",
+        "name": "Pitch Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_rate",
+        "name": "Rate Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_timbre",
+        "name": "Timbre Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_space",
+        "name": "Space Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "power",
+      "name": "Power",
+      "group": "Water",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.6,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "spray",
+      "name": "Spray",
+      "group": "Water",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "churn",
+      "name": "Churn",
+      "group": "Water",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "stereo",
+      "name": "Stereo",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.8,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.78,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libwater_wasserfall.so"
+  },
+  "presets_dir": "presets"
+}

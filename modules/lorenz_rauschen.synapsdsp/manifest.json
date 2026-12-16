@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.lorenz_rauschen",
+  "name": "LorenzRauschen",
+  "version": "0.1.0",
+  "category": "generator",
+  "tags": [
+    "lorenz_rauschen",
+    "synapsdsp",
+    "procedural"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_pitch",
+        "name": "Pitch Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_rate",
+        "name": "Rate Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_timbre",
+        "name": "Timbre Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_space",
+        "name": "Space Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "chaos_spd",
+      "name": "Chaos Spd",
+      "group": "Chaos",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.52,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "noise_amt",
+      "name": "Noise Amt",
+      "group": "Chaos",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.62,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "filter_hz",
+      "name": "Filter Hz",
+      "group": "Filter",
+      "unit": "Hz",
+      "min": 220.0,
+      "max": 4200.0,
+      "default": 1450.0,
+      "step": 5.0,
+      "curve": "log"
+    },
+    {
+      "index": 3,
+      "id": "rho_drift",
+      "name": "Rho Drift",
+      "group": "Chaos",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.48,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "sigma_amt",
+      "name": "Sigma Amt",
+      "group": "Chaos",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "kick_decay",
+      "name": "Kick Decay",
+      "group": "Chaos",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "echo_fb",
+      "name": "Echo FB",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.4,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "space",
+      "name": "Space",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.66,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "stereo_w",
+      "name": "Stereo W",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.84,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.74,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/liblorenz_rauschen.so"
+  },
+  "presets_dir": "presets"
+}

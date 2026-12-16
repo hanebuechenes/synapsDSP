@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.aether",
+  "name": "Storm Gust",
+  "seed": 1256665523,
+  "params": {
+    "aurora_hz": 148.0,
+    "whistler": 0.78,
+    "solar_wnd": 0.82,
+    "shimmer": 0.74,
+    "space": 0.85,
+    "stereo_w": 0.95,
+    "level": 0.78
+  }
+}

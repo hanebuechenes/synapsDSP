@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Ridge Squall",
+  "module_id": "org.synapslabs.dsp.air",
+  "seed": 424242,
+  "params": {
+    "wind_spd": 0.82,
+    "gust_amt": 0.85,
+    "reso": 0.68,
+    "tone_hz": 780.0,
+    "space": 0.72,
+    "stereo_w": 0.92,
+    "level": 0.75
+  }
+}

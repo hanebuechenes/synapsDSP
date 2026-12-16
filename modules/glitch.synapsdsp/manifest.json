@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.glitch",
+  "name": "Glitch",
+  "version": "0.2.0",
+  "category": "generator",
+  "tags": [
+    "glitch",
+    "slice",
+    "stutter",
+    "chaos",
+    "synapsneuro"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_0",
+        "name": "Mod 0",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_1",
+        "name": "Mod 1",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_2",
+        "name": "Mod 2",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_3",
+        "name": "Mod 3",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "pitch",
+      "name": "Pitch",
+      "group": "Core",
+      "unit": "Hz",
+      "min": 35.0,
+      "max": 900.0,
+      "default": 145.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "chaos",
+      "name": "Chaos",
+      "group": "Glitch",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "entangle",
+      "name": "Entangle",
+      "group": "Glitch",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "glitch",
+      "name": "Glitch",
+      "group": "Glitch",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.38,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "rate",
+      "name": "Rate",
+      "group": "Slice",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.42,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "tone",
+      "name": "Tone",
+      "group": "Filter",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.58,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "fm_depth",
+      "name": "FM Depth",
+      "group": "Core",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.48,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "slice_len",
+      "name": "Slice Len",
+      "group": "Slice",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.52,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "echo_fb",
+      "name": "Echo FB",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.42,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
+      "id": "space",
+      "name": "Space",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.48,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 10,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libglitch.so"
+  },
+  "presets_dir": "presets"
+}

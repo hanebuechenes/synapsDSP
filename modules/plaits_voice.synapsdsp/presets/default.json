@@ -1,0 +1,13 @@
+{
+  "name": "Default",
+  "params": {
+    "note": 60.0,
+    "harmonics": 0.5,
+    "timbre": 0.5,
+    "morph": 0.5,
+    "lpg_colour": 0.5,
+    "decay": 0.5,
+    "engine": 0.0,
+    "level": 0.75
+  }
+}

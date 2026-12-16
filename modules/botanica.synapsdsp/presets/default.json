@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.botanica",
+  "name": "Default",
+  "seed": 1337,
+  "params": {
+    "drive": 0.5
+  }
+}

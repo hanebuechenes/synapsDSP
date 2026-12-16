@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.koch_kante",
+  "name": "KochKante",
+  "version": "0.1.0",
+  "category": "generator",
+  "tags": [
+    "koch_kante",
+    "synapsdsp",
+    "procedural"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_pitch",
+        "name": "Pitch Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_rate",
+        "name": "Rate Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_timbre",
+        "name": "Timbre Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_space",
+        "name": "Space Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "base_hz",
+      "name": "Base Hz",
+      "group": "Core",
+      "unit": "Hz",
+      "min": 65.0,
+      "max": 440.0,
+      "default": 130.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "stages",
+      "name": "Stages",
+      "group": "Koch",
+      "unit": "",
+      "min": 1.0,
+      "max": 4.0,
+      "default": 3.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "edge_amt",
+      "name": "Edge Amt",
+      "group": "Koch",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.56,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "drift_rt",
+      "name": "Drift Rt",
+      "group": "Koch",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "detune_amt",
+      "name": "Detune Amt",
+      "group": "Core",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.4,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "lp_cutoff",
+      "name": "LP Cutoff",
+      "group": "Filter",
+      "unit": "Hz",
+      "min": 400.0,
+      "max": 4200.0,
+      "default": 2400.0,
+      "step": 10.0,
+      "curve": "log"
+    },
+    {
+      "index": 6,
+      "id": "echo_fb",
+      "name": "Echo FB",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.42,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "space",
+      "name": "Space",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.62,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "stereo_w",
+      "name": "Stereo W",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.78,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.74,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libkoch_kante.so"
+  },
+  "presets_dir": "presets"
+}

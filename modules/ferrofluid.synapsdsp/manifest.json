@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.ferrofluid",
+  "name": "Ferrofluid",
+  "version": "0.2.0",
+  "category": "generator",
+  "tags": [
+    "ferrofluid",
+    "magnetic",
+    "spikes",
+    "viscosity",
+    "synapsneuro"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_0",
+        "name": "Mod 0",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_1",
+        "name": "Mod 1",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_2",
+        "name": "Mod 2",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_3",
+        "name": "Mod 3",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "field_hz",
+      "name": "Field Hz",
+      "group": "Core",
+      "unit": "Hz",
+      "min": 35.0,
+      "max": 1800.0,
+      "default": 240.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "spike_dens",
+      "name": "Spike Dens",
+      "group": "Fluid",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.62,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "viscosity",
+      "name": "Viscosity",
+      "group": "Fluid",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.54,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "flux_mod",
+      "name": "Flux Mod",
+      "group": "Motion",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.58,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "space",
+      "name": "Space",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.64,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "stereo_w",
+      "name": "Stereo W",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.82,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "glide_amt",
+      "name": "Glide Amt",
+      "group": "Motion",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.52,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "reso_q",
+      "name": "Reso Q",
+      "group": "Fluid",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.48,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "room_fb",
+      "name": "Room FB",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.46,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
+      "id": "hp_hz",
+      "name": "HP Hz",
+      "group": "Filter",
+      "unit": "Hz",
+      "min": 20.0,
+      "max": 240.0,
+      "default": 26.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 10,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.74,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libferrofluid.so"
+  },
+  "presets_dir": "presets"
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.deep_sub",
+  "name": "Deep Sub",
+  "version": "0.1.0",
+  "category": "bass",
+  "tags": [
+    "sub",
+    "bass",
+    "deep",
+    "techno",
+    "sine"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [],
+    "mod_outputs": [],
+    "events": [
+      "note_on"
+    ]
+  },
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libdeep_sub.so"
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "note",
+      "name": "Note",
+      "group": "deep_sub",
+      "unit": "midi",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 33.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "decay",
+      "name": "Decay",
+      "group": "deep_sub",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.7,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "warmth",
+      "name": "Warmth",
+      "group": "deep_sub",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.25,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "cutoff",
+      "name": "Cutoff",
+      "group": "deep_sub",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "glide",
+      "name": "Glide",
+      "group": "deep_sub",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.15,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "drive",
+      "name": "Drive",
+      "group": "deep_sub",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.2,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "sub_boost",
+      "name": "Sub Boost",
+      "group": "deep_sub",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.6,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "level",
+      "name": "Level",
+      "group": "deep_sub",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.5,
+      "default": 0.85,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

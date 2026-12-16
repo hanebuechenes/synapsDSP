@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Valley Breeze",
+  "module_id": "org.synapslabs.dsp.air",
+  "seed": 1337,
+  "params": {
+    "wind_spd": 0.45,
+    "gust_amt": 0.50,
+    "reso": 0.40,
+    "tone_hz": 495.0,
+    "space": 0.55,
+    "stereo_w": 0.75,
+    "level": 0.70
+  }
+}

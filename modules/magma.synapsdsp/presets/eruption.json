@@ -1,0 +1,11 @@
+{
+  "name": "Eruption",
+  "seed": 4242,
+  "params": {
+    "base_hz": 62.0,
+    "rate": 0.85,
+    "timbre": 0.88,
+    "space": 0.82,
+    "level": 0.85
+  }
+}

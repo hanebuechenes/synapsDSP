@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.jungle",
+  "name": "Jungle",
+  "version": "0.2.0",
+  "category": "generator",
+  "tags": [
+    "jungle",
+    "chirp",
+    "canopy",
+    "humidity",
+    "synapsneuro"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_0",
+        "name": "Mod 0",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_1",
+        "name": "Mod 1",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_2",
+        "name": "Mod 2",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_3",
+        "name": "Mod 3",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "rate",
+      "name": "Rate",
+      "group": "Jungle",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "chirp",
+      "name": "Chirp",
+      "group": "Jungle",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.55,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "pitch_hz",
+      "name": "Pitch Hz",
+      "group": "Jungle",
+      "unit": "Hz",
+      "min": 250.0,
+      "max": 2800.0,
+      "default": 1100.0,
+      "step": 5.0,
+      "curve": "log"
+    },
+    {
+      "index": 3,
+      "id": "humidity",
+      "name": "Humidity",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "sweep_amt",
+      "name": "Sweep Amt",
+      "group": "Jungle",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "ambient_lp",
+      "name": "Ambient LP",
+      "group": "Filter",
+      "unit": "Hz",
+      "min": 160.0,
+      "max": 2400.0,
+      "default": 680.0,
+      "step": 5.0,
+      "curve": "log"
+    },
+    {
+      "index": 6,
+      "id": "echo_fb",
+      "name": "Echo FB",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.38,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "space",
+      "name": "Space",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "stereo_w",
+      "name": "Stereo W",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.8,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.74,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libjungle.so"
+  },
+  "presets_dir": "presets"
+}

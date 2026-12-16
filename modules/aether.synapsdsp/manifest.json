@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.aether",
+  "name": "Aether",
+  "version": "0.2.0",
+  "category": "generator",
+  "tags": [
+    "aether",
+    "aurora",
+    "solarwind",
+    "whistler",
+    "3d-space",
+    "synapsneuro"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1256665523
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_aurora",
+        "name": "Aurora Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_wind",
+        "name": "Solar Wind Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_shimmer",
+        "name": "Shimmer Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_space",
+        "name": "Space Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "aurora_hz",
+      "name": "Aurora Hz",
+      "group": "Core",
+      "unit": "Hz",
+      "min": 90.0,
+      "max": 520.0,
+      "default": 174.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "whistler",
+      "name": "Whistler",
+      "group": "Aether",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.52,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "solar_wnd",
+      "name": "Solar Wnd",
+      "group": "Aether",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "shimmer",
+      "name": "Shimmer",
+      "group": "Aether",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.6,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "space",
+      "name": "Space",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.7,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "stereo_w",
+      "name": "Stereo W",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.85,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libaether.so"
+  },
+  "presets_dir": "presets"
+}

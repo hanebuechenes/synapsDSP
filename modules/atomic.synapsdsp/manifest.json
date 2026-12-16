@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.atomic",
+  "name": "Atomic",
+  "version": "0.2.0",
+  "category": "generator",
+  "tags": [
+    "atomic",
+    "orbitals",
+    "fm",
+    "decay",
+    "synapsneuro"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_flux",
+        "name": "Flux Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_pitch",
+        "name": "Pitch Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_fm",
+        "name": "FM Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_space",
+        "name": "Space Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "world",
+      "name": "World",
+      "group": "Core",
+      "unit": "",
+      "min": 0.0,
+      "max": 3.0,
+      "default": 0.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "flux",
+      "name": "Flux",
+      "group": "Core",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "car_hz",
+      "name": "Car Hz",
+      "group": "Core",
+      "unit": "Hz",
+      "min": 55.0,
+      "max": 1200.0,
+      "default": 220.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 3,
+      "id": "fm_idx",
+      "name": "FM Idx",
+      "group": "Shell",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "decay",
+      "name": "Decay",
+      "group": "Shell",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.42,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "chaos",
+      "name": "Chaos",
+      "group": "Shell",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "space",
+      "name": "Space",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.58,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "stereo_w",
+      "name": "Stereo W",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.78,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libatomic.so"
+  },
+  "presets_dir": "presets"
+}

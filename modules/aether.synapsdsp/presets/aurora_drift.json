@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.aether",
+  "name": "Aurora Drift",
+  "seed": 424242,
+  "params": {
+    "aurora_hz": 174.0,
+    "whistler": 0.42,
+    "solar_wnd": 0.35,
+    "shimmer": 0.58,
+    "space": 0.88,
+    "stereo_w": 0.90,
+    "level": 0.72
+  }
+}

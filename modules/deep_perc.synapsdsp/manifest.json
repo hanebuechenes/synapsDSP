@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.deep_perc",
+  "name": "Deep Perc",
+  "version": "0.1.0",
+  "category": "drum",
+  "tags": [
+    "perc",
+    "dub",
+    "click",
+    "deep",
+    "techno"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [],
+    "mod_outputs": [],
+    "events": [
+      "note_on"
+    ]
+  },
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libdeep_perc.so"
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "note",
+      "name": "Note",
+      "group": "deep_perc",
+      "unit": "midi",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "decay",
+      "name": "Decay",
+      "group": "deep_perc",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.18,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "fm_amt",
+      "name": "FM Amt",
+      "group": "deep_perc",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "reso",
+      "name": "Reso",
+      "group": "deep_perc",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "freq_hz",
+      "name": "Freq Hz",
+      "group": "deep_perc",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "noise",
+      "name": "Noise",
+      "group": "deep_perc",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "drive",
+      "name": "Drive",
+      "group": "deep_perc",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.25,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "level",
+      "name": "Level",
+      "group": "deep_perc",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.5,
+      "default": 0.85,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

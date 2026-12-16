@@ -1,0 +1,11 @@
+{
+  "name": "Quake",
+  "seed": 7331,
+  "params": {
+    "base_hz": 54.0,
+    "rate": 0.88,
+    "timbre": 0.90,
+    "space": 0.85,
+    "level": 0.85
+  }
+}

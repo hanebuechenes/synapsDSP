@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.schumann",
+  "name": "Schumann",
+  "version": "0.1.0",
+  "category": "generator",
+  "tags": [
+    "schumann",
+    "synapsdsp",
+    "procedural"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_pitch",
+        "name": "Pitch Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_rate",
+        "name": "Rate Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_timbre",
+        "name": "Timbre Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_space",
+        "name": "Space Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "schumann",
+      "name": "Schumann",
+      "group": "Field",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.55,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "solar_kp",
+      "name": "Solar Kp",
+      "group": "Field",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.32,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "prox_rf",
+      "name": "Prox RF",
+      "group": "Field",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.2,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "voices",
+      "name": "Voices",
+      "group": "Synth",
+      "unit": "",
+      "min": 1.0,
+      "max": 16.0,
+      "default": 10.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "drift",
+      "name": "Drift",
+      "group": "Mod",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "stereo",
+      "name": "Stereo",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.8,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "space",
+      "name": "Space",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.52,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.65,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "seed",
+      "name": "Seed",
+      "group": "System",
+      "unit": "",
+      "min": 1.0,
+      "max": 9999.0,
+      "default": 783.0,
+      "step": 1.0,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libschumann.so"
+  },
+  "presets_dir": "presets"
+}

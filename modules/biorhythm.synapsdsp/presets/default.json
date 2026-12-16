@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Circadian Cells",
+  "module_id": "org.synapslabs.dsp.biorhythm",
+  "seed": 1337,
+  "params": {
+    "world": 0.0,
+    "base_hz": 88.0,
+    "breath_rt": 0.55,
+    "pulse_rt": 0.48,
+    "cell_fuse": 0.65,
+    "drift_mix": 0.60,
+    "sub_depth": 0.56,
+    "fluid_flow": 0.48,
+    "chamber_lp": 860.0,
+    "chorus_mix": 0.35,
+    "space": 0.64,
+    "feedback": 0.40,
+    "stereo_w": 0.86,
+    "level": 0.80
+  }
+}

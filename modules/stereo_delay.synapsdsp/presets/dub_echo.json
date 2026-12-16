@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.stereo_delay",
+  "name": "Dub Echo",
+  "seed": 0,
+  "params": {
+    "delay_time_ms": 375.0,
+    "feedback": 0.68,
+    "damping": 0.55,
+    "mix": 0.55
+  }
+}

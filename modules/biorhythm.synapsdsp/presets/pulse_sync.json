@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Pulse Sync REM",
+  "module_id": "org.synapslabs.dsp.biorhythm",
+  "seed": 7777,
+  "params": {
+    "world": 3.0,
+    "base_hz": 110.0,
+    "breath_rt": 0.65,
+    "pulse_rt": 0.72,
+    "cell_fuse": 0.82,
+    "drift_mix": 0.52,
+    "sub_depth": 0.62,
+    "fluid_flow": 0.40,
+    "chamber_lp": 1120.0,
+    "chorus_mix": 0.45,
+    "space": 0.70,
+    "feedback": 0.46,
+    "stereo_w": 0.92,
+    "level": 0.80
+  }
+}

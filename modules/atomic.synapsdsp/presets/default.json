@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Electron Orbitals",
+  "module_id": "org.synapslabs.dsp.atomic",
+  "seed": 1337,
+  "params": {
+    "world": 0.0,
+    "flux": 0.50,
+    "car_hz": 220.0,
+    "fm_idx": 0.45,
+    "decay": 0.42,
+    "chaos": 0.45,
+    "space": 0.58,
+    "stereo_w": 0.78,
+    "level": 0.72
+  }
+}

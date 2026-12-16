@@ -1,0 +1,11 @@
+{
+  "name": "Default",
+  "seed": 1337,
+  "params": {
+    "base_hz": 72.0,
+    "rate": 0.5,
+    "timbre": 0.5,
+    "space": 0.5,
+    "level": 0.75
+  }
+}

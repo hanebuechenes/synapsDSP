@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.magma",
+  "name": "Magma",
+  "version": "0.1.0",
+  "category": "generator",
+  "tags": [
+    "magma",
+    "synapsdsp",
+    "procedural"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_pitch",
+        "name": "Pitch Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_rate",
+        "name": "Rate Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_timbre",
+        "name": "Timbre Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_space",
+        "name": "Space Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "base_hz",
+      "name": "Base Hz",
+      "group": "core",
+      "unit": "Hz",
+      "min": 40.0,
+      "max": 360.0,
+      "default": 82.41,
+      "step": 0.1,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "rate",
+      "name": "Rate",
+      "group": "mod",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.34,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "timbre",
+      "name": "Timbre",
+      "group": "dsp",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.52,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "space",
+      "name": "Space",
+      "group": "fx",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.54,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "level",
+      "name": "Level",
+      "group": "out",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.75,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libmagma.so"
+  },
+  "presets_dir": "presets"
+}

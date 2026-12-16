@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Swarm Reef",
+  "module_id": "org.synapslabs.dsp.biolumineszenz",
+  "seed": 4096,
+  "params": {
+    "world": 2.0,
+    "bias": 0.62,
+    "band": 0.74,
+    "shim": 0.66,
+    "shim_tone": 0.60,
+    "pulse_rate": 0.68,
+    "chaos": 0.55,
+    "space": 0.72,
+    "stereo_w": 0.95,
+    "level": 0.80
+  }
+}

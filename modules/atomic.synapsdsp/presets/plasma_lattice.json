@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Plasma Lattice",
+  "module_id": "org.synapslabs.dsp.atomic",
+  "seed": 9001,
+  "params": {
+    "world": 3.0,
+    "flux": 0.68,
+    "car_hz": 261.63,
+    "fm_idx": 0.72,
+    "decay": 0.55,
+    "chaos": 0.64,
+    "space": 0.70,
+    "stereo_w": 0.90,
+    "level": 0.75
+  }
+}

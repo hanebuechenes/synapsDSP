@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.biolumineszenz",
+  "name": "Biolumineszenz",
+  "version": "0.2.0",
+  "category": "generator",
+  "tags": ["biolumineszenz", "abyssal", "reef", "swarm", "vent", "synapsneuro"],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {"index": 0, "id": "mod_drift", "name": "Drift / Swarm Mod", "range": [-1.0, 1.0]},
+      {"index": 1, "id": "mod_glow", "name": "Glow Hz Mod", "range": [-1.0, 1.0]},
+      {"index": 2, "id": "mod_shimmer", "name": "Shimmer Mod", "range": [-1.0, 1.0]},
+      {"index": 3, "id": "mod_pulse", "name": "Pulse / Level Mod", "range": [-1.0, 1.0]}
+    ],
+    "mod_outputs": [],
+    "events": ["gate", "note_on", "note_off", "cc"]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "drift",
+      "name": "Drift",
+      "group": "Bio",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "glow_hz",
+      "name": "Glow Hz",
+      "group": "Core",
+      "unit": "Hz",
+      "min": 80.0,
+      "max": 1100.0,
+      "default": 260.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 2,
+      "id": "shimmer",
+      "name": "Shimmer",
+      "group": "Bio",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.52,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "pulse",
+      "name": "Pulse",
+      "group": "Bio",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.46,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "space",
+      "name": "Space",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.64,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "stereo_w",
+      "name": "Stereo W",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.82,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libbiolumineszenz.so"
+  },
+  "presets_dir": "presets"
+}

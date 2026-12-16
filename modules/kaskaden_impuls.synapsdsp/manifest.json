@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.kaskaden_impuls",
+  "name": "KaskadenImpuls",
+  "version": "0.1.0",
+  "category": "generator",
+  "tags": [
+    "kaskaden_impuls",
+    "synapsdsp",
+    "procedural"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_pitch",
+        "name": "Pitch Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_rate",
+        "name": "Rate Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_timbre",
+        "name": "Timbre Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_space",
+        "name": "Space Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "feed_chaos",
+      "name": "Feed Chaos",
+      "group": "Pulse",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.56,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "pop_pitch",
+      "name": "Pop Pitch",
+      "group": "Pulse",
+      "unit": "Hz",
+      "min": 180.0,
+      "max": 2800.0,
+      "default": 820.0,
+      "step": 5.0,
+      "curve": "log"
+    },
+    {
+      "index": 2,
+      "id": "noise_burst",
+      "name": "Noise Burst",
+      "group": "Pulse",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.48,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "decay_rt",
+      "name": "Decay RT",
+      "group": "Pulse",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.54,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "pitch_spread",
+      "name": "Pitch Spread",
+      "group": "Pulse",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "burst_lp",
+      "name": "Burst LP",
+      "group": "Filter",
+      "unit": "Hz",
+      "min": 200.0,
+      "max": 3200.0,
+      "default": 1250.0,
+      "step": 5.0,
+      "curve": "log"
+    },
+    {
+      "index": 6,
+      "id": "echo_fb",
+      "name": "Echo FB",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.42,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "space",
+      "name": "Space",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.68,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "stereo_w",
+      "name": "Stereo W",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.86,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.74,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libkaskaden_impuls.so"
+  },
+  "presets_dir": "presets"
+}

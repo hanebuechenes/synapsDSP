@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Abyssal Biolumineszenz",
+  "module_id": "org.synapslabs.dsp.biolumineszenz",
+  "seed": 1337,
+  "params": {
+    "world": 0.0,
+    "bias": 0.50,
+    "band": 0.52,
+    "shim": 0.48,
+    "shim_tone": 0.50,
+    "pulse_rate": 0.50,
+    "chaos": 0.45,
+    "space": 0.65,
+    "stereo_w": 0.90,
+    "level": 0.78
+  }
+}

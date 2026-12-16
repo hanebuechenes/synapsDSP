@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.hydro_akustik",
+  "name": "Hydro Akustik",
+  "version": "0.2.0",
+  "category": "generator",
+  "tags": [
+    "hydro_akustik",
+    "water",
+    "cavitation",
+    "vortex",
+    "synapsneuro"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_0",
+        "name": "Mod 0",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_1",
+        "name": "Mod 1",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_2",
+        "name": "Mod 2",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_3",
+        "name": "Mod 3",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "flow_hz",
+      "name": "Flow Hz",
+      "group": "Hydro",
+      "unit": "Hz",
+      "min": 40.0,
+      "max": 260.0,
+      "default": 82.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "cavit_amt",
+      "name": "Cavit Amt",
+      "group": "Hydro",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.64,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "vortex_rt",
+      "name": "Vortex Rt",
+      "group": "Hydro",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.58,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "pipe_lp",
+      "name": "Pipe LP",
+      "group": "Filter",
+      "unit": "Hz",
+      "min": 250.0,
+      "max": 3800.0,
+      "default": 1650.0,
+      "step": 10.0,
+      "curve": "log"
+    },
+    {
+      "index": 4,
+      "id": "turb_amt",
+      "name": "Turb Amt",
+      "group": "Hydro",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.52,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "bub_rate",
+      "name": "Bub Rate",
+      "group": "Hydro",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.55,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "echo_fb",
+      "name": "Echo FB",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.46,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "space",
+      "name": "Space",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "stereo_w",
+      "name": "Stereo W",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.86,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.74,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libhydro_akustik.so"
+  },
+  "presets_dir": "presets"
+}
