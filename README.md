@@ -28,7 +28,6 @@ synapsDSP/
 ├── build/                 # Build-Artefakte und Host-Binary
 ├── tools/                 # Hilfsskripte und Werkzeuge
 ├── import/                # Import- und Rohdaten
-├── fetch_plaits_dsp.sh    # Hilfsskript für Plaits-Quellen
 └── Makefile               # Zentrales Build-System (all, plaits_voice, deep_drums, run, clean)
 
 
