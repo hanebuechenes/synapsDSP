@@ -1,0 +1,13 @@
+{
+  "name": "44_dark_reel_44",
+  "seed": 12848,
+  "params": {
+    "root_hz": 259.7,
+    "time_ms": 1008.0,
+    "feedback": 0.47,
+    "wow": 0.49,
+    "lp_hz": 4016.0,
+    "wet_dry": 0.24,
+    "level": 0.72
+  }
+}

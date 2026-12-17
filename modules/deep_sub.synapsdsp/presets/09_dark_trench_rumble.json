@@ -1,0 +1,18 @@
+{
+  "name": "Dark Trench Rumble",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 26.0,
+    "decay": 0.86,
+    "warmth": 0.52,
+    "cutoff": 0.36,
+    "glide": 0.24,
+    "drive": 0.5,
+    "sub_boost": 0.92,
+    "sub_oct": 0.78,
+    "pulse_rate": 0.4,
+    "stereo_detune": 0.28,
+    "level": 0.25
+  }
+}

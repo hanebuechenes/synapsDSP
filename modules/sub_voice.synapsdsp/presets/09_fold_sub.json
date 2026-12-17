@@ -1,0 +1,13 @@
+{
+  "name": "09_fold_sub_9",
+  "seed": 3253,
+  "params": {
+    "freq_hz": 40.1,
+    "waveform": 0,
+    "drive": 0.14,
+    "decay_ms": 503.0,
+    "sub_octave": 0.78,
+    "lp_hz": 887.0,
+    "level": 0.75
+  }
+}

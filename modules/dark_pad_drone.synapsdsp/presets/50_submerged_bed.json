@@ -1,0 +1,15 @@
+{
+  "name": "50_submerged_bed_50",
+  "seed": 4950,
+  "params": {
+    "root_hz": 175.0,
+    "detune": 0.25,
+    "spread": 0.58,
+    "filter_hz": 1830.0,
+    "reso": 0.62,
+    "attack_ms": 800.0,
+    "release_ms": 790.0,
+    "freeze": 0.38,
+    "level": 0.7
+  }
+}

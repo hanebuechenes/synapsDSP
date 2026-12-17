@@ -1,0 +1,19 @@
+{
+  "name": "Frikadellen Loop Echo",
+  "seed": 3307,
+  "params": {
+    "tone_hz": 126.0,
+    "wow_flt": 0.66,
+    "flutter_spd": 0.56,
+    "sat_drive": 0.62,
+    "hiss_lp": 2150.0,
+    "hiss_amt": 0.48,
+    "tape_stage": 3.0,
+    "splice": 0.68,
+    "drift": 0.76,
+    "loop_fb": 0.8,
+    "loop_sp": 0.9,
+    "stereo_w": 0.87,
+    "level": 0.73
+  }
+}

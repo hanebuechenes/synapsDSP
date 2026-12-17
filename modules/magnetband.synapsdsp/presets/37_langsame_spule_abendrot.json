@@ -1,0 +1,19 @@
+{
+  "name": "Langsame Spule Abendrot",
+  "seed": 3329,
+  "params": {
+    "tone_hz": 94.0,
+    "wow_flt": 0.54,
+    "flutter_spd": 0.22,
+    "sat_drive": 0.46,
+    "hiss_lp": 1740.0,
+    "hiss_amt": 0.38,
+    "tape_stage": 3.0,
+    "splice": 0.08,
+    "drift": 0.88,
+    "loop_fb": 0.7,
+    "loop_sp": 0.8,
+    "stereo_w": 0.85,
+    "level": 0.74
+  }
+}

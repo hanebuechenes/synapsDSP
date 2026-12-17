@@ -1,0 +1,20 @@
+{
+  "name": "Lagrange L1 Drift",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.2,
+    "doppler": 0.25,
+    "focus": 0,
+    "proxim": 0.55,
+    "corona": 0.46,
+    "storm_jup": 0.26,
+    "ring_sat": 0.48,
+    "gravity_res": 0.56,
+    "trans": 0.0,
+    "warmth": 0.82,
+    "space_3d": 0.88,
+    "stereo_w": 0.9,
+    "level": 0.68
+  }
+}

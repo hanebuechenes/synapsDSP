@@ -1,0 +1,11 @@
+{
+  "name": "34_bronze_ring_34",
+  "seed": 10678,
+  "params": {
+    "pitch_hz": 933.6,
+    "inharmonic": 0.61,
+    "decay_ms": 384.0,
+    "lp_hz": 932.0,
+    "level": 0.7
+  }
+}

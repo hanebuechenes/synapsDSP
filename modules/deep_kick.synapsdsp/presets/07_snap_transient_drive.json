@@ -1,0 +1,17 @@
+{
+  "name": "Snap Transient Drive",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 35.0,
+    "decay": 0.52,
+    "pitch_env": 0.74,
+    "pitch_decay": 0.24,
+    "punch": 0.78,
+    "sub_weight": 0.74,
+    "tone": 0.66,
+    "drive": 0.58,
+    "click": 0.56,
+    "level": 0.25
+  }
+}

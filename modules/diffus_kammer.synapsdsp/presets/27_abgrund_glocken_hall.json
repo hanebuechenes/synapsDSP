@@ -1,0 +1,17 @@
+{
+  "name": "Abgrund Glocken Hall",
+  "seed": 2039,
+  "params": {
+    "base_hz": 116.0,
+    "rate": 0.21,
+    "timbre": 0.63,
+    "chamber_mode": 2.0,
+    "diffusion": 0.84,
+    "damp_hz": 3400.0,
+    "feedback": 0.77,
+    "width": 0.94,
+    "impulse": 0.72,
+    "space": 0.91,
+    "level": 0.71
+  }
+}

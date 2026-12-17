@@ -1,0 +1,12 @@
+{
+  "name": "42_filter_ping_42",
+  "seed": 7814,
+  "params": {
+    "ping_hz": 1273.1,
+    "resonance": 0.56,
+    "decay_ms": 192.0,
+    "pulse_width": 0.7,
+    "drive": 0.22,
+    "level": 0.72
+  }
+}

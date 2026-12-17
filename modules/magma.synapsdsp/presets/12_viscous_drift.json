@@ -1,0 +1,17 @@
+{
+  "name": "Viscous Drift",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.2,
+    "crackle": 0.3,
+    "plasma": 0.35,
+    "heat_lp": 520.0,
+    "plasma_hz": 500.0,
+    "erupt_dec": 0.76,
+    "echo_fb": 0.44,
+    "space": 0.7,
+    "stereo_w": 0.7,
+    "level": 0.88
+  }
+}

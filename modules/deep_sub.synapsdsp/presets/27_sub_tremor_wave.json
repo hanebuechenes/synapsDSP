@@ -1,0 +1,18 @@
+{
+  "name": "Sub Tremor Wave",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 28.0,
+    "decay": 0.74,
+    "warmth": 0.44,
+    "cutoff": 0.38,
+    "glide": 0.24,
+    "drive": 0.46,
+    "sub_boost": 0.88,
+    "sub_oct": 0.64,
+    "pulse_rate": 0.7,
+    "stereo_detune": 0.28,
+    "level": 0.25
+  }
+}

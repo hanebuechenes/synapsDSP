@@ -1,0 +1,18 @@
+{
+  "name": "Needle Ice Scatter",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 580.0,
+    "drift": 0.6,
+    "shimmer": 0.84,
+    "crack_amt": 0.88,
+    "calve_amt": 0.28,
+    "frost_hz": 5100.0,
+    "echo_decay": 0.52,
+    "chaos_rate": 0.74,
+    "space": 0.68,
+    "stereo_w": 0.94,
+    "level": 0.3
+  }
+}

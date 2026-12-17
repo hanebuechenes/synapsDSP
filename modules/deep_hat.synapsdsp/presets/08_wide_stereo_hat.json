@@ -1,0 +1,17 @@
+{
+  "name": "Wide Stereo Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 72.0,
+    "decay": 0.3,
+    "metal": 0.6,
+    "noise": 0.74,
+    "hpf": 0.56,
+    "lpf": 0.76,
+    "inharm": 0.48,
+    "stereo": 0.9,
+    "drive": 0.2,
+    "level": 1.01
+  }
+}

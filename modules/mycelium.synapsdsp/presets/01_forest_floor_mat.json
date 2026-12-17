@@ -1,0 +1,18 @@
+{
+  "name": "Forest Floor Mat",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.64,
+    "toxicity": 0.24,
+    "space_3d": 0.76,
+    "spore_rm": 0.72,
+    "fm_depth": 0.44,
+    "spores": 0.46,
+    "root": 0.0,
+    "stereo_w": 0.88,
+    "orbit_3d": 0.72,
+    "wave_pulse": 0.56,
+    "level": 0.57
+  }
+}

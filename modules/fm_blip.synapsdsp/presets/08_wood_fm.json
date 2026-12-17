@@ -1,0 +1,13 @@
+{
+  "name": "08_wood_fm_8",
+  "seed": 5236,
+  "params": {
+    "base_hz": 459.7,
+    "ratio": 6.1,
+    "mod_index": 4.0,
+    "idx_dec_ms": 199.0,
+    "amp_dec_ms": 273.0,
+    "tone_lp_hz": 2288.0,
+    "level": 0.72
+  }
+}

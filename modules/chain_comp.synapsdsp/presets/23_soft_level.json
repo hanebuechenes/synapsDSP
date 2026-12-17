@@ -1,0 +1,12 @@
+{
+  "name": "23_soft_level_23",
+  "seed": 18491,
+  "params": {
+    "thresh": 0.72,
+    "ratio": 8.1,
+    "atk_ms": 45.5,
+    "rel_ms": 396.0,
+    "mix": 0.65,
+    "level": 0.82
+  }
+}

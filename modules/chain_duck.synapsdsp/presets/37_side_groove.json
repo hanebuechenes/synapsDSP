@@ -1,0 +1,11 @@
+{
+  "name": "37_side_groove_37",
+  "seed": 22729,
+  "params": {
+    "sens": 0.48,
+    "depth": 0.33,
+    "atk_ms": 52.5,
+    "rel_ms": 507.0,
+    "level": 0.82
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Ultimate Deep Kick",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 31.0,
+    "decay": 0.68,
+    "pitch_env": 0.66,
+    "pitch_decay": 0.32,
+    "punch": 0.78,
+    "sub_weight": 0.9,
+    "tone": 0.46,
+    "drive": 0.5,
+    "click": 0.34,
+    "level": 0.25
+  }
+}

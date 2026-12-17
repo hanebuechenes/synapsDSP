@@ -1,0 +1,17 @@
+{
+  "name": "High Plasma Arc",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.55,
+    "crackle": 0.45,
+    "plasma": 0.88,
+    "heat_lp": 1550.0,
+    "plasma_hz": 2100.0,
+    "erupt_dec": 0.68,
+    "echo_fb": 0.42,
+    "space": 0.68,
+    "stereo_w": 0.86,
+    "level": 0.84
+  }
+}

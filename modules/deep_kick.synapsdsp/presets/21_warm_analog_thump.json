@@ -1,0 +1,17 @@
+{
+  "name": "Warm Analog Thump",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 34.0,
+    "decay": 0.66,
+    "pitch_env": 0.56,
+    "pitch_decay": 0.3,
+    "punch": 0.62,
+    "sub_weight": 0.82,
+    "tone": 0.42,
+    "drive": 0.5,
+    "click": 0.24,
+    "level": 0.25
+  }
+}

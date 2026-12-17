@@ -1,0 +1,19 @@
+{
+  "name": "Tiefer Keller LoFi Drone",
+  "seed": 3271,
+  "params": {
+    "tone_hz": 80.0,
+    "wow_flt": 0.84,
+    "flutter_spd": 0.34,
+    "sat_drive": 0.64,
+    "hiss_lp": 780.0,
+    "hiss_amt": 0.62,
+    "tape_stage": 2.0,
+    "splice": 0.12,
+    "drift": 0.8,
+    "loop_fb": 0.62,
+    "loop_sp": 0.74,
+    "stereo_w": 0.75,
+    "level": 0.75
+  }
+}

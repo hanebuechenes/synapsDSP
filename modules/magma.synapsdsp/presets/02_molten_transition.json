@@ -1,0 +1,17 @@
+{
+  "name": "Molten Transition",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.34,
+    "crackle": 0.45,
+    "plasma": 0.48,
+    "heat_lp": 820.0,
+    "plasma_hz": 760.0,
+    "erupt_dec": 0.72,
+    "echo_fb": 0.48,
+    "space": 0.74,
+    "stereo_w": 0.82,
+    "level": 0.88
+  }
+}

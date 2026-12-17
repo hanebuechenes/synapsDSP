@@ -1,0 +1,87 @@
+{
+  "id": "pulse_seq",
+  "name": "Pulse Seq",
+  "version": "0.1.0",
+  "category": "Sequencer Synth",
+  "library": "libpulse_seq.so",
+  "audio_inputs": 0,
+  "audio_outputs": 2,
+  "mod_inputs": 4,
+  "mod_outputs": 0,
+  "type": "synthesizer",
+  "style": "deep_techno",
+  "params": [
+    {
+      "index": 0,
+      "id": "rate_hz",
+      "name": "Rate Hz",
+      "unit": "Hz",
+      "group": "Seq",
+      "min": 1.0,
+      "max": 20.0,
+      "default": 8.0,
+      "step": 0.1,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "gate",
+      "name": "Gate",
+      "unit": "",
+      "group": "Seq",
+      "min": 0.08,
+      "max": 0.9,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "accent",
+      "name": "Accent",
+      "unit": "",
+      "group": "Seq",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.55,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "pitch_hz",
+      "name": "Pitch Hz",
+      "unit": "Hz",
+      "group": "Pulse",
+      "min": 45.0,
+      "max": 520.0,
+      "default": 110.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 4,
+      "id": "cutoff_hz",
+      "name": "Cutoff Hz",
+      "unit": "Hz",
+      "group": "Filter",
+      "min": 160.0,
+      "max": 6400.0,
+      "default": 1800.0,
+      "step": 10.0,
+      "curve": "log"
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

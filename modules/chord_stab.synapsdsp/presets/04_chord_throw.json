@@ -1,0 +1,14 @@
+{
+  "name": "04_chord_throw_4",
+  "seed": 8168,
+  "params": {
+    "root_hz": 130.1,
+    "chord_type": 1,
+    "voicing": 2,
+    "delay_ms": 277.0,
+    "feedback": 0.43,
+    "lp_cutoff": 984.0,
+    "wet_dry": 0.51,
+    "level": 0.72
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Deep Mantle Drone",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.14,
+    "crackle": 0.2,
+    "plasma": 0.18,
+    "heat_lp": 360.0,
+    "plasma_hz": 420.0,
+    "erupt_dec": 0.8,
+    "echo_fb": 0.4,
+    "space": 0.72,
+    "stereo_w": 0.65,
+    "level": 0.9
+  }
+}

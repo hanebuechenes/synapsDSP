@@ -1,0 +1,13 @@
+{
+  "name": "11_warm_tape_11",
+  "seed": 12287,
+  "params": {
+    "root_hz": 330.2,
+    "time_ms": 577.0,
+    "feedback": 0.39,
+    "wow": 0.16,
+    "lp_hz": 2209.0,
+    "wet_dry": 0.21,
+    "level": 0.72
+  }
+}

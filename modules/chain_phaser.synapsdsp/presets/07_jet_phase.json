@@ -1,0 +1,12 @@
+{
+  "name": "07_jet_phase_7",
+  "seed": 19219,
+  "params": {
+    "rate_hz": 4.78,
+    "depth": 0.83,
+    "feedback": 0.66,
+    "spread": 0.92,
+    "mix": 0.79,
+    "level": 0.8
+  }
+}

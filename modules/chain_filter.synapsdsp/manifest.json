@@ -1,0 +1,87 @@
+{
+  "id": "chain_filter",
+  "name": "Chain Filter",
+  "version": "0.1.0",
+  "type": "effect",
+  "category": "Chain FX",
+  "library": "libchain_filter.so",
+  "audio_inputs": 2,
+  "audio_outputs": 2,
+  "mod_inputs": 4,
+  "mod_outputs": 0,
+  "style": "none",
+  "params": [
+    {
+      "index": 0,
+      "id": "cutoff_hz",
+      "name": "Cutoff Hz",
+      "unit": "Hz",
+      "group": "Filter",
+      "min": 80.0,
+      "max": 12000.0,
+      "default": 1600.0,
+      "step": 10.0,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "reso",
+      "name": "Resonance",
+      "unit": "",
+      "group": "Filter",
+      "min": 0.0,
+      "max": 0.9,
+      "default": 0.35,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "mode",
+      "name": "Mode",
+      "unit": "",
+      "group": "Filter",
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "drive",
+      "name": "Drive",
+      "unit": "",
+      "group": "Filter",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.25,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "mix",
+      "name": "Mix",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.8,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

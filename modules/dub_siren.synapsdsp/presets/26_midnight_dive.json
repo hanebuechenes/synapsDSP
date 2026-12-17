@@ -1,0 +1,18 @@
+{
+  "name": "26_midnight_dive_26",
+  "seed": 2520,
+  "params": {
+    "base_hz": 588.1,
+    "sweep_amt": 0.61,
+    "lfo_rate": 10.05,
+    "lfo_wave": 2,
+    "glide": 0.74,
+    "cutoff_hz": 5654.0,
+    "reso": 0.74,
+    "drive": 0.5,
+    "echo_time": 0.56,
+    "echo_fb": 0.52,
+    "stereo_w": 0.41,
+    "level": 0.72
+  }
+}

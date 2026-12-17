@@ -1,39 +1,25 @@
 {
-  "schema_version": 1,
-  "id": "org.synapslabs.dsp.deep_kick",
+  "id": "deep_kick",
   "name": "Deep Kick",
-  "version": "0.1.0",
   "category": "drum",
-  "tags": [
-    "kick",
-    "bassdrum",
-    "deep",
-    "techno",
-    "sub"
-  ],
-  "entry_symbol": "synaps_dsp_get_api",
-  "determinism": {
-    "supports_seed": true,
-    "default_seed": 1337
+  "version": "2.0.0",
+  "abi_major": 1,
+  "abi_minor": 0,
+  "entry": {
+    "linux_x86_64": "bin/linux_x86_64/libdeep_kick.so"
   },
   "io": {
     "audio_inputs": 0,
     "audio_outputs": 2,
-    "mod_inputs": [],
-    "mod_outputs": [],
-    "events": [
-      "note_on"
-    ]
-  },
-  "targets": {
-    "linux_x86_64": "bin/linux_x86_64/libdeep_kick.so"
+    "mod_inputs": 4,
+    "mod_outputs": 0
   },
   "params": [
     {
       "index": 0,
       "id": "note",
       "name": "Note",
-      "group": "deep_kick",
+      "group": "core",
       "unit": "midi",
       "min": 0.0,
       "max": 127.0,
@@ -45,11 +31,11 @@
       "index": 1,
       "id": "decay",
       "name": "Decay",
-      "group": "deep_kick",
+      "group": "env",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.55,
+      "default": 0.56,
       "step": 0.01,
       "curve": "linear"
     },
@@ -57,11 +43,11 @@
       "index": 2,
       "id": "pitch_env",
       "name": "Pitch Env",
-      "group": "deep_kick",
+      "group": "pitch",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.55,
+      "default": 0.62,
       "step": 0.01,
       "curve": "linear"
     },
@@ -69,55 +55,79 @@
       "index": 3,
       "id": "pitch_decay",
       "name": "Pitch Decay",
-      "group": "deep_kick",
+      "group": "pitch",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.3,
+      "default": 0.32,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 4,
-      "id": "tone",
-      "name": "Tone",
-      "group": "deep_kick",
+      "id": "punch",
+      "name": "Punch",
+      "group": "body",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.35,
+      "default": 0.58,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 5,
-      "id": "drive",
-      "name": "Drive",
-      "group": "deep_kick",
+      "id": "sub_weight",
+      "name": "Sub Weight",
+      "group": "sub",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.25,
+      "default": 0.72,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 6,
-      "id": "click",
-      "name": "Click",
-      "group": "deep_kick",
+      "id": "tone",
+      "name": "Tone",
+      "group": "timbre",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.2,
+      "default": 0.42,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 7,
+      "id": "drive",
+      "name": "Drive",
+      "group": "sat",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.36,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "click",
+      "name": "Click",
+      "group": "trans",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.28,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
       "id": "level",
       "name": "Level",
-      "group": "deep_kick",
+      "group": "out",
       "unit": "",
       "min": 0.0,
       "max": 1.5,
@@ -125,5 +135,39 @@
       "step": 0.01,
       "curve": "linear"
     }
-  ]
+  ],
+  "presets": [
+    "presets/01_trench_sub_hammer.json",
+    "presets/02_dub_room_thump.json",
+    "presets/03_hypnotic_chest_slam.json",
+    "presets/04_berlin_floor_quake.json",
+    "presets/05_dry_studio_punch.json",
+    "presets/06_sub_monolith_kick.json",
+    "presets/07_snap_transient_drive.json",
+    "presets/08_velvet_low_end_bomb.json",
+    "presets/09_dark_trench_knock.json",
+    "presets/10_deep_cavern_boom.json",
+    "presets/11_tight_groove_anchor.json",
+    "presets/12_saturated_concrete_kick.json",
+    "presets/13_long_tail_sub_roll.json",
+    "presets/14_crisp_click_trench.json",
+    "presets/15_heavy_phase_punch.json",
+    "presets/16_midnight_sub_pulse.json",
+    "presets/17_hard_clean_trench.json",
+    "presets/18_abysmal_weight_kick.json",
+    "presets/19_dub_sub_foundation.json",
+    "presets/20_punch_and_sub_lock.json",
+    "presets/21_warm_analog_thump.json",
+    "presets/22_sub_drop_impact.json",
+    "presets/23_minimal_deep_hit.json",
+    "presets/24_trench_distortion_kick.json",
+    "presets/25_low_end_pressure_valve.json",
+    "presets/26_sharp_transient_thud.json",
+    "presets/27_deep_trench_bellows.json",
+    "presets/28_sub_chamber_slam.json",
+    "presets/29_hypnotic_low_hammer.json",
+    "presets/30_ultimate_deep_kick.json"
+  ],
+  "type": "synthesizer",
+  "style": "deep_techno"
 }

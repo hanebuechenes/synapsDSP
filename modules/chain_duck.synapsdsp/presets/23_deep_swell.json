@@ -1,0 +1,11 @@
+{
+  "name": "23_deep_swell_23",
+  "seed": 22491,
+  "params": {
+    "sens": 0.72,
+    "depth": 0.65,
+    "atk_ms": 6.5,
+    "rel_ms": 73.0,
+    "level": 0.82
+  }
+}

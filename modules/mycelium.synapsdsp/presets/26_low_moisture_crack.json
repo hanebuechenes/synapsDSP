@@ -1,0 +1,18 @@
+{
+  "name": "Low Moisture Crack",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.14,
+    "toxicity": 0.72,
+    "space_3d": 0.74,
+    "spore_rm": 0.8,
+    "fm_depth": 0.78,
+    "spores": 0.64,
+    "root": 2.0,
+    "stereo_w": 0.88,
+    "orbit_3d": 0.76,
+    "wave_pulse": 0.58,
+    "level": 0.59
+  }
+}

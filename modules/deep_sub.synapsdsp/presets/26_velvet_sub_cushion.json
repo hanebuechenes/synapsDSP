@@ -1,0 +1,18 @@
+{
+  "name": "Velvet Sub Cushion",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 32.0,
+    "decay": 0.84,
+    "warmth": 0.6,
+    "cutoff": 0.36,
+    "glide": 0.32,
+    "drive": 0.24,
+    "sub_boost": 0.84,
+    "sub_oct": 0.48,
+    "pulse_rate": 0.22,
+    "stereo_detune": 0.38,
+    "level": 0.25
+  }
+}

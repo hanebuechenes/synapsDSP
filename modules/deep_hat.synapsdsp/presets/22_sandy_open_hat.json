@@ -1,0 +1,17 @@
+{
+  "name": "Sandy Open Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 72.0,
+    "decay": 0.52,
+    "metal": 0.32,
+    "noise": 0.92,
+    "hpf": 0.56,
+    "lpf": 0.78,
+    "inharm": 0.3,
+    "stereo": 0.66,
+    "drive": 0.16,
+    "level": 0.76
+  }
+}

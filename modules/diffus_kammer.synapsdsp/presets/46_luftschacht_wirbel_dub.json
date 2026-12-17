@@ -1,0 +1,17 @@
+{
+  "name": "Luftschacht Wirbel Dub",
+  "seed": 2683,
+  "params": {
+    "base_hz": 85.0,
+    "rate": 0.57,
+    "timbre": 0.57,
+    "chamber_mode": 2.0,
+    "diffusion": 0.83,
+    "damp_hz": 2840.0,
+    "feedback": 0.72,
+    "width": 0.9,
+    "impulse": 0.46,
+    "space": 0.84,
+    "level": 0.72
+  }
+}

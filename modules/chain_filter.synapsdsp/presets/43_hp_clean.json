@@ -1,0 +1,12 @@
+{
+  "name": "43_hp_clean_43",
+  "seed": 14831,
+  "params": {
+    "cutoff_hz": 1597.0,
+    "reso": 0.83,
+    "mode": 1,
+    "drive": 0.53,
+    "mix": 0.76,
+    "level": 0.8
+  }
+}

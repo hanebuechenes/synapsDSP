@@ -1,0 +1,19 @@
+{
+  "name": "Magnetspur Tiefbass",
+  "seed": 3067,
+  "params": {
+    "tone_hz": 82.0,
+    "wow_flt": 0.24,
+    "flutter_spd": 0.22,
+    "sat_drive": 0.6,
+    "hiss_lp": 2050.0,
+    "hiss_amt": 0.26,
+    "tape_stage": 0.0,
+    "splice": 0.18,
+    "drift": 0.25,
+    "loop_fb": 0.45,
+    "loop_sp": 0.55,
+    "stereo_w": 0.6,
+    "level": 0.77
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Low Tom Snare Hybrid",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 44.0,
+    "decay": 0.44,
+    "snap": 0.6,
+    "noise": 0.4,
+    "tone": 0.32,
+    "metal": 0.38,
+    "dub_tail": 0.36,
+    "stereo": 0.28,
+    "drive": 0.44,
+    "level": 0.64
+  }
+}

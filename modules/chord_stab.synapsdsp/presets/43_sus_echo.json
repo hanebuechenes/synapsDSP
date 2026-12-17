@@ -1,0 +1,14 @@
+{
+  "name": "43_sus_echo_43",
+  "seed": 8831,
+  "params": {
+    "root_hz": 239.0,
+    "chord_type": 1,
+    "voicing": 2,
+    "delay_ms": 384.0,
+    "feedback": 0.68,
+    "lp_cutoff": 3243.0,
+    "wet_dry": 0.27,
+    "level": 0.72
+  }
+}

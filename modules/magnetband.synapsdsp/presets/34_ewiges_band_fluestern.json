@@ -1,0 +1,19 @@
+{
+  "name": "Ewiges Band Fluestern",
+  "seed": 3313,
+  "params": {
+    "tone_hz": 178.0,
+    "wow_flt": 0.52,
+    "flutter_spd": 0.36,
+    "sat_drive": 0.42,
+    "hiss_lp": 2400.0,
+    "hiss_amt": 0.5,
+    "tape_stage": 3.0,
+    "splice": 0.18,
+    "drift": 0.86,
+    "loop_fb": 0.76,
+    "loop_sp": 0.85,
+    "stereo_w": 0.94,
+    "level": 0.72
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Flatter Dub Akkord",
+  "seed": 3121,
+  "params": {
+    "tone_hz": 174.0,
+    "wow_flt": 0.64,
+    "flutter_spd": 0.68,
+    "sat_drive": 0.55,
+    "hiss_lp": 2280.0,
+    "hiss_amt": 0.38,
+    "tape_stage": 1.0,
+    "splice": 0.24,
+    "drift": 0.45,
+    "loop_fb": 0.62,
+    "loop_sp": 0.74,
+    "stereo_w": 0.82,
+    "level": 0.74
+  }
+}

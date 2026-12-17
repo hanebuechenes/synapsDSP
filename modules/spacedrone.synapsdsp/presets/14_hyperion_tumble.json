@@ -1,0 +1,15 @@
+{
+  "name": "Hyperion Tumble",
+  "engine": "spacedrone",
+  "version": "2.0.0",
+  "params": {
+    "drone": 0.66,
+    "detune": 0.84,
+    "sub": 0.54,
+    "space": 0.78,
+    "sweep": 0.88,
+    "root": -3.0,
+    "stereo": 0.96,
+    "level": 0.74
+  }
+}

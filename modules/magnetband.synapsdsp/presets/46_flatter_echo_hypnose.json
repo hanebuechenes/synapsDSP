@@ -1,0 +1,19 @@
+{
+  "name": "Flatter Echo Hypnose",
+  "seed": 3391,
+  "params": {
+    "tone_hz": 124.0,
+    "wow_flt": 0.74,
+    "flutter_spd": 0.78,
+    "sat_drive": 0.56,
+    "hiss_lp": 1920.0,
+    "hiss_amt": 0.48,
+    "tape_stage": 2.0,
+    "splice": 0.3,
+    "drift": 0.66,
+    "loop_fb": 0.71,
+    "loop_sp": 0.81,
+    "stereo_w": 0.84,
+    "level": 0.73
+  }
+}

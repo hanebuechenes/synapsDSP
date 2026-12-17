@@ -1,0 +1,11 @@
+{
+  "name": "37_sr_step_37",
+  "seed": 21729,
+  "params": {
+    "sr_div": 2.0,
+    "bits": 10.0,
+    "tone_hz": 767.0,
+    "mix": 0.85,
+    "level": 0.78
+  }
+}

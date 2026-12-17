@@ -1,0 +1,11 @@
+{
+  "name": "13_clang_tick_13",
+  "seed": 10321,
+  "params": {
+    "pitch_hz": 1147.8,
+    "inharmonic": 0.42,
+    "decay_ms": 395.0,
+    "lp_hz": 3449.0,
+    "level": 0.7
+  }
+}

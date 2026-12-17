@@ -1,0 +1,14 @@
+{
+  "name": "Low Grotto Hum",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 38.9,
+    "fifth": 0.7,
+    "drip_rt": 0.16,
+    "cave_lp": 270.0,
+    "space": 0.74,
+    "stereo_w": 0.58,
+    "level": 0.88
+  }
+}

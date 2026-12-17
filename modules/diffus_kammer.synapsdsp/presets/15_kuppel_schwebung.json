@@ -1,0 +1,17 @@
+{
+  "name": "Kuppel Schwebung",
+  "seed": 1597,
+  "params": {
+    "base_hz": 98.0,
+    "rate": 0.46,
+    "timbre": 0.56,
+    "chamber_mode": 1.0,
+    "diffusion": 0.84,
+    "damp_hz": 3100.0,
+    "feedback": 0.66,
+    "width": 0.9,
+    "impulse": 0.14,
+    "space": 0.8,
+    "level": 0.72
+  }
+}

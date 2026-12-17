@@ -1,0 +1,17 @@
+{
+  "name": "Betonschacht Ferne Rufe",
+  "seed": 1901,
+  "params": {
+    "base_hz": 76.0,
+    "rate": 0.34,
+    "timbre": 0.55,
+    "chamber_mode": 2.0,
+    "diffusion": 0.88,
+    "damp_hz": 2460.0,
+    "feedback": 0.76,
+    "width": 0.92,
+    "impulse": 0.52,
+    "space": 0.88,
+    "level": 0.72
+  }
+}

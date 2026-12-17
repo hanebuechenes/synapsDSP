@@ -1,0 +1,17 @@
+{
+  "name": "Crisp Wire Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 55.0,
+    "decay": 0.2,
+    "snap": 0.64,
+    "noise": 0.84,
+    "tone": 0.68,
+    "metal": 0.44,
+    "dub_tail": 0.24,
+    "stereo": 0.42,
+    "drive": 0.34,
+    "level": 0.88
+  }
+}

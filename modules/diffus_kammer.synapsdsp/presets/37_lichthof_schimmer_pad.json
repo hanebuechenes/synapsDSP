@@ -1,0 +1,17 @@
+{
+  "name": "Lichthof Schimmer Pad",
+  "seed": 2381,
+  "params": {
+    "base_hz": 148.0,
+    "rate": 0.22,
+    "timbre": 0.64,
+    "chamber_mode": 3.0,
+    "diffusion": 0.91,
+    "damp_hz": 5200.0,
+    "feedback": 0.64,
+    "width": 0.94,
+    "impulse": 0.0,
+    "space": 0.84,
+    "level": 0.7
+  }
+}

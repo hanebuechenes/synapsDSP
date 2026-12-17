@@ -1,0 +1,18 @@
+{
+  "name": "Slow Pitch Sink",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 39.0,
+    "decay": 0.76,
+    "warmth": 0.42,
+    "cutoff": 0.36,
+    "glide": 0.84,
+    "drive": 0.3,
+    "sub_boost": 0.74,
+    "sub_oct": 0.44,
+    "pulse_rate": 0.28,
+    "stereo_detune": 0.26,
+    "level": 0.25
+  }
+}

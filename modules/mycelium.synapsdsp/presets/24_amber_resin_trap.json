@@ -1,0 +1,18 @@
+{
+  "name": "Amber Resin Trap",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.42,
+    "toxicity": 0.58,
+    "space_3d": 0.84,
+    "spore_rm": 0.72,
+    "fm_depth": 0.64,
+    "spores": 0.44,
+    "root": -8.0,
+    "stereo_w": 0.84,
+    "orbit_3d": 0.68,
+    "wave_pulse": 0.38,
+    "level": 0.59
+  }
+}

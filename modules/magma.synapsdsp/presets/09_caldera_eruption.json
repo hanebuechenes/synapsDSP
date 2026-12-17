@@ -1,0 +1,17 @@
+{
+  "name": "Caldera Eruption",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.72,
+    "crackle": 0.78,
+    "plasma": 0.9,
+    "heat_lp": 1650.0,
+    "plasma_hz": 1750.0,
+    "erupt_dec": 0.55,
+    "echo_fb": 0.44,
+    "space": 0.64,
+    "stereo_w": 0.9,
+    "level": 0.86
+  }
+}

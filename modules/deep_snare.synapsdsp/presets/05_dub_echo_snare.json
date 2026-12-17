@@ -1,0 +1,17 @@
+{
+  "name": "Dub Echo Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 53.0,
+    "decay": 0.28,
+    "snap": 0.52,
+    "noise": 0.62,
+    "tone": 0.48,
+    "metal": 0.5,
+    "dub_tail": 0.84,
+    "stereo": 0.66,
+    "drive": 0.32,
+    "level": 0.85
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "04_fold_sub_4",
+  "seed": 3168,
+  "params": {
+    "freq_hz": 77.5,
+    "waveform": 1,
+    "drive": 0.44,
+    "decay_ms": 268.0,
+    "sub_octave": 0.43,
+    "lp_hz": 472.0,
+    "level": 0.75
+  }
+}

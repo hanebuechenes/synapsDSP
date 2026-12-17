@@ -1,0 +1,19 @@
+{
+  "name": "Dachboden Kassette Staub",
+  "seed": 3209,
+  "params": {
+    "tone_hz": 152.0,
+    "wow_flt": 0.78,
+    "flutter_spd": 0.82,
+    "sat_drive": 0.7,
+    "hiss_lp": 1480.0,
+    "hiss_amt": 0.78,
+    "tape_stage": 2.0,
+    "splice": 0.62,
+    "drift": 0.62,
+    "loop_fb": 0.52,
+    "loop_sp": 0.62,
+    "stereo_w": 0.84,
+    "level": 0.72
+  }
+}

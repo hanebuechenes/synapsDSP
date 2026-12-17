@@ -1,0 +1,13 @@
+{
+  "name": "06_deep_sub_6",
+  "seed": 3202,
+  "params": {
+    "freq_hz": 100.6,
+    "waveform": 0,
+    "drive": 0.62,
+    "decay_ms": 362.0,
+    "sub_octave": 0.57,
+    "lp_hz": 638.0,
+    "level": 0.75
+  }
+}

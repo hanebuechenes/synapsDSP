@@ -1,0 +1,18 @@
+{
+  "name": "Mycorrhizal Choir",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.6,
+    "toxicity": 0.16,
+    "space_3d": 0.88,
+    "spore_rm": 0.74,
+    "fm_depth": 0.36,
+    "spores": 0.4,
+    "root": 5.0,
+    "stereo_w": 0.92,
+    "orbit_3d": 0.76,
+    "wave_pulse": 0.46,
+    "level": 0.58
+  }
+}

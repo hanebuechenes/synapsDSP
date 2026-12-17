@@ -1,0 +1,12 @@
+{
+  "name": "46_svf_lp_46",
+  "seed": 14882,
+  "params": {
+    "cutoff_hz": 2314.0,
+    "reso": 0.32,
+    "mode": 1,
+    "drive": 0.86,
+    "mix": 0.97,
+    "level": 0.8
+  }
+}

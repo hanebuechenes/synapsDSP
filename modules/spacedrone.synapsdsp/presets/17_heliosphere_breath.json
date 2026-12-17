@@ -1,0 +1,15 @@
+{
+  "name": "Heliosphere Breath",
+  "engine": "spacedrone",
+  "version": "2.0.0",
+  "params": {
+    "drone": 0.64,
+    "detune": 0.4,
+    "sub": 0.58,
+    "space": 0.76,
+    "sweep": 0.48,
+    "root": -2.0,
+    "stereo": 0.78,
+    "level": 0.74
+  }
+}

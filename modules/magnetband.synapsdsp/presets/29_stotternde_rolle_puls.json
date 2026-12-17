@@ -1,0 +1,19 @@
+{
+  "name": "Stotternde Rolle Puls",
+  "seed": 3259,
+  "params": {
+    "tone_hz": 142.0,
+    "wow_flt": 0.76,
+    "flutter_spd": 0.92,
+    "sat_drive": 0.66,
+    "hiss_lp": 1560.0,
+    "hiss_amt": 0.56,
+    "tape_stage": 2.0,
+    "splice": 0.9,
+    "drift": 0.54,
+    "loop_fb": 0.46,
+    "loop_sp": 0.55,
+    "stereo_w": 0.79,
+    "level": 0.74
+  }
+}

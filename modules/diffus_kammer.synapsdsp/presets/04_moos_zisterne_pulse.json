@@ -1,0 +1,17 @@
+{
+  "name": "Moos Zisterne Pulse",
+  "seed": 1163,
+  "params": {
+    "base_hz": 61.0,
+    "rate": 0.58,
+    "timbre": 0.52,
+    "chamber_mode": 0.0,
+    "diffusion": 0.55,
+    "damp_hz": 1950.0,
+    "feedback": 0.52,
+    "width": 0.58,
+    "impulse": 0.85,
+    "space": 0.4,
+    "level": 0.75
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "09_pulse_drop_9",
+  "seed": 7253,
+  "params": {
+    "ping_hz": 713.9,
+    "resonance": 0.4,
+    "decay_ms": 261.0,
+    "pulse_width": 0.73,
+    "drive": 0.34,
+    "level": 0.72
+  }
+}

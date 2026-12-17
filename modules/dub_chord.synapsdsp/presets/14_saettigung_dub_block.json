@@ -1,0 +1,18 @@
+{
+  "name": "Saettigung Dub Block",
+  "seed": 4111,
+  "params": {
+    "root_hz": 62.0,
+    "chord_mode": 0.0,
+    "detune": 0.26,
+    "cutoff_hz": 1060.0,
+    "reso": 0.4,
+    "env_amt": 0.76,
+    "decay_ms": 195.0,
+    "drive": 0.82,
+    "echo_fb": 0.42,
+    "echo_time": 0.38,
+    "stereo_w": 0.68,
+    "level": 0.75
+  }
+}

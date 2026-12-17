@@ -1,110 +1,73 @@
 {
-  "schema_version": 1,
-  "id": "org.synapslabs.dsp.mycelium",
+  "id": "mycelium",
   "name": "Mycelium",
-  "version": "0.1.0",
   "category": "generator",
-  "tags": [
-    "mycelium",
-    "synapsdsp",
-    "procedural"
-  ],
-  "entry_symbol": "synaps_dsp_get_api",
-  "determinism": {
-    "supports_seed": true,
-    "default_seed": 1337
+  "version": "2.0.0",
+  "abi_major": 1,
+  "abi_minor": 0,
+  "entry": {
+    "linux_x86_64": "bin/linux_x86_64/libmycelium.so"
   },
   "io": {
     "audio_inputs": 0,
     "audio_outputs": 2,
-    "mod_inputs": [
-      {
-        "index": 0,
-        "id": "mod_pitch",
-        "name": "Pitch Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 1,
-        "id": "mod_rate",
-        "name": "Rate Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 2,
-        "id": "mod_timbre",
-        "name": "Timbre Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 3,
-        "id": "mod_space",
-        "name": "Space Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      }
-    ],
-    "mod_outputs": [],
-    "events": [
-      "gate",
-      "note_on",
-      "note_off",
-      "cc"
-    ]
+    "mod_inputs": 4,
+    "mod_outputs": 0
   },
   "params": [
     {
       "index": 0,
-      "id": "base_hz",
-      "name": "Base Hz",
-      "group": "core",
-      "unit": "Hz",
-      "min": 55.0,
-      "max": 880.0,
-      "default": 146.83,
-      "step": 0.1,
-      "curve": "log"
-    },
-    {
-      "index": 1,
-      "id": "rate",
-      "name": "Rate",
-      "group": "mod",
+      "id": "moisture",
+      "name": "Moisture",
+      "group": "Network",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.38,
+      "default": 0.55,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "toxicity",
+      "name": "Toxicity",
+      "group": "Network",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 2,
-      "id": "timbre",
-      "name": "Timbre",
-      "group": "dsp",
+      "id": "space_3d",
+      "name": "Space 3D",
+      "group": "Space 3D",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.48,
+      "default": 0.72,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 3,
-      "id": "space",
-      "name": "Space",
-      "group": "fx",
+      "id": "spore_rm",
+      "name": "Spore Room",
+      "group": "Space 3D",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.75,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "fm_depth",
+      "name": "FM Depth",
+      "group": "Timbre",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
@@ -113,20 +76,110 @@
       "curve": "linear"
     },
     {
-      "index": 4,
-      "id": "level",
-      "name": "Level",
-      "group": "out",
+      "index": 5,
+      "id": "spores",
+      "name": "Spores",
+      "group": "Network",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.75,
+      "default": 0.52,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "root",
+      "name": "Root",
+      "group": "Core",
+      "unit": "st",
+      "min": -12.0,
+      "max": 12.0,
+      "default": 0.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "stereo_w",
+      "name": "Stereo Width",
+      "group": "Space 3D",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.88,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "orbit_3d",
+      "name": "Orbit 3D",
+      "group": "Space 3D",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.74,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
+      "id": "wave_pulse",
+      "name": "Wave Pulse",
+      "group": "Network",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.62,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 10,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.68,
       "step": 0.01,
       "curve": "linear"
     }
   ],
-  "targets": {
-    "linux_x86_64": "bin/linux_x86_64/libmycelium.so"
-  },
-  "presets_dir": "presets"
+  "presets": [
+    "presets/01_forest_floor_mat.json",
+    "presets/02_hyphal_anastomosis.json",
+    "presets/03_wood_wide_web.json",
+    "presets/04_damp_humus_pulse.json",
+    "presets/05_toxic_spore_cloud.json",
+    "presets/06_deep_root_turgor.json",
+    "presets/07_capillary_osmosis.json",
+    "presets/08_lichen_crust_drift.json",
+    "presets/09_peat_mycelia_drone.json",
+    "presets/10_spore_drift_canopy.json",
+    "presets/11_acid_soil_crackles.json",
+    "presets/12_turgor_wave_tide.json",
+    "presets/13_rot_log_resonance.json",
+    "presets/14_bioluminescent_vein.json",
+    "presets/15_alkaline_shift_fm.json",
+    "presets/16_rain_awakening_grid.json",
+    "presets/17_dormant_spores_frost.json",
+    "presets/18_subterranean_echo_web.json",
+    "presets/19_nutrient_bloom_surge.json",
+    "presets/20_mycorrhizal_choir.json",
+    "presets/21_compost_heat_bubble.json",
+    "presets/22_orbital_hyphae_pan.json",
+    "presets/23_slime_mold_pathways.json",
+    "presets/24_amber_resin_trap.json",
+    "presets/25_high_spore_scatter.json",
+    "presets/26_low_moisture_crack.json",
+    "presets/27_harmonic_root_fifth.json",
+    "presets/28_chaotic_branching.json",
+    "presets/29_velvet_moss_bed.json",
+    "presets/30_ancient_mycel_archive.json"
+  ],
+  "type": "synthesizer",
+  "style": "none"
 }

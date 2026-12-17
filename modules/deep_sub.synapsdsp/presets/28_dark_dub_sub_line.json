@@ -1,0 +1,18 @@
+{
+  "name": "Dark Dub Sub Line",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 31.0,
+    "decay": 0.78,
+    "warmth": 0.56,
+    "cutoff": 0.42,
+    "glide": 0.54,
+    "drive": 0.42,
+    "sub_boost": 0.8,
+    "sub_oct": 0.52,
+    "pulse_rate": 0.48,
+    "stereo_detune": 0.36,
+    "level": 0.25
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "49_velvet_cloud_49",
+  "seed": 4933,
+  "params": {
+    "root_hz": 161.3,
+    "detune": 0.17,
+    "spread": 0.52,
+    "filter_hz": 1693.0,
+    "reso": 0.55,
+    "attack_ms": 741.0,
+    "release_ms": 717.0,
+    "freeze": 0.29,
+    "level": 0.7
+  }
+}

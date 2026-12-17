@@ -1,0 +1,18 @@
+{
+  "name": "17_dark_spiral_17",
+  "seed": 1626,
+  "params": {
+    "root_hz": 182.7,
+    "rate_hz": 10.6,
+    "pattern": 1,
+    "gate": 0.76,
+    "glide": 0.22,
+    "cutoff_hz": 3361.0,
+    "reso": 0.43,
+    "env_amt": 0.36,
+    "detune": 0.35,
+    "echo_fb": 0.31,
+    "stereo_w": 0.5,
+    "level": 0.72
+  }
+}

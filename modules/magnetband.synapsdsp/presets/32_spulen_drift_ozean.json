@@ -1,0 +1,19 @@
+{
+  "name": "Spulen Drift Ozean",
+  "seed": 3301,
+  "params": {
+    "tone_hz": 88.0,
+    "wow_flt": 0.62,
+    "flutter_spd": 0.28,
+    "sat_drive": 0.48,
+    "hiss_lp": 1620.0,
+    "hiss_amt": 0.42,
+    "tape_stage": 3.0,
+    "splice": 0.14,
+    "drift": 0.92,
+    "loop_fb": 0.74,
+    "loop_sp": 0.86,
+    "stereo_w": 0.92,
+    "level": 0.74
+  }
+}

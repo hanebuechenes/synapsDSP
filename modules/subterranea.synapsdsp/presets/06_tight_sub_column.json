@@ -1,0 +1,14 @@
+{
+  "name": "Tight Sub Column",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 43.7,
+    "fifth": 0.15,
+    "drip_rt": 0.12,
+    "cave_lp": 240.0,
+    "space": 0.35,
+    "stereo_w": 0.2,
+    "level": 0.9
+  }
+}

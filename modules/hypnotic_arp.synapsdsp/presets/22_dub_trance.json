@@ -1,0 +1,18 @@
+{
+  "name": "22_dub_trance_22",
+  "seed": 1711,
+  "params": {
+    "root_hz": 137.3,
+    "rate_hz": 3.1,
+    "pattern": 2,
+    "gate": 0.46,
+    "glide": 0.77,
+    "cutoff_hz": 4226.0,
+    "reso": 0.23,
+    "env_amt": 0.31,
+    "detune": 0.65,
+    "echo_fb": 0.71,
+    "stereo_w": 0.75,
+    "level": 0.72
+  }
+}

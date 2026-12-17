@@ -1,0 +1,12 @@
+{
+  "name": "38_soft_level_38",
+  "seed": 18746,
+  "params": {
+    "thresh": 0.57,
+    "ratio": 9.1,
+    "atk_ms": 70.5,
+    "rel_ms": 471.0,
+    "mix": 0.9,
+    "level": 0.82
+  }
+}

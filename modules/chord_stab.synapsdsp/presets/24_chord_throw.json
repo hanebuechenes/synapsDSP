@@ -1,0 +1,14 @@
+{
+  "name": "24_chord_throw_24",
+  "seed": 8508,
+  "params": {
+    "root_hz": 194.4,
+    "chord_type": 0,
+    "voicing": 0,
+    "delay_ms": 357.0,
+    "feedback": 0.59,
+    "lp_cutoff": 4604.0,
+    "wet_dry": 0.81,
+    "level": 0.72
+  }
+}

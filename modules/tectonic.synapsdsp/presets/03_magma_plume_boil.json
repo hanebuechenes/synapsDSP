@@ -1,0 +1,14 @@
+{
+  "name": "Magma Plume Boil",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.52,
+    "plate_hz": 34.0,
+    "magma_bl": 0.92,
+    "scree_lp": 480.0,
+    "space": 0.64,
+    "stereo_w": 0.82,
+    "level": 0.64
+  }
+}

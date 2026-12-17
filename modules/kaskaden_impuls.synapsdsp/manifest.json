@@ -188,5 +188,7 @@
   "targets": {
     "linux_x86_64": "bin/linux_x86_64/libkaskaden_impuls.so"
   },
-  "presets_dir": "presets"
+  "presets_dir": "presets",
+  "type": "synthesizer",
+  "style": "none"
 }

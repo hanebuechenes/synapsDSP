@@ -1,0 +1,14 @@
+{
+  "name": "Seismic Aftershock",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.82,
+    "plate_hz": 58.0,
+    "magma_bl": 0.7,
+    "scree_lp": 1120.0,
+    "space": 0.78,
+    "stereo_w": 0.88,
+    "level": 0.65
+  }
+}

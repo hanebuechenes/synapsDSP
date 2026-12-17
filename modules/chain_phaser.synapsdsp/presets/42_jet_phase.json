@@ -1,0 +1,12 @@
+{
+  "name": "42_jet_phase_42",
+  "seed": 19814,
+  "params": {
+    "rate_hz": 6.68,
+    "depth": 0.23,
+    "feedback": 0.36,
+    "spread": 0.77,
+    "mix": 0.64,
+    "level": 0.8
+  }
+}

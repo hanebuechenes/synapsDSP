@@ -1,0 +1,13 @@
+{
+  "name": "39_micro_swarm_39",
+  "seed": 9763,
+  "params": {
+    "pitch_hz": 463.8,
+    "grain_ms": 53.0,
+    "density": 0.2,
+    "freeze": 0.82,
+    "filter_hz": 2533.0,
+    "spread": 0.82,
+    "level": 0.7
+  }
+}

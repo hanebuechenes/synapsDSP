@@ -1,0 +1,11 @@
+{
+  "name": "31_lo_fi_grit_31",
+  "seed": 21627,
+  "params": {
+    "sr_div": 27.0,
+    "bits": 6.0,
+    "tone_hz": 7921.0,
+    "mix": 0.43,
+    "level": 0.78
+  }
+}

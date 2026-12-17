@@ -1,0 +1,18 @@
+{
+  "name": "45_echo_ladder_45",
+  "seed": 2102,
+  "params": {
+    "root_hz": 240.4,
+    "rate_hz": 5.0,
+    "pattern": 1,
+    "gate": 0.77,
+    "glide": 0.75,
+    "cutoff_hz": 3405.0,
+    "reso": 0.35,
+    "env_amt": 0.5,
+    "detune": 0.53,
+    "echo_fb": 0.15,
+    "stereo_w": 0.6,
+    "level": 0.72
+  }
+}

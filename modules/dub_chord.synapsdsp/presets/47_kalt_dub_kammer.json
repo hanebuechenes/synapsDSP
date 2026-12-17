@@ -1,0 +1,18 @@
+{
+  "name": "Kalt Dub Kammer",
+  "seed": 4397,
+  "params": {
+    "root_hz": 79.0,
+    "chord_mode": 1.0,
+    "detune": 0.34,
+    "cutoff_hz": 1390.0,
+    "reso": 0.46,
+    "env_amt": 0.68,
+    "decay_ms": 235.0,
+    "drive": 0.52,
+    "echo_fb": 0.61,
+    "echo_time": 0.57,
+    "stereo_w": 0.79,
+    "level": 0.74
+  }
+}

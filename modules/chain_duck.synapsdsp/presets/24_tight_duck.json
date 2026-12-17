@@ -1,0 +1,11 @@
+{
+  "name": "24_tight_duck_24",
+  "seed": 22508,
+  "params": {
+    "sens": 0.81,
+    "depth": 0.73,
+    "atk_ms": 13.5,
+    "rel_ms": 104.0,
+    "level": 0.82
+  }
+}

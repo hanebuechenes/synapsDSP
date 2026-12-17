@@ -1,0 +1,17 @@
+{
+  "name": "Hypnotic Hat Pulse",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 74.0,
+    "decay": 0.22,
+    "metal": 0.68,
+    "noise": 0.68,
+    "hpf": 0.58,
+    "lpf": 0.76,
+    "inharm": 0.54,
+    "stereo": 0.56,
+    "drive": 0.24,
+    "level": 1.01
+  }
+}

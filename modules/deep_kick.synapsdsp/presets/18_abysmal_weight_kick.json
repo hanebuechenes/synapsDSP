@@ -1,0 +1,17 @@
+{
+  "name": "Abysmal Weight Kick",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 26.0,
+    "decay": 0.82,
+    "pitch_env": 0.52,
+    "pitch_decay": 0.42,
+    "punch": 0.66,
+    "sub_weight": 0.96,
+    "tone": 0.3,
+    "drive": 0.46,
+    "click": 0.18,
+    "level": 0.25
+  }
+}

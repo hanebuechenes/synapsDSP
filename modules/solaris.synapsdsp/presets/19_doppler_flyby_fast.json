@@ -1,0 +1,20 @@
+{
+  "name": "Doppler Flyby Fast",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.92,
+    "doppler": 0.96,
+    "focus": 0,
+    "proxim": 0.88,
+    "corona": 0.54,
+    "storm_jup": 0.45,
+    "ring_sat": 0.5,
+    "gravity_res": 0.6,
+    "trans": 4.0,
+    "warmth": 0.68,
+    "space_3d": 0.76,
+    "stereo_w": 0.95,
+    "level": 0.66
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Floating Open Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 74.0,
+    "decay": 0.72,
+    "metal": 0.46,
+    "noise": 0.84,
+    "hpf": 0.6,
+    "lpf": 0.82,
+    "inharm": 0.4,
+    "stereo": 0.8,
+    "drive": 0.14,
+    "level": 0.7
+  }
+}

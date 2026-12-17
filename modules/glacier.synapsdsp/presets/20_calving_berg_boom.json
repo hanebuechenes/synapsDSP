@@ -1,0 +1,18 @@
+{
+  "name": "Calving Berg Boom",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 105.0,
+    "drift": 0.42,
+    "shimmer": 0.6,
+    "crack_amt": 0.64,
+    "calve_amt": 0.92,
+    "frost_hz": 1600.0,
+    "echo_decay": 0.8,
+    "chaos_rate": 0.42,
+    "space": 0.88,
+    "stereo_w": 0.88,
+    "level": 0.28
+  }
+}

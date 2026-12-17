@@ -1,0 +1,21 @@
+{
+  "name": "Fallen Log Decay",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 87.31,
+    "scale_mode": 0,
+    "micro_bio": 0.82,
+    "sap_flow": 0.68,
+    "growth": 0.4,
+    "cavity_res": 0.78,
+    "wood_modal": 0.66,
+    "leaf_canopy": 0.34,
+    "pulse_rate": 0.38,
+    "bio_coupling": 0.78,
+    "warmth": 0.88,
+    "space_3d": 0.84,
+    "stereo_w": 0.82,
+    "level": 0.23
+  }
+}

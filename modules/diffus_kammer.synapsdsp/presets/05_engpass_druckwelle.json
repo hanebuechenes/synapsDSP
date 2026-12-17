@@ -1,0 +1,17 @@
+{
+  "name": "Engpass Druckwelle",
+  "seed": 1201,
+  "params": {
+    "base_hz": 41.0,
+    "rate": 0.31,
+    "timbre": 0.66,
+    "chamber_mode": 0.0,
+    "diffusion": 0.38,
+    "damp_hz": 1250.0,
+    "feedback": 0.48,
+    "width": 0.42,
+    "impulse": 0.9,
+    "space": 0.32,
+    "level": 0.77
+  }
+}

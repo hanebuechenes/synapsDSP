@@ -1,0 +1,17 @@
+{
+  "name": "Hochplateau Luft Wirbel",
+  "seed": 2311,
+  "params": {
+    "base_hz": 124.0,
+    "rate": 0.53,
+    "timbre": 0.62,
+    "chamber_mode": 3.0,
+    "diffusion": 0.88,
+    "damp_hz": 4950.0,
+    "feedback": 0.59,
+    "width": 0.9,
+    "impulse": 0.42,
+    "space": 0.79,
+    "level": 0.71
+  }
+}

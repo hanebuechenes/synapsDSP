@@ -1,0 +1,17 @@
+{
+  "name": "Hypnotic Bongo Low",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 50.0,
+    "decay": 0.34,
+    "fm_amt": 0.38,
+    "reso": 0.52,
+    "freq_hz": 0.36,
+    "noise": 0.22,
+    "dub_tail": 0.36,
+    "stereo": 0.26,
+    "drive": 0.28,
+    "level": 0.57
+  }
+}

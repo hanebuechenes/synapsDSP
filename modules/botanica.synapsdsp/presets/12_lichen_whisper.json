@@ -1,0 +1,21 @@
+{
+  "name": "Lichen Whisper",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 293.66,
+    "scale_mode": 0,
+    "micro_bio": 0.84,
+    "sap_flow": 0.38,
+    "growth": 0.36,
+    "cavity_res": 0.28,
+    "wood_modal": 0.24,
+    "leaf_canopy": 0.78,
+    "pulse_rate": 0.34,
+    "bio_coupling": 0.6,
+    "warmth": 0.62,
+    "space_3d": 0.82,
+    "stereo_w": 0.95,
+    "level": 0.45
+  }
+}

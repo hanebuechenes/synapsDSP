@@ -1,0 +1,14 @@
+{
+  "name": "Deep Fifth Bed",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 36.7,
+    "fifth": 0.8,
+    "drip_rt": 0.18,
+    "cave_lp": 300.0,
+    "space": 0.7,
+    "stereo_w": 0.5,
+    "level": 0.88
+  }
+}

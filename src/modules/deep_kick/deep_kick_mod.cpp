@@ -33,6 +33,9 @@ struct synaps_dsp_instance {
     float amp_env = 0.0f;
     float pitch_env = 0.0f;
     float click_env = 0.0f;
+    float declick_env = 1.0f;
+    float smooth_drive = 0.25f;
+    float smooth_gain = 0.85f;
     float lp_state = 0.0f;
 
     void retrigger(float vel) {
@@ -40,7 +43,7 @@ struct synaps_dsp_instance {
         amp_env = 1.0f;
         pitch_env = 1.0f;
         click_env = 1.0f;
-        phase = 0.0;
+        declick_env = 0.05f;
     }
 
     static float clamp_p(uint32_t idx, float v) {
@@ -56,6 +59,9 @@ struct synaps_dsp_instance {
         amp_env = 0.0f;
         pitch_env = 0.0f;
         click_env = 0.0f;
+        declick_env = 1.0f;
+        smooth_drive = params[PARAM_DRIVE];
+        smooth_gain = params[PARAM_LEVEL] * velocity;
         lp_state = 0.0f;
         pitch_cv = 0.0f;
         gate_high = false;
@@ -136,6 +142,8 @@ struct synaps_dsp_instance {
         const float amp_decay_coeff = std::exp(-1.0f / (amp_tau_s * eff_sr));
         const float pitch_decay_coeff = std::exp(-1.0f / (pitch_tau_s * eff_sr));
         const float click_decay_coeff = std::exp(-1.0f / (click_tau_s * eff_sr));
+        const float declick_coeff = 1.0f - std::exp(-1.0f / (0.002f * eff_sr));
+        const float param_coeff = 1.0f - std::exp(-1.0f / (0.010f * eff_sr));
 
         const float sweep_octaves = p_env_amt * 3.5f;
         const float lp_alpha = std::clamp(0.04f + tone_norm * 0.55f, 0.01f, 0.90f);
@@ -152,8 +160,11 @@ struct synaps_dsp_instance {
             lp_state += lp_alpha * (noise - lp_state);
             const float transient = lp_state * click_env * click_gain;
 
-            const float mixed = soft_sat(body + transient, params[PARAM_DRIVE]);
-            write_mono_to_outputs(mixed, gain, out_l, out_r, i);
+            declick_env += declick_coeff * (1.0f - declick_env);
+            smooth_drive += param_coeff * (params[PARAM_DRIVE] - smooth_drive);
+            smooth_gain += param_coeff * (gain - smooth_gain);
+            const float mixed = soft_sat((body + transient) * declick_env, smooth_drive);
+            write_mono_to_outputs(mixed, smooth_gain, out_l, out_r, i);
 
             amp_env *= amp_decay_coeff;
             pitch_env *= pitch_decay_coeff;

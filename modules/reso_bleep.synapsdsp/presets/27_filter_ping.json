@@ -1,0 +1,12 @@
+{
+  "name": "27_filter_ping_27",
+  "seed": 7559,
+  "params": {
+    "ping_hz": 200.7,
+    "resonance": 0.6,
+    "decay_ms": 267.0,
+    "pulse_width": 0.43,
+    "drive": 0.82,
+    "level": 0.72
+  }
+}

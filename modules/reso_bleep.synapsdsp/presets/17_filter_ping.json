@@ -1,0 +1,12 @@
+{
+  "name": "17_filter_ping_17",
+  "seed": 7389,
+  "params": {
+    "ping_hz": 1285.8,
+    "resonance": 0.42,
+    "decay_ms": 477.0,
+    "pulse_width": 0.51,
+    "drive": 0.47,
+    "level": 0.72
+  }
+}

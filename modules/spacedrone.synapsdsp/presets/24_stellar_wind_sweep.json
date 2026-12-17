@@ -1,0 +1,15 @@
+{
+  "name": "Stellar Wind Sweep",
+  "engine": "spacedrone",
+  "version": "2.0.0",
+  "params": {
+    "drone": 0.75,
+    "detune": 0.5,
+    "sub": 0.38,
+    "space": 0.72,
+    "sweep": 0.92,
+    "root": 2.0,
+    "stereo": 0.82,
+    "level": 0.74
+  }
+}

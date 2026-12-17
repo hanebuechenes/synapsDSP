@@ -1,0 +1,17 @@
+{
+  "name": "Steinbogen Echo Chor",
+  "seed": 1523,
+  "params": {
+    "base_hz": 82.0,
+    "rate": 0.33,
+    "timbre": 0.48,
+    "chamber_mode": 1.0,
+    "diffusion": 0.8,
+    "damp_hz": 2680.0,
+    "feedback": 0.69,
+    "width": 0.86,
+    "impulse": 0.1,
+    "space": 0.78,
+    "level": 0.73
+  }
+}

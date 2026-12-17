@@ -1,0 +1,12 @@
+{
+  "name": "48_soft_level_48",
+  "seed": 18916,
+  "params": {
+    "thresh": 0.72,
+    "ratio": 6.6,
+    "atk_ms": 30.5,
+    "rel_ms": 361.0,
+    "mix": 0.9,
+    "level": 0.82
+  }
+}

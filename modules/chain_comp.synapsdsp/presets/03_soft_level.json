@@ -1,0 +1,12 @@
+{
+  "name": "03_soft_level_3",
+  "seed": 18151,
+  "params": {
+    "thresh": 0.42,
+    "ratio": 3.6,
+    "atk_ms": 40.5,
+    "rel_ms": 136.0,
+    "mix": 0.65,
+    "level": 0.82
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Shear Zone Grind",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.78,
+    "plate_hz": 54.0,
+    "magma_bl": 0.74,
+    "scree_lp": 880.0,
+    "space": 0.48,
+    "stereo_w": 0.78,
+    "level": 0.61
+  }
+}

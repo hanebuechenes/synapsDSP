@@ -1,0 +1,11 @@
+{
+  "name": "23_8bit_edge_23",
+  "seed": 21491,
+  "params": {
+    "sr_div": 12.0,
+    "bits": 4.5,
+    "tone_hz": 5993.0,
+    "mix": 0.55,
+    "level": 0.78
+  }
+}

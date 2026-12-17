@@ -1,0 +1,17 @@
+{
+  "name": "Subterranean Closed Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 68.0,
+    "decay": 0.12,
+    "metal": 0.64,
+    "noise": 0.58,
+    "hpf": 0.44,
+    "lpf": 0.56,
+    "inharm": 0.52,
+    "stereo": 0.26,
+    "drive": 0.28,
+    "level": 1.04
+  }
+}

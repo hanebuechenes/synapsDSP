@@ -1,0 +1,21 @@
+{
+  "name": "Alpine Wind Pine",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 164.81,
+    "scale_mode": 8,
+    "micro_bio": 0.4,
+    "sap_flow": 0.42,
+    "growth": 0.55,
+    "cavity_res": 0.52,
+    "wood_modal": 0.58,
+    "leaf_canopy": 0.92,
+    "pulse_rate": 0.58,
+    "bio_coupling": 0.38,
+    "warmth": 0.64,
+    "space_3d": 0.88,
+    "stereo_w": 0.96,
+    "level": 0.32
+  }
+}

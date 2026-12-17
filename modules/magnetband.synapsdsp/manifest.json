@@ -90,42 +90,6 @@
     },
     {
       "index": 2,
-      "id": "sat_drive",
-      "name": "Sat Drive",
-      "group": "Tape",
-      "unit": "",
-      "min": 0.0,
-      "max": 1.0,
-      "default": 0.52,
-      "step": 0.01,
-      "curve": "linear"
-    },
-    {
-      "index": 3,
-      "id": "hiss_lp",
-      "name": "Hiss LP",
-      "group": "Filter",
-      "unit": "Hz",
-      "min": 400.0,
-      "max": 4200.0,
-      "default": 2100.0,
-      "step": 10.0,
-      "curve": "log"
-    },
-    {
-      "index": 4,
-      "id": "hiss_amt",
-      "name": "Hiss Amt",
-      "group": "Tape",
-      "unit": "",
-      "min": 0.0,
-      "max": 1.0,
-      "default": 0.42,
-      "step": 0.01,
-      "curve": "linear"
-    },
-    {
-      "index": 5,
       "id": "flutter_spd",
       "name": "Flutter Spd",
       "group": "Tape",
@@ -137,7 +101,79 @@
       "curve": "linear"
     },
     {
+      "index": 3,
+      "id": "sat_drive",
+      "name": "Sat Drive",
+      "group": "Tape",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.52,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "hiss_lp",
+      "name": "Hiss LP",
+      "group": "Filter",
+      "unit": "Hz",
+      "min": 400.0,
+      "max": 4200.0,
+      "default": 2100.0,
+      "step": 10.0,
+      "curve": "log"
+    },
+    {
+      "index": 5,
+      "id": "hiss_amt",
+      "name": "Hiss Amt",
+      "group": "Tape",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.42,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
       "index": 6,
+      "id": "tape_stage",
+      "name": "Tape Stage",
+      "group": "Tape",
+      "unit": "",
+      "min": 0.0,
+      "max": 3.0,
+      "default": 1.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "splice",
+      "name": "Splice",
+      "group": "Tape",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.25,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "drift",
+      "name": "Drift",
+      "group": "Tape",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
       "id": "loop_fb",
       "name": "Loop FB",
       "group": "Loop",
@@ -149,7 +185,7 @@
       "curve": "linear"
     },
     {
-      "index": 7,
+      "index": 10,
       "id": "loop_sp",
       "name": "Loop Sp",
       "group": "Loop",
@@ -161,7 +197,7 @@
       "curve": "linear"
     },
     {
-      "index": 8,
+      "index": 11,
       "id": "stereo_w",
       "name": "Stereo W",
       "group": "Space",
@@ -173,7 +209,7 @@
       "curve": "linear"
     },
     {
-      "index": 9,
+      "index": 12,
       "id": "level",
       "name": "Level",
       "group": "Output",
@@ -188,5 +224,7 @@
   "targets": {
     "linux_x86_64": "bin/linux_x86_64/libmagnetband.so"
   },
-  "presets_dir": "presets"
+  "presets_dir": "presets",
+  "type": "synthesizer",
+  "style": "none"
 }

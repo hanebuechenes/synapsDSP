@@ -1,0 +1,20 @@
+{
+  "name": "Frozen Methane Sky",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.26,
+    "doppler": 0.35,
+    "focus": 8,
+    "proxim": 0.56,
+    "corona": 0.3,
+    "storm_jup": 0.18,
+    "ring_sat": 0.6,
+    "gravity_res": 0.66,
+    "trans": 7.0,
+    "warmth": 0.7,
+    "space_3d": 0.94,
+    "stereo_w": 0.96,
+    "level": 0.68
+  }
+}

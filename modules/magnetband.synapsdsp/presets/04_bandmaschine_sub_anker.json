@@ -1,0 +1,19 @@
+{
+  "name": "Bandmaschine Sub Anker",
+  "seed": 3023,
+  "params": {
+    "tone_hz": 73.0,
+    "wow_flt": 0.18,
+    "flutter_spd": 0.16,
+    "sat_drive": 0.48,
+    "hiss_lp": 2200.0,
+    "hiss_amt": 0.2,
+    "tape_stage": 0.0,
+    "splice": 0.08,
+    "drift": 0.2,
+    "loop_fb": 0.38,
+    "loop_sp": 0.48,
+    "stereo_w": 0.55,
+    "level": 0.77
+  }
+}

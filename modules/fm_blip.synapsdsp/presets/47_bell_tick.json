@@ -1,0 +1,13 @@
+{
+  "name": "47_bell_tick_47",
+  "seed": 5899,
+  "params": {
+    "base_hz": 380.0,
+    "ratio": 3.4,
+    "mod_index": 5.3,
+    "idx_dec_ms": 336.0,
+    "amp_dec_ms": 322.0,
+    "tone_lp_hz": 4017.0,
+    "level": 0.72
+  }
+}

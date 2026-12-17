@@ -1,0 +1,17 @@
+{
+  "name": "Cinder Scatter",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.48,
+    "crackle": 0.75,
+    "plasma": 0.3,
+    "heat_lp": 1080.0,
+    "plasma_hz": 980.0,
+    "erupt_dec": 0.3,
+    "echo_fb": 0.35,
+    "space": 0.6,
+    "stereo_w": 0.92,
+    "level": 0.86
+  }
+}

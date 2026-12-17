@@ -1,0 +1,18 @@
+{
+  "name": "Low Pressure Core",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 25.0,
+    "decay": 0.85,
+    "warmth": 0.3,
+    "cutoff": 0.26,
+    "glide": 0.2,
+    "drive": 0.44,
+    "sub_boost": 0.94,
+    "sub_oct": 0.82,
+    "pulse_rate": 0.22,
+    "stereo_detune": 0.16,
+    "level": 0.25
+  }
+}

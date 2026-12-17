@@ -1,0 +1,15 @@
+{
+  "name": "Oort Cloud Drift",
+  "engine": "spacedrone",
+  "version": "2.0.0",
+  "params": {
+    "drone": 0.48,
+    "detune": 0.68,
+    "sub": 0.4,
+    "space": 0.95,
+    "sweep": 0.32,
+    "root": 3.0,
+    "stereo": 0.92,
+    "level": 0.74
+  }
+}

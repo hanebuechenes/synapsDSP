@@ -1,0 +1,14 @@
+{
+  "name": "Hypnotic Drip Field",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 61.7,
+    "fifth": 0.45,
+    "drip_rt": 0.78,
+    "cave_lp": 780.0,
+    "space": 0.74,
+    "stereo_w": 0.75,
+    "level": 0.84
+  }
+}

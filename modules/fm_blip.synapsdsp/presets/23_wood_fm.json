@@ -1,0 +1,13 @@
+{
+  "name": "23_wood_fm_23",
+  "seed": 5491,
+  "params": {
+    "base_hz": 209.8,
+    "ratio": 1.6,
+    "mod_index": 4.9,
+    "idx_dec_ms": 164.0,
+    "amp_dec_ms": 158.0,
+    "tone_lp_hz": 5453.0,
+    "level": 0.72
+  }
+}

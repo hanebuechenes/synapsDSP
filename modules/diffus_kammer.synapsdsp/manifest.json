@@ -102,18 +102,90 @@
     },
     {
       "index": 3,
+      "id": "chamber_mode",
+      "name": "Chamber Mode",
+      "group": "space",
+      "unit": "",
+      "min": 0.0,
+      "max": 3.0,
+      "default": 1.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "diffusion",
+      "name": "Diffusion",
+      "group": "space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.55,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "damp_hz",
+      "name": "Damp Hz",
+      "group": "space",
+      "unit": "Hz",
+      "min": 180.0,
+      "max": 6500.0,
+      "default": 2400.0,
+      "step": 10.0,
+      "curve": "log"
+    },
+    {
+      "index": 6,
+      "id": "feedback",
+      "name": "Feedback",
+      "group": "space",
+      "unit": "",
+      "min": 0.0,
+      "max": 0.9,
+      "default": 0.38,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "width",
+      "name": "Width",
+      "group": "space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.75,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "impulse",
+      "name": "Impulse",
+      "group": "motion",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
       "id": "space",
       "name": "Space",
       "group": "space",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.5,
+      "default": 0.55,
       "step": 0.01,
       "curve": "linear"
     },
     {
-      "index": 4,
+      "index": 10,
       "id": "level",
       "name": "Level",
       "group": "out",
@@ -128,5 +200,7 @@
   "targets": {
     "linux_x86_64": "bin/linux_x86_64/libdiffus_kammer.so"
   },
-  "presets_dir": "presets"
+  "presets_dir": "presets",
+  "type": "synthesizer",
+  "style": "none"
 }

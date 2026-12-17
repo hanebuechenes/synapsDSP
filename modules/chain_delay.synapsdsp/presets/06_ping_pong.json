@@ -1,0 +1,12 @@
+{
+  "name": "06_ping_pong_6",
+  "seed": 16202,
+  "params": {
+    "time_ms": 399.0,
+    "feedback": 0.63,
+    "lp_hz": 1506.0,
+    "pingpong": 0.76,
+    "wet_dry": 0.62,
+    "level": 0.8
+  }
+}

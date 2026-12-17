@@ -1,0 +1,17 @@
+{
+  "name": "Tight Dry Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 54.0,
+    "decay": 0.16,
+    "snap": 0.68,
+    "noise": 0.66,
+    "tone": 0.58,
+    "metal": 0.52,
+    "dub_tail": 0.12,
+    "stereo": 0.22,
+    "drive": 0.36,
+    "level": 0.91
+  }
+}

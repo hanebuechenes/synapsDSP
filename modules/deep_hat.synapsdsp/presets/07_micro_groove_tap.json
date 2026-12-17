@@ -1,0 +1,17 @@
+{
+  "name": "Micro Groove Tap",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 75.0,
+    "decay": 0.08,
+    "metal": 0.58,
+    "noise": 0.62,
+    "hpf": 0.7,
+    "lpf": 0.72,
+    "inharm": 0.44,
+    "stereo": 0.22,
+    "drive": 0.18,
+    "level": 1.16
+  }
+}

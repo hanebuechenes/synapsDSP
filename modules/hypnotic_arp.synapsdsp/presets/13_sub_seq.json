@@ -1,0 +1,18 @@
+{
+  "name": "13_sub_seq_13",
+  "seed": 1558,
+  "params": {
+    "root_hz": 258.0,
+    "rate_hz": 5.4,
+    "pattern": 1,
+    "gate": 0.48,
+    "glide": 0.63,
+    "cutoff_hz": 2669.0,
+    "reso": 0.72,
+    "env_amt": 0.54,
+    "detune": 0.11,
+    "echo_fb": 0.59,
+    "stereo_w": 0.3,
+    "level": 0.72
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "18_plate_tail_18",
+  "seed": 15406,
+  "params": {
+    "room": 0.42,
+    "damp": 0.79,
+    "predelay_ms": 104.0,
+    "width": 0.88,
+    "wet": 0.15,
+    "level": 0.8
+  }
+}

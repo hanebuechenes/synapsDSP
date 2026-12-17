@@ -1,0 +1,14 @@
+{
+  "name": "48_lfo_dive_48",
+  "seed": 13916,
+  "params": {
+    "base_hz": 149.3,
+    "lfo_hz": 15.85,
+    "lfo_depth": 0.25,
+    "echo_ms": 664.0,
+    "feedback": 0.46,
+    "cutoff_hz": 4576.0,
+    "drive": 0.51,
+    "level": 0.76
+  }
+}

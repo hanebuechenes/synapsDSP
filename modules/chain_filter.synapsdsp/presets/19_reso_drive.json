@@ -1,0 +1,12 @@
+{
+  "name": "19_reso_drive_19",
+  "seed": 14423,
+  "params": {
+    "cutoff_hz": 4661.0,
+    "reso": 0.23,
+    "mode": 1,
+    "drive": 0.44,
+    "mix": 0.38,
+    "level": 0.8
+  }
+}

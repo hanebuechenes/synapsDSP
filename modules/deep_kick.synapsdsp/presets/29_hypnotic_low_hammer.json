@@ -1,0 +1,17 @@
+{
+  "name": "Hypnotic Low Hammer",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 32.0,
+    "decay": 0.64,
+    "pitch_env": 0.62,
+    "pitch_decay": 0.28,
+    "punch": 0.7,
+    "sub_weight": 0.86,
+    "tone": 0.44,
+    "drive": 0.44,
+    "click": 0.28,
+    "level": 0.25
+  }
+}

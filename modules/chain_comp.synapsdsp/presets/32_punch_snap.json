@@ -1,0 +1,12 @@
+{
+  "name": "32_punch_snap_32",
+  "seed": 18644,
+  "params": {
+    "thresh": 0.78,
+    "ratio": 4.9,
+    "atk_ms": 77.5,
+    "rel_ms": 249.0,
+    "mix": 0.6,
+    "level": 0.82
+  }
+}

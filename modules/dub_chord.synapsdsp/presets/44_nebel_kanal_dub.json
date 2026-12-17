@@ -1,0 +1,18 @@
+{
+  "name": "Nebel Kanal Dub",
+  "seed": 4363,
+  "params": {
+    "root_hz": 72.0,
+    "chord_mode": 2.0,
+    "detune": 0.43,
+    "cutoff_hz": 1210.0,
+    "reso": 0.39,
+    "env_amt": 0.62,
+    "decay_ms": 340.0,
+    "drive": 0.48,
+    "echo_fb": 0.75,
+    "echo_time": 0.81,
+    "stereo_w": 0.88,
+    "level": 0.73
+  }
+}

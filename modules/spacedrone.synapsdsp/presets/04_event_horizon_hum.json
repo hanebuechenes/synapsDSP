@@ -1,0 +1,15 @@
+{
+  "name": "Event Horizon Hum",
+  "engine": "spacedrone",
+  "version": "2.0.0",
+  "params": {
+    "drone": 0.45,
+    "detune": 0.3,
+    "sub": 0.84,
+    "space": 0.88,
+    "sweep": 0.28,
+    "root": -7.0,
+    "stereo": 0.72,
+    "level": 0.75
+  }
+}

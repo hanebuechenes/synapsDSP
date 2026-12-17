@@ -1,0 +1,12 @@
+{
+  "name": "48_slap_back_48",
+  "seed": 16916,
+  "params": {
+    "time_ms": 517.0,
+    "feedback": 0.27,
+    "lp_hz": 3968.0,
+    "pingpong": 0.28,
+    "wet_dry": 0.56,
+    "level": 0.8
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "synaps_fx_chain_preset",
+  "version": 1,
+  "enabled": true,
+  "selected_slot": "FX1",
+  "slots": [
+    {
+      "slot": 1,
+      "module": "chord_stab.synapsdsp",
+      "bypass": false,
+      "params": {
+        "root_hz": 240.604133,
+        "#0": 240.604133,
+        "chord_type": 0.006314,
+        "#1": 0.006314,
+        "voicing": 0.328824,
+        "#2": 0.328824,
+        "delay_ms": 612.328124,
+        "#3": 612.328124,
+        "feedback": 0.701816,
+        "#4": 0.701816,
+        "lp_cutoff": 6768.028653,
+        "#5": 6768.028653,
+        "wet_dry": 0.082778,
+        "#6": 0.082778,
+        "level": 0.36926,
+        "#7": 0.36926
+      }
+    },
+    {
+      "slot": 2,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    },
+    {
+      "slot": 3,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    },
+    {
+      "slot": 4,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

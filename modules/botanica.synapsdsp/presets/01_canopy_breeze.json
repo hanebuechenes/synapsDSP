@@ -1,0 +1,21 @@
+{
+  "name": "Canopy Breeze",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 196.0,
+    "scale_mode": 2,
+    "micro_bio": 0.34,
+    "sap_flow": 0.58,
+    "growth": 0.52,
+    "cavity_res": 0.45,
+    "wood_modal": 0.46,
+    "leaf_canopy": 0.72,
+    "pulse_rate": 0.36,
+    "bio_coupling": 0.42,
+    "warmth": 0.74,
+    "space_3d": 0.78,
+    "stereo_w": 0.94,
+    "level": 0.5
+  }
+}

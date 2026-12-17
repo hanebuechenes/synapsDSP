@@ -1,0 +1,14 @@
+{
+  "name": "Dripping Stalactite",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 58.3,
+    "fifth": 0.35,
+    "drip_rt": 0.85,
+    "cave_lp": 860.0,
+    "space": 0.76,
+    "stereo_w": 0.78,
+    "level": 0.82
+  }
+}

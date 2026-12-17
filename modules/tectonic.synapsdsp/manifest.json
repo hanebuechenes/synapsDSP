@@ -1,132 +1,137 @@
 {
-  "schema_version": 1,
-  "id": "org.synapslabs.dsp.tectonic",
+  "id": "tectonic",
   "name": "Tectonic",
-  "version": "0.1.0",
   "category": "generator",
-  "tags": [
-    "tectonic",
-    "synapsdsp",
-    "procedural"
-  ],
-  "entry_symbol": "synaps_dsp_get_api",
-  "determinism": {
-    "supports_seed": true,
-    "default_seed": 1337
+  "version": "2.0.0",
+  "abi_major": 1,
+  "abi_minor": 0,
+  "entry": {
+    "linux_x86_64": "bin/linux_x86_64/libtectonic.so"
   },
   "io": {
     "audio_inputs": 0,
     "audio_outputs": 2,
-    "mod_inputs": [
-      {
-        "index": 0,
-        "id": "mod_pitch",
-        "name": "Pitch Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 1,
-        "id": "mod_rate",
-        "name": "Rate Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 2,
-        "id": "mod_timbre",
-        "name": "Timbre Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 3,
-        "id": "mod_space",
-        "name": "Space Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      }
-    ],
-    "mod_outputs": [],
-    "events": [
-      "gate",
-      "note_on",
-      "note_off",
-      "cc"
-    ]
+    "mod_inputs": 4,
+    "mod_outputs": 0
   },
   "params": [
     {
       "index": 0,
-      "id": "base_hz",
-      "name": "Base Hz",
-      "group": "core",
-      "unit": "Hz",
-      "min": 32.0,
-      "max": 280.0,
-      "default": 65.41,
-      "step": 0.1,
-      "curve": "log"
-    },
-    {
-      "index": 1,
-      "id": "rate",
-      "name": "Rate",
-      "group": "mod",
+      "id": "drift_rt",
+      "name": "Drift Rate",
+      "group": "Tectonics",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.26,
+      "default": 0.45,
       "step": 0.01,
       "curve": "linear"
     },
     {
+      "index": 1,
+      "id": "plate_hz",
+      "name": "Plate Hz",
+      "group": "Crust",
+      "unit": "Hz",
+      "min": 26.0,
+      "max": 90.0,
+      "default": 38.0,
+      "step": 0.1,
+      "curve": "log"
+    },
+    {
       "index": 2,
-      "id": "timbre",
-      "name": "Timbre",
-      "group": "dsp",
+      "id": "magma_bl",
+      "name": "Magma Boil",
+      "group": "Mantle",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.48,
+      "default": 0.5,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 3,
+      "id": "scree_lp",
+      "name": "Scree Filter",
+      "group": "Fault",
+      "unit": "Hz",
+      "min": 120.0,
+      "max": 1400.0,
+      "default": 420.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 4,
       "id": "space",
       "name": "Space",
-      "group": "fx",
+      "group": "Room",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.56,
+      "default": 0.62,
       "step": 0.01,
       "curve": "linear"
     },
     {
-      "index": 4,
-      "id": "level",
-      "name": "Level",
-      "group": "out",
+      "index": 5,
+      "id": "stereo_w",
+      "name": "Stereo Width",
+      "group": "Room",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
       "default": 0.75,
       "step": 0.01,
       "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.76,
+      "step": 0.01,
+      "curve": "linear"
     }
   ],
-  "targets": {
-    "linux_x86_64": "bin/linux_x86_64/libtectonic.so"
-  },
-  "presets_dir": "presets"
+  "presets": [
+    "presets/01_subduction_trench.json",
+    "presets/02_continental_drift.json",
+    "presets/03_magma_plume_boil.json",
+    "presets/04_fault_line_rupture.json",
+    "presets/05_abyssal_scree_slide.json",
+    "presets/06_deep_mantle_drone.json",
+    "presets/07_rifting_basalt_wall.json",
+    "presets/08_seismic_aftershock.json",
+    "presets/09_tectonic_plate_creak.json",
+    "presets/10_asthenosphere_swell.json",
+    "presets/11_granite_canyon_echo.json",
+    "presets/12_shear_zone_grind.json",
+    "presets/13_caldera_pressure_rise.json",
+    "presets/14_trench_slump_rumble.json",
+    "presets/15_craton_shield_hum.json",
+    "presets/16_hydrothermal_vent_hiss.json",
+    "presets/17_lithosphere_bend.json",
+    "presets/18_mega_thrust_build.json",
+    "presets/19_volcanic_conduit_roar.json",
+    "presets/20_landslide_talus_wash.json",
+    "presets/21_sub_crust_echo_chamber.json",
+    "presets/22_transform_fault_slip.json",
+    "presets/23_mantle_convection_cell.json",
+    "presets/24_rockfall_reverberation.json",
+    "presets/25_deep_basin_resonance.json",
+    "presets/26_fracture_propagation.json",
+    "presets/27_silicate_melt_pulse.json",
+    "presets/28_forearc_prism_tilt.json",
+    "presets/29_earth_core_sub_swell.json",
+    "presets/30_geologic_epoch_drift.json"
+  ],
+  "type": "synthesizer",
+  "style": "none"
 }

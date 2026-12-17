@@ -1,0 +1,19 @@
+{
+  "name": "Reel To Reel Klar Drift",
+  "seed": 3079,
+  "params": {
+    "tone_hz": 155.0,
+    "wow_flt": 0.3,
+    "flutter_spd": 0.32,
+    "sat_drive": 0.44,
+    "hiss_lp": 3300.0,
+    "hiss_amt": 0.21,
+    "tape_stage": 0.0,
+    "splice": 0.22,
+    "drift": 0.42,
+    "loop_fb": 0.5,
+    "loop_sp": 0.64,
+    "stereo_w": 0.79,
+    "level": 0.75
+  }
+}

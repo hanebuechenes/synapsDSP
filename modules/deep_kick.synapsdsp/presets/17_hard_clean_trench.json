@@ -1,0 +1,17 @@
+{
+  "name": "Hard Clean Trench",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 35.0,
+    "decay": 0.56,
+    "pitch_env": 0.68,
+    "pitch_decay": 0.26,
+    "punch": 0.76,
+    "sub_weight": 0.8,
+    "tone": 0.56,
+    "drive": 0.26,
+    "click": 0.46,
+    "level": 0.25
+  }
+}

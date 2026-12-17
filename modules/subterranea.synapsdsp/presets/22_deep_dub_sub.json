@@ -1,0 +1,14 @@
+{
+  "name": "Deep Dub Sub",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 41.2,
+    "fifth": 0.45,
+    "drip_rt": 0.38,
+    "cave_lp": 410.0,
+    "space": 0.86,
+    "stereo_w": 0.66,
+    "level": 0.86
+  }
+}

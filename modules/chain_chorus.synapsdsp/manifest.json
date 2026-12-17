@@ -1,0 +1,87 @@
+{
+  "id": "chain_chorus",
+  "name": "Chain Chorus",
+  "version": "0.1.0",
+  "type": "effect",
+  "category": "Chain FX",
+  "style": "none",
+  "library": "libchain_chorus.so",
+  "audio_inputs": 2,
+  "audio_outputs": 2,
+  "mod_inputs": 4,
+  "mod_outputs": 0,
+  "params": [
+    {
+      "index": 0,
+      "id": "rate_hz",
+      "name": "Rate Hz",
+      "unit": "Hz",
+      "group": "LFO",
+      "min": 0.1,
+      "max": 6.0,
+      "default": 0.85,
+      "step": 0.01,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "depth",
+      "name": "Depth",
+      "unit": "",
+      "group": "LFO",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.55,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "delay_ms",
+      "name": "Delay ms",
+      "unit": "ms",
+      "group": "Chorus",
+      "min": 4.0,
+      "max": 35.0,
+      "default": 14.0,
+      "step": 0.2,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "spread",
+      "name": "Spread",
+      "unit": "",
+      "group": "Chorus",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.7,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "mix",
+      "name": "Mix",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.8,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

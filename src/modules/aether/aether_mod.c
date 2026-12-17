@@ -11,7 +11,7 @@
 #endif
 
 #define AE_TWO_PI 6.28318530717958647692f
-#define AE_DEFAULT_SEED 1337ULL
+#define AE_DEFAULT_SEED 1256665523ULL
 #define AE_MAX_ROOM_SEC 1.85f
 
 typedef enum ae_param_idx {
@@ -320,6 +320,28 @@ static float ae_get_param(const synaps_dsp_instance_t* instance, uint32_t index)
     return inst->params[index];
 }
 
+static void ae_handle_event(ae_inst_t* inst, const synaps_dsp_event_t* ev) {
+    if (!ev) return;
+    if (ev->type == SYNAPS_DSP_EVENT_NOTE_ON) {
+        if (ev->data2 != 0) {
+            float vel_boost = 0.65f + 0.50f * clampf((float)ev->data2 / 127.0f, 0.0f, 1.0f);
+            ae_trigger_surge(inst, vel_boost);
+        }
+    } else if (ev->type == SYNAPS_DSP_EVENT_GATE) {
+        if (ev->value > 0.5f || ev->data1 != 0) {
+            ae_trigger_surge(inst, 0.95f);
+        }
+    } else if (ev->type == SYNAPS_DSP_EVENT_CC) {
+        float norm = clampf(ev->value, 0.0f, 1.0f);
+        if (ev->data1 == 1) {
+            inst->params[PARAM_SOLAR_WND] = norm;
+        } else if (ev->data1 == 74) {
+            inst->params[PARAM_AURORA_HZ] = g_params[PARAM_AURORA_HZ].min_val +
+                norm * (g_params[PARAM_AURORA_HZ].max_val - g_params[PARAM_AURORA_HZ].min_val);
+        }
+    }
+}
+
 static synaps_dsp_status_t ae_process(synaps_dsp_instance_t* instance,
                                     const synaps_dsp_process_ctx_t* ctx) {
     if (!instance || !ctx || !ctx->audio_out || !ctx->audio_out[0] || !ctx->audio_out[1]) {
@@ -389,8 +411,16 @@ static synaps_dsp_status_t ae_process(synaps_dsp_instance_t* instance,
 
     float param_smooth_coeff = clampf(AE_TWO_PI * 25.0f * inv_sr, 0.0008f, 0.20f);
     float surge_decay = expf(-inv_sr / 0.75f);
+    float dc_r = expf(-AE_TWO_PI * 20.0f * inv_sr);
+
+    uint32_t ev_idx = 0u;
 
     for (uint32_t i = 0u; i < frames; ++i) {
+        while (ctx->events && ev_idx < ctx->num_events && ctx->events[ev_idx].sample_offset <= i) {
+            ae_handle_event(inst, &ctx->events[ev_idx]);
+            ev_idx++;
+        }
+
         for (uint32_t p = 0u; p < PARAM_COUNT; ++p) {
             inst->smooth[p] += (inst->params[p] - inst->smooth[p]) * param_smooth_coeff;
         }
@@ -404,7 +434,11 @@ static synaps_dsp_status_t ae_process(synaps_dsp_instance_t* instance,
         float whistler   = clampf(inst->smooth[PARAM_WHISTLER]  + cv2 * 0.16f, 0.0f, 1.0f);
         float solar_wnd  = clampf(inst->smooth[PARAM_SOLAR_WND] + cv1 * 0.18f, 0.0f, 1.0f);
         float shimmer    = clampf(inst->smooth[PARAM_SHIMMER]   + cv2 * 0.16f, 0.0f, 1.0f);
-        float level_norm = clampf(inst->smooth[PARAM_LEVEL]     + cv3 * 0.05f, 0.0f, 1.0f);
+        float space_mod  = clampf(inst->smooth[PARAM_SPACE]     + cv3 * 0.28f, 0.0f, 1.0f);
+        float stereo_mod = clampf(inst->smooth[PARAM_STEREO_W]  + cv3 * 0.22f, 0.0f, 1.0f);
+        float level_norm = clampf(inst->smooth[PARAM_LEVEL], 0.0f, 1.0f);
+        (void)space_mod;
+        (void)stereo_mod;
 
         inst->surge_env *= surge_decay;
 
@@ -453,18 +487,15 @@ static synaps_dsp_status_t ae_process(synaps_dsp_instance_t* instance,
         inst->lp_out_l += c_out * (mix_l - inst->lp_out_l);
         inst->lp_out_r += c_out * (mix_r - inst->lp_out_r);
 
-        float dc_r = expf(-AE_TWO_PI * 20.0f * inv_sr);
-        float in_dc_l = inst->lp_out_l;
-        float dc_l = in_dc_l - inst->dc_x_l + dc_r * inst->dc_y_l;
-        inst->dc_x_l = in_dc_l;
+        float dc_l = inst->lp_out_l - inst->dc_x_l + dc_r * inst->dc_y_l;
+        inst->dc_x_l = inst->lp_out_l;
         inst->dc_y_l = dc_l;
 
-        float in_dc_r = inst->lp_out_r;
-        float dc_r_val = in_dc_r - inst->dc_x_r + dc_r * inst->dc_y_r;
-        inst->dc_x_r = in_dc_r;
+        float dc_r_val = inst->lp_out_r - inst->dc_x_r + dc_r * inst->dc_y_r;
+        inst->dc_x_r = inst->lp_out_r;
         inst->dc_y_r = dc_r_val;
 
-        float out_gain = (level_norm <= 0.01f) ? 0.0f : (powf(level_norm, 0.72f) * 1.65f);
+        float out_gain = (level_norm <= 0.01f) ? 0.0f : (powf(level_norm, 0.72f) * 1.65f * 0.18f);
         out_l[i] = soft_clip(dc_l * out_gain, 0.90f);
         out_r[i] = soft_clip(dc_r_val * out_gain, 0.90f);
     }

@@ -1,0 +1,45 @@
+{
+  "format": "synaps_fx_chain_preset",
+  "version": 1,
+  "enabled": true,
+  "selected_slot": "FX1",
+  "slots": [
+    {
+      "slot": 1,
+      "module": "chain_chorus.synapsdsp",
+      "bypass": false,
+      "params": {
+        "rate_hz": 5.362905,
+        "#0": 5.362905,
+        "depth": 0.0007,
+        "#1": 0.0007,
+        "delay_ms": 8.431652,
+        "#2": 8.431652,
+        "spread": 0.463656,
+        "#3": 0.463656,
+        "mix": 0.802519,
+        "#4": 0.802519,
+        "level": 0.99019,
+        "#5": 0.99019
+      }
+    },
+    {
+      "slot": 2,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    },
+    {
+      "slot": 3,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    },
+    {
+      "slot": 4,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

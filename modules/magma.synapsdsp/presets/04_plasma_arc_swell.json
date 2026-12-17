@@ -1,0 +1,17 @@
+{
+  "name": "Plasma Arc Swell",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.45,
+    "crackle": 0.4,
+    "plasma": 0.85,
+    "heat_lp": 1300.0,
+    "plasma_hz": 1450.0,
+    "erupt_dec": 0.78,
+    "echo_fb": 0.45,
+    "space": 0.7,
+    "stereo_w": 0.88,
+    "level": 0.86
+  }
+}

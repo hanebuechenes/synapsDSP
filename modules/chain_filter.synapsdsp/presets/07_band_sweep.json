@@ -1,0 +1,12 @@
+{
+  "name": "07_band_sweep_7",
+  "seed": 14219,
+  "params": {
+    "cutoff_hz": 1793.0,
+    "reso": 0.71,
+    "mode": 1,
+    "drive": 0.82,
+    "mix": 0.84,
+    "level": 0.8
+  }
+}

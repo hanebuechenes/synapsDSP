@@ -1,0 +1,21 @@
+{
+  "name": "Phloem Tide",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 116.54,
+    "scale_mode": 9,
+    "micro_bio": 0.58,
+    "sap_flow": 0.95,
+    "growth": 0.54,
+    "cavity_res": 0.64,
+    "wood_modal": 0.36,
+    "leaf_canopy": 0.22,
+    "pulse_rate": 0.32,
+    "bio_coupling": 0.82,
+    "warmth": 0.84,
+    "space_3d": 0.78,
+    "stereo_w": 0.84,
+    "level": 0.19
+  }
+}

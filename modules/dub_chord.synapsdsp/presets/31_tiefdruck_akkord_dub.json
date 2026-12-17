@@ -1,0 +1,18 @@
+{
+  "name": "Tiefdruck Akkord Dub",
+  "seed": 4253,
+  "params": {
+    "root_hz": 64.0,
+    "chord_mode": 1.0,
+    "detune": 0.33,
+    "cutoff_hz": 1080.0,
+    "reso": 0.44,
+    "env_amt": 0.68,
+    "decay_ms": 265.0,
+    "drive": 0.58,
+    "echo_fb": 0.55,
+    "echo_time": 0.52,
+    "stereo_w": 0.74,
+    "level": 0.75
+  }
+}

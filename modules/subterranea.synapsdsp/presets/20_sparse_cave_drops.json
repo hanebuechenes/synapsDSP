@@ -1,0 +1,14 @@
+{
+  "name": "Sparse Cave Drops",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 46.2,
+    "fifth": 0.25,
+    "drip_rt": 0.68,
+    "cave_lp": 600.0,
+    "space": 0.77,
+    "stereo_w": 0.74,
+    "level": 0.84
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Wand Zu Wand Band Echo",
+  "seed": 3323,
+  "params": {
+    "tone_hz": 148.0,
+    "wow_flt": 0.64,
+    "flutter_spd": 0.5,
+    "sat_drive": 0.56,
+    "hiss_lp": 2260.0,
+    "hiss_amt": 0.45,
+    "tape_stage": 3.0,
+    "splice": 0.46,
+    "drift": 0.74,
+    "loop_fb": 0.82,
+    "loop_sp": 0.92,
+    "stereo_w": 0.96,
+    "level": 0.72
+  }
+}

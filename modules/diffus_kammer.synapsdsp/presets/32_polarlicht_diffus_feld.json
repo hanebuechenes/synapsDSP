@@ -1,0 +1,17 @@
+{
+  "name": "Polarlicht Diffus Feld",
+  "seed": 2213,
+  "params": {
+    "base_hz": 110.0,
+    "rate": 0.25,
+    "timbre": 0.59,
+    "chamber_mode": 3.0,
+    "diffusion": 0.94,
+    "damp_hz": 4600.0,
+    "feedback": 0.68,
+    "width": 0.98,
+    "impulse": 0.04,
+    "space": 0.86,
+    "level": 0.71
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "05_dub_foundation_5",
+  "seed": 3185,
+  "params": {
+    "freq_hz": 89.0,
+    "waveform": 2,
+    "drive": 0.53,
+    "decay_ms": 315.0,
+    "sub_octave": 0.5,
+    "lp_hz": 555.0,
+    "level": 0.75
+  }
+}

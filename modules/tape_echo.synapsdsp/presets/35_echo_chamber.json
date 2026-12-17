@@ -1,0 +1,13 @@
+{
+  "name": "35_echo_chamber_35",
+  "seed": 12695,
+  "params": {
+    "root_hz": 331.6,
+    "time_ms": 585.0,
+    "feedback": 0.39,
+    "wow": 0.56,
+    "lp_hz": 2405.0,
+    "wet_dry": 0.37,
+    "level": 0.72
+  }
+}

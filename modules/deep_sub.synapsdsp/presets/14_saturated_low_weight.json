@@ -1,0 +1,18 @@
+{
+  "name": "Saturated Low Weight",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 31.0,
+    "decay": 0.7,
+    "warmth": 0.62,
+    "cutoff": 0.38,
+    "glide": 0.18,
+    "drive": 0.66,
+    "sub_boost": 0.84,
+    "sub_oct": 0.5,
+    "pulse_rate": 0.3,
+    "stereo_detune": 0.22,
+    "level": 0.25
+  }
+}

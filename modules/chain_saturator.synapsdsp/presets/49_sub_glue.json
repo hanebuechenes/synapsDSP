@@ -1,0 +1,11 @@
+{
+  "name": "49_sub_glue_49",
+  "seed": 17933,
+  "params": {
+    "drive": 0.39,
+    "fold": 0.06,
+    "tone_hz": 3843.0,
+    "mix": 0.94,
+    "level": 0.78
+  }
+}

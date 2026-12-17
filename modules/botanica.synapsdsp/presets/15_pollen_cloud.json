@@ -1,0 +1,21 @@
+{
+  "name": "Pollen Cloud",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 329.63,
+    "scale_mode": 2,
+    "micro_bio": 0.94,
+    "sap_flow": 0.26,
+    "growth": 0.58,
+    "cavity_res": 0.2,
+    "wood_modal": 0.22,
+    "leaf_canopy": 0.62,
+    "pulse_rate": 0.74,
+    "bio_coupling": 0.44,
+    "warmth": 0.58,
+    "space_3d": 0.88,
+    "stereo_w": 1.0,
+    "level": 0.44
+  }
+}

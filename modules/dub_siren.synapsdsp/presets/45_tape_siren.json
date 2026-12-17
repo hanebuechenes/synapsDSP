@@ -1,0 +1,18 @@
+{
+  "name": "45_tape_siren_45",
+  "seed": 2881,
+  "params": {
+    "base_hz": 293.8,
+    "sweep_amt": 0.3,
+    "lfo_rate": 7.85,
+    "lfo_wave": 0,
+    "glide": 0.75,
+    "cutoff_hz": 4235.0,
+    "reso": 0.77,
+    "drive": 0.72,
+    "echo_time": 0.44,
+    "echo_fb": 0.42,
+    "stereo_w": 0.74,
+    "level": 0.72
+  }
+}

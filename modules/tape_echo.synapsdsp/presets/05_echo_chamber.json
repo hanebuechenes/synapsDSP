@@ -1,0 +1,13 @@
+{
+  "name": "05_echo_chamber_5",
+  "seed": 12185,
+  "params": {
+    "root_hz": 184.9,
+    "time_ms": 295.0,
+    "feedback": 0.55,
+    "wow": 0.5,
+    "lp_hz": 1135.0,
+    "wet_dry": 0.55,
+    "level": 0.72
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "45_tape_throw_45",
+  "seed": 16865,
+  "params": {
+    "time_ms": 340.0,
+    "feedback": 0.65,
+    "lp_hz": 3335.0,
+    "pingpong": 0.8,
+    "wet_dry": 0.35,
+    "level": 0.8
+  }
+}

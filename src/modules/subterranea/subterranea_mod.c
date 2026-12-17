@@ -1,5 +1,15 @@
 #include "synaps_dsp.h"
 
+static const synaps_dsp_param_info_t g_params[] = {
+    { 0u, "pitch_hz", "Pitch Hz", "Hz", "Osc", 32.0f, 4000.0f, 220.0f, 1.0f, SYNAPS_DSP_CURVE_LOG, SYNAPS_DSP_PARAM_NONE },
+    { 1u, "cutoff_hz", "Cutoff Hz", "Hz", "Filter", 80.0f, 12000.0f, 1800.0f, 10.0f, SYNAPS_DSP_CURVE_LOG, SYNAPS_DSP_PARAM_NONE },
+    { 2u, "reso", "Resonance", "", "Filter", 0.0f, 0.9f, 0.35f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 3u, "mod", "Mod Depth", "", "Mod", 0.0f, 1.0f, 0.4f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 4u, "decay_ms", "Decay ms", "ms", "Env", 15.0f, 2500.0f, 320.0f, 5.0f, SYNAPS_DSP_CURVE_LOG, SYNAPS_DSP_PARAM_NONE },
+    { 5u, "level", "Level", "", "Output", 0.0f, 1.0f, 0.8f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE }
+};
+
+
 #include <math.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -11,34 +21,21 @@
 
 #define SUB_TWO_PI (6.28318530717958647692f)
 #define SUB_HALF_PI (1.57079632679489661923f)
-#define SUB_NUM_CELLS 5u
-#define SUB_MAX_DELAY_SEC 2.6f
+#define SUB_HEAD_RADIUS_M (0.0875f)
+#define SUB_SOUND_SPEED_MPS (343.0f)
+#define SUB_MAX_BUF_SEC (0.75f)
 
 typedef enum sub_param_idx {
-    PARAM_BASE_HZ = 0,
-    PARAM_RATE = 1,
-    PARAM_TIMBRE = 2,
-    PARAM_SPACE = 3,
-    PARAM_LEVEL = 4,
-    PARAM_COUNT = 5
+    PARAM_SUB_HZ = 0,
+    PARAM_FIFTH = 1,
+    PARAM_DRIP_RT = 2,
+    PARAM_CAVE_LP = 3,
+    PARAM_CAVE_SITE = 4,
+    PARAM_SPACE = 5,
+    PARAM_STEREO_W = 6,
+    PARAM_LEVEL = 7,
+    PARAM_COUNT = 8
 } sub_param_idx_t;
-
-typedef struct sub_cell {
-    uint32_t idx;
-    float base_hz;
-    float target_hz;
-    float rumble_env;
-    float drop_env;
-    float ph_sub;
-    float ph_body;
-    float ph_over;
-    float drift_phase;
-    float pan_pos;
-    float pan_l;
-    float pan_r;
-    float lp1;
-    float lp2;
-} sub_cell_t;
 
 typedef struct synaps_dsp_instance {
     double sample_rate;
@@ -49,63 +46,73 @@ typedef struct synaps_dsp_instance {
     float params[PARAM_COUNT];
     float smooth[PARAM_COUNT];
 
-    sub_cell_t cells[SUB_NUM_CELLS];
-    double tremor_accum_sec;
-    uint32_t tremor_counter;
-    float cavern_lfo_phase;
-    float fm_lfo_phase;
-    float noise_lp;
-    float noise_hp;
-    float pulse_phase;
-    float pulse_env;
-    float pulse_hz;
+    float sub_phase;
+    float sub_oct_phase;
+    float fifth_phase;
+    float fifth_det_phase;
+    float drip_phase;
+    float drip_env;
+    float drip_freq;
+    float drip_pan;
+    float slow_drift_phase;
+    float mode_phase;
 
-    float* dly_l;
-    float* dly_r;
-    uint32_t dly_cap;
-    uint32_t dly_idx;
-    float dly_lp_l;
-    float dly_lp_r;
-    float hp_l;
-    float hp_r;
+    float svf_lp_l;
+    float svf_bp_l;
+    float svf_lp_r;
+    float svf_bp_r;
+
+    float out_lp_l;
+    float out_lp_r;
+
+    float* buf_l;
+    float* buf_r;
+    uint32_t buf_cap;
+    uint32_t buf_idx;
 
     float dc_x_l;
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
+
+    uint8_t last_gate_high;
 } synaps_dsp_instance_t;
 
 static const synaps_dsp_param_info_t g_sub_params[PARAM_COUNT] = {
-    { 0u, "base_hz", "Base Hz", "Hz", "core", 36.0f, 320.0f, 73.42f, 0.1f, 1u, SYNAPS_DSP_PARAM_NONE },
-    { 1u, "rate",    "Rate",    "",   "mod",   0.0f,  1.0f,   0.28f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 2u, "timbre",  "Timbre",  "",   "dsp",   0.0f,  1.0f,   0.45f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 3u, "space",   "Space",   "",   "fx",    0.0f,  1.0f,   0.58f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 4u, "level",   "Level",   "",   "out",   0.0f,  1.0f,   0.75f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE }
+    { 0u, "sub_hz",    "Sub Hz",     "Hz", "core", 26.0f,  120.0f,  46.0f,  0.1f,  1u, SYNAPS_DSP_PARAM_NONE },
+    { 1u, "fifth",     "Fifth",      "",   "core", 0.0f,   1.0f,    0.38f,  0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 2u, "drip_rt",   "Drip Rate",  "",   "mod",  0.0f,   1.0f,    0.45f,  0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 3u, "cave_lp",   "Cave LP",    "Hz", "dsp",  120.0f, 1800.0f, 520.0f, 1.0f,  1u, SYNAPS_DSP_PARAM_NONE },
+    { 4u, "cave_site", "Cave Site",  "",   "dsp",  0.0f,   3.0f,    1.0f,   1.0f,  0u, SYNAPS_DSP_PARAM_INTEGER },
+    { 5u, "space",     "Space",      "",   "fx",   0.0f,   1.0f,    0.68f,  0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 6u, "stereo_w",  "Stereo W",   "",   "fx",   0.0f,   1.0f,    0.72f,  0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 7u, "level",     "Level",      "",   "out",  0.0f,   1.0f,    0.76f,  0.01f, 0u, SYNAPS_DSP_PARAM_NONE }
 };
 
 static inline float clampf(float v, float lo, float hi) {
-    if (isnan(v)) return lo;
+    if (!isfinite(v)) return lo;
     if (v < lo) return lo;
     if (v > hi) return hi;
     return v;
 }
 
-static inline float wrap_two_pi(float ph) {
-    ph = fmodf(ph, SUB_TWO_PI);
-    if (ph < 0.0f) ph += SUB_TWO_PI;
-    return ph;
+static inline float wrap_two_pi(float a) {
+    if (!isfinite(a)) return 0.0f;
+    float x = fmodf(a, SUB_TWO_PI);
+    if (x < 0.0f) x += SUB_TWO_PI;
+    return x;
 }
 
 static inline float soft_clip(float x, float lim) {
     if (!isfinite(x)) return 0.0f;
+    float ceiling = (lim > 0.05f) ? lim : 0.05f;
     float ax = fabsf(x);
-    float knee = lim * 0.65f;
+    float knee = ceiling * 0.72f;
     if (ax <= knee) return x;
-    float sign = (x < 0.0f) ? -1.0f : 1.0f;
+    float sign = (x >= 0.0f) ? 1.0f : -1.0f;
     float over = ax - knee;
-    float span = lim - knee;
-    if (span <= 1e-6f) return sign * lim;
-    return sign * (knee + span * (over / (over + span * 1.15f)));
+    float span = ceiling - knee;
+    return sign * (knee + span * (over / (over + span)));
 }
 
 static inline uint64_t splitmix64_next(uint64_t* state) {
@@ -115,85 +122,78 @@ static inline uint64_t splitmix64_next(uint64_t* state) {
     return z ^ (z >> 31);
 }
 
-static inline float rng_unit(synaps_dsp_instance_t* inst) {
+static inline float rand01_inst(synaps_dsp_instance_t* inst) {
     uint64_t r = splitmix64_next(&inst->rng_state);
     return (float)((r >> 40) & 0xFFFFFFu) / 16777216.0f;
 }
 
-static inline float rng_signed(synaps_dsp_instance_t* inst) {
-    return rng_unit(inst) * 2.0f - 1.0f;
+static inline float rand_signed_inst(synaps_dsp_instance_t* inst) {
+    return rand01_inst(inst) * 2.0f - 1.0f;
 }
 
-static void trigger_cavern_tremor(synaps_dsp_instance_t* inst,
-                                   uint32_t c_idx,
-                                   float base_hz,
-                                   float timb_n) {
-    static const float ratios[6] = { 0.5f, 0.75f, 1.0f, 1.125f, 1.5f, 2.0f };
-    sub_cell_t* c = &inst->cells[c_idx % SUB_NUM_CELLS];
-    uint32_t idx = (inst->tremor_counter + c_idx * 2u) % 6u;
+static inline float tap_read_linear(const float* buf, uint32_t cap, uint32_t write_idx, float delay_samples) {
+    if (!buf || cap < 4u) return 0.0f;
+    float max_d = (float)(cap - 3u);
+    float d = clampf(delay_samples, 1.0f, max_d);
+    uint32_t d_int = (uint32_t)d;
+    float frac = d - (float)d_int;
 
-    c->target_hz = clampf(base_hz * ratios[idx] * (1.0f + rng_signed(inst) * 0.02f), 28.0f, 950.0f);
-    c->rumble_env = clampf(c->rumble_env + (0.35f + 0.55f * rng_unit(inst)), 0.20f, 1.0f);
-    c->drop_env = clampf((0.25f + 0.75f * rng_unit(inst)) * (0.4f + 0.6f * timb_n), 0.0f, 1.0f);
+    uint32_t idx0 = (write_idx + cap - d_int) % cap;
+    uint32_t idx1 = (idx0 + cap - 1u) % cap;
+    float s0 = buf[idx0];
+    float s1 = buf[idx1];
+    return s0 + frac * (s1 - s0);
+}
 
-    float slot = (SUB_NUM_CELLS > 1u)
-        ? ((float)c_idx / (float)(SUB_NUM_CELLS - 1u))
-        : 0.5f;
-    c->pan_pos = clampf((slot * 2.0f - 1.0f) * 0.85f + rng_signed(inst) * 0.10f, -0.92f, 0.92f);
+static void trigger_drip_inst(synaps_dsp_instance_t* inst) {
+    inst->drip_env = 1.0f;
+    inst->drip_freq = 240.0f + rand01_inst(inst) * 720.0f;
+    inst->drip_pan = clampf(rand_signed_inst(inst) * 0.92f, -0.95f, 0.95f);
 }
 
 static synaps_dsp_status_t sub_reset_internal(synaps_dsp_instance_t* inst, uint64_t seed) {
     inst->seed = (seed != 0ULL) ? seed : 424242ULL;
-    inst->rng_state = inst->seed;
-    inst->tremor_accum_sec = 0.0;
-    inst->tremor_counter = 0u;
-    inst->cavern_lfo_phase = wrap_two_pi(rng_unit(inst) * SUB_TWO_PI);
-    inst->fm_lfo_phase = wrap_two_pi(rng_unit(inst) * SUB_TWO_PI);
-    inst->noise_lp = 0.0f;
-    inst->noise_hp = 0.0f;
-    inst->pulse_phase = 0.0f;
-    inst->pulse_env = 0.0f;
-    inst->pulse_hz = 110.0f;
-    inst->dly_idx = 0u;
-    inst->dly_lp_l = 0.0f;
-    inst->dly_lp_r = 0.0f;
-    inst->hp_l = 0.0f;
-    inst->hp_r = 0.0f;
+    inst->rng_state = (inst->seed ^ 0x55621e4b91a3ULL);
+    if (inst->rng_state == 0ULL) inst->rng_state = 0x55621e4bULL;
+
+    inst->sub_phase = wrap_two_pi(rand01_inst(inst) * SUB_TWO_PI);
+    inst->sub_oct_phase = wrap_two_pi(rand01_inst(inst) * SUB_TWO_PI);
+    inst->fifth_phase = wrap_two_pi(rand01_inst(inst) * SUB_TWO_PI);
+    inst->fifth_det_phase = wrap_two_pi(rand01_inst(inst) * SUB_TWO_PI);
+    inst->drip_phase = 0.0f;
+    inst->drip_env = 0.0f;
+    inst->drip_freq = 420.0f;
+    inst->drip_pan = rand_signed_inst(inst) * 0.75f;
+    inst->slow_drift_phase = wrap_two_pi(rand01_inst(inst) * SUB_TWO_PI);
+    inst->mode_phase = wrap_two_pi(rand01_inst(inst) * SUB_TWO_PI);
+
+    inst->svf_lp_l = 0.0f;
+    inst->svf_bp_l = 0.0f;
+    inst->svf_lp_r = 0.0f;
+    inst->svf_bp_r = 0.0f;
+
+    inst->out_lp_l = 0.0f;
+    inst->out_lp_r = 0.0f;
 
     inst->dc_x_l = 0.0f;
     inst->dc_x_r = 0.0f;
     inst->dc_y_l = 0.0f;
     inst->dc_y_r = 0.0f;
 
-    if (inst->dly_l && inst->dly_cap > 0u) {
-        memset(inst->dly_l, 0, (size_t)inst->dly_cap * sizeof(float));
-    }
-    if (inst->dly_r && inst->dly_cap > 0u) {
-        memset(inst->dly_r, 0, (size_t)inst->dly_cap * sizeof(float));
-    }
+    inst->last_gate_high = 0u;
+    inst->buf_idx = 0u;
 
+    if (inst->buf_l && inst->buf_cap > 0u) {
+        memset(inst->buf_l, 0, (size_t)inst->buf_cap * sizeof(float));
+    }
+    if (inst->buf_r && inst->buf_cap > 0u) {
+        memset(inst->buf_r, 0, (size_t)inst->buf_cap * sizeof(float));
+    }
     for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
         inst->smooth[i] = inst->params[i];
     }
-
-    float base_hz = inst->smooth[PARAM_BASE_HZ];
-    float timb_n = inst->smooth[PARAM_TIMBRE];
-    for (uint32_t i = 0u; i < SUB_NUM_CELLS; ++i) {
-        sub_cell_t* c = &inst->cells[i];
-        memset(c, 0, sizeof(*c));
-        c->idx = i;
-        c->base_hz = clampf(base_hz * (0.5f + 0.25f * (float)i), 28.0f, 950.0f);
-        c->target_hz = c->base_hz;
-        c->ph_sub = wrap_two_pi(rng_unit(inst) * SUB_TWO_PI);
-        c->ph_body = wrap_two_pi(rng_unit(inst) * SUB_TWO_PI);
-        c->ph_over = wrap_two_pi(rng_unit(inst) * SUB_TWO_PI);
-        c->drift_phase = wrap_two_pi(rng_unit(inst) * SUB_TWO_PI);
-        c->pan_l = 0.70710678f;
-        c->pan_r = 0.70710678f;
-        trigger_cavern_tremor(inst, i, base_hz, timb_n);
-        c->rumble_env *= (i < 2u) ? 0.85f : 0.40f;
-    }
-
+    trigger_drip_inst(inst);
+    inst->drip_env = 0.55f;
     return SYNAPS_DSP_OK;
 }
 
@@ -209,14 +209,14 @@ static synaps_dsp_status_t sub_create(double sample_rate,
     inst->sample_rate = sample_rate;
     inst->max_block_frames = max_block_frames;
 
-    uint32_t cap = (uint32_t)(sample_rate * (double)SUB_MAX_DELAY_SEC) + 16u;
-    if (cap < 256u) cap = 256u;
-    inst->dly_cap = cap;
-    inst->dly_l = (float*)calloc((size_t)cap, sizeof(float));
-    inst->dly_r = (float*)calloc((size_t)cap, sizeof(float));
-    if (!inst->dly_l || !inst->dly_r) {
-        free(inst->dly_l);
-        free(inst->dly_r);
+    uint32_t cap = (uint32_t)(sample_rate * (double)SUB_MAX_BUF_SEC) + 128u;
+    if (cap < 16384u) cap = 16384u;
+    inst->buf_cap = cap;
+    inst->buf_l = (float*)calloc((size_t)cap, sizeof(float));
+    inst->buf_r = (float*)calloc((size_t)cap, sizeof(float));
+    if (!inst->buf_l || !inst->buf_r) {
+        free(inst->buf_l);
+        free(inst->buf_r);
         free(inst);
         return SYNAPS_DSP_ERR_ALLOC;
     }
@@ -231,8 +231,8 @@ static synaps_dsp_status_t sub_create(double sample_rate,
 
 static void sub_destroy(synaps_dsp_instance_t* instance) {
     if (!instance) return;
-    free(instance->dly_l);
-    free(instance->dly_r);
+    free(instance->buf_l);
+    free(instance->buf_r);
     free(instance);
 }
 
@@ -247,8 +247,8 @@ static synaps_dsp_status_t sub_set_sample_rate(synaps_dsp_instance_t* instance,
     if (!instance || !(sample_rate > 0.0) || max_block_frames == 0u) {
         return SYNAPS_DSP_ERR_INVALID_ARG;
     }
-    uint32_t cap = (uint32_t)(sample_rate * (double)SUB_MAX_DELAY_SEC) + 16u;
-    if (cap < 256u) cap = 256u;
+    uint32_t cap = (uint32_t)(sample_rate * (double)SUB_MAX_BUF_SEC) + 128u;
+    if (cap < 16384u) cap = 16384u;
     float* nl = (float*)calloc((size_t)cap, sizeof(float));
     float* nr = (float*)calloc((size_t)cap, sizeof(float));
     if (!nl || !nr) {
@@ -256,11 +256,11 @@ static synaps_dsp_status_t sub_set_sample_rate(synaps_dsp_instance_t* instance,
         free(nr);
         return SYNAPS_DSP_ERR_ALLOC;
     }
-    free(instance->dly_l);
-    free(instance->dly_r);
-    instance->dly_l = nl;
-    instance->dly_r = nr;
-    instance->dly_cap = cap;
+    free(instance->buf_l);
+    free(instance->buf_r);
+    instance->buf_l = nl;
+    instance->buf_r = nr;
+    instance->buf_cap = cap;
     instance->sample_rate = sample_rate;
     instance->max_block_frames = max_block_frames;
     return sub_reset_internal(instance, instance->seed);
@@ -316,16 +316,32 @@ static synaps_dsp_status_t sub_process(synaps_dsp_instance_t* instance,
     double sr = (ctx->sample_rate > 0.0) ? ctx->sample_rate : instance->sample_rate;
     if (!(sr > 0.0)) sr = 48000.0;
     float inv_sr = (float)(1.0 / sr);
-    uint32_t cap = instance->dly_cap;
+    uint32_t cap = instance->buf_cap;
 
     float* out_l = ctx->audio_out[0];
     float* out_r = ctx->audio_out[1];
-    float smooth_coeff = clampf(SUB_TWO_PI * 35.0f * inv_sr, 0.001f, 0.25f);
-    float hp_alpha = clampf(SUB_TWO_PI * 24.0f * inv_sr, 0.0003f, 0.03f);
+    float smooth_a = clampf(1.0f - expf(-inv_sr / 0.015f), 0.0005f, 0.25f);
+    float drip_decay = expf(-1.0f / (0.048f * (float)sr));
+    float dc_pole = expf(-SUB_TWO_PI * 16.0f * inv_sr);
+
+    for (uint32_t e = 0u; e < ctx->num_events; ++e) {
+        const synaps_dsp_event_t* ev = &ctx->events[e];
+        if (ev->type == SYNAPS_DSP_EVENT_GATE && ev->value > 0.5f) {
+            trigger_drip_inst(instance);
+        } else if (ev->type == SYNAPS_DSP_EVENT_NOTE_ON && (ev->data2 > 0 || ev->value > 0.0f)) {
+            if (ev->data1 > 0 && ev->data1 < 128) {
+                float freq = 440.0f * powf(2.0f, ((float)ev->data1 - 69.0f) / 12.0f);
+                while (freq > 120.0f) freq *= 0.5f;
+                while (freq < 26.0f) freq *= 2.0f;
+                instance->params[PARAM_SUB_HZ] = clampf(freq, 26.0f, 120.0f);
+            }
+            trigger_drip_inst(instance);
+        }
+    }
 
     for (uint32_t i = 0u; i < frames; ++i) {
         for (uint32_t p = 0u; p < PARAM_COUNT; ++p) {
-            instance->smooth[p] += (instance->params[p] - instance->smooth[p]) * smooth_coeff;
+            instance->smooth[p] += (instance->params[p] - instance->smooth[p]) * smooth_a;
         }
 
         float m0 = (ctx->mod_in && ctx->mod_in[0]) ? clampf(ctx->mod_in[0][i], -1.5f, 1.5f) : 0.0f;
@@ -333,142 +349,167 @@ static synaps_dsp_status_t sub_process(synaps_dsp_instance_t* instance,
         float m2 = (ctx->mod_in && ctx->mod_in[2]) ? clampf(ctx->mod_in[2][i], -1.5f, 1.5f) : 0.0f;
         float m3 = (ctx->mod_in && ctx->mod_in[3]) ? clampf(ctx->mod_in[3][i], -1.5f, 1.5f) : 0.0f;
 
-        instance->cavern_lfo_phase = wrap_two_pi(instance->cavern_lfo_phase + SUB_TWO_PI * (0.08f + 0.65f * instance->smooth[PARAM_RATE]) * inv_sr);
-        float cav_lfo = sinf(instance->cavern_lfo_phase);
-        float slow_mod = 0.5f + 0.5f * sinf(instance->cavern_lfo_phase * 0.5f + 0.7f);
+        uint8_t gate_high = (fabsf(m2) > 0.82f) ? 1u : 0u;
+        if (gate_high && !instance->last_gate_high) {
+            trigger_drip_inst(instance);
+        }
+        instance->last_gate_high = gate_high;
 
-        float base_hz = clampf(instance->smooth[PARAM_BASE_HZ] * powf(2.0f, m0 * 0.5f + cav_lfo * 0.16f * instance->smooth[PARAM_RATE]), 36.0f, 320.0f);
-        float rate_n = clampf(instance->smooth[PARAM_RATE] + 0.35f * m1 + 0.12f * cav_lfo, 0.0f, 1.0f);
-        float timb_n = clampf(instance->smooth[PARAM_TIMBRE] + 0.35f * m2 + 0.16f * slow_mod, 0.0f, 1.0f);
-        float space_n = clampf(instance->smooth[PARAM_SPACE] + 0.35f * m3 + 0.10f * cav_lfo, 0.0f, 1.0f);
+        float sub_hz = clampf(instance->smooth[PARAM_SUB_HZ] * powf(2.0f, m0 * 0.45f), 26.0f, 120.0f);
+        float fifth_n = clampf(instance->smooth[PARAM_FIFTH] + 0.25f * m1, 0.0f, 1.0f);
+        float drip_n = clampf(instance->smooth[PARAM_DRIP_RT] + 0.25f * m2, 0.0f, 1.0f);
+        float cave_lp_hz = clampf(instance->smooth[PARAM_CAVE_LP] * powf(2.0f, m1 * 0.50f), 120.0f, 1800.0f);
+        int site = (int)lroundf(clampf(instance->smooth[PARAM_CAVE_SITE], 0.0f, 3.0f));
+        float space_n = clampf(instance->smooth[PARAM_SPACE] + 0.20f * m3, 0.0f, 1.0f);
+        float stereo_n = clampf(instance->smooth[PARAM_STEREO_W] + 0.20f * m3, 0.0f, 1.0f);
         float level_n = clampf(instance->smooth[PARAM_LEVEL], 0.0f, 1.0f);
+        if (level_n <= 0.005f) level_n = 0.0f;
 
-        float tremor_hz = 0.45f + 3.2f * rate_n;
-        instance->tremor_accum_sec += (double)inv_sr;
-        double period = 1.0 / (double)tremor_hz;
-        while (instance->tremor_accum_sec >= period) {
-            instance->tremor_accum_sec -= period;
-            instance->tremor_counter += 1u;
-            uint32_t c_idx = (uint32_t)floorf(rng_unit(instance) * (float)SUB_NUM_CELLS) % SUB_NUM_CELLS;
-            trigger_cavern_tremor(instance, c_idx, base_hz, timb_n);
-            if ((instance->tremor_counter % 3u) == 0u) {
-                static const float p_ratios[5] = { 0.5f, 1.0f, 1.498f, 2.0f, 2.5f };
-                instance->pulse_hz = clampf(base_hz * p_ratios[instance->tremor_counter % 5u], 55.0f, 2200.0f);
-                instance->pulse_env = clampf(0.14f + 0.22f * timb_n, 0.05f, 0.36f);
-            }
+        /* Standort-Charakteristik: 0=Spalt, 1=Kaverne, 2=Schacht, 3=Gewölbe */
+        float site_fb_scale = 1.0f;
+        float site_echo_scale = 1.0f;
+        float site_formant_hz = 420.0f;
+        float site_formant_gain = 0.14f;
+        switch (site) {
+            case 0: /* Spalt: engere Reflexionen, gerichteter Druck */
+                site_fb_scale = 0.82f;
+                site_echo_scale = 0.68f;
+                site_formant_hz = 290.0f;
+                site_formant_gain = 0.18f;
+                break;
+            case 1: /* Kaverne: ausgewogene Tiefe */
+                site_fb_scale = 1.00f;
+                site_echo_scale = 1.00f;
+                site_formant_hz = 410.0f;
+                site_formant_gain = 0.14f;
+                break;
+            case 2: /* Schacht: längere Längsreflexionen */
+                site_fb_scale = 1.12f;
+                site_echo_scale = 1.24f;
+                site_formant_hz = 340.0f;
+                site_formant_gain = 0.16f;
+                break;
+            default: /* Gewölbe: weite, diffuse Rückwürfe */
+                site_fb_scale = 1.18f;
+                site_echo_scale = 1.38f;
+                site_formant_hz = 520.0f;
+                site_formant_gain = 0.12f;
+                break;
         }
 
-        instance->fm_lfo_phase = wrap_two_pi(instance->fm_lfo_phase + SUB_TWO_PI * (0.4f + 10.5f * rate_n) * inv_sr);
-        float fm_sig = sinf(instance->fm_lfo_phase) * (0.04f + 0.35f * timb_n);
-
-        float sum_l = 0.0f;
-        float sum_r = 0.0f;
-        for (uint32_t c_idx = 0u; c_idx < SUB_NUM_CELLS; ++c_idx) {
-            sub_cell_t* c = &instance->cells[c_idx];
-
-            c->rumble_env *= expf(-(0.42f + 0.65f * (1.0f - 0.30f * space_n)) * inv_sr);
-            c->drop_env *= expf(-(6.0f + 9.0f * timb_n) * inv_sr);
-            if (c->rumble_env < 1e-6f) c->rumble_env = 0.0f;
-            if (c->drop_env < 1e-6f) c->drop_env = 0.0f;
-
-            c->drift_phase = wrap_two_pi(c->drift_phase + SUB_TWO_PI * (0.05f + 0.22f * rate_n + 0.03f * (float)c_idx) * inv_sr);
-            float glide = clampf(SUB_TWO_PI * (1.5f + 4.5f * rate_n) * inv_sr, 0.0002f, 0.03f);
-            c->base_hz += glide * (c->target_hz - c->base_hz);
-
-            float f_sub = clampf(c->base_hz * (0.5f + 0.015f * sinf(c->drift_phase)), 20.0f, 800.0f);
-            float f_body = clampf(c->base_hz * (1.0f + 0.01f * cav_lfo + 0.12f * c->drop_env), 28.0f, 1400.0f);
-            float f_over = clampf(f_body * (2.0f + 0.5f * timb_n), 55.0f, 2800.0f);
-
-            c->ph_sub = wrap_two_pi(c->ph_sub + SUB_TWO_PI * f_sub * inv_sr);
-            c->ph_body = wrap_two_pi(c->ph_body + SUB_TWO_PI * f_body * inv_sr);
-            c->ph_over = wrap_two_pi(c->ph_over + SUB_TWO_PI * f_over * inv_sr);
-
-            float saw_sub = (c->ph_sub / SUB_TWO_PI) * 2.0f - 1.0f;
-            float saw_body = (c->ph_body / SUB_TWO_PI) * 2.0f - 1.0f;
-            float s_body = sinf(c->ph_body + (0.35f + 1.25f * timb_n + fm_sig) * saw_sub);
-            float s_over = sinf(c->ph_over + fm_sig * 0.6f);
-
-            float raw = (0.55f * saw_sub + 0.45f * sinf(c->ph_sub)) * (0.48f + 0.36f * c->rumble_env)
-                      + (0.50f * saw_body + 0.50f * s_body) * (0.28f + 0.42f * timb_n) * (0.35f + 0.65f * c->rumble_env)
-                      + s_over * (0.10f + 0.32f * timb_n) * (0.20f + 0.80f * c->drop_env);
-
-            float cut_hz = clampf(180.0f + 2400.0f * timb_n * (0.45f + 0.75f * c->drop_env) + 520.0f * c->rumble_env, 120.0f, 5200.0f);
-            float lp_a = clampf(SUB_TWO_PI * cut_hz * inv_sr, 0.004f, 0.72f);
-            float res_boost = 0.15f + 0.55f * timb_n * c->drop_env;
-            c->lp1 += lp_a * ((raw + res_boost * (c->lp1 - c->lp2)) - c->lp1);
-            c->lp2 += lp_a * (c->lp1 - c->lp2);
-
-            float amp = (0.22f + 0.44f * c->rumble_env) * 0.52f;
-            float sig = soft_clip(c->lp2 * amp, 0.98f);
-
-            float p_pos = clampf(c->pan_pos + 0.24f * cav_lfo, -0.92f, 0.92f);
-            float tl = cosf((p_pos * 0.5f + 0.5f) * SUB_HALF_PI);
-            float tr = sinf((p_pos * 0.5f + 0.5f) * SUB_HALF_PI);
-            c->pan_l += 0.004f * (tl - c->pan_l);
-            c->pan_r += 0.004f * (tr - c->pan_r);
-
-            sum_l += sig * c->pan_l;
-            sum_r += sig * c->pan_r;
+        if (rand01_inst(instance) < (0.14f + drip_n * 2.6f) * inv_sr) {
+            trigger_drip_inst(instance);
         }
 
-        uint32_t d_l = (uint32_t)clampf((float)sr * (0.20f + 0.70f * space_n + 0.05f * cav_lfo), 64.0f, (float)(cap - 16u));
-        uint32_t d_r = (uint32_t)clampf((float)sr * (0.29f + 0.88f * space_n - 0.05f * cav_lfo), 64.0f, (float)(cap - 16u));
+        instance->slow_drift_phase = wrap_two_pi(instance->slow_drift_phase + SUB_TWO_PI * (0.025f + 0.12f * drip_n) * inv_sr);
+        instance->mode_phase = wrap_two_pi(instance->mode_phase + SUB_TWO_PI * (0.07f + 0.22f * fifth_n) * inv_sr);
 
-        float tap_l = instance->dly_l ? instance->dly_l[(instance->dly_idx + cap - d_l) % cap] : 0.0f;
-        float tap_r = instance->dly_r ? instance->dly_r[(instance->dly_idx + cap - d_r) % cap] : 0.0f;
+        float drift_l = 1.0f + 0.007f * sinf(instance->slow_drift_phase);
+        float drift_r = 1.0f + 0.007f * cosf(instance->slow_drift_phase * 0.83f + 0.6f);
 
-        /* Kontinuierliches Bandpass-Rauschen + Transient-Puls wie in subterranea.js */
-        float w_noise = rng_signed(instance);
-        float bp_hz = clampf(450.0f + 3200.0f * (0.35f + 0.65f * timb_n) * (0.5f + 0.5f * cav_lfo), 250.0f, 4500.0f);
-        float lp_n_a = clampf(SUB_TWO_PI * bp_hz * inv_sr, 0.005f, 0.65f);
-        float hp_n_a = clampf(SUB_TWO_PI * (bp_hz * 0.45f) * inv_sr, 0.002f, 0.35f);
-        instance->noise_lp += lp_n_a * (w_noise - instance->noise_lp);
-        instance->noise_hp += hp_n_a * (instance->noise_lp - instance->noise_hp);
-        float bp_noise = (instance->noise_lp - instance->noise_hp) * (0.06f + 0.24f * timb_n);
+        float sub_hz_l = clampf(sub_hz * drift_l, 20.0f, 160.0f);
+        float sub_hz_r = clampf(sub_hz * drift_r * (1.0f + 0.004f * fifth_n), 20.0f, 160.0f);
+        (void)sub_hz_r;
+        float sub_oct_hz = clampf(sub_hz * 0.5f * drift_l, 13.0f, 80.0f);
+        float fifth_hz_l = clampf(sub_hz * 1.4983f * drift_l, 30.0f, 240.0f);
+        float fifth_hz_r = clampf(sub_hz * 1.4983f * drift_r * 1.0035f, 30.0f, 240.0f);
 
-        instance->pulse_env *= expf(-3.2f * inv_sr);
-        if (instance->pulse_env < 1e-6f) instance->pulse_env = 0.0f;
-        instance->pulse_phase = wrap_two_pi(instance->pulse_phase + SUB_TWO_PI * instance->pulse_hz * inv_sr);
-        float tri_pulse = (1.0f - fabsf((instance->pulse_phase / SUB_TWO_PI) * 4.0f - 2.0f)) * instance->pulse_env;
+        instance->sub_phase = wrap_two_pi(instance->sub_phase + SUB_TWO_PI * sub_hz_l * inv_sr);
+        instance->sub_oct_phase = wrap_two_pi(instance->sub_oct_phase + SUB_TWO_PI * sub_oct_hz * inv_sr);
+        instance->fifth_phase = wrap_two_pi(instance->fifth_phase + SUB_TWO_PI * fifth_hz_l * inv_sr);
+        instance->fifth_det_phase = wrap_two_pi(instance->fifth_det_phase + SUB_TWO_PI * fifth_hz_r * inv_sr);
 
-        sum_l += bp_noise * (0.85f + 0.25f * cav_lfo) + tri_pulse * 0.55f;
-        sum_r += bp_noise * (0.85f - 0.25f * cav_lfo) + tri_pulse * 0.45f;
+        /* Mehrere Lagen: Sub-Fundament + Sub-Oktave + Quinte mit leichter Detune-Schwebung */
+        float fund_l = soft_clip(sinf(instance->sub_phase) * (1.25f + 0.35f * fifth_n), 1.0f);
+        float fund_r = soft_clip(sinf(instance->sub_phase + 0.12f * stereo_n) * (1.25f + 0.35f * fifth_n), 1.0f);
+        float oct_sub = soft_clip(sinf(instance->sub_oct_phase) * 1.35f, 1.0f) * 0.26f;
+        float q_l = sinf(instance->fifth_phase) * (0.14f * fifth_n);
+        float q_r = sinf(instance->fifth_det_phase) * (0.14f * fifth_n);
 
-        float dly_lp_a = clampf(SUB_TWO_PI * 2600.0f * inv_sr, 0.01f, 0.6f);
-        instance->dly_lp_l += dly_lp_a * (tap_l - instance->dly_lp_l);
-        instance->dly_lp_r += dly_lp_a * (tap_r - instance->dly_lp_r);
+        /* Tropfen-Impuls mit Frequenz-Sweep und ITD/ILD-Ortung */
+        instance->drip_env *= drip_decay;
+        if (fabsf(instance->drip_env) < 1e-12f) instance->drip_env = 0.0f;
+        float drip_f = clampf(instance->drip_freq * (0.75f + 0.65f * instance->drip_env), 55.0f, 3600.0f);
+        instance->drip_phase = wrap_two_pi(instance->drip_phase + SUB_TWO_PI * drip_f * inv_sr);
+        float drip_sig = sinf(instance->drip_phase) * instance->drip_env * 0.20f * drip_n;
 
-        float fb = clampf(0.22f + 0.32f * space_n, 0.0f, 0.54f);
-        if (instance->dly_l && cap > 0u) {
-            instance->dly_l[instance->dly_idx] = soft_clip(sum_l + instance->dly_lp_r * fb, 1.2f);
-        }
-        if (instance->dly_r && cap > 0u) {
-            instance->dly_r[instance->dly_idx] = soft_clip(sum_r + instance->dly_lp_l * fb, 1.2f);
-        }
-        instance->dly_idx = (instance->dly_idx + 1u) % cap;
+        float az = clampf(instance->drip_pan * (0.20f + 0.80f * stereo_n), -1.0f, 1.0f);
+        float theta = az * SUB_HALF_PI;
+        float itd_sec = (SUB_HEAD_RADIUS_M / SUB_SOUND_SPEED_MPS) * (theta + sinf(theta));
+        float itd_samples = itd_sec * (float)sr;
 
-        float wet = clampf(0.14f + 0.44f * space_n, 0.0f, 0.58f);
-        float mix_l = sum_l * (1.0f - 0.15f * wet) + instance->dly_lp_l * wet;
-        float mix_r = sum_r * (1.0f - 0.15f * wet) + instance->dly_lp_r * wet;
+        float pan_pos = 0.5f * (1.0f + az);
+        float ild_l = cosf(pan_pos * SUB_HALF_PI);
+        float ild_r = sinf(pan_pos * SUB_HALF_PI);
 
-        instance->hp_l += hp_alpha * (mix_l - instance->hp_l);
-        instance->hp_r += hp_alpha * (mix_r - instance->hp_r);
+        float drip_delayed_l = (itd_samples > 0.0f)
+            ? tap_read_linear(instance->buf_l, cap, instance->buf_idx, itd_samples) * 0.25f
+            : 0.0f;
+        float drip_delayed_r = (itd_samples < 0.0f)
+            ? tap_read_linear(instance->buf_r, cap, instance->buf_idx, -itd_samples) * 0.25f
+            : 0.0f;
 
-        float pre_l = mix_l - instance->hp_l;
-        float pre_r = mix_r - instance->hp_r;
+        float src_l = fund_l * 0.36f + oct_sub + q_l + drip_sig * ild_l * 1.35f + drip_delayed_l;
+        float src_r = fund_r * 0.36f + oct_sub + q_r + drip_sig * ild_r * 1.35f + drip_delayed_r;
 
-        float dc_r = expf(-SUB_TWO_PI * 20.0f * inv_sr);
-        float dc_l = pre_l - instance->dc_x_l + dc_r * instance->dc_y_l;
-        instance->dc_x_l = pre_l;
+        /* Mehr-Tap-Echo / Diffus-Netzwerk für Raumtiefe */
+        float t1_l = (float)sr * (0.048f + 0.095f * space_n) * site_echo_scale;
+        float t1_r = (float)sr * (0.079f + 0.125f * space_n) * site_echo_scale;
+        float t2_l = (float)sr * (0.145f + 0.180f * space_n) * site_echo_scale;
+        float t2_r = (float)sr * (0.190f + 0.220f * space_n) * site_echo_scale;
+
+        float e1_l = tap_read_linear(instance->buf_l, cap, instance->buf_idx, t1_l);
+        float e1_r = tap_read_linear(instance->buf_r, cap, instance->buf_idx, t1_r);
+        float e2_l = tap_read_linear(instance->buf_l, cap, instance->buf_idx, t2_l);
+        float e2_r = tap_read_linear(instance->buf_r, cap, instance->buf_idx, t2_r);
+
+        float fb = clampf((0.18f + 0.34f * space_n) * site_fb_scale, 0.0f, 0.56f);
+        float wet = clampf((0.16f + 0.40f * space_n) * (0.85f + 0.15f * site_echo_scale), 0.0f, 0.58f);
+        float dry = 1.0f - 0.25f * wet;
+
+        instance->buf_l[instance->buf_idx] = soft_clip(src_l * 0.44f + (e1_r * 0.70f + e2_l * 0.30f) * fb, 0.68f);
+        instance->buf_r[instance->buf_idx] = soft_clip(src_r * 0.44f + (e1_l * 0.70f + e2_r * 0.30f) * fb, 0.68f);
+        instance->buf_idx = (instance->buf_idx + 1u) % cap;
+
+        float diff_l = 0.65f * e1_l + 0.35f * e2_r;
+        float diff_r = 0.65f * e1_r + 0.35f * e2_l;
+
+        float mix_l = src_l * dry + diff_l * wet;
+        float mix_r = src_r * dry + diff_r * wet;
+
+        /* Sanfte Hohlraum-Resonanz (SVF Bandpass/Lowpass) + Kavernen-Lowpass */
+        float res_hz = clampf(site_formant_hz * (0.85f + 0.30f * sinf(instance->mode_phase)), 120.0f, 1800.0f);
+        float f_res = clampf(SUB_TWO_PI * res_hz * inv_sr, 0.002f, 0.35f);
+        float q_damp = 0.24f;
+
+        instance->svf_bp_l += f_res * (mix_l - instance->svf_lp_l - q_damp * instance->svf_bp_l);
+        instance->svf_lp_l += f_res * instance->svf_bp_l;
+        instance->svf_bp_r += f_res * (mix_r - instance->svf_lp_r - q_damp * instance->svf_bp_r);
+        instance->svf_lp_r += f_res * instance->svf_bp_r;
+
+        float shaped_l = mix_l + instance->svf_bp_l * site_formant_gain;
+        float shaped_r = mix_r + instance->svf_bp_r * site_formant_gain;
+
+        /* Richtungsabhängige Höhenabschattung (ILD-Filter) */
+        float lp_l_hz = clampf(cave_lp_hz * (1.0f - 0.22f * stereo_n * clampf(-az, 0.0f, 1.0f)), 110.0f, 2200.0f);
+        float lp_r_hz = clampf(cave_lp_hz * (1.0f - 0.22f * stereo_n * clampf(az, 0.0f, 1.0f)), 110.0f, 2200.0f);
+        float a_l = clampf(SUB_TWO_PI * lp_l_hz * inv_sr, 0.005f, 0.70f);
+        float a_r = clampf(SUB_TWO_PI * lp_r_hz * inv_sr, 0.005f, 0.70f);
+
+        instance->out_lp_l += a_l * (shaped_l - instance->out_lp_l);
+        instance->out_lp_r += a_r * (shaped_r - instance->out_lp_r);
+
+        float dc_l = instance->out_lp_l - instance->dc_x_l + dc_pole * instance->dc_y_l;
+        instance->dc_x_l = instance->out_lp_l;
         instance->dc_y_l = dc_l;
 
-        float dc_r_val = pre_r - instance->dc_x_r + dc_r * instance->dc_y_r;
-        instance->dc_x_r = pre_r;
+        float dc_r_val = instance->out_lp_r - instance->dc_x_r + dc_pole * instance->dc_y_r;
+        instance->dc_x_r = instance->out_lp_r;
         instance->dc_y_r = dc_r_val;
 
-        float gain_out = (level_n <= 0.01f) ? 0.0f : (powf(clampf(level_n, 0.0f, 1.0f), 0.72f) * 1.20f);
-        out_l[i] = soft_clip(dc_l * gain_out, 0.72f);
-        out_r[i] = soft_clip(dc_r_val * gain_out, 0.72f);
+        float gain = (level_n <= 0.01f) ? 0.0f : (powf(level_n, 0.72f) * 1.65f);
+        out_l[i] = soft_clip(dc_l * gain, 0.90f);
+        out_r[i] = soft_clip(dc_r_val * gain, 0.90f);
     }
 
     return SYNAPS_DSP_OK;

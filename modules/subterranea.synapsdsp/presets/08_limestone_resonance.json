@@ -1,0 +1,14 @@
+{
+  "name": "Limestone Resonance",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 46.2,
+    "fifth": 0.72,
+    "drip_rt": 0.35,
+    "cave_lp": 440.0,
+    "space": 0.82,
+    "stereo_w": 0.68,
+    "level": 0.86
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Wire Brush Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 75.0,
+    "decay": 0.28,
+    "metal": 0.6,
+    "noise": 0.88,
+    "hpf": 0.68,
+    "lpf": 0.86,
+    "inharm": 0.62,
+    "stereo": 0.58,
+    "drive": 0.26,
+    "level": 0.97
+  }
+}

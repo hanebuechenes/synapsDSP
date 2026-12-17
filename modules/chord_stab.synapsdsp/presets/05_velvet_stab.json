@@ -1,0 +1,14 @@
+{
+  "name": "05_velvet_stab_5",
+  "seed": 8185,
+  "params": {
+    "root_hz": 149.9,
+    "chord_type": 2,
+    "voicing": 1,
+    "delay_ms": 330.0,
+    "feedback": 0.5,
+    "lp_cutoff": 1165.0,
+    "wet_dry": 0.6,
+    "level": 0.72
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Tiefbohrung Drone Rohr",
+  "seed": 1933,
+  "params": {
+    "base_hz": 45.0,
+    "rate": 0.11,
+    "timbre": 0.37,
+    "chamber_mode": 2.0,
+    "diffusion": 0.75,
+    "damp_hz": 1120.0,
+    "feedback": 0.8,
+    "width": 0.82,
+    "impulse": 0.04,
+    "space": 0.92,
+    "level": 0.74
+  }
+}

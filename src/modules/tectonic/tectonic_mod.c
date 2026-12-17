@@ -1,6 +1,7 @@
 #include "synaps_dsp.h"
 
 #include <math.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -9,97 +10,124 @@
 #define M_PI 3.14159265358979323846
 #endif
 
-#define TEC_TWO_PI (6.28318530717958647692f)
-#define TEC_HALF_PI (1.57079632679489661923f)
-#define TEC_NUM_PLATES 5u
-#define TEC_MAX_DELAY_SEC 2.6f
+#define TEC_TWO_PI       6.28318530717958647692f
+#define TEC_DEFAULT_SEED 1337ULL
+#define TEC_MAX_ECHO_SEC 2.40f
+#define TEC_MODAL_CNT    4u
 
 typedef enum tec_param_idx {
-    PARAM_BASE_HZ = 0,
-    PARAM_RATE = 1,
-    PARAM_TIMBRE = 2,
-    PARAM_SPACE = 3,
-    PARAM_LEVEL = 4,
-    PARAM_COUNT = 5
+    PARAM_DRIFT_RT = 0,
+    PARAM_PLATE_HZ,
+    PARAM_MAGMA_BL,
+    PARAM_SCREE_LP,
+    PARAM_SPACE,
+    PARAM_STEREO_W,
+    PARAM_LEVEL,
+    PARAM_COUNT
 } tec_param_idx_t;
 
-typedef struct tec_plate {
-    uint32_t idx;
-    float base_hz;
-    float target_hz;
-    float shift_env;
-    float fault_env;
-    float ph_sub;
-    float ph_fault;
-    float ph_grit;
-    float drift_phase;
-    float pan_pos;
-    float pan_l;
-    float pan_r;
-    float lp1;
-    float lp2;
-} tec_plate_t;
+typedef struct tec_modal_res {
+    float y1;
+    float y2;
+} tec_modal_res_t;
 
-typedef struct synaps_dsp_instance {
-    double sample_rate;
-    uint32_t max_block_frames;
-    uint64_t rng_state;
+typedef struct tec_inst {
+    double sr;
+    uint32_t max_block;
     uint64_t seed;
+    uint64_t rng_state;
 
     float params[PARAM_COUNT];
     float smooth[PARAM_COUNT];
 
-    tec_plate_t plates[TEC_NUM_PLATES];
-    double slip_accum_sec;
-    uint32_t slip_counter;
-    float stress_lfo_phase;
+    /* Tektonische Zustände: lange Ruhephasen, schwere Massen & seltene Rupturen */
+    float stress;
+    float slip_vel;
+    float quake_env;
+    float rupture_burst;
+    float quiet_timer;
+    float rand_drift_rate;
+    float rand_mass_bias;
+    float rand_pan_bias;
 
-    float* dly_l;
-    float* dly_r;
-    uint32_t dly_cap;
-    uint32_t dly_idx;
-    float dly_lp_l;
-    float dly_lp_r;
-    float hp_l;
-    float hp_r;
+    float plate_ph;
+    float sub_ph;
+    float deep_sub_ph;
+    float conv_a_ph;
+    float conv_b_ph;
+    float conv_c_ph;
+    float fault_ph;
+
+    /* Modalresonatoren für große Gesteinsmassen & Hohlräume */
+    tec_modal_res_t modal_l[TEC_MODAL_CNT];
+    tec_modal_res_t modal_r[TEC_MODAL_CNT];
+
+    /* Geröll / Mantel-Konvektion */
+    float scree_bp_l;
+    float scree_lp_l;
+    float scree_bp_r;
+    float scree_lp_r;
+    float magma_lp_l;
+    float magma_lp_r;
+
+    /* Großräumiges Stereo-Diffusor-/Raum-Netzwerk */
+    float* echo_l;
+    float* echo_r;
+    uint32_t echo_len;
+    uint32_t echo_idx;
+
+    float room_lp_l;
+    float room_lp_r;
+    float room_hp_l;
+    float room_hp_r;
 
     float dc_x_l;
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
-} synaps_dsp_instance_t;
 
-static const synaps_dsp_param_info_t g_tec_params[PARAM_COUNT] = {
-    { 0u, "base_hz", "Base Hz", "Hz", "core", 32.0f, 280.0f, 65.41f, 0.1f, 1u, SYNAPS_DSP_PARAM_NONE },
-    { 1u, "rate",    "Rate",    "",   "mod",   0.0f,  1.0f,   0.26f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 2u, "timbre",  "Timbre",  "",   "dsp",   0.0f,  1.0f,   0.48f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 3u, "space",   "Space",   "",   "fx",    0.0f,  1.0f,   0.56f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 4u, "level",   "Level",   "",   "out",   0.0f,  1.0f,   0.75f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE }
+    int last_trig_high;
+} tec_inst_t;
+
+static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
+    { 0u, "drift_rt", "Drift Rate",   "",    "Tectonics", 0.0f,   1.0f,    0.45f,  0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 1u, "plate_hz", "Plate Hz",     "Hz",  "Crust",     26.0f,  90.0f,   38.0f,  0.10f, SYNAPS_DSP_CURVE_LOG,    SYNAPS_DSP_PARAM_NONE },
+    { 2u, "magma_bl", "Magma Boil",   "",    "Mantle",    0.0f,   1.0f,    0.50f,  0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 3u, "scree_lp", "Scree Filter", "Hz",  "Fault",     120.0f, 1400.0f, 420.0f, 1.0f,  SYNAPS_DSP_CURVE_LOG,    SYNAPS_DSP_PARAM_NONE },
+    { 4u, "space",    "Space",        "",    "Room",      0.0f,   1.0f,    0.62f,  0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 5u, "stereo_w", "Stereo Width", "",    "Room",      0.0f,   1.0f,    0.75f,  0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 6u, "level",    "Level",        "",    "Output",    0.0f,   1.0f,    0.76f,  0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE }
+};
+
+/* Schwere, tief gestaffelte Partial-Verhältnisse für große Massen */
+static const float g_modal_ratios[TEC_MODAL_CNT] = {
+    0.500f, 1.000f, 1.498f, 2.245f
 };
 
 static inline float clampf(float v, float lo, float hi) {
-    if (isnan(v)) return lo;
+    if (!isfinite(v)) return lo;
     if (v < lo) return lo;
     if (v > hi) return hi;
     return v;
 }
 
-static inline float wrap_two_pi(float ph) {
-    ph = fmodf(ph, TEC_TWO_PI);
-    if (ph < 0.0f) ph += TEC_TWO_PI;
-    return ph;
+static inline float wrap_two_pi(float a) {
+    if (!isfinite(a)) return 0.0f;
+    float x = fmodf(a, TEC_TWO_PI);
+    if (x < 0.0f) x += TEC_TWO_PI;
+    return x;
 }
 
-static inline float soft_clip(float x, float lim) {
+static inline float soft_clip(float x, float ceiling) {
     if (!isfinite(x)) return 0.0f;
+    float lim = (ceiling > 0.05f) ? ceiling : 0.05f;
     float ax = fabsf(x);
-    float knee = lim * 0.65f;
+    float knee = lim * 0.72f;
     if (ax <= knee) return x;
-    float sign = (x < 0.0f) ? -1.0f : 1.0f;
+    float sign = (x >= 0.0f) ? 1.0f : -1.0f;
     float over = ax - knee;
     float span = lim - knee;
-    if (span <= 1e-6f) return sign * lim;
-    return sign * (knee + span * (over / (over + span * 1.15f)));
+    return sign * (knee + span * (over / (over + span)));
 }
 
 static inline uint64_t splitmix64_next(uint64_t* state) {
@@ -109,160 +137,181 @@ static inline uint64_t splitmix64_next(uint64_t* state) {
     return z ^ (z >> 31);
 }
 
-static inline float rng_unit(synaps_dsp_instance_t* inst) {
+static inline float rng01(tec_inst_t* inst) {
     uint64_t r = splitmix64_next(&inst->rng_state);
-    return (float)((r >> 40) & 0xFFFFFFu) / 16777216.0f;
+    return (float)((r >> 40) & 0x00ffffffULL) / 16777216.0f;
 }
 
-static inline float rng_signed(synaps_dsp_instance_t* inst) {
-    return rng_unit(inst) * 2.0f - 1.0f;
+static inline float rng_signed(tec_inst_t* inst) {
+    return rng01(inst) * 2.0f - 1.0f;
 }
 
-static void trigger_plate_slip(synaps_dsp_instance_t* inst,
-                               uint32_t p_idx,
-                               float base_hz,
-                               float timb_n) {
-    static const float ratios[6] = { 0.5f, 0.75f, 1.0f, 1.125f, 1.3333f, 1.75f };
-    tec_plate_t* p = &inst->plates[p_idx % TEC_NUM_PLATES];
-    uint32_t idx = (inst->slip_counter + p_idx * 2u) % 6u;
-
-    p->target_hz = clampf(base_hz * ratios[idx] * (1.0f + rng_signed(inst) * 0.015f), 22.0f, 750.0f);
-    p->shift_env = clampf(p->shift_env + (0.35f + 0.55f * rng_unit(inst)), 0.20f, 1.0f);
-    p->fault_env = clampf((0.25f + 0.75f * rng_unit(inst)) * (0.35f + 0.65f * timb_n), 0.0f, 1.0f);
-
-    float slot = (TEC_NUM_PLATES > 1u)
-        ? ((float)p_idx / (float)(TEC_NUM_PLATES - 1u))
-        : 0.5f;
-    p->pan_pos = clampf((slot * 2.0f - 1.0f) * 0.85f + rng_signed(inst) * 0.10f, -0.92f, 0.92f);
+static inline float step_modal(tec_modal_res_t* m, float exc, float freq_hz, float inv_sr, float damping_r) {
+    float f = clampf(freq_hz, 20.0f, 2400.0f);
+    float w = TEC_TWO_PI * f * inv_sr;
+    if (w > 1.25f) w = 1.25f;
+    float r = clampf(damping_r, 0.75f, 0.972f);
+    float a1 = -2.0f * r * cosf(w);
+    float a2 = r * r;
+    float gain = (1.0f - r) * 0.22f;
+    float y = gain * exc - a1 * m->y1 - a2 * m->y2;
+    if (!isfinite(y)) {
+        m->y1 = 0.0f;
+        m->y2 = 0.0f;
+        return 0.0f;
+    }
+    m->y2 = m->y1;
+    m->y1 = y;
+    return y;
 }
 
-static synaps_dsp_status_t tec_reset_internal(synaps_dsp_instance_t* inst, uint64_t seed) {
-    inst->seed = (seed != 0ULL) ? seed : 424242ULL;
+static inline void tec_trigger_quake(tec_inst_t* inst) {
+    /* Seltene, aber tiefe und lange Ruptur mit anschließender langer Ruhephase */
+    inst->quake_env = clampf(inst->quake_env + 0.55f + 0.35f * rng01(inst), 0.0f, 1.0f);
+    inst->rupture_burst = clampf(0.45f + 0.45f * rng01(inst), 0.0f, 1.0f);
+    inst->slip_vel = clampf(inst->slip_vel + 0.35f + 0.35f * rng01(inst), 0.0f, 1.0f);
+    inst->stress = 0.02f + 0.08f * rng01(inst);
+    inst->quiet_timer = 3.5f + 8.5f * rng01(inst);
+}
+
+static synaps_dsp_status_t tec_realloc_buffers(tec_inst_t* inst, double sr) {
+    uint32_t elen = (uint32_t)(sr * (double)TEC_MAX_ECHO_SEC) + 128u;
+    if (elen < 32768u) elen = 32768u;
+
+    float* el = (float*)calloc((size_t)elen, sizeof(float));
+    float* er = (float*)calloc((size_t)elen, sizeof(float));
+    if (!el || !er) {
+        free(el);
+        free(er);
+        return SYNAPS_DSP_ERR_ALLOC;
+    }
+
+    free(inst->echo_l);
+    free(inst->echo_r);
+    inst->echo_l = el;
+    inst->echo_r = er;
+    inst->echo_len = elen;
+    inst->echo_idx = 0u;
+    return SYNAPS_DSP_OK;
+}
+
+static void tec_reset_state(tec_inst_t* inst, uint64_t seed) {
+    inst->seed = (seed != 0ULL) ? seed : TEC_DEFAULT_SEED;
     inst->rng_state = inst->seed;
-    inst->slip_accum_sec = 0.0;
-    inst->slip_counter = 0u;
-    inst->stress_lfo_phase = wrap_two_pi(rng_unit(inst) * TEC_TWO_PI);
-    inst->dly_idx = 0u;
-    inst->dly_lp_l = 0.0f;
-    inst->dly_lp_r = 0.0f;
-    inst->hp_l = 0.0f;
-    inst->hp_r = 0.0f;
-
-    inst->dc_x_l = 0.0f;
-    inst->dc_x_r = 0.0f;
-    inst->dc_y_l = 0.0f;
-    inst->dc_y_r = 0.0f;
-
-    if (inst->dly_l && inst->dly_cap > 0u) {
-        memset(inst->dly_l, 0, (size_t)inst->dly_cap * sizeof(float));
-    }
-    if (inst->dly_r && inst->dly_cap > 0u) {
-        memset(inst->dly_r, 0, (size_t)inst->dly_cap * sizeof(float));
-    }
 
     for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
         inst->smooth[i] = inst->params[i];
     }
 
-    float base_hz = inst->smooth[PARAM_BASE_HZ];
-    float timb_n = inst->smooth[PARAM_TIMBRE];
-    for (uint32_t i = 0u; i < TEC_NUM_PLATES; ++i) {
-        tec_plate_t* p = &inst->plates[i];
-        memset(p, 0, sizeof(*p));
-        p->idx = i;
-        p->base_hz = clampf(base_hz * (0.5f + 0.25f * (float)i), 22.0f, 750.0f);
-        p->target_hz = p->base_hz;
-        p->ph_sub = wrap_two_pi(rng_unit(inst) * TEC_TWO_PI);
-        p->ph_fault = wrap_two_pi(rng_unit(inst) * TEC_TWO_PI);
-        p->ph_grit = wrap_two_pi(rng_unit(inst) * TEC_TWO_PI);
-        p->drift_phase = wrap_two_pi(rng_unit(inst) * TEC_TWO_PI);
-        p->pan_l = 0.70710678f;
-        p->pan_r = 0.70710678f;
-        trigger_plate_slip(inst, i, base_hz, timb_n);
-        p->shift_env *= (i < 2u) ? 0.85f : 0.40f;
-    }
+    inst->stress = 0.15f + 0.35f * rng01(inst);
+    inst->slip_vel = 0.0f;
+    inst->quake_env = 0.0f;
+    inst->rupture_burst = 0.0f;
+    inst->quiet_timer = 1.5f + 5.0f * rng01(inst);
+    inst->rand_drift_rate = 0.5f + rng01(inst);
+    inst->rand_mass_bias = rng_signed(inst);
+    inst->rand_pan_bias = rng_signed(inst);
 
-    return SYNAPS_DSP_OK;
+    inst->plate_ph    = wrap_two_pi(rng01(inst) * TEC_TWO_PI);
+    inst->sub_ph      = wrap_two_pi(rng01(inst) * TEC_TWO_PI);
+    inst->deep_sub_ph = wrap_two_pi(rng01(inst) * TEC_TWO_PI);
+    inst->conv_a_ph   = wrap_two_pi(rng01(inst) * TEC_TWO_PI);
+    inst->conv_b_ph   = wrap_two_pi(rng01(inst) * TEC_TWO_PI);
+    inst->conv_c_ph   = wrap_two_pi(rng01(inst) * TEC_TWO_PI);
+    inst->fault_ph    = wrap_two_pi(rng01(inst) * TEC_TWO_PI);
+
+    memset(inst->modal_l, 0, sizeof(inst->modal_l));
+    memset(inst->modal_r, 0, sizeof(inst->modal_r));
+
+    inst->scree_bp_l = 0.0f;
+    inst->scree_lp_l = 0.0f;
+    inst->scree_bp_r = 0.0f;
+    inst->scree_lp_r = 0.0f;
+    inst->magma_lp_l = 0.0f;
+    inst->magma_lp_r = 0.0f;
+
+    inst->room_lp_l = 0.0f;
+    inst->room_lp_r = 0.0f;
+    inst->room_hp_l = 0.0f;
+    inst->room_hp_r = 0.0f;
+
+    inst->dc_x_l = 0.0f;
+    inst->dc_x_r = 0.0f;
+    inst->dc_y_l = 0.0f;
+    inst->dc_y_r = 0.0f;
+    inst->last_trig_high = 0;
+
+    if (inst->echo_l && inst->echo_len > 0u) {
+        memset(inst->echo_l, 0, (size_t)inst->echo_len * sizeof(float));
+    }
+    if (inst->echo_r && inst->echo_len > 0u) {
+        memset(inst->echo_r, 0, (size_t)inst->echo_len * sizeof(float));
+    }
+    inst->echo_idx = 0u;
 }
 
 static synaps_dsp_status_t tec_create(double sample_rate,
-                                    uint32_t max_block_frames,
+                                    uint32_t max_block_size,
                                     synaps_dsp_instance_t** out_instance) {
-    if (!out_instance || !(sample_rate > 0.0) || max_block_frames == 0u) {
+    if (!out_instance || !(sample_rate > 0.0) || max_block_size == 0u) {
         return SYNAPS_DSP_ERR_INVALID_ARG;
     }
-    synaps_dsp_instance_t* inst = (synaps_dsp_instance_t*)calloc(1u, sizeof(synaps_dsp_instance_t));
+    tec_inst_t* inst = (tec_inst_t*)calloc(1, sizeof(tec_inst_t));
     if (!inst) return SYNAPS_DSP_ERR_ALLOC;
 
-    inst->sample_rate = sample_rate;
-    inst->max_block_frames = max_block_frames;
-
-    uint32_t cap = (uint32_t)(sample_rate * (double)TEC_MAX_DELAY_SEC) + 16u;
-    if (cap < 256u) cap = 256u;
-    inst->dly_cap = cap;
-    inst->dly_l = (float*)calloc((size_t)cap, sizeof(float));
-    inst->dly_r = (float*)calloc((size_t)cap, sizeof(float));
-    if (!inst->dly_l || !inst->dly_r) {
-        free(inst->dly_l);
-        free(inst->dly_r);
+    inst->sr = sample_rate;
+    inst->max_block = max_block_size;
+    if (tec_realloc_buffers(inst, sample_rate) != SYNAPS_DSP_OK) {
         free(inst);
         return SYNAPS_DSP_ERR_ALLOC;
     }
 
     for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
-        inst->params[i] = g_tec_params[i].default_val;
+        inst->params[i] = g_params[i].default_val;
     }
-    tec_reset_internal(inst, 424242ULL);
-    *out_instance = inst;
+    tec_reset_state(inst, TEC_DEFAULT_SEED);
+    *out_instance = (synaps_dsp_instance_t*)inst;
     return SYNAPS_DSP_OK;
 }
 
 static void tec_destroy(synaps_dsp_instance_t* instance) {
-    if (!instance) return;
-    free(instance->dly_l);
-    free(instance->dly_r);
-    free(instance);
+    tec_inst_t* inst = (tec_inst_t*)instance;
+    if (!inst) return;
+    free(inst->echo_l);
+    free(inst->echo_r);
+    free(inst);
 }
 
 static synaps_dsp_status_t tec_reset(synaps_dsp_instance_t* instance, uint64_t seed) {
     if (!instance) return SYNAPS_DSP_ERR_INVALID_ARG;
-    return tec_reset_internal(instance, seed);
+    tec_reset_state((tec_inst_t*)instance, seed);
+    return SYNAPS_DSP_OK;
 }
 
 static synaps_dsp_status_t tec_set_sample_rate(synaps_dsp_instance_t* instance,
                                              double sample_rate,
-                                             uint32_t max_block_frames) {
-    if (!instance || !(sample_rate > 0.0) || max_block_frames == 0u) {
+                                             uint32_t max_block_size) {
+    if (!instance || !(sample_rate > 0.0) || max_block_size == 0u) {
         return SYNAPS_DSP_ERR_INVALID_ARG;
     }
-    uint32_t cap = (uint32_t)(sample_rate * (double)TEC_MAX_DELAY_SEC) + 16u;
-    if (cap < 256u) cap = 256u;
-    float* nl = (float*)calloc((size_t)cap, sizeof(float));
-    float* nr = (float*)calloc((size_t)cap, sizeof(float));
-    if (!nl || !nr) {
-        free(nl);
-        free(nr);
+    tec_inst_t* inst = (tec_inst_t*)instance;
+    if (tec_realloc_buffers(inst, sample_rate) != SYNAPS_DSP_OK) {
         return SYNAPS_DSP_ERR_ALLOC;
     }
-    free(instance->dly_l);
-    free(instance->dly_r);
-    instance->dly_l = nl;
-    instance->dly_r = nr;
-    instance->dly_cap = cap;
-    instance->sample_rate = sample_rate;
-    instance->max_block_frames = max_block_frames;
-    return tec_reset_internal(instance, instance->seed);
+    inst->sr = sample_rate;
+    inst->max_block = max_block_size;
+    tec_reset_state(inst, inst->seed);
+    return SYNAPS_DSP_OK;
 }
 
-static void tec_get_io_spec(const synaps_dsp_instance_t* instance,
-                           synaps_dsp_io_spec_t* out_spec) {
-    (void)instance;
+static void tec_get_io_spec(const synaps_dsp_instance_t* instance, synaps_dsp_io_spec_t* out_spec) {
     if (!out_spec) return;
-    memset(out_spec, 0, sizeof(*out_spec));
+    const tec_inst_t* inst = (const tec_inst_t*)instance;
     out_spec->audio_inputs = 0u;
     out_spec->audio_outputs = 2u;
     out_spec->mod_inputs = 4u;
     out_spec->mod_outputs = 0u;
+    out_spec->max_block_size = inst ? inst->max_block : 256u;
 }
 
 static uint32_t tec_get_param_count(const synaps_dsp_instance_t* instance) {
@@ -275,22 +324,20 @@ static synaps_dsp_status_t tec_get_param_info(const synaps_dsp_instance_t* insta
                                             synaps_dsp_param_info_t* out_info) {
     (void)instance;
     if (!out_info || index >= PARAM_COUNT) return SYNAPS_DSP_ERR_INVALID_ARG;
-    *out_info = g_tec_params[index];
+    *out_info = g_params[index];
     return SYNAPS_DSP_OK;
 }
 
-static synaps_dsp_status_t tec_set_param(synaps_dsp_instance_t* instance,
-                                       uint32_t index,
-                                       float value) {
-    if (!instance || index >= PARAM_COUNT) return SYNAPS_DSP_ERR_INVALID_ARG;
-    const synaps_dsp_param_info_t* info = &g_tec_params[index];
-    instance->params[index] = clampf(value, info->min_val, info->max_val);
+static synaps_dsp_status_t tec_set_param(synaps_dsp_instance_t* instance, uint32_t index, float value) {
+    if (!instance || index >= PARAM_COUNT || !isfinite(value)) return SYNAPS_DSP_ERR_INVALID_ARG;
+    tec_inst_t* inst = (tec_inst_t*)instance;
+    inst->params[index] = clampf(value, g_params[index].min_val, g_params[index].max_val);
     return SYNAPS_DSP_OK;
 }
 
 static float tec_get_param(const synaps_dsp_instance_t* instance, uint32_t index) {
     if (!instance || index >= PARAM_COUNT) return 0.0f;
-    return instance->params[index];
+    return ((const tec_inst_t*)instance)->params[index];
 }
 
 static synaps_dsp_status_t tec_process(synaps_dsp_instance_t* instance,
@@ -298,137 +345,197 @@ static synaps_dsp_status_t tec_process(synaps_dsp_instance_t* instance,
     if (!instance || !ctx || !ctx->audio_out || !ctx->audio_out[0] || !ctx->audio_out[1]) {
         return SYNAPS_DSP_ERR_INVALID_ARG;
     }
+    tec_inst_t* inst = (tec_inst_t*)instance;
     uint32_t frames = ctx->num_frames;
     if (frames == 0u) return SYNAPS_DSP_OK;
 
-    double sr = (ctx->sample_rate > 0.0) ? ctx->sample_rate : instance->sample_rate;
+    double sr = (ctx->sample_rate > 0.0) ? ctx->sample_rate : inst->sr;
     if (!(sr > 0.0)) sr = 48000.0;
     float inv_sr = (float)(1.0 / sr);
-    uint32_t cap = instance->dly_cap;
 
     float* out_l = ctx->audio_out[0];
     float* out_r = ctx->audio_out[1];
-    float smooth_coeff = clampf(TEC_TWO_PI * 35.0f * inv_sr, 0.001f, 0.25f);
-    float hp_alpha = clampf(TEC_TWO_PI * 22.0f * inv_sr, 0.0003f, 0.03f);
+    const float* m0 = (ctx->mod_in && ctx->mod_in[0]) ? ctx->mod_in[0] : NULL;
+    const float* m1 = (ctx->mod_in && ctx->mod_in[1]) ? ctx->mod_in[1] : NULL;
+    const float* m2 = (ctx->mod_in && ctx->mod_in[2]) ? ctx->mod_in[2] : NULL;
+    const float* m3 = (ctx->mod_in && ctx->mod_in[3]) ? ctx->mod_in[3] : NULL;
+
+    uint32_t echo_len = inst->echo_len;
+    float smooth_coeff = clampf(TEC_TWO_PI * 10.0f * inv_sr, 0.0003f, 0.08f);
+    float dc_r = expf(-TEC_TWO_PI * 12.0f * inv_sr);
+
+    /* Längere Abklingzeiten für große tektonische Massen und Räume */
+    float quake_decay = expf(-inv_sr / 3.80f);
+    float burst_decay = expf(-inv_sr / 0.55f);
+    float slip_decay  = expf(-inv_sr / 0.90f);
 
     for (uint32_t i = 0u; i < frames; ++i) {
         for (uint32_t p = 0u; p < PARAM_COUNT; ++p) {
-            instance->smooth[p] += (instance->params[p] - instance->smooth[p]) * smooth_coeff;
+            inst->smooth[p] += (inst->params[p] - inst->smooth[p]) * smooth_coeff;
         }
 
-        float m0 = (ctx->mod_in && ctx->mod_in[0]) ? clampf(ctx->mod_in[0][i], -1.5f, 1.5f) : 0.0f;
-        float m1 = (ctx->mod_in && ctx->mod_in[1]) ? clampf(ctx->mod_in[1][i], -1.5f, 1.5f) : 0.0f;
-        float m2 = (ctx->mod_in && ctx->mod_in[2]) ? clampf(ctx->mod_in[2][i], -1.5f, 1.5f) : 0.0f;
-        float m3 = (ctx->mod_in && ctx->mod_in[3]) ? clampf(ctx->mod_in[3][i], -1.5f, 1.5f) : 0.0f;
+        float cv0 = m0 ? clampf(m0[i], -1.5f, 1.5f) : 0.0f;
+        float cv1 = m1 ? clampf(m1[i], -1.5f, 1.5f) : 0.0f;
+        float cv2 = m2 ? clampf(m2[i], -1.5f, 1.5f) : 0.0f;
+        float cv3 = m3 ? clampf(m3[i], -1.5f, 1.5f) : 0.0f;
 
-        float base_hz = clampf(instance->smooth[PARAM_BASE_HZ] * powf(2.0f, m0 * 0.5f), 32.0f, 280.0f);
-        float rate_n = clampf(instance->smooth[PARAM_RATE] + 0.35f * m1, 0.0f, 1.0f);
-        float timb_n = clampf(instance->smooth[PARAM_TIMBRE] + 0.35f * m2, 0.0f, 1.0f);
-        float space_n = clampf(instance->smooth[PARAM_SPACE] + 0.35f * m3, 0.0f, 1.0f);
-        float level_n = clampf(instance->smooth[PARAM_LEVEL], 0.0f, 1.0f);
+        int trig_high = (fabsf(cv2) > 0.85f || cv1 > 0.90f) ? 1 : 0;
+        if (trig_high && !inst->last_trig_high) {
+            tec_trigger_quake(inst);
+        }
+        inst->last_trig_high = trig_high;
 
-        float slip_hz = 0.18f + 1.85f * rate_n;
-        instance->slip_accum_sec += (double)inv_sr;
-        double period = 1.0 / (double)slip_hz;
-        while (instance->slip_accum_sec >= period) {
-            instance->slip_accum_sec -= period;
-            instance->slip_counter += 1u;
-            uint32_t p_idx = (uint32_t)floorf(rng_unit(instance) * (float)TEC_NUM_PLATES) % TEC_NUM_PLATES;
-            trigger_plate_slip(instance, p_idx, base_hz, timb_n);
+        float drift_norm = clampf(inst->smooth[PARAM_DRIFT_RT] + cv0 * 0.25f, 0.0f, 1.0f);
+        float plate_hz   = clampf(inst->smooth[PARAM_PLATE_HZ] * powf(2.0f, cv1 * 0.5f), 26.0f, 90.0f);
+        float magma_norm = clampf(inst->smooth[PARAM_MAGMA_BL] + cv2 * 0.25f, 0.0f, 1.0f);
+        float scree_hz   = clampf(inst->smooth[PARAM_SCREE_LP] * powf(2.0f, cv2 * 0.65f), 120.0f, 1400.0f);
+        float space_norm = clampf(inst->smooth[PARAM_SPACE]    + cv3 * 0.25f, 0.0f, 1.0f);
+        float stereo_w   = clampf(inst->smooth[PARAM_STEREO_W], 0.0f, 1.0f);
+        float level_norm = clampf(inst->smooth[PARAM_LEVEL], 0.0f, 1.0f);
+        if (level_norm <= 0.005f) level_norm = 0.0f;
+
+        /* Zufällige Macro-Drift-Impulse & lange Ruhephasen */
+        if (rng01(inst) < (0.000008f + 0.000025f * drift_norm)) {
+            inst->rand_drift_rate = 0.35f + 1.15f * rng01(inst);
+            inst->rand_mass_bias = clampf(inst->rand_mass_bias + rng_signed(inst) * 0.35f, -1.0f, 1.0f);
+            inst->rand_pan_bias = clampf(inst->rand_pan_bias + rng_signed(inst) * 0.30f, -1.0f, 1.0f);
+            if (rng01(inst) < 0.45f) {
+                inst->quiet_timer += 2.0f + 7.0f * rng01(inst);
+            }
         }
 
-        instance->stress_lfo_phase = wrap_two_pi(instance->stress_lfo_phase + TEC_TWO_PI * (0.03f + 0.25f * rate_n) * inv_sr);
-        float stress_lfo = sinf(instance->stress_lfo_phase);
-
-        float sum_l = 0.0f;
-        float sum_r = 0.0f;
-        for (uint32_t p_idx = 0u; p_idx < TEC_NUM_PLATES; ++p_idx) {
-            tec_plate_t* p = &instance->plates[p_idx];
-
-            p->shift_env *= expf(-(0.38f + 0.58f * (1.0f - 0.30f * space_n)) * inv_sr);
-            p->fault_env *= expf(-(5.5f + 8.5f * timb_n) * inv_sr);
-            if (p->shift_env < 1e-6f) p->shift_env = 0.0f;
-            if (p->fault_env < 1e-6f) p->fault_env = 0.0f;
-
-            p->drift_phase = wrap_two_pi(p->drift_phase + TEC_TWO_PI * (0.04f + 0.18f * rate_n + 0.02f * (float)p_idx) * inv_sr);
-            float glide = clampf(TEC_TWO_PI * (1.2f + 3.6f * rate_n) * inv_sr, 0.00015f, 0.025f);
-            p->base_hz += glide * (p->target_hz - p->base_hz);
-
-            float f_sub = clampf(p->base_hz * (0.5f + 0.012f * sinf(p->drift_phase)), 18.0f, 650.0f);
-            float f_fault = clampf(p->base_hz * (1.0f + 0.01f * stress_lfo + 0.08f * p->fault_env), 24.0f, 1200.0f);
-            float f_grit = clampf(f_fault * (1.5f + 0.8f * timb_n), 45.0f, 2200.0f);
-
-            p->ph_sub = wrap_two_pi(p->ph_sub + TEC_TWO_PI * f_sub * inv_sr);
-            p->ph_fault = wrap_two_pi(p->ph_fault + TEC_TWO_PI * f_fault * inv_sr);
-            p->ph_grit = wrap_two_pi(p->ph_grit + TEC_TWO_PI * f_grit * inv_sr);
-
-            float s_sub = sinf(p->ph_sub);
-            float s_fault = sinf(p->ph_fault + (0.20f + 0.75f * timb_n) * s_sub);
-            float s_grit = sinf(p->ph_grit) * p->fault_env;
-
-            float raw = s_sub * (0.58f + 0.28f * p->shift_env)
-                      + s_fault * (0.20f + 0.30f * timb_n) * (0.30f + 0.70f * p->shift_env)
-                      + s_grit * (0.06f + 0.22f * timb_n);
-            raw = soft_clip(raw, 1.0f);
-
-            float cut_hz = clampf(110.0f + 1300.0f * timb_n * (0.35f + 0.65f * p->fault_env) + 320.0f * p->shift_env, 70.0f, 3400.0f);
-            float lp_a = clampf(TEC_TWO_PI * cut_hz * inv_sr, 0.002f, 0.50f);
-            p->lp1 += lp_a * (raw - p->lp1);
-            p->lp2 += lp_a * (p->lp1 - p->lp2);
-
-            float amp = (0.18f + 0.34f * p->shift_env) * 0.40f;
-            float sig = soft_clip(p->lp2 * amp, 0.95f);
-
-            float p_pos = clampf(p->pan_pos + 0.10f * stress_lfo, -0.92f, 0.92f);
-            float tl = cosf((p_pos * 0.5f + 0.5f) * TEC_HALF_PI);
-            float tr = sinf((p_pos * 0.5f + 0.5f) * TEC_HALF_PI);
-            p->pan_l += 0.004f * (tl - p->pan_l);
-            p->pan_r += 0.004f * (tr - p->pan_r);
-
-            sum_l += sig * p->pan_l;
-            sum_r += sig * p->pan_r;
+        if (inst->quiet_timer > 0.0f) {
+            inst->quiet_timer -= inv_sr;
+            if (inst->quiet_timer < 0.0f) inst->quiet_timer = 0.0f;
         }
 
-        uint32_t d_l = (uint32_t)clampf((float)sr * (0.22f + 0.74f * space_n + 0.05f * stress_lfo), 64.0f, (float)(cap - 16u));
-        uint32_t d_r = (uint32_t)clampf((float)sr * (0.32f + 0.92f * space_n - 0.05f * stress_lfo), 64.0f, (float)(cap - 16u));
+        /* Sehr langsame, nicht-periodische Konvektions- und Plattenzellen */
+        float eff_drift = drift_norm * inst->rand_drift_rate;
+        inst->conv_a_ph = wrap_two_pi(inst->conv_a_ph + TEC_TWO_PI * (0.005f + 0.022f * eff_drift) * inv_sr);
+        inst->conv_b_ph = wrap_two_pi(inst->conv_b_ph + TEC_TWO_PI * (0.009f + 0.036f * magma_norm) * inv_sr);
+        inst->conv_c_ph = wrap_two_pi(inst->conv_c_ph + TEC_TWO_PI * (0.015f + 0.055f * eff_drift) * inv_sr);
+        inst->fault_ph  = wrap_two_pi(inst->fault_ph  + TEC_TWO_PI * (0.003f + 0.014f * eff_drift) * inv_sr);
 
-        float tap_l = instance->dly_l ? instance->dly_l[(instance->dly_idx + cap - d_l) % cap] : 0.0f;
-        float tap_r = instance->dly_r ? instance->dly_r[(instance->dly_idx + cap - d_r) % cap] : 0.0f;
+        float conv_a = sinf(inst->conv_a_ph);
+        float conv_b = sinf(inst->conv_b_ph + 0.55f * conv_a);
+        float conv_c = sinf(inst->conv_c_ph - 0.45f * conv_b);
+        float conv_field = 0.52f * conv_a + 0.30f * conv_b + 0.18f * conv_c;
 
-        instance->dly_lp_l += 0.014f * (tap_l - instance->dly_lp_l);
-        instance->dly_lp_r += 0.014f * (tap_r - instance->dly_lp_r);
+        /* Langsamer Spannungsaufbau, viel Ruhe, seltene Rupturen */
+        float quiet_damp = (inst->quiet_timer > 0.0f) ? 0.25f : 1.0f;
+        float stress_rate = (0.006f + eff_drift * 0.045f + 0.012f * conv_a) * quiet_damp;
+        inst->stress = clampf(inst->stress + stress_rate * inv_sr, 0.0f, 1.10f);
 
-        float fb = clampf(0.24f + 0.34f * space_n, 0.0f, 0.58f);
-        if (instance->dly_l && cap > 0u) {
-            instance->dly_l[instance->dly_idx] = soft_clip(sum_l + instance->dly_lp_r * fb, 1.2f);
+        if (inst->stress >= 1.0f && inst->quiet_timer <= 0.0f) {
+            tec_trigger_quake(inst);
+        } else if (inst->stress > 0.78f && inst->quiet_timer <= 0.0f &&
+                   rng01(inst) < (0.000004f + 0.000018f * eff_drift)) {
+            /* Sehr seltener, tiefer Spannungs-Rutsch */
+            inst->slip_vel = clampf(inst->slip_vel + 0.14f + 0.16f * rng01(inst), 0.0f, 1.0f);
+            inst->rupture_burst = clampf(inst->rupture_burst + 0.22f * rng01(inst), 0.0f, 1.0f);
+            inst->stress = clampf(inst->stress - 0.18f, 0.0f, 1.10f);
+            inst->quiet_timer = 2.0f + 5.0f * rng01(inst);
         }
-        if (instance->dly_r && cap > 0u) {
-            instance->dly_r[instance->dly_idx] = soft_clip(sum_r + instance->dly_lp_l * fb, 1.2f);
+
+        inst->quake_env *= quake_decay;
+        inst->rupture_burst *= burst_decay;
+        inst->slip_vel *= slip_decay;
+        if (fabsf(inst->quake_env) < 1e-12f) inst->quake_env = 0.0f;
+        if (fabsf(inst->rupture_burst) < 1e-12f) inst->rupture_burst = 0.0f;
+        if (fabsf(inst->slip_vel) < 1e-12f) inst->slip_vel = 0.0f;
+
+        /* Große Objekte: tiefere Grundfrequenz, Sub- & Tief-Sub-Schichten */
+        float mass_scale = clampf(0.62f + 0.14f * inst->rand_mass_bias - 0.12f * space_norm, 0.42f, 0.85f);
+        float pitch_drift = 1.0f + 0.025f * conv_field + 0.035f * sinf(inst->fault_ph) + 0.045f * inst->slip_vel;
+        float eff_plate_hz = clampf(plate_hz * mass_scale * pitch_drift, 18.0f, 75.0f);
+
+        inst->plate_ph    = wrap_two_pi(inst->plate_ph    + TEC_TWO_PI * eff_plate_hz * inv_sr);
+        inst->sub_ph      = wrap_two_pi(inst->sub_ph      + TEC_TWO_PI * (eff_plate_hz * 0.5f * (1.0f + 0.010f * conv_b)) * inv_sr);
+        inst->deep_sub_ph = wrap_two_pi(inst->deep_sub_ph + TEC_TWO_PI * (eff_plate_hz * 0.25f * (1.0f + 0.006f * conv_c)) * inv_sr);
+
+        /* Ruhiges, massives Fundament mit viel Raum für Stille/Atmung */
+        float calm_scale = 0.68f + 0.32f * (0.5f + 0.5f * conv_a);
+        float crust_core = (
+            sinf(inst->plate_ph) * (0.20f + 0.14f * inst->stress) +
+            sinf(inst->sub_ph) * (0.26f + 0.08f * magma_norm) +
+            sinf(inst->deep_sub_ph) * 0.22f
+        ) * calm_scale;
+
+        /* Langsame Mantel-Konvektion mit Zufalls-Varianz */
+        float magma_exc = (
+            sinf(inst->conv_b_ph + 1.4f * conv_a) * 0.38f +
+            rng_signed(inst) * (0.14f + 0.24f * magma_norm)
+        ) * magma_norm * (0.30f + 0.70f * (0.5f + 0.5f * conv_c));
+
+        float magma_alpha = clampf(TEC_TWO_PI * (14.0f + 42.0f * magma_norm) * inv_sr, 0.001f, 0.04f);
+        inst->magma_lp_l += magma_alpha * (magma_exc * (0.5f + 0.22f * conv_a) - inst->magma_lp_l);
+        inst->magma_lp_r += magma_alpha * (magma_exc * (0.5f - 0.22f * conv_a) - inst->magma_lp_r);
+
+        /* Sehr zurückhaltendes, tief gefiltertes Geröll/Ruptur-Rauschen (wenig Ruption) */
+        float scree_amt = inst->quake_env * 0.14f + inst->rupture_burst * 0.22f + inst->slip_vel * 0.10f;
+        float scree_exc_l = rng_signed(inst) * scree_amt;
+        float scree_exc_r = rng_signed(inst) * scree_amt;
+
+        float eff_scree_hz = clampf(scree_hz * (0.35f + 0.45f * (0.5f + 0.5f * conv_b)), 70.0f, 900.0f);
+        float bp_a = clampf(TEC_TWO_PI * clampf(eff_scree_hz * 1.3f, 90.0f, 1400.0f) * inv_sr, 0.004f, 0.35f);
+        float lp_a = clampf(TEC_TWO_PI * eff_scree_hz * inv_sr, 0.003f, 0.30f);
+
+        inst->scree_bp_l += bp_a * (scree_exc_l - inst->scree_bp_l);
+        inst->scree_lp_l += lp_a * (inst->scree_bp_l - inst->scree_lp_l);
+        inst->scree_bp_r += bp_a * (scree_exc_r - inst->scree_bp_r);
+        inst->scree_lp_r += lp_a * (inst->scree_bp_r - inst->scree_lp_r);
+
+        /* Träge Modalresonatoren für große Massen & Kavernen */
+        float exc_l = crust_core * 0.58f + inst->magma_lp_l * 0.65f + inst->scree_lp_l * 0.32f;
+        float exc_r = crust_core * 0.58f + inst->magma_lp_r * 0.65f + inst->scree_lp_r * 0.32f;
+
+        float mod_sum_l = 0.0f;
+        float mod_sum_r = 0.0f;
+        static const float mod_weights[TEC_MODAL_CNT] = { 0.48f, 0.26f, 0.14f, 0.08f };
+        for (uint32_t m = 0u; m < TEC_MODAL_CNT; ++m) {
+            float f_m = eff_plate_hz * g_modal_ratios[m] * (1.0f + 0.008f * conv_field * (float)(m + 1u));
+            float damp = 0.915f + 0.042f * (1.0f - eff_drift * 0.35f);
+            mod_sum_l += step_modal(&inst->modal_l[m], exc_l * 0.38f, f_m, inv_sr, damp) * mod_weights[m];
+            mod_sum_r += step_modal(&inst->modal_r[m], exc_r * 0.38f, f_m * 1.002f, inv_sr, damp) * mod_weights[m];
         }
-        instance->dly_idx = (instance->dly_idx + 1u) % cap;
 
-        float wet = clampf(0.12f + 0.46f * space_n, 0.0f, 0.58f);
-        float mix_l = sum_l * (1.0f - 0.15f * wet) + instance->dly_lp_l * wet;
-        float mix_r = sum_r * (1.0f - 0.15f * wet) + instance->dly_lp_r * wet;
+        float pan_drift = clampf((0.35f * conv_b + 0.25f * inst->rand_pan_bias) * stereo_w, -0.75f, 0.75f);
+        float dry_l = (exc_l * 0.62f + mod_sum_l * 0.85f) * (1.0f - 0.22f * pan_drift);
+        float dry_r = (exc_r * 0.62f + mod_sum_r * 0.85f) * (1.0f + 0.22f * pan_drift);
 
-        instance->hp_l += hp_alpha * (mix_l - instance->hp_l);
-        instance->hp_r += hp_alpha * (mix_r - instance->hp_r);
+        /* Langer, weicher, langsam driftender Raum ohne repetitives Echo-Pumpen */
+        float mod_d1 = 0.025f * sinf(inst->conv_a_ph + inst->fault_ph) * space_norm;
+        float mod_d2 = 0.030f * cosf(inst->conv_b_ph - inst->fault_ph) * space_norm;
+        uint32_t tap_l = (uint32_t)clampf((float)sr * (0.28f + 0.55f * space_norm + mod_d1), 128.0f, (float)(echo_len - 16u));
+        uint32_t tap_r = (uint32_t)clampf((float)sr * (0.41f + 0.68f * space_norm + mod_d2), 128.0f, (float)(echo_len - 16u));
 
-        float pre_l = mix_l - instance->hp_l;
-        float pre_r = mix_r - instance->hp_r;
+        float d_l = inst->echo_l[(inst->echo_idx + echo_len - tap_l) % echo_len];
+        float d_r = inst->echo_r[(inst->echo_idx + echo_len - tap_r) % echo_len];
 
-        float dc_r = expf(-TEC_TWO_PI * 20.0f * inv_sr);
-        float dc_l = pre_l - instance->dc_x_l + dc_r * instance->dc_y_l;
-        instance->dc_x_l = pre_l;
-        instance->dc_y_l = dc_l;
+        float damp_a = clampf(TEC_TWO_PI * (140.0f + 260.0f * (1.0f - space_norm * 0.5f)) * inv_sr, 0.004f, 0.18f);
+        inst->room_lp_l += damp_a * (d_l - inst->room_lp_l);
+        inst->room_lp_r += damp_a * (d_r - inst->room_lp_r);
 
-        float dc_r_val = pre_r - instance->dc_x_r + dc_r * instance->dc_y_r;
-        instance->dc_x_r = pre_r;
-        instance->dc_y_r = dc_r_val;
+        float fb = clampf(0.32f + 0.42f * space_norm, 0.08f, 0.72f);
+        inst->echo_l[inst->echo_idx] = soft_clip(dry_l * 0.38f + inst->room_lp_r * fb, 0.72f);
+        inst->echo_r[inst->echo_idx] = soft_clip(dry_r * 0.38f + inst->room_lp_l * fb, 0.72f);
+        inst->echo_idx = (inst->echo_idx + 1u) % echo_len;
 
-        float gain_out = (level_n <= 0.01f) ? 0.0f : (powf(clampf(level_n, 0.0f, 1.0f), 0.72f) * 1.20f);
-        out_l[i] = soft_clip(dc_l * gain_out, 0.72f);
-        out_r[i] = soft_clip(dc_r_val * gain_out, 0.72f);
+        float wet = clampf(0.24f + 0.46f * space_norm, 0.0f, 0.68f);
+        float dry = 1.0f - 0.16f * wet;
+        float mix_l = dry_l * dry + inst->room_lp_l * wet;
+        float mix_r = dry_r * dry + inst->room_lp_r * wet;
+
+        float dc_l = mix_l - inst->dc_x_l + dc_r * inst->dc_y_l;
+        inst->dc_x_l = mix_l;
+        inst->dc_y_l = dc_l;
+        float dc_r_val = mix_r - inst->dc_x_r + dc_r * inst->dc_y_r;
+        inst->dc_x_r = mix_r;
+        inst->dc_y_r = dc_r_val;
+
+        float out_gain = (level_norm <= 0.01f) ? 0.0f : (powf(level_norm, 0.72f) * 1.95f);
+        out_l[i] = soft_clip(dc_l * out_gain, 0.86f);
+        out_r[i] = soft_clip(dc_r_val * out_gain, 0.86f);
     }
 
     return SYNAPS_DSP_OK;

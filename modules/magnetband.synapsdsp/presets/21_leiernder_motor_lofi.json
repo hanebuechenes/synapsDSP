@@ -1,0 +1,19 @@
+{
+  "name": "Leiernder Motor LoFi",
+  "seed": 3203,
+  "params": {
+    "tone_hz": 120.0,
+    "wow_flt": 0.86,
+    "flutter_spd": 0.72,
+    "sat_drive": 0.65,
+    "hiss_lp": 1240.0,
+    "hiss_amt": 0.58,
+    "tape_stage": 2.0,
+    "splice": 0.44,
+    "drift": 0.68,
+    "loop_fb": 0.58,
+    "loop_sp": 0.68,
+    "stereo_w": 0.78,
+    "level": 0.74
+  }
+}

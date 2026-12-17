@@ -1,0 +1,12 @@
+{
+  "name": "03_slap_back_3",
+  "seed": 16151,
+  "params": {
+    "time_ms": 222.0,
+    "feedback": 0.39,
+    "lp_hz": 873.0,
+    "pingpong": 0.43,
+    "wet_dry": 0.41,
+    "level": 0.8
+  }
+}

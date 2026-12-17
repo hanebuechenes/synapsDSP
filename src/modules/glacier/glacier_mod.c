@@ -1,6 +1,7 @@
 #include "synaps_dsp.h"
 
 #include <math.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -9,97 +10,153 @@
 #define M_PI 3.14159265358979323846
 #endif
 
-#define GLC_TWO_PI (6.28318530717958647692f)
-#define GLC_HALF_PI (1.57079632679489661923f)
-#define GLC_NUM_CRYSTALS 5u
-#define GLC_MAX_DELAY_SEC 2.6f
+#define GL_TWO_PI       6.28318530717958647692f
+#define GL_DEFAULT_SEED 1337ULL
+#define GL_VOICE_COUNT  10u
+#define GL_MAX_ROOM_SEC 2.80f
 
-typedef enum glc_param_idx {
+typedef enum gl_param_idx {
     PARAM_BASE_HZ = 0,
-    PARAM_RATE = 1,
-    PARAM_TIMBRE = 2,
-    PARAM_SPACE = 3,
-    PARAM_LEVEL = 4,
-    PARAM_COUNT = 5
-} glc_param_idx_t;
+    PARAM_DRIFT,
+    PARAM_SHIMMER,
+    PARAM_CRACK_AMT,
+    PARAM_CALVE_AMT,
+    PARAM_FROST_HZ,
+    PARAM_ECHO_DECAY,
+    PARAM_CHAOS_RATE,
+    PARAM_SPACE,
+    PARAM_STEREO_W,
+    PARAM_LEVEL,
+    PARAM_COUNT
+} gl_param_idx_t;
 
-typedef struct glc_crystal {
-    uint32_t idx;
-    float base_hz;
-    float drift_hz;
-    float crack_env;
-    float sustain_env;
-    float ph1;
-    float ph2;
-    float ph3;
-    float drift_phase;
-    float pan_pos;
-    float pan_l;
-    float pan_r;
-    float lp_state;
-} glc_crystal_t;
+typedef struct gl_biquad {
+    float b0, b1, b2, a1, a2;
+    float x1, x2, y1, y2;
+} gl_biquad_t;
 
-typedef struct synaps_dsp_instance {
-    double sample_rate;
-    uint32_t max_block_frames;
-    uint64_t rng_state;
+typedef struct gl_voice_spec {
+    float min_wait;
+    float max_wait;
+    float decay;
+    float pan;
+    float f0;
+    float f1;
+    float bp_q;
+    float gain;
+} gl_voice_spec_t;
+
+typedef struct gl_voice_state {
+    float timer;
+    float env;
+    float ph;
+    float sub_ph;
+    float pan;
+    float pan_target;
+    int burst_left;
+    float burst_gap;
+    gl_biquad_t bp;
+} gl_voice_state_t;
+
+typedef struct gl_inst {
+    double sr;
+    uint32_t max_block;
     uint64_t seed;
+    uint64_t rng_state;
 
     float params[PARAM_COUNT];
     float smooth[PARAM_COUNT];
 
-    glc_crystal_t crystals[GLC_NUM_CRYSTALS];
-    double crack_accum_sec;
-    uint32_t crack_counter;
-    float wind_lp;
-    float space_lfo_phase;
+    float ice_stress;
+    float calving_env;
+    float crack_transient;
+    float drift_ph_a;
+    float drift_ph_b;
+    float drift_ph_c;
+    float rand_scale;
 
-    float* dly_l;
-    float* dly_r;
-    uint32_t dly_cap;
-    uint32_t dly_idx;
-    float dly_lp_l;
-    float dly_lp_r;
-    float hp_l;
-    float hp_r;
+    float bed_ph_l;
+    float bed_ph_r;
+    float bed_sub_ph;
+    float bed_mod_ph;
+    gl_biquad_t bed_bp_l;
+    gl_biquad_t bed_bp_r;
+    float bed_sub_lp;
+
+    gl_voice_state_t voices[GL_VOICE_COUNT];
+
+    float* room_l;
+    float* room_r;
+    uint32_t room_len;
+    uint32_t room_idx;
+
+    float diff_lp_l;
+    float diff_lp_r;
+
+    float out_lp_l;
+    float out_lp_r;
+    float out_hp_l;
+    float out_hp_r;
 
     float dc_x_l;
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
-} synaps_dsp_instance_t;
 
-static const synaps_dsp_param_info_t g_glc_params[PARAM_COUNT] = {
-    { 0u, "base_hz", "Base Hz", "Hz", "core", 80.0f, 1200.0f, 220.0f, 0.1f, 1u, SYNAPS_DSP_PARAM_NONE },
-    { 1u, "rate",    "Rate",    "",   "mod",   0.0f,    1.0f,   0.30f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 2u, "timbre",  "Timbre",  "",   "dsp",   0.0f,    1.0f,   0.50f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 3u, "space",   "Space",   "",   "fx",    0.0f,    1.0f,   0.62f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 4u, "level",   "Level",   "",   "out",   0.0f,    1.0f,   0.75f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE }
+    int last_trig_high;
+} gl_inst_t;
+
+static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
+    {  0u, "base_hz",    "Base Hz",    "Hz", "core",  80.0f, 1200.0f,  220.0f, 0.1f,  SYNAPS_DSP_CURVE_LOG,    SYNAPS_DSP_PARAM_NONE },
+    {  1u, "drift",      "Drift",      "",   "mod",    0.0f,    1.0f,    0.40f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  2u, "shimmer",    "Shimmer",    "",   "dsp",    0.0f,    1.0f,    0.50f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  3u, "crack_amt",  "Crack Amt",  "",   "dsp",    0.0f,    1.0f,    0.42f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  4u, "calve_amt",  "Calve Amt",  "",   "dsp",    0.0f,    1.0f,    0.48f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  5u, "frost_hz",   "Frost Hz",   "Hz", "dsp",  350.0f, 6400.0f, 2400.0f, 1.0f,  SYNAPS_DSP_CURVE_LOG,    SYNAPS_DSP_PARAM_NONE },
+    {  6u, "echo_decay", "Echo Decay", "",   "fx",     0.0f,    1.0f,    0.55f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  7u, "chaos_rate", "Chaos Rate", "",   "mod",    0.0f,    1.0f,    0.50f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  8u, "space",      "Space",      "",   "fx",     0.0f,    1.0f,    0.68f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  9u, "stereo_w",   "Stereo W",   "",   "fx",     0.0f,    1.0f,    0.85f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 10u, "level",      "Level",      "",   "out",    0.0f,    1.0f,    0.72f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE }
+};
+
+static const gl_voice_spec_t g_specs[GL_VOICE_COUNT] = {
+    { 2.20f, 5.50f, 1.85f, -0.90f,   58.0f,   38.0f, 1.4f, 0.72f },
+    { 1.80f, 4.60f, 0.24f,  0.55f,  480.0f,   76.0f, 2.2f, 0.74f },
+    { 1.60f, 4.20f, 1.25f, -0.35f,  210.0f,   58.0f, 1.6f, 0.68f },
+    { 0.50f, 1.65f, 0.12f,  0.40f,  420.0f, 1180.0f, 4.2f, 0.54f },
+    { 1.40f, 3.60f, 1.40f,  0.75f,  128.0f,   98.0f, 1.8f, 0.64f },
+    { 0.95f, 2.60f, 0.95f, -0.90f,  860.0f,  690.0f, 4.8f, 0.54f },
+    { 0.80f, 2.10f, 1.05f,  0.15f,  640.0f,  420.0f, 1.3f, 0.52f },
+    { 2.20f, 5.50f, 0.08f, -0.20f, 1680.0f,  480.0f, 3.2f, 0.56f },
+    { 1.50f, 3.80f, 1.25f,  0.85f,  175.0f,  124.0f, 2.4f, 0.60f },
+    { 0.45f, 1.50f, 0.14f, -0.45f,  590.0f,  940.0f, 4.5f, 0.52f }
 };
 
 static inline float clampf(float v, float lo, float hi) {
-    if (isnan(v)) return lo;
+    if (!isfinite(v)) return lo;
     if (v < lo) return lo;
     if (v > hi) return hi;
     return v;
 }
 
-static inline float wrap_two_pi(float ph) {
-    ph = fmodf(ph, GLC_TWO_PI);
-    if (ph < 0.0f) ph += GLC_TWO_PI;
-    return ph;
+static inline float wrap_two_pi(float a) {
+    if (!isfinite(a)) return 0.0f;
+    float x = fmodf(a, GL_TWO_PI);
+    if (x < 0.0f) x += GL_TWO_PI;
+    return x;
 }
 
 static inline float soft_clip(float x, float lim) {
     if (!isfinite(x)) return 0.0f;
-    float ax = fabsf(x);
-    float knee = lim * 0.65f;
-    if (ax <= knee) return x;
-    float sign = (x < 0.0f) ? -1.0f : 1.0f;
-    float over = ax - knee;
-    float span = lim - knee;
-    if (span <= 1e-6f) return sign * lim;
-    return sign * (knee + span * (over / (over + span * 1.15f)));
+    float ceiling = (lim > 0.05f) ? lim : 0.05f;
+    float a = fabsf(x);
+    float k = ceiling * 0.74f;
+    if (a <= k) return x;
+    float sign = (x >= 0.0f) ? 1.0f : -1.0f;
+    float over = a - k;
+    float span = ceiling - k;
+    return sign * (k + span * (over / (over + span * 1.05f)));
 }
 
 static inline uint64_t splitmix64_next(uint64_t* state) {
@@ -109,342 +166,517 @@ static inline uint64_t splitmix64_next(uint64_t* state) {
     return z ^ (z >> 31);
 }
 
-static inline float rng_unit(synaps_dsp_instance_t* inst) {
+static inline float rng01(gl_inst_t* inst) {
     uint64_t r = splitmix64_next(&inst->rng_state);
-    return (float)((r >> 40) & 0xFFFFFFu) / 16777216.0f;
+    return (float)((r >> 40) & 0x00ffffffULL) / 16777216.0f;
 }
 
-static inline float rng_signed(synaps_dsp_instance_t* inst) {
-    return rng_unit(inst) * 2.0f - 1.0f;
+static inline float rng_signed(gl_inst_t* inst) {
+    return rng01(inst) * 2.0f - 1.0f;
 }
 
-static void trigger_ice_crack(synaps_dsp_instance_t* inst,
-                              uint32_t c_idx,
-                              float base_hz,
-                              float timb_n,
-                              float strength) {
-    static const float intervals[6] = { 1.0f, 1.25f, 1.5f, 1.875f, 2.0f, 2.5f };
-    glc_crystal_t* c = &inst->crystals[c_idx % GLC_NUM_CRYSTALS];
-    uint32_t idx = (inst->crack_counter + c_idx * 2u) % 6u;
-    float s = clampf(strength, 0.2f, 1.2f);
-
-    c->base_hz = clampf(base_hz * intervals[idx] * (1.0f + rng_signed(inst) * 0.015f), 65.0f, 2800.0f);
-    c->drift_hz = rng_signed(inst) * (0.35f + 1.25f * timb_n);
-    c->crack_env = clampf((0.35f + 0.65f * rng_unit(inst)) * s, 0.0f, 1.0f);
-    c->sustain_env = clampf(c->sustain_env + (0.30f + 0.45f * rng_unit(inst)) * s, 0.15f, 1.0f);
-
-    float slot = (GLC_NUM_CRYSTALS > 1u)
-        ? ((float)c_idx / (float)(GLC_NUM_CRYSTALS - 1u))
-        : 0.5f;
-    c->pan_pos = clampf((slot * 2.0f - 1.0f) * 0.90f + rng_signed(inst) * 0.12f, -0.95f, 0.95f);
+static inline float rng_range(gl_inst_t* inst, float lo, float hi) {
+    return lo + rng01(inst) * (hi - lo);
 }
 
-static synaps_dsp_status_t glc_reset_internal(synaps_dsp_instance_t* inst, uint64_t seed) {
-    inst->seed = (seed != 0ULL) ? seed : 424242ULL;
+static inline void biquad_set_bandpass(gl_biquad_t* bq, float freq, float q, double sr) {
+    float f = clampf(freq, 25.0f, (float)(sr * 0.44));
+    float safe_q = clampf(q, 0.4f, 16.0f);
+    float w0 = GL_TWO_PI * f / (float)sr;
+    float cos_w = cosf(w0);
+    float sin_w = sinf(w0);
+    float alpha = sin_w / (2.0f * safe_q);
+    float a0 = 1.0f + alpha;
+    bq->b0 = alpha / a0;
+    bq->b1 = 0.0f;
+    bq->b2 = -alpha / a0;
+    bq->a1 = (-2.0f * cos_w) / a0;
+    bq->a2 = (1.0f - alpha) / a0;
+}
+
+static inline float biquad_step(gl_biquad_t* bq, float x) {
+    float s = isfinite(x) ? x : 0.0f;
+    float y = bq->b0 * s + bq->b1 * bq->x1 + bq->b2 * bq->x2 - bq->a1 * bq->y1 - bq->a2 * bq->y2;
+    if (!isfinite(y)) {
+        bq->x1 = 0.0f;
+        bq->x2 = 0.0f;
+        bq->y1 = 0.0f;
+        bq->y2 = 0.0f;
+        return 0.0f;
+    }
+    bq->x2 = bq->x1;
+    bq->x1 = s;
+    bq->y2 = bq->y1;
+    bq->y1 = y;
+    return y;
+}
+
+static void gl_trigger_voice(gl_inst_t* inst, uint32_t idx, float strength, int has_pan_override, float pan_override) {
+    if (idx >= GL_VOICE_COUNT) return;
+    gl_voice_state_t* v = &inst->voices[idx];
+    const gl_voice_spec_t* sp = &g_specs[idx];
+    float s = clampf(strength, 0.35f, 1.35f);
+    v->env = clampf(fmaxf(v->env * 0.40f, s), 0.30f, 1.0f);
+    v->ph = 0.0f;
+    v->sub_ph = rng_range(inst, 0.0f, GL_TWO_PI);
+    v->pan_target = has_pan_override
+        ? clampf(pan_override, -0.95f, 0.95f)
+        : clampf(sp->pan + rng_signed(inst) * 0.45f, -0.95f, 0.95f);
+
+    if (idx == 3u || idx == 9u) {
+        v->burst_left = 1 + (int)(rng01(inst) * 3.0f);
+        v->burst_gap = rng_range(inst, 0.025f, 0.09f);
+    } else if (idx == 7u) {
+        v->burst_left = 1 + (int)(rng01(inst) * 2.0f);
+        v->burst_gap = rng_range(inst, 0.02f, 0.065f);
+    }
+}
+
+static void gl_trigger_impulse(gl_inst_t* inst, float strength, int has_pan_override, float pan_override) {
+    static const uint32_t pool[3] = { 1u, 2u, 8u };
+    uint32_t pick = pool[(uint32_t)(rng01(inst) * 3.0f) % 3u];
+    gl_trigger_voice(inst, pick, strength, has_pan_override, pan_override);
+    gl_trigger_voice(inst, 0u, strength * 0.85f, has_pan_override, pan_override);
+    gl_trigger_voice(inst, 5u, strength * 0.75f, has_pan_override, has_pan_override ? -pan_override : 0.0f);
+    inst->calving_env = clampf(inst->calving_env + 0.55f * strength, 0.0f, 1.0f);
+    inst->crack_transient = clampf(inst->crack_transient + 0.60f * strength, 0.0f, 1.0f);
+}
+
+static synaps_dsp_status_t gl_realloc_room(gl_inst_t* inst, double sr) {
+    uint32_t rlen = (uint32_t)(sr * (double)GL_MAX_ROOM_SEC) + 128u;
+    if (rlen < 64000u) rlen = 64000u;
+
+    float* rl = (float*)calloc((size_t)rlen, sizeof(float));
+    float* rr = (float*)calloc((size_t)rlen, sizeof(float));
+    if (!rl || !rr) {
+        free(rl);
+        free(rr);
+        return SYNAPS_DSP_ERR_ALLOC;
+    }
+
+    free(inst->room_l);
+    free(inst->room_r);
+    inst->room_l = rl;
+    inst->room_r = rr;
+    inst->room_len = rlen;
+    inst->room_idx = 0u;
+    return SYNAPS_DSP_OK;
+}
+
+static void gl_reset_state(gl_inst_t* inst, uint64_t seed) {
+    inst->seed = (seed != 0ULL) ? seed : GL_DEFAULT_SEED;
     inst->rng_state = inst->seed;
-    inst->crack_accum_sec = 0.0;
-    inst->crack_counter = 0u;
-    inst->wind_lp = 0.0f;
-    inst->space_lfo_phase = wrap_two_pi(rng_unit(inst) * GLC_TWO_PI);
-    inst->dly_idx = 0u;
-    inst->dly_lp_l = 0.0f;
-    inst->dly_lp_r = 0.0f;
-    inst->hp_l = 0.0f;
-    inst->hp_r = 0.0f;
+
+    for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
+        inst->smooth[i] = inst->params[i];
+    }
+
+    inst->ice_stress = rng_range(inst, 0.25f, 0.65f);
+    inst->calving_env = 0.25f;
+    inst->crack_transient = 0.0f;
+    inst->drift_ph_a = rng_range(inst, 0.0f, GL_TWO_PI);
+    inst->drift_ph_b = rng_range(inst, 0.0f, GL_TWO_PI);
+    inst->drift_ph_c = rng_range(inst, 0.0f, GL_TWO_PI);
+    inst->rand_scale = rng_range(inst, 0.85f, 1.20f);
+
+    inst->bed_ph_l = rng_range(inst, 0.0f, GL_TWO_PI);
+    inst->bed_ph_r = rng_range(inst, 0.0f, GL_TWO_PI);
+    inst->bed_sub_ph = rng_range(inst, 0.0f, GL_TWO_PI);
+    inst->bed_mod_ph = rng_range(inst, 0.0f, GL_TWO_PI);
+    memset(&inst->bed_bp_l, 0, sizeof(inst->bed_bp_l));
+    memset(&inst->bed_bp_r, 0, sizeof(inst->bed_bp_r));
+    inst->bed_sub_lp = 0.0f;
+
+    for (uint32_t idx = 0u; idx < GL_VOICE_COUNT; ++idx) {
+        const gl_voice_spec_t* sp = &g_specs[idx];
+        gl_voice_state_t* v = &inst->voices[idx];
+        memset(v, 0, sizeof(*v));
+        v->timer = rng_range(inst, 0.05f, sp->max_wait * 0.35f);
+        v->env = (idx < 5u) ? rng_range(inst, 0.60f, 0.90f) : rng_range(inst, 0.35f, 0.65f);
+        v->ph = rng_range(inst, 0.0f, GL_TWO_PI);
+        v->sub_ph = rng_range(inst, 0.0f, GL_TWO_PI);
+        v->pan = sp->pan;
+        v->pan_target = sp->pan;
+        v->burst_left = (idx == 3u || idx == 9u) ? 1 : 0;
+        v->burst_gap = rng_range(inst, 0.03f, 0.08f);
+    }
+
+    inst->diff_lp_l = 0.0f;
+    inst->diff_lp_r = 0.0f;
+    inst->out_lp_l = 0.0f;
+    inst->out_lp_r = 0.0f;
+    inst->out_hp_l = 0.0f;
+    inst->out_hp_r = 0.0f;
 
     inst->dc_x_l = 0.0f;
     inst->dc_x_r = 0.0f;
     inst->dc_y_l = 0.0f;
     inst->dc_y_r = 0.0f;
 
-    if (inst->dly_l && inst->dly_cap > 0u) {
-        memset(inst->dly_l, 0, (size_t)inst->dly_cap * sizeof(float));
-    }
-    if (inst->dly_r && inst->dly_cap > 0u) {
-        memset(inst->dly_r, 0, (size_t)inst->dly_cap * sizeof(float));
-    }
+    inst->last_trig_high = 0;
 
-    for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
-        inst->smooth[i] = inst->params[i];
+    if (inst->room_l && inst->room_len > 0u) {
+        memset(inst->room_l, 0, (size_t)inst->room_len * sizeof(float));
     }
-
-    float base_hz = inst->smooth[PARAM_BASE_HZ];
-    float timb_n = inst->smooth[PARAM_TIMBRE];
-    for (uint32_t i = 0u; i < GLC_NUM_CRYSTALS; ++i) {
-        glc_crystal_t* c = &inst->crystals[i];
-        memset(c, 0, sizeof(*c));
-        c->idx = i;
-        c->ph1 = wrap_two_pi(rng_unit(inst) * GLC_TWO_PI);
-        c->ph2 = wrap_two_pi(rng_unit(inst) * GLC_TWO_PI);
-        c->ph3 = wrap_two_pi(rng_unit(inst) * GLC_TWO_PI);
-        c->drift_phase = wrap_two_pi(rng_unit(inst) * GLC_TWO_PI);
-        c->pan_l = 0.70710678f;
-        c->pan_r = 0.70710678f;
-        trigger_ice_crack(inst, i, base_hz, timb_n, (i < 2u) ? 0.85f : 0.40f);
+    if (inst->room_r && inst->room_len > 0u) {
+        memset(inst->room_r, 0, (size_t)inst->room_len * sizeof(float));
     }
-
-    return SYNAPS_DSP_OK;
+    inst->room_idx = 0u;
 }
 
-static synaps_dsp_status_t glc_create(double sample_rate,
-                                     uint32_t max_block_frames,
-                                     synaps_dsp_instance_t** out_instance) {
-    if (!out_instance || !(sample_rate > 0.0) || max_block_frames == 0u) {
+static synaps_dsp_status_t gl_create(double sample_rate,
+                                   uint32_t max_block_size,
+                                   synaps_dsp_instance_t** out_instance) {
+    if (!out_instance || !(sample_rate > 0.0) || max_block_size == 0u) {
         return SYNAPS_DSP_ERR_INVALID_ARG;
     }
-    synaps_dsp_instance_t* inst = (synaps_dsp_instance_t*)calloc(1u, sizeof(synaps_dsp_instance_t));
+    gl_inst_t* inst = (gl_inst_t*)calloc(1, sizeof(gl_inst_t));
     if (!inst) return SYNAPS_DSP_ERR_ALLOC;
 
-    inst->sample_rate = sample_rate;
-    inst->max_block_frames = max_block_frames;
-
-    uint32_t cap = (uint32_t)(sample_rate * (double)GLC_MAX_DELAY_SEC) + 16u;
-    if (cap < 256u) cap = 256u;
-    inst->dly_cap = cap;
-    inst->dly_l = (float*)calloc((size_t)cap, sizeof(float));
-    inst->dly_r = (float*)calloc((size_t)cap, sizeof(float));
-    if (!inst->dly_l || !inst->dly_r) {
-        free(inst->dly_l);
-        free(inst->dly_r);
+    inst->sr = sample_rate;
+    inst->max_block = max_block_size;
+    if (gl_realloc_room(inst, sample_rate) != SYNAPS_DSP_OK) {
         free(inst);
         return SYNAPS_DSP_ERR_ALLOC;
     }
 
     for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
-        inst->params[i] = g_glc_params[i].default_val;
+        inst->params[i] = g_params[i].default_val;
     }
-    glc_reset_internal(inst, 424242ULL);
-    *out_instance = inst;
+    gl_reset_state(inst, GL_DEFAULT_SEED);
+    *out_instance = (synaps_dsp_instance_t*)inst;
     return SYNAPS_DSP_OK;
 }
 
-static void glc_destroy(synaps_dsp_instance_t* instance) {
-    if (!instance) return;
-    free(instance->dly_l);
-    free(instance->dly_r);
-    free(instance);
+static void gl_destroy(synaps_dsp_instance_t* instance) {
+    gl_inst_t* inst = (gl_inst_t*)instance;
+    if (!inst) return;
+    free(inst->room_l);
+    free(inst->room_r);
+    free(inst);
 }
 
-static synaps_dsp_status_t glc_reset(synaps_dsp_instance_t* instance, uint64_t seed) {
+static synaps_dsp_status_t gl_reset(synaps_dsp_instance_t* instance, uint64_t seed) {
     if (!instance) return SYNAPS_DSP_ERR_INVALID_ARG;
-    return glc_reset_internal(instance, seed);
+    gl_reset_state((gl_inst_t*)instance, seed);
+    return SYNAPS_DSP_OK;
 }
 
-static synaps_dsp_status_t glc_set_sample_rate(synaps_dsp_instance_t* instance,
-                                              double sample_rate,
-                                              uint32_t max_block_frames) {
-    if (!instance || !(sample_rate > 0.0) || max_block_frames == 0u) {
+static synaps_dsp_status_t gl_set_sample_rate(synaps_dsp_instance_t* instance,
+                                            double sample_rate,
+                                            uint32_t max_block_size) {
+    if (!instance || !(sample_rate > 0.0) || max_block_size == 0u) {
         return SYNAPS_DSP_ERR_INVALID_ARG;
     }
-    uint32_t cap = (uint32_t)(sample_rate * (double)GLC_MAX_DELAY_SEC) + 16u;
-    if (cap < 256u) cap = 256u;
-    float* nl = (float*)calloc((size_t)cap, sizeof(float));
-    float* nr = (float*)calloc((size_t)cap, sizeof(float));
-    if (!nl || !nr) {
-        free(nl);
-        free(nr);
+    gl_inst_t* inst = (gl_inst_t*)instance;
+    if (gl_realloc_room(inst, sample_rate) != SYNAPS_DSP_OK) {
         return SYNAPS_DSP_ERR_ALLOC;
     }
-    free(instance->dly_l);
-    free(instance->dly_r);
-    instance->dly_l = nl;
-    instance->dly_r = nr;
-    instance->dly_cap = cap;
-    instance->sample_rate = sample_rate;
-    instance->max_block_frames = max_block_frames;
-    return glc_reset_internal(instance, instance->seed);
+    inst->sr = sample_rate;
+    inst->max_block = max_block_size;
+    gl_reset_state(inst, inst->seed);
+    return SYNAPS_DSP_OK;
 }
 
-static void glc_get_io_spec(const synaps_dsp_instance_t* instance,
-                           synaps_dsp_io_spec_t* out_spec) {
-    (void)instance;
+static void gl_get_io_spec(const synaps_dsp_instance_t* instance, synaps_dsp_io_spec_t* out_spec) {
     if (!out_spec) return;
-    memset(out_spec, 0, sizeof(*out_spec));
+    const gl_inst_t* inst = (const gl_inst_t*)instance;
     out_spec->audio_inputs = 0u;
     out_spec->audio_outputs = 2u;
     out_spec->mod_inputs = 4u;
     out_spec->mod_outputs = 0u;
+    out_spec->max_block_size = inst ? inst->max_block : 256u;
 }
 
-static uint32_t glc_get_param_count(const synaps_dsp_instance_t* instance) {
+static uint32_t gl_get_param_count(const synaps_dsp_instance_t* instance) {
     (void)instance;
     return PARAM_COUNT;
 }
 
-static synaps_dsp_status_t glc_get_param_info(const synaps_dsp_instance_t* instance,
-                                             uint32_t index,
-                                             synaps_dsp_param_info_t* out_info) {
+static synaps_dsp_status_t gl_get_param_info(const synaps_dsp_instance_t* instance,
+                                           uint32_t index,
+                                           synaps_dsp_param_info_t* out_info) {
     (void)instance;
     if (!out_info || index >= PARAM_COUNT) return SYNAPS_DSP_ERR_INVALID_ARG;
-    *out_info = g_glc_params[index];
+    *out_info = g_params[index];
     return SYNAPS_DSP_OK;
 }
 
-static synaps_dsp_status_t glc_set_param(synaps_dsp_instance_t* instance,
-                                        uint32_t index,
-                                        float value) {
-    if (!instance || index >= PARAM_COUNT) return SYNAPS_DSP_ERR_INVALID_ARG;
-    const synaps_dsp_param_info_t* info = &g_glc_params[index];
-    instance->params[index] = clampf(value, info->min_val, info->max_val);
+static synaps_dsp_status_t gl_set_param(synaps_dsp_instance_t* instance, uint32_t index, float value) {
+    if (!instance || index >= PARAM_COUNT || !isfinite(value)) return SYNAPS_DSP_ERR_INVALID_ARG;
+    gl_inst_t* inst = (gl_inst_t*)instance;
+    inst->params[index] = clampf(value, g_params[index].min_val, g_params[index].max_val);
     return SYNAPS_DSP_OK;
 }
 
-static float glc_get_param(const synaps_dsp_instance_t* instance, uint32_t index) {
+static float gl_get_param(const synaps_dsp_instance_t* instance, uint32_t index) {
     if (!instance || index >= PARAM_COUNT) return 0.0f;
-    return instance->params[index];
+    return ((const gl_inst_t*)instance)->params[index];
 }
 
-static synaps_dsp_status_t glc_process(synaps_dsp_instance_t* instance,
-                                      const synaps_dsp_process_ctx_t* ctx) {
+static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
+                                    const synaps_dsp_process_ctx_t* ctx) {
     if (!instance || !ctx || !ctx->audio_out || !ctx->audio_out[0] || !ctx->audio_out[1]) {
         return SYNAPS_DSP_ERR_INVALID_ARG;
     }
+    gl_inst_t* inst = (gl_inst_t*)instance;
     uint32_t frames = ctx->num_frames;
     if (frames == 0u) return SYNAPS_DSP_OK;
 
-    double sr = (ctx->sample_rate > 0.0) ? ctx->sample_rate : instance->sample_rate;
+    double sr = (ctx->sample_rate > 0.0) ? ctx->sample_rate : inst->sr;
     if (!(sr > 0.0)) sr = 48000.0;
     float inv_sr = (float)(1.0 / sr);
-    uint32_t cap = instance->dly_cap;
 
     float* out_l = ctx->audio_out[0];
     float* out_r = ctx->audio_out[1];
-    float smooth_coeff = clampf(GLC_TWO_PI * 35.0f * inv_sr, 0.001f, 0.25f);
-    float hp_alpha = clampf(GLC_TWO_PI * 45.0f * inv_sr, 0.0005f, 0.05f);
+    const float* m0 = (ctx->mod_in && ctx->mod_in[0]) ? ctx->mod_in[0] : NULL;
+    const float* m1 = (ctx->mod_in && ctx->mod_in[1]) ? ctx->mod_in[1] : NULL;
+    const float* m2 = (ctx->mod_in && ctx->mod_in[2]) ? ctx->mod_in[2] : NULL;
+    const float* m3 = (ctx->mod_in && ctx->mod_in[3]) ? ctx->mod_in[3] : NULL;
+
+    uint32_t room_len = inst->room_len;
+    uint32_t room_idx = inst->room_idx;
+    float smooth_coeff = clampf(GL_TWO_PI * 16.0f * inv_sr, 0.0005f, 0.14f);
+    float dc_r = expf(-GL_TWO_PI * 14.0f * inv_sr);
+    float calving_decay = expf(-inv_sr / 1.85f);
+    float crack_decay = expf(-inv_sr / 0.14f);
 
     for (uint32_t i = 0u; i < frames; ++i) {
         for (uint32_t p = 0u; p < PARAM_COUNT; ++p) {
-            instance->smooth[p] += (instance->params[p] - instance->smooth[p]) * smooth_coeff;
+            inst->smooth[p] += (inst->params[p] - inst->smooth[p]) * smooth_coeff;
         }
 
-        float m0 = (ctx->mod_in && ctx->mod_in[0]) ? clampf(ctx->mod_in[0][i], -1.5f, 1.5f) : 0.0f;
-        float m1 = (ctx->mod_in && ctx->mod_in[1]) ? clampf(ctx->mod_in[1][i], -1.5f, 1.5f) : 0.0f;
-        float m2 = (ctx->mod_in && ctx->mod_in[2]) ? clampf(ctx->mod_in[2][i], -1.5f, 1.5f) : 0.0f;
-        float m3 = (ctx->mod_in && ctx->mod_in[3]) ? clampf(ctx->mod_in[3][i], -1.5f, 1.5f) : 0.0f;
+        float cv0 = m0 ? clampf(m0[i], -1.5f, 1.5f) : 0.0f;
+        float cv1 = m1 ? clampf(m1[i], -1.5f, 1.5f) : 0.0f;
+        float cv2 = m2 ? clampf(m2[i], -1.5f, 1.5f) : 0.0f;
+        float cv3 = m3 ? clampf(m3[i], -1.5f, 1.5f) : 0.0f;
 
-        float base_hz = clampf(instance->smooth[PARAM_BASE_HZ] * powf(2.0f, m0 * 0.5f), 80.0f, 1200.0f);
-        float rate_n = clampf(instance->smooth[PARAM_RATE] + 0.35f * m1, 0.0f, 1.0f);
-        float timb_n = clampf(instance->smooth[PARAM_TIMBRE] + 0.35f * m2, 0.0f, 1.0f);
-        float space_n = clampf(instance->smooth[PARAM_SPACE] + 0.35f * m3, 0.0f, 1.0f);
-        float level_n = clampf(instance->smooth[PARAM_LEVEL], 0.0f, 1.0f);
+        int trig_high = (fabsf(cv1) > 0.88f || fabsf(cv2) > 0.88f) ? 1 : 0;
+        if (trig_high && !inst->last_trig_high) {
+            gl_trigger_impulse(inst, rng_range(inst, 0.70f, 1.15f), 1, cv0 * 0.5f);
+        }
+        inst->last_trig_high = trig_high;
 
-        float crack_hz = 0.22f + 2.6f * rate_n;
-        instance->crack_accum_sec += (double)inv_sr;
-        double period = 1.0 / (double)crack_hz;
-        while (instance->crack_accum_sec >= period) {
-            instance->crack_accum_sec -= period;
-            instance->crack_counter += 1u;
-            uint32_t c_idx = (uint32_t)floorf(rng_unit(instance) * (float)GLC_NUM_CRYSTALS) % GLC_NUM_CRYSTALS;
-            trigger_ice_crack(instance, c_idx, base_hz, timb_n, 0.50f + 0.50f * rng_unit(instance));
+        float base_hz    = clampf(inst->smooth[PARAM_BASE_HZ] * powf(2.0f, cv0 * 0.35f), 80.0f, 1200.0f);
+        float drift      = clampf(inst->smooth[PARAM_DRIFT] + cv1 * 0.25f, 0.0f, 1.0f);
+        float shimmer    = clampf(inst->smooth[PARAM_SHIMMER] + cv2 * 0.25f, 0.0f, 1.0f);
+        float crack_amt  = clampf(inst->smooth[PARAM_CRACK_AMT] + cv2 * 0.25f, 0.0f, 1.0f);
+        float calve_amt  = clampf(inst->smooth[PARAM_CALVE_AMT] + cv1 * 0.20f, 0.0f, 1.0f);
+        float frost_hz   = clampf(inst->smooth[PARAM_FROST_HZ] * (1.0f + cv2 * 0.25f), 350.0f, 6400.0f);
+        float echo_dec   = clampf(inst->smooth[PARAM_ECHO_DECAY] + cv3 * 0.25f, 0.0f, 1.0f);
+        float chaos_rate = clampf(inst->smooth[PARAM_CHAOS_RATE] + cv1 * 0.25f, 0.0f, 1.0f);
+        float space      = clampf(inst->smooth[PARAM_SPACE] + cv3 * 0.25f, 0.0f, 1.0f);
+        float stereo_w   = clampf(inst->smooth[PARAM_STEREO_W] + cv3 * 0.20f, 0.0f, 1.0f);
+        float level      = clampf(inst->smooth[PARAM_LEVEL], 0.0f, 1.0f);
+        if (level <= 0.005f) level = 0.0f;
+
+        if (rng01(inst) < (0.000010f + 0.000030f * chaos_rate)) {
+            inst->rand_scale = rng_range(inst, 0.82f, 1.24f);
         }
 
-        instance->wind_lp += 0.003f * (rng_signed(instance) - instance->wind_lp);
-        instance->space_lfo_phase = wrap_two_pi(instance->space_lfo_phase + GLC_TWO_PI * (0.03f + 0.35f * space_n) * inv_sr);
-        float lfo_s = sinf(instance->space_lfo_phase);
+        inst->ice_stress = clampf(inst->ice_stress + (0.015f + 0.080f * chaos_rate * inst->rand_scale) * inv_sr, 0.0f, 1.15f);
+        if (inst->ice_stress >= 1.0f) {
+            inst->ice_stress = rng_range(inst, 0.05f, 0.25f);
+            gl_trigger_impulse(inst, rng_range(inst, 0.65f, 1.10f) * (0.5f + 0.5f * calve_amt), 0, 0.0f);
+        }
+        inst->calving_env *= calving_decay;
+        inst->crack_transient *= crack_decay;
 
-        float sum_l = 0.0f;
-        float sum_r = 0.0f;
-        for (uint32_t c_idx = 0u; c_idx < GLC_NUM_CRYSTALS; ++c_idx) {
-            glc_crystal_t* c = &instance->crystals[c_idx];
+        inst->drift_ph_a = wrap_two_pi(inst->drift_ph_a + GL_TWO_PI * (0.025f + 0.11f * drift) * inv_sr);
+        inst->drift_ph_b = wrap_two_pi(inst->drift_ph_b + GL_TWO_PI * (0.047f + 0.16f * chaos_rate) * inv_sr);
+        inst->drift_ph_c = wrap_two_pi(inst->drift_ph_c + GL_TWO_PI * (0.079f + 0.22f * shimmer) * inv_sr);
 
-            c->crack_env *= expf(-(14.0f + 18.0f * timb_n) * inv_sr);
-            c->sustain_env *= expf(-(0.45f + 0.65f * (1.0f - 0.30f * timb_n)) * inv_sr);
-            if (c->crack_env < 1e-6f) c->crack_env = 0.0f;
-            if (c->sustain_env < 1e-6f) c->sustain_env = 0.0f;
+        float drift_a = sinf(inst->drift_ph_a);
+        float drift_b = sinf(inst->drift_ph_b + 0.5f * drift_a);
+        float drift_c = sinf(inst->drift_ph_c - 0.4f * drift_b);
 
-            c->drift_phase = wrap_two_pi(c->drift_phase + GLC_TWO_PI * (0.05f + 0.25f * rate_n + 0.03f * (float)c_idx) * inv_sr);
-            float glide_hz = sinf(c->drift_phase) * c->drift_hz + c->crack_env * 28.0f * (0.3f + 0.7f * timb_n);
-            float f1 = clampf(c->base_hz + glide_hz, 55.0f, 3600.0f);
-            float f2 = clampf(f1 * (2.0f + 0.015f * timb_n), 110.0f, 7200.0f);
-            float f3 = clampf(f1 * (3.0f - 0.02f * timb_n), 165.0f, 10800.0f);
+        float pitch_scale = (base_hz / 196.0f) * (1.0f + (0.01f + 0.04f * drift) * drift_a);
+        float rate_mult = (0.75f + chaos_rate * 1.35f) * inst->rand_scale;
 
-            c->ph1 = wrap_two_pi(c->ph1 + GLC_TWO_PI * f1 * inv_sr);
-            c->ph2 = wrap_two_pi(c->ph2 + GLC_TWO_PI * f2 * inv_sr);
-            c->ph3 = wrap_two_pi(c->ph3 + GLC_TWO_PI * f3 * inv_sr);
+        inst->bed_mod_ph = wrap_two_pi(inst->bed_mod_ph + inv_sr * (0.09f + drift * 0.28f));
+        float bed_breath = 0.5f + 0.5f * sinf(inst->bed_mod_ph);
+        float f_bed_l = clampf(base_hz * 0.45f * (0.92f + 0.14f * bed_breath), 32.0f, 380.0f);
+        float f_bed_r = clampf(base_hz * 0.675f * (0.92f + 0.14f * cosf(inst->bed_mod_ph * 0.82f)), 42.0f, 560.0f);
+        float sub_hz = clampf(base_hz * 0.25f * (0.95f + 0.06f * drift_b), 24.0f, 180.0f);
 
-            float s1 = sinf(c->ph1);
-            float s2 = sinf(c->ph2 + 0.35f * c->crack_env);
-            float s3 = sinf(c->ph3);
+        biquad_set_bandpass(&inst->bed_bp_l, f_bed_l * 1.35f, 1.35f, sr);
+        biquad_set_bandpass(&inst->bed_bp_r, f_bed_r * 1.35f, 1.35f, sr);
 
-            float raw = s1 * (0.48f + 0.28f * c->sustain_env)
-                      + s2 * (0.14f + 0.28f * timb_n) * (0.35f + 0.65f * c->crack_env)
-                      + s3 * (0.06f + 0.24f * timb_n) * c->crack_env
-                      + instance->wind_lp * (0.12f + 0.18f * space_n);
+        inst->bed_ph_l = wrap_two_pi(inst->bed_ph_l + GL_TWO_PI * f_bed_l * inv_sr);
+        inst->bed_ph_r = wrap_two_pi(inst->bed_ph_r + GL_TWO_PI * f_bed_r * inv_sr);
+        inst->bed_sub_ph = wrap_two_pi(inst->bed_sub_ph + GL_TWO_PI * sub_hz * inv_sr);
 
-            float cut_hz = clampf(520.0f + 4800.0f * timb_n * (0.35f + 0.65f * c->crack_env) + 1200.0f * c->sustain_env, 220.0f, 9200.0f);
-            float lp_a = clampf(GLC_TWO_PI * cut_hz * inv_sr, 0.008f, 0.75f);
-            c->lp_state += lp_a * (raw - c->lp_state);
+        float sub_raw = sinf(inst->bed_sub_ph) * (0.42f + 0.25f * inst->calving_env);
+        float sub_alpha = clampf(GL_TWO_PI * 95.0f * inv_sr, 0.002f, 0.20f);
+        inst->bed_sub_lp += sub_alpha * (sub_raw - inst->bed_sub_lp);
 
-            float tl = cosf((c->pan_pos * 0.5f + 0.5f) * GLC_HALF_PI);
-            float tr = sinf((c->pan_pos * 0.5f + 0.5f) * GLC_HALF_PI);
-            c->pan_l += 0.004f * (tl - c->pan_l);
-            c->pan_r += 0.004f * (tr - c->pan_r);
+        float bed_sig_l = biquad_step(&inst->bed_bp_l, sinf(inst->bed_ph_l + sinf(inst->bed_ph_l * 0.5f) * 0.75f))
+                        * (0.24f + 0.14f * bed_breath) + inst->bed_sub_lp * 0.65f;
+        float bed_sig_r = biquad_step(&inst->bed_bp_r, sinf(inst->bed_ph_r + sinf(inst->bed_ph_r * 0.5f) * 0.75f))
+                        * (0.24f + 0.14f * (1.0f - bed_breath)) + inst->bed_sub_lp * 0.65f;
 
-            float sig = c->lp_state * 0.36f;
-            sum_l += sig * c->pan_l;
-            sum_r += sig * c->pan_r;
+        float frost_noise = rng_signed(inst) * (0.05f + 0.18f * shimmer * (0.4f + 0.6f * inst->crack_transient + 0.3f * (0.5f + 0.5f * drift_c)));
+
+        float sum_l = bed_sig_l + frost_noise * (0.5f + 0.3f * drift_a);
+        float sum_r = bed_sig_r + frost_noise * (0.5f - 0.3f * drift_a);
+
+        for (uint32_t idx = 0u; idx < GL_VOICE_COUNT; ++idx) {
+            gl_voice_state_t* v = &inst->voices[idx];
+            const gl_voice_spec_t* sp = &g_specs[idx];
+
+            if (v->burst_left > 0) {
+                v->burst_gap -= inv_sr;
+                if (v->burst_gap <= 0.0f) {
+                    v->burst_left -= 1;
+                    v->burst_gap = rng_range(inst, 0.025f, 0.09f);
+                    v->env = clampf(fmaxf(v->env * 0.45f, rng_range(inst, 0.40f, 0.90f)), 0.30f, 1.0f);
+                    v->ph = 0.0f;
+                }
+            }
+
+            float weight = 0.75f;
+            if (idx == 0u || idx == 2u || idx == 4u) weight = 0.55f + 0.75f * calve_amt;
+            else if (idx == 1u || idx == 7u || idx == 8u) weight = 0.45f + 0.85f * crack_amt;
+            else if (idx == 5u || idx == 6u) weight = 0.50f + 0.75f * shimmer;
+            else if (idx == 3u || idx == 9u) weight = 0.55f + 0.65f * (1.0f - drift * 0.20f);
+
+            v->timer -= inv_sr * rate_mult * (0.75f + 0.85f * weight);
+            if (v->timer <= 0.0f) {
+                gl_trigger_voice(inst, idx, rng_range(inst, 0.55f, 1.20f) * (0.65f + 0.35f * weight), 0, 0.0f);
+                v->timer = rng_range(inst, sp->min_wait, sp->max_wait) / (0.85f + chaos_rate * 0.65f);
+            }
+
+            float pan_rate = clampf(1.0f - expf(-inv_sr * (0.35f + drift * 1.2f)), 0.0001f, 0.25f);
+            v->pan += (v->pan_target - v->pan) * pan_rate;
+
+            float dec_tau = fmaxf(sp->decay * (0.90f + echo_dec * 0.65f), 0.03f);
+            v->env *= expf(-inv_sr / dec_tau);
+            if (v->env < 0.0005f) {
+                v->env = 0.0f;
+                continue;
+            }
+
+            float env_shape = powf(clampf(v->env, 0.0f, 1.0f), 0.65f);
+            float f_cur = sp->f1 + (sp->f0 - sp->f1) * env_shape;
+            if (idx == 5u) f_cur = sp->f0 * pitch_scale * (0.95f + 0.10f * sinf(v->sub_ph));
+            else if (idx == 6u) f_cur = frost_hz * (0.72f + 0.48f * sinf(v->sub_ph));
+            else if (idx == 0u || idx == 2u || idx == 4u || idx == 8u) {
+                f_cur = clampf(f_cur * powf(pitch_scale, 0.55f), 32.0f, 2600.0f);
+            } else {
+                f_cur = clampf(f_cur * powf(pitch_scale, 0.35f), 45.0f, 6200.0f);
+            }
+
+            biquad_set_bandpass(&v->bp, clampf(f_cur * (idx == 6u ? 1.0f : 1.35f), 42.0f, 7500.0f), sp->bp_q, sr);
+
+            v->ph = wrap_two_pi(v->ph + GL_TWO_PI * clampf(f_cur, 28.0f, 8000.0f) * inv_sr);
+            v->sub_ph = wrap_two_pi(v->sub_ph + GL_TWO_PI * clampf(f_cur * 0.5f, 18.0f, 4000.0f) * inv_sr);
+
+            float e = powf(v->env, 1.10f);
+            float sig = 0.0f;
+            if (idx == 0u) sig = (sinf(v->ph) * 0.68f + sinf(v->sub_ph) * 0.32f) * e;
+            else if (idx == 1u) sig = sinf(v->ph + sinf(v->sub_ph) * 1.65f) * powf(v->env, 1.35f);
+            else if (idx == 2u) sig = (sinf(v->ph) * 0.62f + sinf(v->sub_ph * 1.5f) * 0.38f) * e;
+            else if (idx == 3u) sig = sinf(v->ph + sinf(v->ph * 2.0f) * 0.85f) * powf(v->env, 1.25f);
+            else if (idx == 4u) sig = (sinf(v->ph) * 0.52f + sinf(v->ph * 1.018f + v->sub_ph) * 0.48f) * e;
+            else if (idx == 5u) sig = (sinf(v->ph) * 0.65f + sinf(v->ph * 2.41f) * 0.35f) * powf(v->env, 1.15f);
+            else if (idx == 6u) sig = sinf(v->ph + sinf(v->sub_ph) * 2.4f) * e * 0.72f;
+            else if (idx == 7u) sig = sinf(v->ph * 1.8f + v->sub_ph * 3.1f) * powf(v->env, 1.55f);
+            else if (idx == 8u) sig = (sinf(v->ph) * 0.58f + sinf(v->sub_ph * 2.0f) * 0.42f) * e;
+            else sig = sinf(v->ph + sinf(v->ph * 1.5f) * 0.75f) * powf(v->env, 1.30f);
+
+            float filtered = biquad_step(&v->bp, sig) * sp->gain;
+
+            float pan_eff = clampf(v->pan * (0.35f + 0.65f * stereo_w), -0.98f, 0.98f);
+            float pan_norm = clampf(0.50f + 0.46f * pan_eff, 0.02f, 0.98f);
+            float g_l = cosf(pan_norm * (float)M_PI * 0.5f);
+            float g_r = sinf(pan_norm * (float)M_PI * 0.5f);
+            int itd = (int)lrintf(pan_eff * (float)sr * 0.0012f);
+
+            uint32_t idx_l = (room_idx + room_len - (uint32_t)(itd > 0 ? itd : 0)) % room_len;
+            uint32_t idx_r = (room_idx + room_len - (uint32_t)(itd < 0 ? -itd : 0)) % room_len;
+            float ref_l = inst->room_l[idx_l];
+            float ref_r = inst->room_r[idx_r];
+
+            sum_l += (filtered * 0.78f + ref_l * 0.28f) * g_l;
+            sum_r += (filtered * 0.78f + ref_r * 0.28f) * g_r;
         }
 
-        uint32_t d_l = (uint32_t)clampf((float)sr * (0.22f + 0.75f * space_n + 0.06f * lfo_s), 64.0f, (float)(cap - 16u));
-        uint32_t d_r = (uint32_t)clampf((float)sr * (0.31f + 0.92f * space_n - 0.06f * lfo_s), 64.0f, (float)(cap - 16u));
+        uint32_t tap_el = (uint32_t)clampf((float)sr * (0.05f + 0.16f * space), 36.0f, (float)(room_len - 64u));
+        uint32_t tap_er = (uint32_t)clampf((float)sr * (0.09f + 0.22f * space), 36.0f, (float)(room_len - 64u));
+        uint32_t tap_ml = (uint32_t)clampf((float)sr * (0.35f + 0.60f * space), 80.0f, (float)(room_len - 64u));
+        uint32_t tap_mr = (uint32_t)clampf((float)sr * (0.48f + 0.72f * space), 80.0f, (float)(room_len - 64u));
+        uint32_t tap_ll = (uint32_t)clampf((float)sr * (0.95f + 1.25f * space), 120.0f, (float)(room_len - 64u));
+        uint32_t tap_lr = (uint32_t)clampf((float)sr * (1.20f + 1.35f * space), 120.0f, (float)(room_len - 64u));
 
-        float tap_l = instance->dly_l ? instance->dly_l[(instance->dly_idx + cap - d_l) % cap] : 0.0f;
-        float tap_r = instance->dly_r ? instance->dly_r[(instance->dly_idx + cap - d_r) % cap] : 0.0f;
+        float e_l = inst->room_l[(room_idx + room_len - tap_el) % room_len];
+        float e_r = inst->room_r[(room_idx + room_len - tap_er) % room_len];
+        float m_l = inst->room_l[(room_idx + room_len - tap_ml) % room_len];
+        float m_r = inst->room_r[(room_idx + room_len - tap_mr) % room_len];
+        float l_l = inst->room_l[(room_idx + room_len - tap_ll) % room_len];
+        float l_r = inst->room_r[(room_idx + room_len - tap_lr) % room_len];
 
-        instance->dly_lp_l += 0.018f * (tap_l - instance->dly_lp_l);
-        instance->dly_lp_r += 0.018f * (tap_r - instance->dly_lp_r);
+        float hall_l = e_l * 0.36f + m_l * 0.38f + l_l * 0.26f;
+        float hall_r = e_r * 0.36f + m_r * 0.38f + l_r * 0.26f;
 
-        float fb = clampf(0.28f + 0.38f * space_n, 0.0f, 0.65f);
-        if (instance->dly_l && cap > 0u) {
-            instance->dly_l[instance->dly_idx] = soft_clip(sum_l + instance->dly_lp_r * fb, 1.2f);
-        }
-        if (instance->dly_r && cap > 0u) {
-            instance->dly_r[instance->dly_idx] = soft_clip(sum_r + instance->dly_lp_l * fb, 1.2f);
-        }
-        instance->dly_idx = (instance->dly_idx + 1u) % cap;
+        float diff_a = clampf(GL_TWO_PI * (420.0f + 900.0f * shimmer) * inv_sr, 0.008f, 0.45f);
+        inst->diff_lp_l += diff_a * (hall_l - inst->diff_lp_l);
+        inst->diff_lp_r += diff_a * (hall_r - inst->diff_lp_r);
 
-        float wet = clampf(0.14f + 0.50f * space_n, 0.0f, 0.62f);
-        float mix_l = sum_l * (1.0f - 0.15f * wet) + instance->dly_lp_l * wet;
-        float mix_r = sum_r * (1.0f - 0.15f * wet) + instance->dly_lp_r * wet;
+        float fb = clampf(0.28f + echo_dec * 0.52f * (0.40f + 0.60f * space), 0.0f, 0.76f);
+        float wet = clampf(0.26f + space * 0.54f, 0.0f, 0.74f);
+        float dry = 1.0f - 0.14f * wet;
 
-        instance->hp_l += hp_alpha * (mix_l - instance->hp_l);
-        instance->hp_r += hp_alpha * (mix_r - instance->hp_r);
+        inst->room_l[room_idx] = soft_clip(sum_l * 0.58f + inst->diff_lp_r * fb * 0.65f + inst->diff_lp_l * fb * 0.35f, 0.90f);
+        inst->room_r[room_idx] = soft_clip(sum_r * 0.58f + inst->diff_lp_l * fb * 0.65f + inst->diff_lp_r * fb * 0.35f, 0.90f);
+        room_idx = (room_idx + 1u) % room_len;
 
-        float pre_l = mix_l - instance->hp_l;
-        float pre_r = mix_r - instance->hp_r;
+        float mix_l = sum_l * dry + inst->diff_lp_l * wet;
+        float mix_r = sum_r * dry + inst->diff_lp_r * wet;
 
-        float dc_r = expf(-GLC_TWO_PI * 20.0f * inv_sr);
-        float dc_l = pre_l - instance->dc_x_l + dc_r * instance->dc_y_l;
-        instance->dc_x_l = pre_l;
-        instance->dc_y_l = dc_l;
+        float lp_hz = clampf(1800.0f + shimmer * 4600.0f + frost_hz * 0.28f, 800.0f, 10500.0f);
+        float lp_alpha = clampf((GL_TWO_PI * lp_hz) / ((float)sr + GL_TWO_PI * lp_hz), 0.02f, 0.85f);
+        float hp_alpha = clampf(GL_TWO_PI * 20.0f * inv_sr, 0.0005f, 0.03f);
 
-        float dc_r_val = pre_r - instance->dc_x_r + dc_r * instance->dc_y_r;
-        instance->dc_x_r = pre_r;
-        instance->dc_y_r = dc_r_val;
+        inst->out_lp_l += lp_alpha * (mix_l - inst->out_lp_l);
+        inst->out_lp_r += lp_alpha * (mix_r - inst->out_lp_r);
 
-        float gain_out = (level_n <= 0.01f) ? 0.0f : (powf(level_n, 0.72f) * 1.20f);
-        out_l[i] = soft_clip(dc_l * gain_out, 0.72f);
-        out_r[i] = soft_clip(dc_r_val * gain_out, 0.72f);
+        inst->out_hp_l += hp_alpha * (inst->out_lp_l - inst->out_hp_l);
+        inst->out_hp_r += hp_alpha * (inst->out_lp_r - inst->out_hp_r);
+
+        float shaped_l = inst->out_lp_l - inst->out_hp_l * 0.35f;
+        float shaped_r = inst->out_lp_r - inst->out_hp_r * 0.35f;
+
+        float dc_l = shaped_l - inst->dc_x_l + dc_r * inst->dc_y_l;
+        inst->dc_x_l = shaped_l;
+        inst->dc_y_l = dc_l;
+        float dc_r_val = shaped_r - inst->dc_x_r + dc_r * inst->dc_y_r;
+        inst->dc_x_r = shaped_r;
+        inst->dc_y_r = dc_r_val;
+
+        float out_gain = (level <= 0.01f) ? 0.0f : (powf(level, 0.72f) * 2.10f);
+        out_l[i] = soft_clip(dc_l * out_gain, 0.88f);
+        out_r[i] = soft_clip(dc_r_val * out_gain, 0.88f);
     }
 
+    inst->room_idx = room_idx;
     return SYNAPS_DSP_OK;
 }
 
-static const synaps_dsp_api_t g_glc_api = {
+static const synaps_dsp_api_t g_gl_api = {
     SYNAPS_DSP_ABI_VERSION_MAJOR,
     SYNAPS_DSP_ABI_VERSION_MINOR,
-    glc_create,
-    glc_destroy,
-    glc_reset,
-    glc_set_sample_rate,
-    glc_get_io_spec,
-    glc_get_param_count,
-    glc_get_param_info,
-    glc_set_param,
-    glc_get_param,
-    glc_process
+    gl_create,
+    gl_destroy,
+    gl_reset,
+    gl_set_sample_rate,
+    gl_get_io_spec,
+    gl_get_param_count,
+    gl_get_param_info,
+    gl_set_param,
+    gl_get_param,
+    gl_process
 };
 
 const synaps_dsp_api_t* synaps_dsp_get_api(void) {
-    return &g_glc_api;
+    return &g_gl_api;
 }

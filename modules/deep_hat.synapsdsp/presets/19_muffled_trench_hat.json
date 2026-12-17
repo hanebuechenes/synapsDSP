@@ -1,0 +1,17 @@
+{
+  "name": "Muffled Trench Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 66.0,
+    "decay": 0.18,
+    "metal": 0.5,
+    "noise": 0.66,
+    "hpf": 0.34,
+    "lpf": 0.42,
+    "inharm": 0.42,
+    "stereo": 0.3,
+    "drive": 0.26,
+    "level": 1.01
+  }
+}

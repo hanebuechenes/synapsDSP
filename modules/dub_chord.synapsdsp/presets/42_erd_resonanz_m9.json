@@ -1,0 +1,18 @@
+{
+  "name": "Erd Resonanz M9",
+  "seed": 4349,
+  "params": {
+    "root_hz": 57.0,
+    "chord_mode": 2.0,
+    "detune": 0.33,
+    "cutoff_hz": 840.0,
+    "reso": 0.44,
+    "env_amt": 0.56,
+    "decay_ms": 400.0,
+    "drive": 0.58,
+    "echo_fb": 0.69,
+    "echo_time": 0.72,
+    "stereo_w": 0.77,
+    "level": 0.75
+  }
+}

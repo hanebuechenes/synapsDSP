@@ -1,0 +1,13 @@
+{
+  "name": "01_glass_blip_1",
+  "seed": 5117,
+  "params": {
+    "base_hz": 133.0,
+    "ratio": 1.2,
+    "mod_index": 1.5,
+    "idx_dec_ms": 38.0,
+    "amp_dec_ms": 56.0,
+    "tone_lp_hz": 811.0,
+    "level": 0.72
+  }
+}

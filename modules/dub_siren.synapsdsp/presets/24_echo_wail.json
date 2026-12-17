@@ -1,0 +1,14 @@
+{
+  "name": "24_echo_wail_24",
+  "seed": 13508,
+  "params": {
+    "base_hz": 101.5,
+    "lfo_hz": 8.05,
+    "lfo_depth": 0.25,
+    "echo_ms": 372.0,
+    "feedback": 0.64,
+    "cutoff_hz": 5048.0,
+    "drive": 0.33,
+    "level": 0.76
+  }
+}

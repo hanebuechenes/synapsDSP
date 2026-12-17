@@ -1,0 +1,17 @@
+{
+  "name": "Stollen Klang Ader",
+  "seed": 2647,
+  "params": {
+    "base_hz": 59.0,
+    "rate": 0.45,
+    "timbre": 0.61,
+    "chamber_mode": 2.0,
+    "diffusion": 0.81,
+    "damp_hz": 2390.0,
+    "feedback": 0.74,
+    "width": 0.86,
+    "impulse": 0.55,
+    "space": 0.86,
+    "level": 0.73
+  }
+}

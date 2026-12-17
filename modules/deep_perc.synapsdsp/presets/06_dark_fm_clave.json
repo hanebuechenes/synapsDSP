@@ -1,0 +1,17 @@
+{
+  "name": "Dark FM Clave",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 58.0,
+    "decay": 0.18,
+    "fm_amt": 0.84,
+    "reso": 0.68,
+    "freq_hz": 0.52,
+    "noise": 0.2,
+    "dub_tail": 0.34,
+    "stereo": 0.32,
+    "drive": 0.38,
+    "level": 0.92
+  }
+}

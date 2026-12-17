@@ -1,0 +1,14 @@
+{
+  "name": "Open Cavern Sweep",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 69.3,
+    "fifth": 0.58,
+    "drip_rt": 0.6,
+    "cave_lp": 920.0,
+    "space": 0.84,
+    "stereo_w": 0.82,
+    "level": 0.82
+  }
+}

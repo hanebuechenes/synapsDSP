@@ -1,0 +1,17 @@
+{
+  "name": "Sub Magma Bed",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.16,
+    "crackle": 0.25,
+    "plasma": 0.2,
+    "heat_lp": 320.0,
+    "plasma_hz": 380.0,
+    "erupt_dec": 0.74,
+    "echo_fb": 0.4,
+    "space": 0.66,
+    "stereo_w": 0.6,
+    "level": 0.9
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Hollow Echo Hall",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 65.4,
+    "fifth": 0.42,
+    "drip_rt": 0.5,
+    "cave_lp": 680.0,
+    "space": 0.9,
+    "stereo_w": 0.85,
+    "level": 0.82
+  }
+}

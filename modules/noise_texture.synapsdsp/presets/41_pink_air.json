@@ -1,0 +1,12 @@
+{
+  "name": "41_pink_air_41",
+  "seed": 6797,
+  "params": {
+    "color": 2,
+    "bp_hz": 2767.0,
+    "q": 3.8,
+    "burst_ms": 161.0,
+    "fade_ms": 169.0,
+    "level": 0.68
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "32_band_sweep_32",
+  "seed": 14644,
+  "params": {
+    "cutoff_hz": 7768.0,
+    "reso": 0.62,
+    "mode": 2,
+    "drive": 0.17,
+    "mix": 0.64,
+    "level": 0.8
+  }
+}

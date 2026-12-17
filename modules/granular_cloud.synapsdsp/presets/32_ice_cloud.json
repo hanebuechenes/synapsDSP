@@ -1,0 +1,13 @@
+{
+  "name": "32_ice_cloud_32",
+  "seed": 9644,
+  "params": {
+    "pitch_hz": 233.9,
+    "grain_ms": 144.0,
+    "density": 0.42,
+    "freeze": 0.05,
+    "filter_hz": 1364.0,
+    "spread": 0.33,
+    "level": 0.7
+  }
+}

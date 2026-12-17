@@ -1,0 +1,17 @@
+{
+  "name": "Stratosphaere Wellen Feld",
+  "seed": 2477,
+  "params": {
+    "base_hz": 104.0,
+    "rate": 0.35,
+    "timbre": 0.6,
+    "chamber_mode": 3.0,
+    "diffusion": 0.93,
+    "damp_hz": 4750.0,
+    "feedback": 0.65,
+    "width": 0.97,
+    "impulse": 0.22,
+    "space": 0.85,
+    "level": 0.71
+  }
+}

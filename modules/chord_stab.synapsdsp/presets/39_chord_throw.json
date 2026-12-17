@@ -1,0 +1,14 @@
+{
+  "name": "39_chord_throw_39",
+  "seed": 8763,
+  "params": {
+    "root_hz": 160.1,
+    "chord_type": 0,
+    "voicing": 0,
+    "delay_ms": 172.0,
+    "feedback": 0.4,
+    "lp_cutoff": 2519.0,
+    "wet_dry": 0.66,
+    "level": 0.72
+  }
+}

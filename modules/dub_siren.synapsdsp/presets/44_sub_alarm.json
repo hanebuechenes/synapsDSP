@@ -1,0 +1,18 @@
+{
+  "name": "44_sub_alarm_44",
+  "seed": 2862,
+  "params": {
+    "base_hz": 254.5,
+    "sweep_amt": 0.19,
+    "lfo_rate": 6.15,
+    "lfo_wave": 2,
+    "glide": 0.66,
+    "cutoff_hz": 4036.0,
+    "reso": 0.7,
+    "drive": 0.59,
+    "echo_time": 0.36,
+    "echo_fb": 0.36,
+    "stereo_w": 0.69,
+    "level": 0.72
+  }
+}

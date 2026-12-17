@@ -1,0 +1,17 @@
+{
+  "name": "Smoky Noise Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 52.0,
+    "decay": 0.34,
+    "snap": 0.46,
+    "noise": 0.88,
+    "tone": 0.52,
+    "metal": 0.36,
+    "dub_tail": 0.48,
+    "stereo": 0.52,
+    "drive": 0.3,
+    "level": 0.88
+  }
+}

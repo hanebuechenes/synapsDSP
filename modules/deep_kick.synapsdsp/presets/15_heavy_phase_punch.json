@@ -1,0 +1,17 @@
+{
+  "name": "Heavy Phase Punch",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 32.0,
+    "decay": 0.62,
+    "pitch_env": 0.72,
+    "pitch_decay": 0.28,
+    "punch": 0.86,
+    "sub_weight": 0.84,
+    "tone": 0.48,
+    "drive": 0.54,
+    "click": 0.36,
+    "level": 0.25
+  }
+}

@@ -1,39 +1,25 @@
 {
-  "schema_version": 1,
-  "id": "org.synapslabs.dsp.deep_perc",
+  "id": "deep_perc",
   "name": "Deep Perc",
-  "version": "0.1.0",
   "category": "drum",
-  "tags": [
-    "perc",
-    "dub",
-    "click",
-    "deep",
-    "techno"
-  ],
-  "entry_symbol": "synaps_dsp_get_api",
-  "determinism": {
-    "supports_seed": true,
-    "default_seed": 1337
+  "version": "2.0.0",
+  "abi_major": 1,
+  "abi_minor": 0,
+  "entry": {
+    "linux_x86_64": "bin/linux_x86_64/libdeep_perc.so"
   },
   "io": {
     "audio_inputs": 0,
     "audio_outputs": 2,
-    "mod_inputs": [],
-    "mod_outputs": [],
-    "events": [
-      "note_on"
-    ]
-  },
-  "targets": {
-    "linux_x86_64": "bin/linux_x86_64/libdeep_perc.so"
+    "mod_inputs": 4,
+    "mod_outputs": 0
   },
   "params": [
     {
       "index": 0,
       "id": "note",
       "name": "Note",
-      "group": "deep_perc",
+      "group": "core",
       "unit": "midi",
       "min": 0.0,
       "max": 127.0,
@@ -45,11 +31,11 @@
       "index": 1,
       "id": "decay",
       "name": "Decay",
-      "group": "deep_perc",
+      "group": "env",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.18,
+      "default": 0.24,
       "step": 0.01,
       "curve": "linear"
     },
@@ -57,11 +43,11 @@
       "index": 2,
       "id": "fm_amt",
       "name": "FM Amt",
-      "group": "deep_perc",
+      "group": "fm",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.5,
+      "default": 0.52,
       "step": 0.01,
       "curve": "linear"
     },
@@ -69,11 +55,11 @@
       "index": 3,
       "id": "reso",
       "name": "Reso",
-      "group": "deep_perc",
+      "group": "filter",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.45,
+      "default": 0.52,
       "step": 0.01,
       "curve": "linear"
     },
@@ -81,7 +67,7 @@
       "index": 4,
       "id": "freq_hz",
       "name": "Freq Hz",
-      "group": "deep_perc",
+      "group": "filter",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
@@ -93,31 +79,55 @@
       "index": 5,
       "id": "noise",
       "name": "Noise",
-      "group": "deep_perc",
+      "group": "exc",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.35,
+      "default": 0.36,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 6,
-      "id": "drive",
-      "name": "Drive",
-      "group": "deep_perc",
+      "id": "dub_tail",
+      "name": "Dub Tail",
+      "group": "dub",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.25,
+      "default": 0.32,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 7,
+      "id": "stereo",
+      "name": "Stereo",
+      "group": "space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.3,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "drive",
+      "name": "Drive",
+      "group": "sat",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.3,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
       "id": "level",
       "name": "Level",
-      "group": "deep_perc",
+      "group": "out",
       "unit": "",
       "min": 0.0,
       "max": 1.5,
@@ -125,5 +135,39 @@
       "step": 0.01,
       "curve": "linear"
     }
-  ]
+  ],
+  "presets": [
+    "presets/01_dub_rim_ping.json",
+    "presets/02_metallic_trench_click.json",
+    "presets/03_hypnotic_wood_block.json",
+    "presets/04_echo_chamber_perc.json",
+    "presets/05_dry_micro_snap.json",
+    "presets/06_dark_fm_clave.json",
+    "presets/07_noisy_trench_hit.json",
+    "presets/08_deep_sub_perc_thud.json",
+    "presets/09_dub_chord_ghost_hit.json",
+    "presets/10_ringing_steel_perc.json",
+    "presets/11_minimal_click_pulse.json",
+    "presets/12_saturated_dub_knock.json",
+    "presets/13_wide_stereo_perc.json",
+    "presets/14_hollow_tube_hit.json",
+    "presets/15_glitch_fm_blip.json",
+    "presets/16_hypnotic_bongo_low.json",
+    "presets/17_dub_delay_perc_spray.json",
+    "presets/18_crisp_rim_shot.json",
+    "presets/19_subterranean_conga.json",
+    "presets/20_metallic_ghost_tap.json",
+    "presets/21_dark_dub_clave.json",
+    "presets/22_sand_snare_perc.json",
+    "presets/23_tight_groove_perc.json",
+    "presets/24_resonant_bell_hit.json",
+    "presets/25_low_dub_thump_perc.json",
+    "presets/26_sharp_fm_transient.json",
+    "presets/27_dub_space_perc.json",
+    "presets/28_gritty_trench_perc.json",
+    "presets/29_hypnotic_echo_tap.json",
+    "presets/30_deep_perc_master.json"
+  ],
+  "type": "synthesizer",
+  "style": "deep_techno"
 }

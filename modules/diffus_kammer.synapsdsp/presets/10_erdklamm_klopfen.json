@@ -1,0 +1,17 @@
+{
+  "name": "Erdklamm Klopfen",
+  "seed": 1409,
+  "params": {
+    "base_hz": 46.0,
+    "rate": 0.64,
+    "timbre": 0.62,
+    "chamber_mode": 0.0,
+    "diffusion": 0.48,
+    "damp_hz": 1740.0,
+    "feedback": 0.44,
+    "width": 0.55,
+    "impulse": 0.88,
+    "space": 0.36,
+    "level": 0.76
+  }
+}

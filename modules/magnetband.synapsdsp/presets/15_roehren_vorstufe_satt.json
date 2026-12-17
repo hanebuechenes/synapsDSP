@@ -1,0 +1,19 @@
+{
+  "name": "Roehren Vorstufe Satt",
+  "seed": 3137,
+  "params": {
+    "tone_hz": 87.0,
+    "wow_flt": 0.36,
+    "flutter_spd": 0.3,
+    "sat_drive": 0.78,
+    "hiss_lp": 1980.0,
+    "hiss_amt": 0.34,
+    "tape_stage": 1.0,
+    "splice": 0.18,
+    "drift": 0.32,
+    "loop_fb": 0.44,
+    "loop_sp": 0.54,
+    "stereo_w": 0.7,
+    "level": 0.76
+  }
+}

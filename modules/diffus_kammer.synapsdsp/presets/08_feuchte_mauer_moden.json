@@ -1,0 +1,17 @@
+{
+  "name": "Feuchte Mauer Moden",
+  "seed": 1319,
+  "params": {
+    "base_hz": 69.0,
+    "rate": 0.49,
+    "timbre": 0.58,
+    "chamber_mode": 0.0,
+    "diffusion": 0.72,
+    "damp_hz": 2100.0,
+    "feedback": 0.62,
+    "width": 0.7,
+    "impulse": 0.18,
+    "space": 0.48,
+    "level": 0.73
+  }
+}

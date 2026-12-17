@@ -1,0 +1,11 @@
+{
+  "name": "17_plate_hit_17",
+  "seed": 10389,
+  "params": {
+    "pitch_hz": 1459.4,
+    "inharmonic": 0.78,
+    "decay_ms": 511.0,
+    "lp_hz": 4341.0,
+    "level": 0.7
+  }
+}

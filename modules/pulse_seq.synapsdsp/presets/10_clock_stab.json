@@ -1,0 +1,12 @@
+{
+  "name": "10_clock_stab_10",
+  "seed": 11270,
+  "params": {
+    "rate_hz": 14.5,
+    "gate": 0.18,
+    "accent": 0.35,
+    "pitch_hz": 357.9,
+    "cutoff_hz": 2170.0,
+    "level": 0.72
+  }
+}

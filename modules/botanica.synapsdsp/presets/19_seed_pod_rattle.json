@@ -1,0 +1,21 @@
+{
+  "name": "Seed Pod Rattle",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 207.65,
+    "scale_mode": 5,
+    "micro_bio": 0.86,
+    "sap_flow": 0.4,
+    "growth": 0.66,
+    "cavity_res": 0.54,
+    "wood_modal": 0.72,
+    "leaf_canopy": 0.52,
+    "pulse_rate": 0.84,
+    "bio_coupling": 0.54,
+    "warmth": 0.64,
+    "space_3d": 0.66,
+    "stereo_w": 0.88,
+    "level": 0.42
+  }
+}

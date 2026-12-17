@@ -31,6 +31,7 @@ struct synaps_dsp_instance {
 
     std::array<double, 6> phases = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
     float env = 0.0f;
+    float declick_env = 1.0f;
     float lp_state = 0.0f;
     float hp_lp_state = 0.0f;
     float out_lp_state = 0.0f;
@@ -38,6 +39,7 @@ struct synaps_dsp_instance {
     void retrigger(float vel) {
         velocity = std::clamp(vel, 0.05f, 1.0f);
         env = 1.0f;
+        declick_env = 0.05f;
     }
 
     static float clamp_p(uint32_t idx, float v) {
@@ -129,6 +131,7 @@ struct synaps_dsp_instance {
 
         const float tau_s = 0.012f + std::pow(dec_norm, 2.1f) * 0.75f;
         const float env_coeff = std::exp(-1.0f / (tau_s * eff_sr));
+        const float declick_coeff = 1.0f - std::exp(-1.0f / (0.002f * eff_sr));
 
         const float hpf_hz = 1200.0f * std::pow(2.0f, hpf_norm * 3.2f);
         const float hp_lp_alpha = std::clamp(1.0f - std::exp(-kTwoPi * hpf_hz / eff_sr), 0.02f, 0.95f);
@@ -159,7 +162,8 @@ struct synaps_dsp_instance {
             const float hp = raw - hp_lp_state;
 
             out_lp_state += out_lp_alpha * (hp - out_lp_state);
-            const float s = soft_sat(out_lp_state * env, 0.15f);
+            declick_env += declick_coeff * (1.0f - declick_env);
+            const float s = soft_sat(out_lp_state * env * declick_env, 0.15f);
             write_mono_to_outputs(s, gain, out_l, out_r, i);
 
             env *= env_coeff;

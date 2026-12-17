@@ -1,0 +1,17 @@
+{
+  "name": "Long Open Trench Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 72.0,
+    "decay": 0.78,
+    "metal": 0.56,
+    "noise": 0.8,
+    "hpf": 0.54,
+    "lpf": 0.74,
+    "inharm": 0.46,
+    "stereo": 0.68,
+    "drive": 0.22,
+    "level": 0.64
+  }
+}

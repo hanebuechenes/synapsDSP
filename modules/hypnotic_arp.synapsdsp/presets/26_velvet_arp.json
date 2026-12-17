@@ -1,0 +1,18 @@
+{
+  "name": "26_velvet_arp_26",
+  "seed": 1779,
+  "params": {
+    "root_hz": 257.0,
+    "rate_hz": 8.3,
+    "pattern": 2,
+    "gate": 0.74,
+    "glide": 0.36,
+    "cutoff_hz": 4918.0,
+    "reso": 0.59,
+    "env_amt": 0.83,
+    "detune": 0.14,
+    "echo_fb": 0.43,
+    "stereo_w": 0.3,
+    "level": 0.72
+  }
+}

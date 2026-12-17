@@ -1,0 +1,13 @@
+{
+  "name": "13_wood_fm_13",
+  "seed": 5321,
+  "params": {
+    "base_hz": 693.1,
+    "ratio": 2.1,
+    "mod_index": 4.3,
+    "idx_dec_ms": 314.0,
+    "amp_dec_ms": 428.0,
+    "tone_lp_hz": 3343.0,
+    "level": 0.72
+  }
+}

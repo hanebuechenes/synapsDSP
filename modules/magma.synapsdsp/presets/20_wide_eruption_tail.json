@@ -1,0 +1,17 @@
+{
+  "name": "Wide Eruption Tail",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.58,
+    "crackle": 0.62,
+    "plasma": 0.72,
+    "heat_lp": 1220.0,
+    "plasma_hz": 1320.0,
+    "erupt_dec": 0.7,
+    "echo_fb": 0.55,
+    "space": 0.9,
+    "stereo_w": 0.95,
+    "level": 0.84
+  }
+}

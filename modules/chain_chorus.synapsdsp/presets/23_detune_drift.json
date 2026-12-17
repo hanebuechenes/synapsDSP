@@ -1,0 +1,12 @@
+{
+  "name": "23_detune_drift_23",
+  "seed": 20491,
+  "params": {
+    "rate_hz": 2.55,
+    "depth": 0.77,
+    "delay_ms": 26.0,
+    "spread": 0.48,
+    "mix": 0.56,
+    "level": 0.8
+  }
+}

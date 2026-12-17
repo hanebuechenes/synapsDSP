@@ -1,0 +1,21 @@
+{
+  "name": "Solar Photosynthesis",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 185.0,
+    "scale_mode": 2,
+    "micro_bio": 0.76,
+    "sap_flow": 0.74,
+    "growth": 0.8,
+    "cavity_res": 0.58,
+    "wood_modal": 0.6,
+    "leaf_canopy": 0.68,
+    "pulse_rate": 0.44,
+    "bio_coupling": 0.72,
+    "warmth": 0.76,
+    "space_3d": 0.9,
+    "stereo_w": 0.96,
+    "level": 0.28
+  }
+}

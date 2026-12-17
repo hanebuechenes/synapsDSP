@@ -1,0 +1,13 @@
+{
+  "name": "40_echo_chamber_40",
+  "seed": 12780,
+  "params": {
+    "root_hz": 162.8,
+    "time_ms": 820.0,
+    "feedback": 0.15,
+    "wow": 0.13,
+    "lp_hz": 3300.0,
+    "wet_dry": 0.72,
+    "level": 0.72
+  }
+}

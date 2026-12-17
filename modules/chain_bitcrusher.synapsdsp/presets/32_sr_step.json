@@ -1,0 +1,11 @@
+{
+  "name": "32_sr_step_32",
+  "seed": 21644,
+  "params": {
+    "sr_div": 3.5,
+    "bits": 10.5,
+    "tone_hz": 8162.0,
+    "mix": 0.5,
+    "level": 0.78
+  }
+}

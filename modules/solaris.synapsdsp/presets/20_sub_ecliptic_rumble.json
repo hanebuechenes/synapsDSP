@@ -1,0 +1,20 @@
+{
+  "name": "Sub Ecliptic Rumble",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.18,
+    "doppler": 0.28,
+    "focus": 0,
+    "proxim": 0.75,
+    "corona": 0.6,
+    "storm_jup": 0.66,
+    "ring_sat": 0.62,
+    "gravity_res": 0.86,
+    "trans": -14.0,
+    "warmth": 0.92,
+    "space_3d": 0.88,
+    "stereo_w": 0.78,
+    "level": 0.66
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Resonant Bell Hit",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 71.0,
+    "decay": 0.42,
+    "fm_amt": 0.82,
+    "reso": 0.86,
+    "freq_hz": 0.68,
+    "noise": 0.16,
+    "dub_tail": 0.48,
+    "stereo": 0.52,
+    "drive": 0.24,
+    "level": 0.66
+  }
+}

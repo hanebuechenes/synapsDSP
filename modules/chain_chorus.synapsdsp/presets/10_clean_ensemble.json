@@ -1,0 +1,12 @@
+{
+  "name": "10_clean_ensemble_10",
+  "seed": 20270,
+  "params": {
+    "rate_hz": 2.15,
+    "depth": 0.35,
+    "delay_ms": 19.0,
+    "spread": 0.22,
+    "mix": 0.3,
+    "level": 0.8
+  }
+}

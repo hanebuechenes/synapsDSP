@@ -1,0 +1,17 @@
+{
+  "name": "Metallic Ghost Tap",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 68.0,
+    "decay": 0.14,
+    "fm_amt": 0.8,
+    "reso": 0.74,
+    "freq_hz": 0.66,
+    "noise": 0.3,
+    "dub_tail": 0.38,
+    "stereo": 0.48,
+    "drive": 0.3,
+    "level": 0.92
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Open Dub Shimmer",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 71.0,
+    "decay": 0.56,
+    "metal": 0.5,
+    "noise": 0.82,
+    "hpf": 0.52,
+    "lpf": 0.68,
+    "inharm": 0.38,
+    "stereo": 0.64,
+    "drive": 0.16,
+    "level": 0.84
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "11_kingston_siren_11",
+  "seed": 2235,
+  "params": {
+    "base_hz": 519.4,
+    "sweep_amt": 0.56,
+    "lfo_rate": 7.55,
+    "lfo_wave": 2,
+    "glide": 0.24,
+    "cutoff_hz": 2669.0,
+    "reso": 0.34,
+    "drive": 0.8,
+    "echo_time": 0.18,
+    "echo_fb": 0.24,
+    "stereo_w": 0.9,
+    "level": 0.72
+  }
+}

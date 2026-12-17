@@ -1,0 +1,18 @@
+{
+  "name": "Nebelfaden M9 Drone",
+  "seed": 4159,
+  "params": {
+    "root_hz": 96.0,
+    "chord_mode": 2.0,
+    "detune": 0.52,
+    "cutoff_hz": 1740.0,
+    "reso": 0.32,
+    "env_amt": 0.42,
+    "decay_ms": 680.0,
+    "drive": 0.34,
+    "echo_fb": 0.75,
+    "echo_time": 0.84,
+    "stereo_w": 0.91,
+    "level": 0.72
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Granit Resonator Tief",
+  "seed": 1123,
+  "params": {
+    "base_hz": 44.0,
+    "rate": 0.22,
+    "timbre": 0.34,
+    "chamber_mode": 0.0,
+    "diffusion": 0.5,
+    "damp_hz": 980.0,
+    "feedback": 0.45,
+    "width": 0.48,
+    "impulse": 0.15,
+    "space": 0.34,
+    "level": 0.76
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Velvet Moss Bed",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.88,
+    "toxicity": 0.14,
+    "space_3d": 0.86,
+    "spore_rm": 0.72,
+    "fm_depth": 0.28,
+    "spores": 0.36,
+    "root": -5.0,
+    "stereo_w": 0.9,
+    "orbit_3d": 0.7,
+    "wave_pulse": 0.42,
+    "level": 0.59
+  }
+}

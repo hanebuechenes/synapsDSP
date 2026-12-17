@@ -1,0 +1,12 @@
+{
+  "name": "50_tape_dust_50",
+  "seed": 6950,
+  "params": {
+    "color": 2,
+    "bp_hz": 4810.0,
+    "q": 2.3,
+    "burst_ms": 530.0,
+    "fade_ms": 430.0,
+    "level": 0.68
+  }
+}

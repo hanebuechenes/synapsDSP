@@ -1,0 +1,11 @@
+{
+  "name": "09_tight_duck_9",
+  "seed": 22253,
+  "params": {
+    "sens": 0.21,
+    "depth": 0.25,
+    "atk_ms": 12.5,
+    "rel_ms": 319.0,
+    "level": 0.82
+  }
+}

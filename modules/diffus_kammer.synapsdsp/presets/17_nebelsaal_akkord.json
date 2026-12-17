@@ -1,0 +1,17 @@
+{
+  "name": "Nebelsaal Akkord",
+  "seed": 1669,
+  "params": {
+    "base_hz": 73.0,
+    "rate": 0.24,
+    "timbre": 0.45,
+    "chamber_mode": 1.0,
+    "diffusion": 0.86,
+    "damp_hz": 1920.0,
+    "feedback": 0.74,
+    "width": 0.85,
+    "impulse": 0.06,
+    "space": 0.82,
+    "level": 0.72
+  }
+}

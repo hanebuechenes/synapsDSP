@@ -1,0 +1,14 @@
+{
+  "name": "Fracture Propagation",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.9,
+    "plate_hz": 82.0,
+    "magma_bl": 0.72,
+    "scree_lp": 1060.0,
+    "space": 0.52,
+    "stereo_w": 0.82,
+    "level": 0.56
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Dry Micro Snap",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 65.0,
+    "decay": 0.12,
+    "fm_amt": 0.5,
+    "reso": 0.46,
+    "freq_hz": 0.6,
+    "noise": 0.52,
+    "dub_tail": 0.1,
+    "stereo": 0.2,
+    "drive": 0.32,
+    "level": 0.96
+  }
+}

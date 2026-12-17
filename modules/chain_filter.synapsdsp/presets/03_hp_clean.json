@@ -1,0 +1,12 @@
+{
+  "name": "03_hp_clean_3",
+  "seed": 14151,
+  "params": {
+    "cutoff_hz": 837.0,
+    "reso": 0.35,
+    "mode": 0,
+    "drive": 0.38,
+    "mix": 0.56,
+    "level": 0.8
+  }
+}

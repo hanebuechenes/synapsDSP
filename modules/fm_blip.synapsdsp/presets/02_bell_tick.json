@@ -1,0 +1,13 @@
+{
+  "name": "02_bell_tick_2",
+  "seed": 5134,
+  "params": {
+    "base_hz": 179.7,
+    "ratio": 1.9,
+    "mod_index": 2.6,
+    "idx_dec_ms": 61.0,
+    "amp_dec_ms": 87.0,
+    "tone_lp_hz": 1022.0,
+    "level": 0.72
+  }
+}

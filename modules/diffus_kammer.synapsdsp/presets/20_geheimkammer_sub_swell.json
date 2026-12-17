@@ -1,0 +1,17 @@
+{
+  "name": "Geheimkammer Sub Swell",
+  "seed": 1789,
+  "params": {
+    "base_hz": 40.0,
+    "rate": 0.18,
+    "timbre": 0.32,
+    "chamber_mode": 1.0,
+    "diffusion": 0.64,
+    "damp_hz": 940.0,
+    "feedback": 0.63,
+    "width": 0.66,
+    "impulse": 0.08,
+    "space": 0.66,
+    "level": 0.77
+  }
+}

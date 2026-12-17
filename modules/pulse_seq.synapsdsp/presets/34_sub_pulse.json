@@ -1,0 +1,12 @@
+{
+  "name": "34_sub_pulse_34",
+  "seed": 11678,
+  "params": {
+    "rate_hz": 10.7,
+    "gate": 0.62,
+    "accent": 0.44,
+    "pitch_hz": 328.1,
+    "cutoff_hz": 1602.0,
+    "level": 0.72
+  }
+}

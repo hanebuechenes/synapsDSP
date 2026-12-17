@@ -1,0 +1,19 @@
+{
+  "name": "Tief Abdrift Sub Loop",
+  "seed": 3319,
+  "params": {
+    "tone_hz": 69.0,
+    "wow_flt": 0.6,
+    "flutter_spd": 0.24,
+    "sat_drive": 0.6,
+    "hiss_lp": 1280.0,
+    "hiss_amt": 0.44,
+    "tape_stage": 3.0,
+    "splice": 0.1,
+    "drift": 0.9,
+    "loop_fb": 0.72,
+    "loop_sp": 0.82,
+    "stereo_w": 0.78,
+    "level": 0.75
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Craton Shield Hum",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.14,
+    "plate_hz": 35.0,
+    "magma_bl": 0.28,
+    "scree_lp": 210.0,
+    "space": 0.7,
+    "stereo_w": 0.68,
+    "level": 0.58
+  }
+}

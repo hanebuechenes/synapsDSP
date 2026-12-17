@@ -1,0 +1,14 @@
+{
+  "name": "34_chord_throw_34",
+  "seed": 8678,
+  "params": {
+    "root_hz": 226.6,
+    "chord_type": 1,
+    "voicing": 2,
+    "delay_ms": 887.0,
+    "feedback": 0.67,
+    "lp_cutoff": 1614.0,
+    "wet_dry": 0.21,
+    "level": 0.72
+  }
+}

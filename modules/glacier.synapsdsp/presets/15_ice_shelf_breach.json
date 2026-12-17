@@ -1,0 +1,18 @@
+{
+  "name": "Ice Shelf Breach",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 118.0,
+    "drift": 0.54,
+    "shimmer": 0.66,
+    "crack_amt": 0.72,
+    "calve_amt": 0.86,
+    "frost_hz": 1950.0,
+    "echo_decay": 0.76,
+    "chaos_rate": 0.56,
+    "space": 0.86,
+    "stereo_w": 0.9,
+    "level": 0.25
+  }
+}

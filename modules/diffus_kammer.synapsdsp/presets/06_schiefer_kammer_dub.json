@@ -1,0 +1,17 @@
+{
+  "name": "Schiefer Kammer Dub",
+  "seed": 1249,
+  "params": {
+    "base_hz": 55.0,
+    "rate": 0.36,
+    "timbre": 0.44,
+    "chamber_mode": 0.0,
+    "diffusion": 0.66,
+    "damp_hz": 1480.0,
+    "feedback": 0.68,
+    "width": 0.62,
+    "impulse": 0.22,
+    "space": 0.46,
+    "level": 0.74
+  }
+}

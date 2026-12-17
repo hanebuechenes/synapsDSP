@@ -1,0 +1,18 @@
+{
+  "name": "23_sub_seq_23",
+  "seed": 1728,
+  "params": {
+    "root_hz": 167.2,
+    "rate_hz": 4.4,
+    "pattern": 3,
+    "gate": 0.53,
+    "glide": 0.88,
+    "cutoff_hz": 4399.0,
+    "reso": 0.32,
+    "env_amt": 0.44,
+    "detune": 0.71,
+    "echo_fb": 0.19,
+    "stereo_w": 0.8,
+    "level": 0.72
+  }
+}

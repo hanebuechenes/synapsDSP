@@ -1,0 +1,12 @@
+{
+  "name": "10_limiter_lite_10",
+  "seed": 18270,
+  "params": {
+    "thresh": 0.3,
+    "ratio": 8.5,
+    "atk_ms": 46.5,
+    "rel_ms": 395.0,
+    "mix": 0.5,
+    "level": 0.82
+  }
+}

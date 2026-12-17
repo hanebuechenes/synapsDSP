@@ -1,0 +1,11 @@
+{
+  "name": "28_tube_push_28",
+  "seed": 17576,
+  "params": {
+    "drive": 0.63,
+    "fold": 0.81,
+    "tone_hz": 7646.0,
+    "mix": 0.88,
+    "level": 0.78
+  }
+}

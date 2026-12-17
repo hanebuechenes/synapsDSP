@@ -1,74 +1,37 @@
 {
-  "schema_version": 1,
-  "id": "org.synapslabs.dsp.solaris",
+  "id": "solaris",
   "name": "Solaris",
-  "version": "0.1.0",
   "category": "generator",
-  "tags": [
-    "solaris",
-    "synapsdsp",
-    "procedural"
-  ],
-  "entry_symbol": "synaps_dsp_get_api",
-  "determinism": {
-    "supports_seed": true,
-    "default_seed": 1337
+  "version": "2.0.0",
+  "abi_major": 1,
+  "abi_minor": 0,
+  "entry": {
+    "linux_x86_64": "bin/linux_x86_64/libsolaris.so"
   },
   "io": {
     "audio_inputs": 0,
     "audio_outputs": 2,
-    "mod_inputs": [
-      {
-        "index": 0,
-        "id": "mod_pitch",
-        "name": "Pitch Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 1,
-        "id": "mod_rate",
-        "name": "Rate Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 2,
-        "id": "mod_timbre",
-        "name": "Timbre Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 3,
-        "id": "mod_space",
-        "name": "Space Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      }
-    ],
-    "mod_outputs": [],
-    "events": [
-      "gate",
-      "note_on",
-      "note_off",
-      "cc"
-    ]
+    "mod_inputs": 4,
+    "mod_outputs": 0
   },
   "params": [
     {
       "index": 0,
       "id": "warp_spd",
       "name": "Warp Spd",
-      "group": "Solaris",
+      "group": "Orbit",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.42,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "doppler",
+      "name": "Doppler",
+      "group": "Orbit",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
@@ -77,22 +40,10 @@
       "curve": "linear"
     },
     {
-      "index": 1,
-      "id": "doppler",
-      "name": "Doppler",
-      "group": "Solaris",
-      "unit": "",
-      "min": 0.0,
-      "max": 1.0,
-      "default": 0.4,
-      "step": 0.01,
-      "curve": "linear"
-    },
-    {
       "index": 2,
       "id": "focus",
       "name": "Focus",
-      "group": "Solaris",
+      "group": "Orbit",
       "unit": "",
       "min": 0.0,
       "max": 9.0,
@@ -104,40 +55,64 @@
       "index": 3,
       "id": "proxim",
       "name": "Proxim",
-      "group": "Solaris",
+      "group": "Orbit",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.65,
+      "default": 0.62,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 4,
-      "id": "storm_jup",
-      "name": "Storm Jup",
-      "group": "Solaris",
+      "id": "corona",
+      "name": "Corona",
+      "group": "Solar",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.45,
+      "default": 0.44,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 5,
-      "id": "ring_sat",
-      "name": "Ring Sat",
-      "group": "Solaris",
+      "id": "storm_jup",
+      "name": "Storm Jup",
+      "group": "Planets",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.5,
+      "default": 0.42,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 6,
+      "id": "ring_sat",
+      "name": "Ring Sat",
+      "group": "Planets",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.52,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "gravity_res",
+      "name": "Gravity Res",
+      "group": "Planets",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.54,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
       "id": "trans",
       "name": "Trans",
       "group": "Core",
@@ -149,44 +124,86 @@
       "curve": "linear"
     },
     {
-      "index": 7,
-      "id": "space",
-      "name": "Space",
-      "group": "Space",
-      "unit": "",
-      "min": 0.0,
-      "max": 1.0,
-      "default": 0.58,
-      "step": 0.01,
-      "curve": "linear"
-    },
-    {
-      "index": 8,
-      "id": "stereo_w",
-      "name": "Stereo W",
-      "group": "Space",
-      "unit": "",
-      "min": 0.0,
-      "max": 1.0,
-      "default": 0.85,
-      "step": 0.01,
-      "curve": "linear"
-    },
-    {
       "index": 9,
+      "id": "warmth",
+      "name": "Warmth",
+      "group": "Tone",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 10,
+      "id": "space_3d",
+      "name": "Space 3D",
+      "group": "Space 3D",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 11,
+      "id": "stereo_w",
+      "name": "Stereo Width",
+      "group": "Space 3D",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.88,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 12,
       "id": "level",
       "name": "Level",
       "group": "Output",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.65,
+      "default": 0.68,
       "step": 0.01,
       "curve": "linear"
     }
   ],
-  "targets": {
-    "linux_x86_64": "bin/linux_x86_64/libsolaris.so"
-  },
-  "presets_dir": "presets"
+  "presets": [
+    "presets/01_solar_heliosphere.json",
+    "presets/02_mercury_perihelion.json",
+    "presets/03_venus_cloud_band.json",
+    "presets/04_earth_magnetosphere.json",
+    "presets/05_mars_dust_orbit.json",
+    "presets/06_jupiter_great_storm.json",
+    "presets/07_saturn_ring_resonance.json",
+    "presets/08_uranus_ice_tilt.json",
+    "presets/09_neptune_outer_tide.json",
+    "presets/10_gravity_well_dive.json",
+    "presets/11_lagrange_l1_drift.json",
+    "presets/12_solar_flare_surge.json",
+    "presets/13_cassini_division_harm.json",
+    "presets/14_jovian_vortex_pulse.json",
+    "presets/15_kuiper_watch_sweep.json",
+    "presets/16_binary_tide_lock.json",
+    "presets/17_plasma_arc_corona.json",
+    "presets/18_titan_haze_echo.json",
+    "presets/19_doppler_flyby_fast.json",
+    "presets/20_sub_ecliptic_rumble.json",
+    "presets/21_ring_shepherd_moons.json",
+    "presets/22_red_spot_turbulence.json",
+    "presets/23_slingshot_trajectory.json",
+    "presets/24_frozen_methane_sky.json",
+    "presets/25_triton_retrograde.json",
+    "presets/26_magnetic_reconnection.json",
+    "presets/27_ochre_horizon_pad.json",
+    "presets/28_orbital_conjunction.json",
+    "presets/29_aurora_polar_curtain.json",
+    "presets/30_deep_heliopause_drift.json"
+  ],
+  "type": "synthesizer",
+  "style": "none"
 }

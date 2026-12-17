@@ -1,39 +1,25 @@
 {
-  "schema_version": 1,
-  "id": "org.synapslabs.dsp.deep_hat",
+  "id": "deep_hat",
   "name": "Deep Hat",
-  "version": "0.1.0",
   "category": "drum",
-  "tags": [
-    "hat",
-    "hihat",
-    "metallic",
-    "deep",
-    "techno"
-  ],
-  "entry_symbol": "synaps_dsp_get_api",
-  "determinism": {
-    "supports_seed": true,
-    "default_seed": 1337
+  "version": "2.0.0",
+  "abi_major": 1,
+  "abi_minor": 0,
+  "entry": {
+    "linux_x86_64": "bin/linux_x86_64/libdeep_hat.so"
   },
   "io": {
     "audio_inputs": 0,
     "audio_outputs": 2,
-    "mod_inputs": [],
-    "mod_outputs": [],
-    "events": [
-      "note_on"
-    ]
-  },
-  "targets": {
-    "linux_x86_64": "bin/linux_x86_64/libdeep_hat.so"
+    "mod_inputs": 4,
+    "mod_outputs": 0
   },
   "params": [
     {
       "index": 0,
       "id": "note",
       "name": "Note",
-      "group": "deep_hat",
+      "group": "core",
       "unit": "midi",
       "min": 0.0,
       "max": 127.0,
@@ -45,7 +31,7 @@
       "index": 1,
       "id": "decay",
       "name": "Decay",
-      "group": "deep_hat",
+      "group": "env",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
@@ -57,11 +43,11 @@
       "index": 2,
       "id": "metal",
       "name": "Metal",
-      "group": "deep_hat",
+      "group": "osc",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.55,
+      "default": 0.58,
       "step": 0.01,
       "curve": "linear"
     },
@@ -69,11 +55,11 @@
       "index": 3,
       "id": "noise",
       "name": "Noise",
-      "group": "deep_hat",
+      "group": "osc",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.65,
+      "default": 0.66,
       "step": 0.01,
       "curve": "linear"
     },
@@ -81,11 +67,11 @@
       "index": 4,
       "id": "hpf",
       "name": "HPF",
-      "group": "deep_hat",
+      "group": "filter",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.55,
+      "default": 0.56,
       "step": 0.01,
       "curve": "linear"
     },
@@ -93,11 +79,11 @@
       "index": 5,
       "id": "lpf",
       "name": "LPF",
-      "group": "deep_hat",
+      "group": "filter",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.75,
+      "default": 0.74,
       "step": 0.01,
       "curve": "linear"
     },
@@ -105,19 +91,43 @@
       "index": 6,
       "id": "inharm",
       "name": "Inharm",
-      "group": "deep_hat",
+      "group": "osc",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.4,
+      "default": 0.44,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 7,
+      "id": "stereo",
+      "name": "Stereo",
+      "group": "space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.36,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "drive",
+      "name": "Drive",
+      "group": "sat",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.22,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
       "id": "level",
       "name": "Level",
-      "group": "deep_hat",
+      "group": "out",
       "unit": "",
       "min": 0.0,
       "max": 1.5,
@@ -125,5 +135,39 @@
       "step": 0.01,
       "curve": "linear"
     }
-  ]
+  ],
+  "presets": [
+    "presets/01_tight_closed_trench.json",
+    "presets/02_open_dub_shimmer.json",
+    "presets/03_metallic_cymbal_tick.json",
+    "presets/04_dark_filtered_hat.json",
+    "presets/05_air_offbeat_wash.json",
+    "presets/06_inharmonic_steel_hat.json",
+    "presets/07_micro_groove_tap.json",
+    "presets/08_wide_stereo_hat.json",
+    "presets/09_gritty_trench_hat.json",
+    "presets/10_velvet_silk_hat.json",
+    "presets/11_ringing_hi_hat.json",
+    "presets/12_subterranean_closed_hat.json",
+    "presets/13_long_open_trench_hat.json",
+    "presets/14_crisp_transient_hat.json",
+    "presets/15_dub_echo_hat.json",
+    "presets/16_dense_metal_cluster.json",
+    "presets/17_soft_ghost_hat.json",
+    "presets/18_bright_open_ride_hat.json",
+    "presets/19_muffled_trench_hat.json",
+    "presets/20_hypnotic_hat_pulse.json",
+    "presets/21_sharp_closed_tick.json",
+    "presets/22_sandy_open_hat.json",
+    "presets/23_copper_bell_hat.json",
+    "presets/24_saturated_closed_hat.json",
+    "presets/25_floating_open_hat.json",
+    "presets/26_clockwork_hat.json",
+    "presets/27_deep_room_hat.json",
+    "presets/28_wire_brush_hat.json",
+    "presets/29_trench_groove_hat.json",
+    "presets/30_deep_hat_master.json"
+  ],
+  "type": "synthesizer",
+  "style": "deep_techno"
 }

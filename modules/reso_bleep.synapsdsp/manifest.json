@@ -1,0 +1,87 @@
+{
+  "id": "reso_bleep",
+  "name": "Reso Bleep",
+  "version": "0.1.0",
+  "category": "Percussion Synth",
+  "library": "libreso_bleep.so",
+  "audio_inputs": 0,
+  "audio_outputs": 2,
+  "mod_inputs": 4,
+  "mod_outputs": 0,
+  "type": "synthesizer",
+  "style": "deep_techno",
+  "params": [
+    {
+      "index": 0,
+      "id": "ping_hz",
+      "name": "Ping Hz",
+      "unit": "Hz",
+      "group": "Ping",
+      "min": 50.0,
+      "max": 2600.0,
+      "default": 440.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "resonance",
+      "name": "Resonance",
+      "unit": "",
+      "group": "Ping",
+      "min": 0.1,
+      "max": 0.94,
+      "default": 0.72,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "decay_ms",
+      "name": "Decay ms",
+      "unit": "ms",
+      "group": "Env",
+      "min": 12.0,
+      "max": 750.0,
+      "default": 110.0,
+      "step": 2.0,
+      "curve": "log"
+    },
+    {
+      "index": 3,
+      "id": "pulse_width",
+      "name": "Pulse Width",
+      "unit": "",
+      "group": "Pulse",
+      "min": 0.05,
+      "max": 0.9,
+      "default": 0.35,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "drive",
+      "name": "Drive",
+      "unit": "",
+      "group": "Ping",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.3,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

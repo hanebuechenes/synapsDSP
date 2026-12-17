@@ -1,0 +1,18 @@
+{
+  "name": "Tief Puls Akkord M7",
+  "seed": 4373,
+  "params": {
+    "root_hz": 63.0,
+    "chord_mode": 0.0,
+    "detune": 0.29,
+    "cutoff_hz": 1040.0,
+    "reso": 0.42,
+    "env_amt": 0.76,
+    "decay_ms": 185.0,
+    "drive": 0.64,
+    "echo_fb": 0.49,
+    "echo_time": 0.43,
+    "stereo_w": 0.71,
+    "level": 0.75
+  }
+}

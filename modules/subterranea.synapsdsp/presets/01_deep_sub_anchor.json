@@ -1,0 +1,14 @@
+{
+  "name": "Deep Sub Anchor",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 36.7,
+    "fifth": 0.25,
+    "drip_rt": 0.2,
+    "cave_lp": 260.0,
+    "space": 0.55,
+    "stereo_w": 0.4,
+    "level": 0.88
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Sunlit Foliage",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 233.08,
+    "scale_mode": 2,
+    "micro_bio": 0.52,
+    "sap_flow": 0.56,
+    "growth": 0.68,
+    "cavity_res": 0.44,
+    "wood_modal": 0.48,
+    "leaf_canopy": 0.82,
+    "pulse_rate": 0.5,
+    "bio_coupling": 0.52,
+    "warmth": 0.6,
+    "space_3d": 0.8,
+    "stereo_w": 0.95,
+    "level": 0.28
+  }
+}

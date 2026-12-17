@@ -1,0 +1,18 @@
+{
+  "name": "Rot Log Resonance",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.68,
+    "toxicity": 0.48,
+    "space_3d": 0.78,
+    "spore_rm": 0.76,
+    "fm_depth": 0.62,
+    "spores": 0.52,
+    "root": -7.0,
+    "stereo_w": 0.85,
+    "orbit_3d": 0.72,
+    "wave_pulse": 0.54,
+    "level": 0.59
+  }
+}

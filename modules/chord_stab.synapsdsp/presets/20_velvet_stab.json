@@ -1,0 +1,14 @@
+{
+  "name": "20_velvet_stab_20",
+  "seed": 8440,
+  "params": {
+    "root_hz": 115.6,
+    "chord_type": 2,
+    "voicing": 1,
+    "delay_ms": 145.0,
+    "feedback": 0.31,
+    "lp_cutoff": 3880.0,
+    "wet_dry": 0.45,
+    "level": 0.72
+  }
+}

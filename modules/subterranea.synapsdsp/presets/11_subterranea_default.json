@@ -1,0 +1,14 @@
+{
+  "name": "Subterranea Default",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 48.0,
+    "fifth": 0.35,
+    "drip_rt": 0.45,
+    "cave_lp": 480.0,
+    "space": 0.65,
+    "stereo_w": 0.6,
+    "level": 0.84
+  }
+}

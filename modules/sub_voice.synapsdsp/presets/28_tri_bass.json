@@ -1,0 +1,13 @@
+{
+  "name": "28_tri_bass_28",
+  "seed": 3576,
+  "params": {
+    "freq_hz": 68.8,
+    "waveform": 1,
+    "drive": 0.35,
+    "decay_ms": 246.0,
+    "sub_octave": 0.61,
+    "lp_hz": 1064.0,
+    "level": 0.75
+  }
+}

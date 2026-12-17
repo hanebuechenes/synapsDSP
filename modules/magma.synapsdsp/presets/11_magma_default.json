@@ -1,0 +1,17 @@
+{
+  "name": "Magma Default",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.42,
+    "crackle": 0.55,
+    "plasma": 0.4,
+    "heat_lp": 950.0,
+    "plasma_hz": 880.0,
+    "erupt_dec": 0.45,
+    "echo_fb": 0.36,
+    "space": 0.52,
+    "stereo_w": 0.75,
+    "level": 0.86
+  }
+}

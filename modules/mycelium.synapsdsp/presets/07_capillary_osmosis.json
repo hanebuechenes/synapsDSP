@@ -1,0 +1,18 @@
+{
+  "name": "Capillary Osmosis",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.82,
+    "toxicity": 0.28,
+    "space_3d": 0.74,
+    "spore_rm": 0.68,
+    "fm_depth": 0.48,
+    "spores": 0.42,
+    "root": 2.0,
+    "stereo_w": 0.86,
+    "orbit_3d": 0.72,
+    "wave_pulse": 0.62,
+    "level": 0.57
+  }
+}

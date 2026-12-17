@@ -1,0 +1,21 @@
+{
+  "name": "Greenhouse Mist",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 174.61,
+    "scale_mode": 9,
+    "micro_bio": 0.64,
+    "sap_flow": 0.72,
+    "growth": 0.62,
+    "cavity_res": 0.6,
+    "wood_modal": 0.44,
+    "leaf_canopy": 0.56,
+    "pulse_rate": 0.38,
+    "bio_coupling": 0.56,
+    "warmth": 0.8,
+    "space_3d": 0.85,
+    "stereo_w": 0.92,
+    "level": 0.67
+  }
+}

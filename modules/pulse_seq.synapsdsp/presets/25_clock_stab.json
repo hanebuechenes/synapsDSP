@@ -1,0 +1,12 @@
+{
+  "name": "25_clock_stab_25",
+  "seed": 11525,
+  "params": {
+    "rate_hz": 16.5,
+    "gate": 0.64,
+    "accent": 0.3,
+    "pitch_hz": 434.3,
+    "cutoff_hz": 5065.0,
+    "level": 0.72
+  }
+}

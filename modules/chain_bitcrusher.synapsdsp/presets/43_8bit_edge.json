@@ -1,0 +1,11 @@
+{
+  "name": "43_8bit_edge_43",
+  "seed": 21831,
+  "params": {
+    "sr_div": 6.0,
+    "bits": 14.0,
+    "tone_hz": 2213.0,
+    "mix": 0.59,
+    "level": 0.78
+  }
+}

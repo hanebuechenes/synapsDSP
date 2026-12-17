@@ -1,0 +1,11 @@
+{
+  "name": "07_plate_hit_7",
+  "seed": 10219,
+  "params": {
+    "pitch_hz": 680.4,
+    "inharmonic": 0.73,
+    "decay_ms": 221.0,
+    "lp_hz": 2111.0,
+    "level": 0.7
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "15_anvil_ping_15",
+  "seed": 10355,
+  "params": {
+    "pitch_hz": 1303.6,
+    "inharmonic": 0.6,
+    "decay_ms": 453.0,
+    "lp_hz": 3895.0,
+    "level": 0.7
+  }
+}

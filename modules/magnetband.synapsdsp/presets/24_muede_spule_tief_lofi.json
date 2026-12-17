@@ -1,0 +1,19 @@
+{
+  "name": "Muede Spule Tief LoFi",
+  "seed": 3221,
+  "params": {
+    "tone_hz": 66.0,
+    "wow_flt": 0.82,
+    "flutter_spd": 0.4,
+    "sat_drive": 0.68,
+    "hiss_lp": 890.0,
+    "hiss_amt": 0.54,
+    "tape_stage": 2.0,
+    "splice": 0.2,
+    "drift": 0.74,
+    "loop_fb": 0.54,
+    "loop_sp": 0.64,
+    "stereo_w": 0.66,
+    "level": 0.76
+  }
+}

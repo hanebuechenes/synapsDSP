@@ -1,0 +1,11 @@
+{
+  "name": "11_warm_tape_11",
+  "seed": 17287,
+  "params": {
+    "drive": 0.46,
+    "fold": 0.16,
+    "tone_hz": 3277.0,
+    "mix": 0.46,
+    "level": 0.78
+  }
+}

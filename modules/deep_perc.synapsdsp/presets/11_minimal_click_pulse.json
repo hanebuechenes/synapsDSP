@@ -1,0 +1,17 @@
+{
+  "name": "Minimal Click Pulse",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 66.0,
+    "decay": 0.1,
+    "fm_amt": 0.62,
+    "reso": 0.48,
+    "freq_hz": 0.64,
+    "noise": 0.46,
+    "dub_tail": 0.16,
+    "stereo": 0.26,
+    "drive": 0.28,
+    "level": 0.96
+  }
+}

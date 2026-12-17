@@ -1,0 +1,11 @@
+{
+  "name": "26_lo_fi_grit_26",
+  "seed": 21542,
+  "params": {
+    "sr_div": 28.5,
+    "bits": 6.5,
+    "tone_hz": 6716.0,
+    "mix": 0.76,
+    "level": 0.78
+  }
+}

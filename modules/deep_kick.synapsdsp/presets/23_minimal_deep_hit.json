@@ -1,0 +1,17 @@
+{
+  "name": "Minimal Deep Hit",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 36.0,
+    "decay": 0.48,
+    "pitch_env": 0.54,
+    "pitch_decay": 0.22,
+    "punch": 0.58,
+    "sub_weight": 0.72,
+    "tone": 0.4,
+    "drive": 0.28,
+    "click": 0.26,
+    "level": 0.27
+  }
+}

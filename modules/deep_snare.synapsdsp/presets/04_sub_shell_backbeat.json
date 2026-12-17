@@ -1,0 +1,17 @@
+{
+  "name": "Sub Shell Backbeat",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 45.0,
+    "decay": 0.38,
+    "snap": 0.62,
+    "noise": 0.44,
+    "tone": 0.36,
+    "metal": 0.42,
+    "dub_tail": 0.44,
+    "stereo": 0.3,
+    "drive": 0.42,
+    "level": 0.8
+  }
+}

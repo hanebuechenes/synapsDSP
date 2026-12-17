@@ -1,0 +1,20 @@
+{
+  "name": "Solar Heliosphere",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.34,
+    "doppler": 0.42,
+    "focus": 1,
+    "proxim": 0.68,
+    "corona": 0.56,
+    "storm_jup": 0.32,
+    "ring_sat": 0.44,
+    "gravity_res": 0.62,
+    "trans": 0.0,
+    "warmth": 0.76,
+    "space_3d": 0.78,
+    "stereo_w": 0.9,
+    "level": 0.63
+  }
+}

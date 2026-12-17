@@ -1,0 +1,13 @@
+{
+  "name": "13_wow_delay_13",
+  "seed": 12321,
+  "params": {
+    "root_hz": 88.7,
+    "time_ms": 671.0,
+    "feedback": 0.55,
+    "wow": 0.34,
+    "lp_hz": 2567.0,
+    "wet_dry": 0.35,
+    "level": 0.72
+  }
+}

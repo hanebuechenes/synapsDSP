@@ -1,0 +1,12 @@
+{
+  "name": "21_wide_pad_21",
+  "seed": 20457,
+  "params": {
+    "rate_hz": 5.45,
+    "depth": 0.59,
+    "delay_ms": 12.0,
+    "spread": 0.32,
+    "mix": 0.42,
+    "level": 0.8
+  }
+}

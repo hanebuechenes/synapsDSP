@@ -1,0 +1,17 @@
+{
+  "name": "Saturated Concrete Kick",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 31.0,
+    "decay": 0.64,
+    "pitch_env": 0.7,
+    "pitch_decay": 0.32,
+    "punch": 0.82,
+    "sub_weight": 0.86,
+    "tone": 0.54,
+    "drive": 0.68,
+    "click": 0.42,
+    "level": 0.25
+  }
+}

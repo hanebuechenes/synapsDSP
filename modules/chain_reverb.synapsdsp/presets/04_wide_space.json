@@ -1,0 +1,12 @@
+{
+  "name": "04_wide_space_4",
+  "seed": 15168,
+  "params": {
+    "room": 0.56,
+    "damp": 0.42,
+    "predelay_ms": 78.0,
+    "width": 0.58,
+    "wet": 0.47,
+    "level": 0.8
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Klang Bruecke M7",
+  "seed": 4297,
+  "params": {
+    "root_hz": 108.0,
+    "chord_mode": 0.0,
+    "detune": 0.37,
+    "cutoff_hz": 1960.0,
+    "reso": 0.38,
+    "env_amt": 0.64,
+    "decay_ms": 275.0,
+    "drive": 0.46,
+    "echo_fb": 0.6,
+    "echo_time": 0.61,
+    "stereo_w": 0.81,
+    "level": 0.74
+  }
+}

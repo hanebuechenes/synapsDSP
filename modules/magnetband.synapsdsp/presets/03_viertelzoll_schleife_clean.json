@@ -1,0 +1,19 @@
+{
+  "name": "Viertelzoll Schleife Clean",
+  "seed": 3019,
+  "params": {
+    "tone_hz": 165.0,
+    "wow_flt": 0.22,
+    "flutter_spd": 0.26,
+    "sat_drive": 0.42,
+    "hiss_lp": 3400.0,
+    "hiss_amt": 0.22,
+    "tape_stage": 0.0,
+    "splice": 0.15,
+    "drift": 0.22,
+    "loop_fb": 0.46,
+    "loop_sp": 0.58,
+    "stereo_w": 0.72,
+    "level": 0.75
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Sand Snare Perc",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 60.0,
+    "decay": 0.28,
+    "fm_amt": 0.36,
+    "reso": 0.44,
+    "freq_hz": 0.58,
+    "noise": 0.86,
+    "dub_tail": 0.34,
+    "stereo": 0.44,
+    "drive": 0.38,
+    "level": 0.96
+  }
+}

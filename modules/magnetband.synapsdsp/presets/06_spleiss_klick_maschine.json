@@ -1,0 +1,19 @@
+{
+  "name": "Spleiss Klick Maschine",
+  "seed": 3041,
+  "params": {
+    "tone_hz": 196.0,
+    "wow_flt": 0.32,
+    "flutter_spd": 0.48,
+    "sat_drive": 0.54,
+    "hiss_lp": 3600.0,
+    "hiss_amt": 0.3,
+    "tape_stage": 0.0,
+    "splice": 0.88,
+    "drift": 0.3,
+    "loop_fb": 0.48,
+    "loop_sp": 0.6,
+    "stereo_w": 0.82,
+    "level": 0.74
+  }
+}

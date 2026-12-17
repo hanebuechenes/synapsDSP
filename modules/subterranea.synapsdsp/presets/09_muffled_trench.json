@@ -1,0 +1,14 @@
+{
+  "name": "Muffled Trench",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 38.9,
+    "fifth": 0.3,
+    "drip_rt": 0.22,
+    "cave_lp": 185.0,
+    "space": 0.6,
+    "stereo_w": 0.45,
+    "level": 0.9
+  }
+}

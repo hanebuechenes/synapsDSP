@@ -3,7 +3,7 @@
   "id": "org.synapslabs.dsp.stereo_delay",
   "name": "Stereo Delay",
   "version": "0.1.0",
-  "category": "effect",
+  "category": "effekt",
   "tags": [
     "delay",
     "echo",
@@ -97,5 +97,7 @@
   "targets": {
     "linux_x86_64": "bin/linux_x86_64/libstereo_delay.so"
   },
-  "presets_dir": "presets"
+  "presets_dir": "presets",
+  "type": "effect",
+  "style": "none"
 }

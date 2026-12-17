@@ -1,0 +1,20 @@
+{
+  "name": "Kuiper Watch Sweep",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.44,
+    "doppler": 0.74,
+    "focus": 0,
+    "proxim": 0.64,
+    "corona": 0.32,
+    "storm_jup": 0.28,
+    "ring_sat": 0.54,
+    "gravity_res": 0.68,
+    "trans": -9.0,
+    "warmth": 0.8,
+    "space_3d": 0.94,
+    "stereo_w": 0.96,
+    "level": 0.68
+  }
+}

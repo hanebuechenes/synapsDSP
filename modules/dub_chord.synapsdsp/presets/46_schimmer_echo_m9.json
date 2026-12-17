@@ -1,0 +1,18 @@
+{
+  "name": "Schimmer Echo M9",
+  "seed": 4391,
+  "params": {
+    "root_hz": 118.0,
+    "chord_mode": 2.0,
+    "detune": 0.46,
+    "cutoff_hz": 2480.0,
+    "reso": 0.36,
+    "env_amt": 0.54,
+    "decay_ms": 450.0,
+    "drive": 0.38,
+    "echo_fb": 0.72,
+    "echo_time": 0.78,
+    "stereo_w": 0.9,
+    "level": 0.72
+  }
+}

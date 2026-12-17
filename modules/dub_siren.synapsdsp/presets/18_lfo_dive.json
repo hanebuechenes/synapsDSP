@@ -1,0 +1,14 @@
+{
+  "name": "18_lfo_dive_18",
+  "seed": 13406,
+  "params": {
+    "base_hz": 259.6,
+    "lfo_hz": 14.35,
+    "lfo_depth": 0.43,
+    "echo_ms": 1034.0,
+    "feedback": 0.22,
+    "cutoff_hz": 3866.0,
+    "drive": 0.49,
+    "level": 0.76
+  }
+}

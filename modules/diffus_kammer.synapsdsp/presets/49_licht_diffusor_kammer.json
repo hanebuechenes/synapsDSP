@@ -1,0 +1,17 @@
+{
+  "name": "Licht Diffusor Kammer",
+  "seed": 2789,
+  "params": {
+    "base_hz": 128.0,
+    "rate": 0.29,
+    "timbre": 0.58,
+    "chamber_mode": 3.0,
+    "diffusion": 0.92,
+    "damp_hz": 4900.0,
+    "feedback": 0.66,
+    "width": 0.95,
+    "impulse": 0.14,
+    "space": 0.82,
+    "level": 0.71
+  }
+}

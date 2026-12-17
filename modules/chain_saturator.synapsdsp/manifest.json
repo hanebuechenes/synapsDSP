@@ -1,0 +1,75 @@
+{
+  "id": "chain_saturator",
+  "name": "Chain Saturator",
+  "version": "0.1.0",
+  "type": "effect",
+  "category": "Chain FX",
+  "library": "libchain_saturator.so",
+  "audio_inputs": 2,
+  "audio_outputs": 2,
+  "mod_inputs": 4,
+  "mod_outputs": 0,
+  "style": "none",
+  "params": [
+    {
+      "index": 0,
+      "id": "drive",
+      "name": "Drive",
+      "unit": "",
+      "group": "Drive",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "fold",
+      "name": "Fold",
+      "unit": "",
+      "group": "Drive",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.3,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "tone_hz",
+      "name": "Tone Hz",
+      "unit": "Hz",
+      "group": "Filter",
+      "min": 280.0,
+      "max": 11000.0,
+      "default": 4800.0,
+      "step": 10.0,
+      "curve": "log"
+    },
+    {
+      "index": 3,
+      "id": "mix",
+      "name": "Mix",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "level",
+      "name": "Level",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.78,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

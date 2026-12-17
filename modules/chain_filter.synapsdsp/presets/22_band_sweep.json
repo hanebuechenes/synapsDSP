@@ -1,0 +1,12 @@
+{
+  "name": "22_band_sweep_22",
+  "seed": 14474,
+  "params": {
+    "cutoff_hz": 5378.0,
+    "reso": 0.5,
+    "mode": 1,
+    "drive": 0.77,
+    "mix": 0.59,
+    "level": 0.8
+  }
+}

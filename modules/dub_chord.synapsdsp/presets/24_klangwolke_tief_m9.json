@@ -1,0 +1,18 @@
+{
+  "name": "Klangwolke Tief M9",
+  "seed": 4211,
+  "params": {
+    "root_hz": 74.0,
+    "chord_mode": 2.0,
+    "detune": 0.46,
+    "cutoff_hz": 1380.0,
+    "reso": 0.35,
+    "env_amt": 0.48,
+    "decay_ms": 540.0,
+    "drive": 0.42,
+    "echo_fb": 0.73,
+    "echo_time": 0.78,
+    "stereo_w": 0.89,
+    "level": 0.73
+  }
+}

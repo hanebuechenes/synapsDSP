@@ -1,0 +1,18 @@
+{
+  "name": "Tri Sub Overtone",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 36.0,
+    "decay": 0.68,
+    "warmth": 0.76,
+    "cutoff": 0.52,
+    "glide": 0.16,
+    "drive": 0.34,
+    "sub_boost": 0.64,
+    "sub_oct": 0.28,
+    "pulse_rate": 0.26,
+    "stereo_detune": 0.24,
+    "level": 0.25
+  }
+}

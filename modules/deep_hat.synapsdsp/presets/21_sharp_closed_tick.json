@@ -1,0 +1,17 @@
+{
+  "name": "Sharp Closed Tick",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 80.0,
+    "decay": 0.09,
+    "metal": 0.76,
+    "noise": 0.54,
+    "hpf": 0.74,
+    "lpf": 0.84,
+    "inharm": 0.56,
+    "stereo": 0.24,
+    "drive": 0.26,
+    "level": 1.09
+  }
+}

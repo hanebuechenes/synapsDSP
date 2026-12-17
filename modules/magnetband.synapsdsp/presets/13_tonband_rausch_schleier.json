@@ -1,0 +1,19 @@
+{
+  "name": "Tonband Rausch Schleier",
+  "seed": 3119,
+  "params": {
+    "tone_hz": 138.0,
+    "wow_flt": 0.48,
+    "flutter_spd": 0.48,
+    "sat_drive": 0.5,
+    "hiss_lp": 2450.0,
+    "hiss_amt": 0.68,
+    "tape_stage": 1.0,
+    "splice": 0.32,
+    "drift": 0.4,
+    "loop_fb": 0.52,
+    "loop_sp": 0.72,
+    "stereo_w": 0.85,
+    "level": 0.73
+  }
+}

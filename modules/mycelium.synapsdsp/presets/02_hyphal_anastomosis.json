@@ -1,0 +1,18 @@
+{
+  "name": "Hyphal Anastomosis",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.72,
+    "toxicity": 0.3,
+    "space_3d": 0.8,
+    "spore_rm": 0.78,
+    "fm_depth": 0.58,
+    "spores": 0.54,
+    "root": 5.0,
+    "stereo_w": 0.92,
+    "orbit_3d": 0.8,
+    "wave_pulse": 0.68,
+    "level": 0.58
+  }
+}

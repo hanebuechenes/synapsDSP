@@ -1,0 +1,18 @@
+{
+  "name": "Deep Root Turgor",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.78,
+    "toxicity": 0.18,
+    "space_3d": 0.84,
+    "spore_rm": 0.64,
+    "fm_depth": 0.34,
+    "spores": 0.28,
+    "root": -9.0,
+    "stereo_w": 0.82,
+    "orbit_3d": 0.64,
+    "wave_pulse": 0.44,
+    "level": 0.51
+  }
+}

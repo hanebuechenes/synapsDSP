@@ -1,0 +1,19 @@
+{
+  "name": "Heisses Band Saettigung",
+  "seed": 3181,
+  "params": {
+    "tone_hz": 116.0,
+    "wow_flt": 0.38,
+    "flutter_spd": 0.42,
+    "sat_drive": 0.86,
+    "hiss_lp": 2600.0,
+    "hiss_amt": 0.44,
+    "tape_stage": 1.0,
+    "splice": 0.36,
+    "drift": 0.35,
+    "loop_fb": 0.47,
+    "loop_sp": 0.59,
+    "stereo_w": 0.74,
+    "level": 0.75
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "04_velvet_cloud_4",
+  "seed": 4168,
+  "params": {
+    "root_hz": 94.1,
+    "detune": 0.47,
+    "spread": 0.54,
+    "filter_hz": 728.0,
+    "reso": 0.4,
+    "attack_ms": 286.0,
+    "release_ms": 432.0,
+    "freeze": 0.56,
+    "level": 0.7
+  }
+}

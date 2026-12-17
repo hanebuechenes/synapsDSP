@@ -1,0 +1,17 @@
+{
+  "name": "Stollen Wassertropf",
+  "seed": 1087,
+  "params": {
+    "base_hz": 52.0,
+    "rate": 0.44,
+    "timbre": 0.46,
+    "chamber_mode": 0.0,
+    "diffusion": 0.62,
+    "damp_hz": 1650.0,
+    "feedback": 0.58,
+    "width": 0.65,
+    "impulse": 0.78,
+    "space": 0.44,
+    "level": 0.74
+  }
+}

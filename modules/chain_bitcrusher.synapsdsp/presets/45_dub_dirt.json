@@ -1,0 +1,11 @@
+{
+  "name": "45_dub_dirt_45",
+  "seed": 21865,
+  "params": {
+    "sr_div": 17.0,
+    "bits": 11.5,
+    "tone_hz": 2695.0,
+    "mix": 0.73,
+    "level": 0.78
+  }
+}

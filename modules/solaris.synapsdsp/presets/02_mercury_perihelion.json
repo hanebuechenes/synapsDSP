@@ -1,0 +1,20 @@
+{
+  "name": "Mercury Perihelion",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.84,
+    "doppler": 0.86,
+    "focus": 2,
+    "proxim": 0.85,
+    "corona": 0.64,
+    "storm_jup": 0.24,
+    "ring_sat": 0.3,
+    "gravity_res": 0.54,
+    "trans": 5.0,
+    "warmth": 0.62,
+    "space_3d": 0.72,
+    "stereo_w": 0.92,
+    "level": 0.68
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "19_sub_pulse_19",
+  "seed": 11423,
+  "params": {
+    "rate_hz": 8.7,
+    "gate": 0.16,
+    "accent": 0.49,
+    "pitch_hz": 251.7,
+    "cutoff_hz": 3907.0,
+    "level": 0.72
+  }
+}

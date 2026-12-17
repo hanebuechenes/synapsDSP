@@ -1,0 +1,17 @@
+{
+  "name": "Soft Ghost Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 73.0,
+    "decay": 0.14,
+    "metal": 0.42,
+    "noise": 0.7,
+    "hpf": 0.62,
+    "lpf": 0.66,
+    "inharm": 0.34,
+    "stereo": 0.32,
+    "drive": 0.14,
+    "level": 1.1
+  }
+}

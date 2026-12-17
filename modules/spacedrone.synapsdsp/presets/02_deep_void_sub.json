@@ -1,0 +1,15 @@
+{
+  "name": "Deep Void Sub",
+  "engine": "spacedrone",
+  "version": "2.0.0",
+  "params": {
+    "drone": 0.36,
+    "detune": 0.22,
+    "sub": 0.92,
+    "space": 0.68,
+    "sweep": 0.24,
+    "root": -12.0,
+    "stereo": 0.64,
+    "level": 0.76
+  }
+}

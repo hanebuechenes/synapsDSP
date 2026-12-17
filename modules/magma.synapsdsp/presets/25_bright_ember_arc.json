@@ -1,0 +1,17 @@
+{
+  "name": "Bright Ember Arc",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.6,
+    "crackle": 0.7,
+    "plasma": 0.76,
+    "heat_lp": 1850.0,
+    "plasma_hz": 1600.0,
+    "erupt_dec": 0.5,
+    "echo_fb": 0.36,
+    "space": 0.62,
+    "stereo_w": 0.86,
+    "level": 0.84
+  }
+}

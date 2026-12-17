@@ -1,0 +1,17 @@
+{
+  "name": "Hollow Chamber Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 51.0,
+    "decay": 0.42,
+    "snap": 0.5,
+    "noise": 0.6,
+    "tone": 0.4,
+    "metal": 0.66,
+    "dub_tail": 0.72,
+    "stereo": 0.62,
+    "drive": 0.28,
+    "level": 0.85
+  }
+}

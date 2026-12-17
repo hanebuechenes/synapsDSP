@@ -1,0 +1,15 @@
+{
+  "name": "48_noir_drone_48",
+  "seed": 4916,
+  "params": {
+    "root_hz": 147.6,
+    "detune": 0.87,
+    "spread": 0.46,
+    "filter_hz": 1556.0,
+    "reso": 0.48,
+    "attack_ms": 682.0,
+    "release_ms": 644.0,
+    "freeze": 0.2,
+    "level": 0.7
+  }
+}

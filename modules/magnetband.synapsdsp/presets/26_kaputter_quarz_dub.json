@@ -1,0 +1,19 @@
+{
+  "name": "Kaputter Quarz Dub",
+  "seed": 3251,
+  "params": {
+    "tone_hz": 108.0,
+    "wow_flt": 0.9,
+    "flutter_spd": 0.64,
+    "sat_drive": 0.62,
+    "hiss_lp": 1180.0,
+    "hiss_amt": 0.52,
+    "tape_stage": 2.0,
+    "splice": 0.38,
+    "drift": 0.78,
+    "loop_fb": 0.68,
+    "loop_sp": 0.78,
+    "stereo_w": 0.82,
+    "level": 0.74
+  }
+}

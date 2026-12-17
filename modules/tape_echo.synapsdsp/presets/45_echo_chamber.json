@@ -1,0 +1,13 @@
+{
+  "name": "45_echo_chamber_45",
+  "seed": 12865,
+  "params": {
+    "root_hz": 283.9,
+    "time_ms": 1055.0,
+    "feedback": 0.55,
+    "wow": 0.58,
+    "lp_hz": 4195.0,
+    "wet_dry": 0.31,
+    "level": 0.72
+  }
+}

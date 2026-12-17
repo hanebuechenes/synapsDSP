@@ -1,0 +1,17 @@
+{
+  "name": "Copper Wire Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 56.0,
+    "decay": 0.26,
+    "snap": 0.62,
+    "noise": 0.76,
+    "tone": 0.6,
+    "metal": 0.72,
+    "dub_tail": 0.44,
+    "stereo": 0.46,
+    "drive": 0.38,
+    "level": 0.88
+  }
+}

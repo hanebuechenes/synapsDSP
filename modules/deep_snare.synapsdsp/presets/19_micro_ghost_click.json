@@ -1,0 +1,17 @@
+{
+  "name": "Micro Ghost Click",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 58.0,
+    "decay": 0.09,
+    "snap": 0.52,
+    "noise": 0.54,
+    "tone": 0.54,
+    "metal": 0.58,
+    "dub_tail": 0.2,
+    "stereo": 0.26,
+    "drive": 0.24,
+    "level": 0.92
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Dark Trench Knock",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 33.0,
+    "decay": 0.6,
+    "pitch_env": 0.66,
+    "pitch_decay": 0.3,
+    "punch": 0.72,
+    "sub_weight": 0.84,
+    "tone": 0.46,
+    "drive": 0.52,
+    "click": 0.38,
+    "level": 0.25
+  }
+}

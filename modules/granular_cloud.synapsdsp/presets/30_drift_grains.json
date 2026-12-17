@@ -1,0 +1,13 @@
+{
+  "name": "30_drift_grains_30",
+  "seed": 9610,
+  "params": {
+    "pitch_hz": 168.3,
+    "grain_ms": 110.0,
+    "density": 0.26,
+    "freeze": 0.71,
+    "filter_hz": 1030.0,
+    "spread": 0.91,
+    "level": 0.7
+  }
+}

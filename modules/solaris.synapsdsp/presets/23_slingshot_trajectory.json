@@ -1,0 +1,20 @@
+{
+  "name": "Slingshot Trajectory",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.82,
+    "doppler": 0.88,
+    "focus": 5,
+    "proxim": 0.86,
+    "corona": 0.48,
+    "storm_jup": 0.42,
+    "ring_sat": 0.56,
+    "gravity_res": 0.74,
+    "trans": 0.0,
+    "warmth": 0.74,
+    "space_3d": 0.82,
+    "stereo_w": 0.94,
+    "level": 0.66
+  }
+}

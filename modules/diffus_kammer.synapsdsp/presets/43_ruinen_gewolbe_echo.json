@@ -1,0 +1,17 @@
+{
+  "name": "Ruinen Gewoelbe Echo",
+  "seed": 2579,
+  "params": {
+    "base_hz": 71.0,
+    "rate": 0.37,
+    "timbre": 0.49,
+    "chamber_mode": 1.0,
+    "diffusion": 0.82,
+    "damp_hz": 2120.0,
+    "feedback": 0.71,
+    "width": 0.84,
+    "impulse": 0.34,
+    "space": 0.77,
+    "level": 0.73
+  }
+}

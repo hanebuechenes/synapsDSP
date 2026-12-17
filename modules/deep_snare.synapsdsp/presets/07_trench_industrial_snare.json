@@ -1,0 +1,17 @@
+{
+  "name": "Trench Industrial Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 48.0,
+    "decay": 0.32,
+    "snap": 0.72,
+    "noise": 0.74,
+    "tone": 0.54,
+    "metal": 0.82,
+    "dub_tail": 0.42,
+    "stereo": 0.48,
+    "drive": 0.64,
+    "level": 0.77
+  }
+}

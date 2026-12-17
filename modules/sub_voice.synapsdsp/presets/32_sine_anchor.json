@@ -1,0 +1,13 @@
+{
+  "name": "32_sine_anchor_32",
+  "seed": 3644,
+  "params": {
+    "freq_hz": 114.8,
+    "waveform": 2,
+    "drive": 0.71,
+    "decay_ms": 434.0,
+    "sub_octave": 0.89,
+    "lp_hz": 1396.0,
+    "level": 0.75
+  }
+}

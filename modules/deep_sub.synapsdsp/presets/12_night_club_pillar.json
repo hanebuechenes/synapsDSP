@@ -1,0 +1,18 @@
+{
+  "name": "Night Club Pillar",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 29.0,
+    "decay": 0.75,
+    "warmth": 0.32,
+    "cutoff": 0.32,
+    "glide": 0.12,
+    "drive": 0.4,
+    "sub_boost": 0.9,
+    "sub_oct": 0.52,
+    "pulse_rate": 0.2,
+    "stereo_detune": 0.14,
+    "level": 0.25
+  }
+}

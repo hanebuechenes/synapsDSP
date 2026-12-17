@@ -1,0 +1,13 @@
+{
+  "name": "42_sine_anchor_42",
+  "seed": 3814,
+  "params": {
+    "freq_hz": 134.9,
+    "waveform": 0,
+    "drive": 0.11,
+    "decay_ms": 904.0,
+    "sub_octave": 0.84,
+    "lp_hz": 826.0,
+    "level": 0.75
+  }
+}

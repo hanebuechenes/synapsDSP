@@ -10,21 +10,22 @@
 #define M_PI 3.14159265358979323846
 #endif
 
-#define SOL_TWO_PI 6.28318530717958647692f
+#define SOL_TWO_PI       6.28318530717958647692f
+#define SOL_HALF_PI      1.57079632679489661923f
 #define SOL_PLANET_COUNT 9u
 #define SOL_DEFAULT_SEED 1337ULL
-#define SOL_MAX_ECHO_SEC 0.50f
+#define SOL_MAX_ECHO_SEC 2.40f
 
 static const float g_base_freq_hz[SOL_PLANET_COUNT] = {
-    126.22f, // 0: Sonne
-    141.27f, // 1: Merkur
-    221.23f, // 2: Venus
-    136.10f, // 3: Erde
-    144.72f, // 4: Mars
-    183.58f, // 5: Jupiter
-    147.85f, // 6: Saturn
-    207.36f, // 7: Uranus
-    211.44f  // 8: Neptun
+    126.22f, /* 0: Sonne */
+    141.27f, /* 1: Merkur */
+    221.23f, /* 2: Venus */
+    136.10f, /* 3: Erde */
+    144.72f, /* 4: Mars */
+    183.58f, /* 5: Jupiter */
+    147.85f, /* 6: Saturn */
+    207.36f, /* 7: Uranus */
+    211.44f  /* 8: Neptun */
 };
 
 static const float g_orbit_radius[SOL_PLANET_COUNT] = {
@@ -35,17 +36,24 @@ static const float g_orbit_rate[SOL_PLANET_COUNT] = {
     0.020f, 0.160f, 0.115f, 0.090f, 0.068f, 0.042f, 0.029f, 0.019f, 0.013f
 };
 
+static const float g_depth_3d[SOL_PLANET_COUNT] = {
+    0.20f, 0.28f, 0.36f, 0.44f, 0.54f, 0.66f, 0.78f, 0.88f, 0.96f
+};
+
 typedef enum sol_param_idx {
-    PARAM_WARP_SPD = 0,
-    PARAM_DOPPLER,
-    PARAM_FOCUS,
-    PARAM_PROXIM,
-    PARAM_STORM_JUP,
-    PARAM_RING_SAT,
-    PARAM_TRANS,
-    PARAM_SPACE,
-    PARAM_STEREO_W,
-    PARAM_LEVEL,
+    PARAM_WARP_SPD    = 0,
+    PARAM_DOPPLER     = 1,
+    PARAM_FOCUS       = 2,
+    PARAM_PROXIM      = 3,
+    PARAM_CORONA      = 4,
+    PARAM_STORM_JUP   = 5,
+    PARAM_RING_SAT    = 6,
+    PARAM_GRAVITY_RES = 7,
+    PARAM_TRANS       = 8,
+    PARAM_WARMTH      = 9,
+    PARAM_SPACE_3D    = 10,
+    PARAM_STEREO_W    = 11,
+    PARAM_LEVEL       = 12,
     PARAM_COUNT
 } sol_param_idx_t;
 
@@ -59,16 +67,30 @@ typedef struct sol_inst {
     float smooth[PARAM_COUNT];
 
     float phases[SOL_PLANET_COUNT];
+    float sub_phases[SOL_PLANET_COUNT];
     float orbit_angles[SOL_PLANET_COUNT];
     float smooth_gains[SOL_PLANET_COUNT];
     float smooth_pans[SOL_PLANET_COUNT];
+    float res_y1[SOL_PLANET_COUNT];
+    float res_y2[SOL_PLANET_COUNT];
 
     float ship_phase;
+    float corona_ph;
+    float corona_lp_l;
+    float corona_lp_r;
+    float corona_hp_l;
+    float corona_hp_r;
+
     float jupiter_storm;
     float storm_env;
     float ring_phase;
-    float lp_l;
-    float lp_r;
+
+    float early_lp_l;
+    float early_lp_r;
+    float late_lp_l;
+    float late_lp_r;
+    float air_lp_l;
+    float air_lp_r;
 
     float* echo_l;
     float* echo_r;
@@ -82,55 +104,85 @@ typedef struct sol_inst {
 } sol_inst_t;
 
 static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
-    { 0u, "warp_spd",  "Warp Spd",  "",      "Solaris", 0.0f,    1.0f,  0.45f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
-    { 1u, "doppler",   "Doppler",   "",      "Solaris", 0.0f,    1.0f,  0.40f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
-    { 2u, "focus",     "Focus",     "",      "Solaris", 0.0f,    9.0f,  0.0f,  1.0f,  SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
-    { 3u, "proxim",    "Proxim",    "",      "Solaris", 0.0f,    1.0f,  0.65f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
-    { 4u, "storm_jup", "Storm Jup", "",      "Solaris", 0.0f,    1.0f,  0.45f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
-    { 5u, "ring_sat",  "Ring Sat",  "",      "Solaris", 0.0f,    1.0f,  0.50f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
-    { 6u, "trans",     "Trans",     "st",    "Core",   -24.0f,  24.0f,  0.0f,  1.0f,  SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
-    { 7u, "space",     "Space",     "",      "Space",   0.0f,    1.0f,  0.58f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
-    { 8u, "stereo_w",  "Stereo W",  "",      "Space",   0.0f,    1.0f,  0.85f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
-    { 9u, "level",     "Level",     "",      "Output",  0.0f,    1.0f,  0.65f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE }
+    {  0u, "warp_spd",    "Warp Spd",     "",      "Orbit",    0.0f,   1.0f,  0.42f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  1u, "doppler",     "Doppler",      "",      "Orbit",    0.0f,   1.0f,  0.45f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  2u, "focus",       "Focus",        "",      "Orbit",    0.0f,   9.0f,  0.0f,  1.0f,  SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_INTEGER },
+    {  3u, "proxim",      "Proxim",       "",      "Orbit",    0.0f,   1.0f,  0.62f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  4u, "corona",      "Corona",       "",      "Solar",    0.0f,   1.0f,  0.44f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  5u, "storm_jup",   "Storm Jup",    "",      "Planets",  0.0f,   1.0f,  0.42f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  6u, "ring_sat",    "Ring Sat",     "",      "Planets",  0.0f,   1.0f,  0.52f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  7u, "gravity_res", "Gravity Res",  "",      "Planets",  0.0f,   1.0f,  0.54f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  8u, "trans",       "Trans",        "st",    "Core",   -24.0f,  24.0f,  0.0f,  1.0f,  SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  9u, "warmth",      "Warmth",       "",      "Tone",     0.0f,   1.0f,  0.72f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 10u, "space_3d",    "Space 3D",     "",      "Space 3D", 0.0f,   1.0f,  0.72f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 11u, "stereo_w",    "Stereo Width", "",      "Space 3D", 0.0f,   1.0f,  0.88f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 12u, "level",       "Level",        "",      "Output",   0.0f,   1.0f,  0.68f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE }
 };
 
-static float clampf(float v, float lo, float hi) {
-    if (isnan(v)) return lo;
+static inline float clampf(float v, float lo, float hi) {
+    if (!isfinite(v)) return lo;
     if (v < lo) return lo;
     if (v > hi) return hi;
     return v;
 }
 
-static float wrap_two_pi(float a) {
+static inline float lerpf(float a, float b, float t) {
+    return a + (b - a) * t;
+}
+
+static inline float wrap_two_pi(float a) {
     if (!isfinite(a)) return 0.0f;
     float x = fmodf(a, SOL_TWO_PI);
     if (x < 0.0f) x += SOL_TWO_PI;
     return x;
 }
 
-static float level_soft_limit(float x, float ceiling) {
+static inline float organic_sat(float x, float drive) {
     if (!isfinite(x)) return 0.0f;
-    float lim = (ceiling > 0.05f) ? ceiling : 0.05f;
-    float ax = fabsf(x);
-    float knee = lim * 0.72f;
-    if (ax <= knee) return x;
-    float sign = (x >= 0.0f) ? 1.0f : -1.0f;
-    float over = ax - knee;
-    float span = lim - knee;
-    if (span <= 1e-6f) return sign * lim;
-    return sign * (knee + span * (over / (over + span)));
+    float d = clampf(drive, 0.35f, 2.8f);
+    return tanhf(x * d) / tanhf(d);
 }
 
-static uint64_t splitmix64_next(uint64_t* state) {
+static inline uint64_t splitmix64_next(uint64_t* state) {
     uint64_t z = (*state += 0x9e3779b97f4a7c15ULL);
     z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;
     z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;
     return z ^ (z >> 31);
 }
 
-static float rng01(sol_inst_t* inst) {
+static inline float rng01(sol_inst_t* inst) {
     uint64_t r = splitmix64_next(&inst->rng_state);
     return (float)((r >> 40) & 0x00ffffffULL) / 16777216.0f;
+}
+
+static inline float rng_signed(sol_inst_t* inst) {
+    return rng01(inst) * 2.0f - 1.0f;
+}
+
+static inline float step_grav_modal(sol_inst_t* inst,
+                                    uint32_t p,
+                                    float exc,
+                                    float freq_hz,
+                                    float inv_sr,
+                                    float res_amt) {
+    float f = clampf(freq_hz, 36.0f, 3200.0f);
+    float w = SOL_TWO_PI * f * inv_sr;
+    if (w > 1.25f) w = 1.25f;
+
+    float r = clampf(0.84f + 0.135f * res_amt, 0.75f, 0.992f);
+    float a1 = -2.0f * r * cosf(w);
+    float a2 = r * r;
+    float gain = (1.0f - r) * 0.42f * res_amt;
+
+    float y = gain * exc - a1 * inst->res_y1[p] - a2 * inst->res_y2[p];
+    if (!isfinite(y)) {
+        inst->res_y1[p] = 0.0f;
+        inst->res_y2[p] = 0.0f;
+        return 0.0f;
+    }
+    inst->res_y2[p] = inst->res_y1[p];
+    inst->res_y1[p] = y;
+    return y;
 }
 
 static synaps_dsp_status_t sol_realloc_echo(sol_inst_t* inst, double sr) {
@@ -164,17 +216,31 @@ static void sol_reset_state(sol_inst_t* inst, uint64_t seed) {
 
     for (uint32_t p = 0u; p < SOL_PLANET_COUNT; ++p) {
         inst->phases[p] = wrap_two_pi(rng01(inst) * SOL_TWO_PI);
+        inst->sub_phases[p] = wrap_two_pi(rng01(inst) * SOL_TWO_PI);
         inst->orbit_angles[p] = wrap_two_pi((float)p * 0.72f);
         inst->smooth_gains[p] = (p == 0u || p == 3u) ? 0.5f : 0.15f;
         inst->smooth_pans[p] = 0.5f;
+        inst->res_y1[p] = 0.0f;
+        inst->res_y2[p] = 0.0f;
     }
 
     inst->ship_phase = 0.25f;
+    inst->corona_ph = wrap_two_pi(rng01(inst) * SOL_TWO_PI);
+    inst->corona_lp_l = 0.0f;
+    inst->corona_lp_r = 0.0f;
+    inst->corona_hp_l = 0.0f;
+    inst->corona_hp_r = 0.0f;
+
     inst->jupiter_storm = 0.0f;
     inst->storm_env = 0.0f;
     inst->ring_phase = 0.0f;
-    inst->lp_l = 0.0f;
-    inst->lp_r = 0.0f;
+
+    inst->early_lp_l = 0.0f;
+    inst->early_lp_r = 0.0f;
+    inst->late_lp_l  = 0.0f;
+    inst->late_lp_r  = 0.0f;
+    inst->air_lp_l   = 0.0f;
+    inst->air_lp_r   = 0.0f;
 
     inst->dc_x_l = 0.0f;
     inst->dc_x_r = 0.0f;
@@ -273,7 +339,7 @@ static synaps_dsp_status_t sol_get_param_info(const synaps_dsp_instance_t* insta
 static synaps_dsp_status_t sol_set_param(synaps_dsp_instance_t* instance,
                                        uint32_t index,
                                        float value) {
-    if (!instance || index >= PARAM_COUNT || isnan(value) || isinf(value)) {
+    if (!instance || index >= PARAM_COUNT || !isfinite(value)) {
         return SYNAPS_DSP_ERR_INVALID_ARG;
     }
     sol_inst_t* inst = (sol_inst_t*)instance;
@@ -309,7 +375,8 @@ static synaps_dsp_status_t sol_process(synaps_dsp_instance_t* instance,
 
     uint32_t echo_len = inst->echo_len;
     float max_tap = (float)(echo_len - 16u);
-    float smooth_coeff = clampf(SOL_TWO_PI * 35.0f * inv_sr, 0.001f, 0.25f);
+    float smooth_coeff = clampf(SOL_TWO_PI * 24.0f * inv_sr, 0.0008f, 0.16f);
+    float dc_r = expf(-SOL_TWO_PI * 18.0f * inv_sr);
 
     for (uint32_t i = 0u; i < frames; ++i) {
         for (uint32_t p = 0u; p < PARAM_COUNT; ++p) {
@@ -329,17 +396,20 @@ static synaps_dsp_status_t sol_process(synaps_dsp_instance_t* instance,
             inst->storm_env = 0.75f;
         }
 
-        float warp_norm    = clampf(inst->smooth[PARAM_WARP_SPD]  + cv0 * 0.25f, 0.0f, 1.0f);
-        float doppler_norm = clampf(inst->smooth[PARAM_DOPPLER]   + cv1 * 0.20f, 0.0f, 1.0f);
-        int focus_idx      = (int)llroundf(clampf(inst->smooth[PARAM_FOCUS], 0.0f, (float)SOL_PLANET_COUNT));
-        float proxim_norm  = clampf(inst->smooth[PARAM_PROXIM]    + cv1 * 0.15f, 0.0f, 1.0f);
-        float storm_norm   = clampf(inst->smooth[PARAM_STORM_JUP] + cv2 * 0.20f, 0.0f, 1.0f);
-        float ring_norm    = clampf(inst->smooth[PARAM_RING_SAT]  + cv2 * 0.15f, 0.0f, 1.0f);
-        float trans_semis  = clampf(inst->smooth[PARAM_TRANS]     + cv0 * 4.0f, -24.0f, 24.0f);
+        float warp_norm    = clampf(inst->smooth[PARAM_WARP_SPD]    + cv0 * 0.25f, 0.0f, 1.0f);
+        float doppler_norm = clampf(inst->smooth[PARAM_DOPPLER]     + cv1 * 0.20f, 0.0f, 1.0f);
+        int   focus_idx    = (int)llroundf(clampf(inst->smooth[PARAM_FOCUS], 0.0f, (float)SOL_PLANET_COUNT));
+        float proxim_norm  = clampf(inst->smooth[PARAM_PROXIM]      + cv1 * 0.15f, 0.0f, 1.0f);
+        float corona_norm  = clampf(inst->smooth[PARAM_CORONA]      + cv2 * 0.20f, 0.0f, 1.0f);
+        float storm_norm   = clampf(inst->smooth[PARAM_STORM_JUP]   + cv2 * 0.20f, 0.0f, 1.0f);
+        float ring_norm    = clampf(inst->smooth[PARAM_RING_SAT]    + cv2 * 0.15f, 0.0f, 1.0f);
+        float grav_norm    = clampf(inst->smooth[PARAM_GRAVITY_RES] + cv1 * 0.15f, 0.0f, 1.0f);
+        float trans_semis  = clampf(inst->smooth[PARAM_TRANS]       + cv0 * 4.0f, -24.0f, 24.0f);
         float pitch_scale  = powf(2.0f, trans_semis / 12.0f);
-        float space_norm   = clampf(inst->smooth[PARAM_SPACE]     + cv3 * 0.15f, 0.0f, 1.0f);
+        float warmth_norm  = clampf(inst->smooth[PARAM_WARMTH], 0.0f, 1.0f);
+        float space_norm   = clampf(inst->smooth[PARAM_SPACE_3D]    + cv3 * 0.25f, 0.0f, 1.0f);
         float stereo_norm  = clampf(inst->smooth[PARAM_STEREO_W], 0.0f, 1.0f);
-        float level_norm   = clampf(inst->smooth[PARAM_LEVEL]     + cv3 * 0.05f, 0.0f, 1.0f);
+        float level_norm   = clampf(inst->smooth[PARAM_LEVEL]       + cv3 * 0.05f, 0.0f, 1.0f);
         if (level_norm <= 0.005f) level_norm = 0.0f;
 
         float warp_rate = 0.015f + warp_norm * 0.24f;
@@ -362,7 +432,6 @@ static synaps_dsp_status_t sol_process(synaps_dsp_instance_t* instance,
         float target_freqs[SOL_PLANET_COUNT];
         float target_gains[SOL_PLANET_COUNT];
         float target_pans[SOL_PLANET_COUNT];
-        float closest_dist = 999.0f;
         float weight_sum = 0.0f;
 
         float tx = -sinf(inst->ship_phase);
@@ -403,10 +472,6 @@ static synaps_dsp_status_t sol_process(synaps_dsp_instance_t* instance,
             float w = prox_curve * focus_weight;
             target_gains[p] = w;
             weight_sum += w;
-
-            if (dist < closest_dist) {
-                closest_dist = dist;
-            }
         }
 
         float inv_weight = (weight_sum > 0.05f) ? (1.0f / weight_sum) : (1.0f / (float)SOL_PLANET_COUNT);
@@ -416,60 +481,118 @@ static synaps_dsp_status_t sol_process(synaps_dsp_instance_t* instance,
         float storm_wave = sinf(inst->jupiter_storm) * ((0.5f + 0.5f * inst->storm_env) * storm_norm);
         float sat_mod = 1.0f + 0.22f * ring_mod * ring_norm;
 
-        float mix_l = 0.0f;
-        float mix_r = 0.0f;
+        float dry_l = 0.0f;
+        float dry_r = 0.0f;
 
         for (uint32_t p = 0u; p < SOL_PLANET_COUNT; ++p) {
-            inst->smooth_gains[p] += smooth_alpha * ((target_gains[p] * inv_weight * 1.2f) - inst->smooth_gains[p]);
+            inst->smooth_gains[p] += smooth_alpha * ((target_gains[p] * inv_weight * 1.15f) - inst->smooth_gains[p]);
             inst->smooth_pans[p] += smooth_alpha * (target_pans[p] - inst->smooth_pans[p]);
 
-            float amp = inst->smooth_gains[p] * 0.68f;
-            float gain_l = amp * (1.0f - inst->smooth_pans[p]);
-            float gain_r = amp * inst->smooth_pans[p];
+            float amp = inst->smooth_gains[p] * 0.54f;
+            float pan_l = cosf(inst->smooth_pans[p] * SOL_HALF_PI);
+            float pan_r = sinf(inst->smooth_pans[p] * SOL_HALF_PI);
 
             inst->phases[p] = wrap_two_pi(inst->phases[p] + SOL_TWO_PI * target_freqs[p] * inv_sr);
+            inst->sub_phases[p] = wrap_two_pi(inst->sub_phases[p] + SOL_TWO_PI * (target_freqs[p] * 0.5f) * inv_sr);
+
             float phase_val = inst->phases[p];
             if (p == 5u) {
-                phase_val += storm_wave * 1.4f;
-            }
-            float core = sinf(phase_val);
-            if (p == 6u) {
-                core *= sat_mod;
+                phase_val += storm_wave * 1.35f;
             }
 
-            mix_l += core * gain_l;
-            mix_r += core * gain_r;
+            float fundamental = sinf(phase_val);
+            float sub_harm = sinf(inst->sub_phases[p]) * lerpf(0.18f, 0.44f, warmth_norm);
+            float fifth_harm = sinf(wrap_two_pi(phase_val * 1.5f)) * (0.08f + 0.14f * grav_norm) * lerpf(1.2f, 0.55f, warmth_norm);
+
+            float core = fundamental + sub_harm + fifth_harm;
+            if (p == 6u) {
+                core = organic_sat(core * sat_mod, 1.1f + 0.8f * ring_norm);
+            }
+
+            float modal_body = step_grav_modal(inst, p, core * 0.65f, target_freqs[p] * ((p % 2u == 0u) ? 1.0f : 1.5f), inv_sr, grav_norm);
+            float dist_atten = lerpf(1.0f, 0.42f, g_depth_3d[p] * space_norm);
+            float body = organic_sat((core * 0.78f + modal_body) * dist_atten, lerpf(1.30f, 0.85f, warmth_norm));
+
+            dry_l += body * amp * pan_l;
+            dry_r += body * amp * pan_r;
         }
 
-        uint32_t tap_l = (uint32_t)clampf((float)sr * (0.055f + 0.055f * space_norm), 32.0f, max_tap);
-        uint32_t tap_r = (uint32_t)clampf((float)sr * (0.080f + 0.060f * space_norm), 32.0f, max_tap);
-        float echo_fb = clampf(0.10f + 0.24f * space_norm, 0.0f, 0.36f);
-        float echo_wet = clampf(0.08f + 0.28f * space_norm, 0.0f, 0.36f);
-        float dry = 1.0f - 0.20f * echo_wet;
-        float lp_alpha = clampf(SOL_TWO_PI * (1400.0f + 2200.0f * (1.0f - space_norm * 0.4f)) * inv_sr, 0.02f, 0.65f);
+        /* Sonnenwind & Korona-Plasma (weiche magnetische Schwebungen ohne Rausch-Zischen) */
+        inst->corona_ph = wrap_two_pi(inst->corona_ph + SOL_TWO_PI * (0.03f + 0.16f * corona_norm + 0.08f * warp_norm) * inv_sr);
+        float corona_env = 0.50f + 0.50f * sinf(inst->corona_ph);
+        float p_f1 = clampf(g_base_freq_hz[0] * pitch_scale * 0.5f, 28.0f, 320.0f);
+        float p_f2 = p_f1 * (1.0f + 0.0035f + 0.006f * corona_norm);
+        float p_f3 = p_f1 * 1.498f;
+        float plasma_l = 0.52f * sinf(inst->corona_ph * 4.0f)
+                       + 0.30f * sinf(inst->corona_ph * 4.0f * (p_f2 / p_f1))
+                       + 0.18f * sinf(inst->corona_ph * 4.0f * (p_f3 / p_f1));
+        float plasma_r = 0.52f * sinf(inst->corona_ph * 4.0f + 0.38f)
+                       + 0.30f * sinf(inst->corona_ph * 4.0f * (p_f2 / p_f1) - 0.24f)
+                       + 0.18f * sinf(inst->corona_ph * 4.0f * (p_f3 / p_f1) + 0.17f);
+        float c_cut = clampf(lerpf(220.0f, 880.0f, corona_norm) * lerpf(1.25f, 0.55f, warmth_norm), 90.0f, 1400.0f);
+        float c_a = clampf(SOL_TWO_PI * c_cut * inv_sr, 0.001f, 0.20f);
+        inst->corona_lp_l += c_a * (organic_sat(plasma_l, 1.2f) - inst->corona_lp_l);
+        inst->corona_lp_r += c_a * (organic_sat(plasma_r, 1.2f) - inst->corona_lp_r);
 
-        float d_l = inst->echo_l[(inst->echo_idx + echo_len - tap_l) % echo_len];
-        float d_r = inst->echo_r[(inst->echo_idx + echo_len - tap_r) % echo_len];
+        float cor_gain = (0.02f + 0.22f * corona_norm) * corona_env;
+        dry_l += inst->corona_lp_l * cor_gain;
+        dry_r += inst->corona_lp_r * cor_gain;
 
-        inst->echo_l[inst->echo_idx] = level_soft_limit(mix_l * 0.35f + d_r * echo_fb, 0.42f);
-        inst->echo_r[inst->echo_idx] = level_soft_limit(mix_r * 0.35f + d_l * echo_fb, 0.42f);
+        /* 3D-Tiefraum- & Orbital-Echo-Netzwerk */
+        uint32_t tap_near_l = (uint32_t)clampf((float)sr * (0.08f + 0.24f * space_norm), 48.0f, max_tap);
+        uint32_t tap_near_r = (uint32_t)clampf((float)sr * (0.12f + 0.31f * space_norm), 48.0f, max_tap);
+        uint32_t tap_far_l  = (uint32_t)clampf((float)sr * (0.38f + 0.78f * space_norm), 96.0f, max_tap);
+        uint32_t tap_far_r  = (uint32_t)clampf((float)sr * (0.52f + 0.98f * space_norm), 96.0f, max_tap);
+
+        float e_l = inst->echo_l[(inst->echo_idx + echo_len - tap_near_l) % echo_len];
+        float e_r = inst->echo_r[(inst->echo_idx + echo_len - tap_near_r) % echo_len];
+        float l_l = inst->echo_l[(inst->echo_idx + echo_len - tap_far_l)  % echo_len];
+        float l_r = inst->echo_r[(inst->echo_idx + echo_len - tap_far_r)  % echo_len];
+
+        float early_cut = clampf(lerpf(1200.0f, 3200.0f, warmth_norm), 650.0f, 4200.0f);
+        float late_cut  = clampf(lerpf(550.0f,  1800.0f, warmth_norm), 350.0f, 2600.0f);
+        float ea = clampf(SOL_TWO_PI * early_cut * inv_sr, 0.003f, 0.50f);
+        float la = clampf(SOL_TWO_PI * late_cut  * inv_sr, 0.002f, 0.35f);
+
+        inst->early_lp_l += ea * (e_l - inst->early_lp_l);
+        inst->early_lp_r += ea * (e_r - inst->early_lp_r);
+        inst->late_lp_l  += la * (l_l - inst->late_lp_l);
+        inst->late_lp_r  += la * (l_r - inst->late_lp_r);
+
+        float echo_fb = clampf(0.14f + 0.32f * space_norm, 0.04f, 0.50f);
+        inst->echo_l[inst->echo_idx] = organic_sat(dry_l * 0.42f + inst->late_lp_r * echo_fb, 1.0f);
+        inst->echo_r[inst->echo_idx] = organic_sat(dry_r * 0.42f + inst->late_lp_l * echo_fb, 1.0f);
         inst->echo_idx = (inst->echo_idx + 1u) % echo_len;
 
-        inst->lp_l += lp_alpha * ((mix_l * dry + d_l * echo_wet) - inst->lp_l);
-        inst->lp_r += lp_alpha * ((mix_r * dry + d_r * echo_wet) - inst->lp_r);
+        float room_l = inst->early_lp_l * 0.55f + inst->late_lp_l * 0.45f;
+        float room_r = inst->early_lp_r * 0.55f + inst->late_lp_r * 0.45f;
 
-        float dc_r = expf(-SOL_TWO_PI * 20.0f * inv_sr);
-        float dc_l = inst->lp_l - inst->dc_x_l + dc_r * inst->dc_y_l;
-        inst->dc_x_l = inst->lp_l;
+        float echo_wet = clampf(0.12f + 0.42f * space_norm, 0.05f, 0.56f);
+        float dry_mix  = 1.0f - 0.15f * echo_wet;
+        float mix_l = dry_l * dry_mix + room_l * echo_wet;
+        float mix_r = dry_r * dry_mix + room_r * echo_wet;
+
+        float mid  = 0.5f * (mix_l + mix_r);
+        float side = 0.5f * (mix_l - mix_r) * lerpf(0.20f, 1.25f, stereo_norm);
+        mix_l = mid + side;
+        mix_r = mid - side;
+
+        float air_cut = clampf(lerpf(8500.0f, 2200.0f, warmth_norm), 1600.0f, 9800.0f);
+        float air_a   = clampf(SOL_TWO_PI * air_cut * inv_sr, 0.02f, 0.85f);
+        inst->air_lp_l += air_a * (mix_l - inst->air_lp_l);
+        inst->air_lp_r += air_a * (mix_r - inst->air_lp_r);
+
+        float dc_l = inst->air_lp_l - inst->dc_x_l + dc_r * inst->dc_y_l;
+        inst->dc_x_l = inst->air_lp_l;
         inst->dc_y_l = dc_l;
 
-        float dc_r_val = inst->lp_r - inst->dc_x_r + dc_r * inst->dc_y_r;
-        inst->dc_x_r = inst->lp_r;
+        float dc_r_val = inst->air_lp_r - inst->dc_x_r + dc_r * inst->dc_y_r;
+        inst->dc_x_r = inst->air_lp_r;
         inst->dc_y_r = dc_r_val;
 
-        float out_gain = (level_norm <= 0.01f) ? 0.0f : powf(clampf(level_norm, 0.0f, 1.0f), 0.72f) * 1.20f;
-        out_l[i] = level_soft_limit(dc_l * out_gain, 0.72f);
-        out_r[i] = level_soft_limit(dc_r_val * out_gain, 0.72f);
+        float out_gain = (level_norm <= 0.01f) ? 0.0f : (powf(level_norm, 0.72f) * 1.15f);
+        out_l[i] = organic_sat(dc_l * out_gain, 1.10f) * 0.76f;
+        out_r[i] = organic_sat(dc_r_val * out_gain, 1.10f) * 0.76f;
     }
 
     return SYNAPS_DSP_OK;

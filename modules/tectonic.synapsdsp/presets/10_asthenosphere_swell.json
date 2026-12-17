@@ -1,0 +1,14 @@
+{
+  "name": "Asthenosphere Swell",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.4,
+    "plate_hz": 33.0,
+    "magma_bl": 0.84,
+    "scree_lp": 310.0,
+    "space": 0.8,
+    "stereo_w": 0.82,
+    "level": 0.68
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "04_echo_wail_4",
+  "seed": 13168,
+  "params": {
+    "base_hz": 175.0,
+    "lfo_hz": 7.05,
+    "lfo_depth": 0.61,
+    "echo_ms": 292.0,
+    "feedback": 0.48,
+    "cutoff_hz": 1108.0,
+    "drive": 0.59,
+    "level": 0.76
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "47_band_sweep_47",
+  "seed": 14899,
+  "params": {
+    "cutoff_hz": 2553.0,
+    "reso": 0.41,
+    "mode": 2,
+    "drive": 0.12,
+    "mix": 0.39,
+    "level": 0.8
+  }
+}

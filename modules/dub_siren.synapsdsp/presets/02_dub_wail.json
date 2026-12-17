@@ -1,0 +1,18 @@
+{
+  "name": "02_dub_wail_2",
+  "seed": 2064,
+  "params": {
+    "base_hz": 166.2,
+    "sweep_amt": 0.37,
+    "lfo_rate": 3.75,
+    "lfo_wave": 2,
+    "glide": 0.28,
+    "cutoff_hz": 878.0,
+    "reso": 0.36,
+    "drive": 0.38,
+    "echo_time": 0.28,
+    "echo_fb": 0.32,
+    "stereo_w": 0.45,
+    "level": 0.72
+  }
+}

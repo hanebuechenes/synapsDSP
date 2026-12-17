@@ -1,0 +1,75 @@
+{
+  "id": "chain_duck",
+  "name": "Chain Duck",
+  "version": "0.1.0",
+  "type": "effect",
+  "category": "Chain FX",
+  "style": "none",
+  "library": "libchain_duck.so",
+  "audio_inputs": 2,
+  "audio_outputs": 2,
+  "mod_inputs": 4,
+  "mod_outputs": 0,
+  "params": [
+    {
+      "index": 0,
+      "id": "sens",
+      "name": "Sens",
+      "unit": "",
+      "group": "Duck",
+      "min": 0.05,
+      "max": 1.0,
+      "default": 0.4,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "depth",
+      "name": "Duck Depth",
+      "unit": "",
+      "group": "Duck",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.7,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "atk_ms",
+      "name": "Attack ms",
+      "unit": "ms",
+      "group": "Env",
+      "min": 1.0,
+      "max": 60.0,
+      "default": 4.0,
+      "step": 0.5,
+      "curve": "log"
+    },
+    {
+      "index": 3,
+      "id": "rel_ms",
+      "name": "Release ms",
+      "unit": "ms",
+      "group": "Env",
+      "min": 25.0,
+      "max": 800.0,
+      "default": 180.0,
+      "step": 2.0,
+      "curve": "log"
+    },
+    {
+      "index": 4,
+      "id": "level",
+      "name": "Level",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.82,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

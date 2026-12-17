@@ -1,0 +1,18 @@
+{
+  "name": "Nacht Nebel Finale Chord",
+  "seed": 4423,
+  "params": {
+    "root_hz": 81.0,
+    "chord_mode": 2.0,
+    "detune": 0.4,
+    "cutoff_hz": 1480.0,
+    "reso": 0.4,
+    "env_amt": 0.64,
+    "decay_ms": 320.0,
+    "drive": 0.48,
+    "echo_fb": 0.7,
+    "echo_time": 0.75,
+    "stereo_w": 0.85,
+    "level": 0.74
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "33_foghorn_sweep_33",
+  "seed": 2653,
+  "params": {
+    "base_hz": 342.8,
+    "sweep_amt": 0.58,
+    "lfo_rate": 10.45,
+    "lfo_wave": 0,
+    "glide": 0.52,
+    "cutoff_hz": 1847.0,
+    "reso": 0.58,
+    "drive": 0.66,
+    "echo_time": 0.3,
+    "echo_fb": 0.32,
+    "stereo_w": 0.76,
+    "level": 0.72
+  }
+}

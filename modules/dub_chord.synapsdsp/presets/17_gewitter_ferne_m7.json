@@ -1,0 +1,18 @@
+{
+  "name": "Gewitter Ferne M7",
+  "seed": 4133,
+  "params": {
+    "root_hz": 71.0,
+    "chord_mode": 0.0,
+    "detune": 0.35,
+    "cutoff_hz": 1240.0,
+    "reso": 0.45,
+    "env_amt": 0.64,
+    "decay_ms": 310.0,
+    "drive": 0.58,
+    "echo_fb": 0.6,
+    "echo_time": 0.64,
+    "stereo_w": 0.83,
+    "level": 0.74
+  }
+}

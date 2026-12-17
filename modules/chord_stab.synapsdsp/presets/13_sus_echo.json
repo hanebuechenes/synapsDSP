@@ -1,0 +1,14 @@
+{
+  "name": "13_sus_echo_13",
+  "seed": 8321,
+  "params": {
+    "root_hz": 142.6,
+    "chord_type": 1,
+    "voicing": 2,
+    "delay_ms": 754.0,
+    "feedback": 0.44,
+    "lp_cutoff": 2613.0,
+    "wet_dry": 0.57,
+    "level": 0.72
+  }
+}

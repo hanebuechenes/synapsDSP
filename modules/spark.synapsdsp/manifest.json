@@ -63,5 +63,19 @@
       "step": 0.01,
       "curve": "linear"
     }
-  ]
+  ],
+  "abi_major": 1,
+  "abi_minor": 0,
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": 4,
+    "mod_outputs": 0
+  },
+  "entry": {
+    "linux_x86_64": "bin/linux_x86_64/libspark.so"
+  },
+  "type": "synthesizer",
+  "style": "none",
+  "category": "atmo"
 }

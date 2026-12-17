@@ -1,0 +1,14 @@
+{
+  "name": "31_m7_stab_31",
+  "seed": 8627,
+  "params": {
+    "root_hz": 167.4,
+    "chord_type": 1,
+    "voicing": 2,
+    "delay_ms": 728.0,
+    "feedback": 0.46,
+    "lp_cutoff": 1071.0,
+    "wet_dry": 0.69,
+    "level": 0.72
+  }
+}

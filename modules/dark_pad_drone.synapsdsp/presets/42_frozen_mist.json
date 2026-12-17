@@ -1,0 +1,15 @@
+{
+  "name": "42_frozen_mist_42",
+  "seed": 4814,
+  "params": {
+    "root_hz": 175.3,
+    "detune": 0.39,
+    "spread": 0.78,
+    "filter_hz": 734.0,
+    "reso": 0.66,
+    "attack_ms": 328.0,
+    "release_ms": 206.0,
+    "freeze": 0.38,
+    "level": 0.7
+  }
+}

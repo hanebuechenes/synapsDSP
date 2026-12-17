@@ -1,0 +1,17 @@
+{
+  "name": "Air Offbeat Wash",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 73.0,
+    "decay": 0.64,
+    "metal": 0.38,
+    "noise": 0.9,
+    "hpf": 0.62,
+    "lpf": 0.84,
+    "inharm": 0.32,
+    "stereo": 0.76,
+    "drive": 0.14,
+    "level": 0.71
+  }
+}

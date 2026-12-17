@@ -1,361 +1,468 @@
 #include "synaps_dsp.h"
 
 #include <math.h>
+#include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#define DEEP_TWO_PI 6.28318530717958647692f
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 
-typedef struct deep_rng_s {
-    uint64_t state;
-} deep_rng_t;
+#define DS_TWO_PI       6.28318530717958647692f
+#define DS_DEFAULT_SEED 1337ULL
 
-static inline void deep_rng_seed(deep_rng_t* rng, uint64_t s) {
-    rng->state = (s != 0ULL) ? s : 0xD1B54A32D192ED03ULL;
-}
+typedef enum ds_param_idx {
+    PARAM_NOTE = 0,
+    PARAM_DECAY,
+    PARAM_WARMTH,
+    PARAM_CUTOFF,
+    PARAM_GLIDE,
+    PARAM_DRIVE,
+    PARAM_SUB_BOOST,
+    PARAM_SUB_OCT,
+    PARAM_PULSE_RATE,
+    PARAM_STEREO_DETUNE,
+    PARAM_LEVEL,
+    PARAM_COUNT
+} ds_param_idx_t;
 
-static inline uint64_t deep_rng_next_u64(deep_rng_t* rng) {
-    uint64_t x = rng->state;
-    x ^= x >> 12;
-    x ^= x << 25;
-    x ^= x >> 27;
-    rng->state = x;
-    return x * 0x2545F4914F6CDD1DULL;
-}
+typedef struct ds_inst {
+    double sr;
+    uint32_t max_block;
+    uint64_t seed;
+    uint64_t rng_state;
 
-static inline float deep_rng_next_unit(deep_rng_t* rng) {
-    const uint32_t top = (uint32_t)(deep_rng_next_u64(rng) >> 40);
-    return ((float)top / 8388608.0f) - 1.0f;
-}
+    float params[PARAM_COUNT];
+    float smooth[PARAM_COUNT];
 
-static inline float deep_clampf(float v, float lo, float hi) {
-    if (isnan(v)) return lo;
+    float pitch_cv;
+    float velocity;
+    int gate_high;
+    int last_trig_high;
+
+    double phase_l;
+    double phase_r;
+    double sub_phase;
+    double oct_phase;
+    float current_hz;
+
+    float env;
+    float pulse_ph;
+    float drift_ph;
+
+    float lp1_l;
+    float lp2_l;
+    float lp1_r;
+    float lp2_r;
+    float sub_lp;
+
+    float dc_x_l;
+    float dc_x_r;
+    float dc_y_l;
+    float dc_y_r;
+} ds_inst_t;
+
+static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
+    {  0u, "note",          "Note",          "midi", "core",    0.0f, 127.0f, 33.0f, 1.0f,  SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  1u, "decay",         "Decay",         "",     "env",     0.0f,   1.0f,  0.70f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  2u, "warmth",        "Warmth",        "",     "timbre",  0.0f,   1.0f,  0.34f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  3u, "cutoff",        "Cutoff",        "",     "filter",  0.0f,   1.0f,  0.38f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  4u, "glide",         "Glide",         "",     "pitch",   0.0f,   1.0f,  0.18f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  5u, "drive",         "Drive",         "",     "sat",     0.0f,   1.0f,  0.28f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  6u, "sub_boost",     "Sub Boost",     "",     "sub",     0.0f,   1.0f,  0.65f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  7u, "sub_oct",       "Sub Oct",       "",     "sub",     0.0f,   1.0f,  0.35f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  8u, "pulse_rate",    "Pulse Rate",    "",     "motion",  0.0f,   1.0f,  0.30f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    {  9u, "stereo_detune", "Stereo Detune", "",     "space",   0.0f,   1.0f,  0.22f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 10u, "level",         "Level",         "",     "out",     0.0f,   1.5f,  0.85f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE }
+};
+
+static inline float clampf(float v, float lo, float hi) {
+    if (!isfinite(v)) return lo;
     if (v < lo) return lo;
     if (v > hi) return hi;
     return v;
 }
 
-static inline float deep_midi_to_hz(float note) {
-    const float clamped = deep_clampf(note, 0.0f, 127.0f);
-    return 440.0f * powf(2.0f, (clamped - 69.0f) / 12.0f);
+static inline float wrap_two_pi(float a) {
+    if (!isfinite(a)) return 0.0f;
+    float x = fmodf(a, DS_TWO_PI);
+    if (x < 0.0f) x += DS_TWO_PI;
+    return x;
 }
 
-static inline float deep_soft_sat(float x, float drive) {
+static inline double wrap_unit_d(double p) {
+    if (!isfinite(p)) return 0.0;
+    double x = fmod(p, 1.0);
+    if (x < 0.0) x += 1.0;
+    return x;
+}
+
+static inline float midi_to_hz(float note) {
+    float n = clampf(note, 0.0f, 127.0f);
+    return 440.0f * powf(2.0f, (n - 69.0f) / 12.0f);
+}
+
+static inline float tri_from_phase(double p) {
+    double shifted = p - 0.25 - floor(p - 0.25 + 0.5);
+    return (float)(1.0 - 4.0 * fabs(shifted));
+}
+
+static inline float soft_sat(float x, float drive) {
     if (!isfinite(x)) return 0.0f;
-    const float g = 1.0f + deep_clampf(drive, 0.0f, 1.0f) * 4.0f;
-    const float y = tanhf(x * g);
-    return isfinite(y) ? y : 0.0f;
+    float d = clampf(drive, 0.0f, 1.0f);
+    float g = 1.0f + d * 3.2f;
+    float y = tanhf(x * g);
+    float norm = tanhf(g);
+    return (norm > 1e-4f) ? (y / norm) : y;
 }
 
-static inline void deep_write_mono_to_outputs(
-    float sample,
-    float gain,
-    float* out_l,
-    float* out_r,
-    uint32_t idx
-) {
-    float v = sample * gain;
-    if (!isfinite(v)) v = 0.0f;
-    v = deep_clampf(v, -1.0f, 1.0f);
-    out_l[idx] = v;
-    if (out_r) {
-        out_r[idx] = v;
+static inline float soft_limit(float x, float lim) {
+    if (!isfinite(x)) return 0.0f;
+    float ceiling = (lim > 0.05f) ? lim : 0.05f;
+    float a = fabsf(x);
+    float k = ceiling * 0.74f;
+    if (a <= k) return x;
+    float sign = (x >= 0.0f) ? 1.0f : -1.0f;
+    float over = a - k;
+    float span = ceiling - k;
+    return sign * (k + span * (over / (over + span * 1.05f)));
+}
+
+static inline uint64_t splitmix64_next(uint64_t* state) {
+    uint64_t z = (*state += 0x9e3779b97f4a7c15ULL);
+    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;
+    z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;
+    return z ^ (z >> 31);
+}
+
+static inline float rng01(ds_inst_t* inst) {
+    uint64_t r = splitmix64_next(&inst->rng_state);
+    return (float)((r >> 40) & 0x00ffffffULL) / 16777216.0f;
+}
+
+static void ds_trigger_on(ds_inst_t* inst, float vel) {
+    inst->velocity = clampf(vel, 0.10f, 1.0f);
+    inst->gate_high = 1;
+    inst->env = 1.0f;
+}
+
+static void ds_trigger_off(ds_inst_t* inst) {
+    inst->gate_high = 0;
+}
+
+static void ds_reset_state(ds_inst_t* inst, uint64_t seed) {
+    inst->seed = (seed != 0ULL) ? seed : DS_DEFAULT_SEED;
+    inst->rng_state = inst->seed;
+
+    for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
+        inst->smooth[i] = inst->params[i];
+    }
+
+    inst->pitch_cv = 0.0f;
+    inst->velocity = 0.85f;
+    inst->gate_high = 0;
+    inst->last_trig_high = 0;
+
+    inst->phase_l = wrap_unit_d(rng01(inst) * 0.25);
+    inst->phase_r = wrap_unit_d(inst->phase_l + 0.03);
+    inst->sub_phase = 0.0;
+    inst->oct_phase = 0.0;
+    inst->current_hz = midi_to_hz(inst->params[PARAM_NOTE]);
+
+    inst->env = 0.72f;
+    inst->pulse_ph = 0.0f;
+    inst->drift_ph = wrap_two_pi(rng01(inst) * DS_TWO_PI);
+
+    inst->lp1_l = 0.0f;
+    inst->lp2_l = 0.0f;
+    inst->lp1_r = 0.0f;
+    inst->lp2_r = 0.0f;
+    inst->sub_lp = 0.0f;
+
+    inst->dc_x_l = 0.0f;
+    inst->dc_x_r = 0.0f;
+    inst->dc_y_l = 0.0f;
+    inst->dc_y_r = 0.0f;
+}
+
+static void ds_handle_events(ds_inst_t* inst, const synaps_dsp_process_ctx_t* ctx) {
+    if (!ctx || !ctx->events || ctx->num_events == 0u) return;
+    for (uint32_t i = 0u; i < ctx->num_events; ++i) {
+        const synaps_dsp_event_t* ev = &ctx->events[i];
+        switch (ev->type) {
+            case SYNAPS_DSP_EVENT_NOTE_ON:
+                if (ev->data2 > 0) {
+                    inst->params[PARAM_NOTE] = clampf((float)ev->data1, 0.0f, 127.0f);
+                    ds_trigger_on(inst, (float)ev->data2 / 127.0f);
+                } else {
+                    ds_trigger_off(inst);
+                }
+                break;
+            case SYNAPS_DSP_EVENT_NOTE_OFF:
+                ds_trigger_off(inst);
+                break;
+            case SYNAPS_DSP_EVENT_GATE: {
+                int high = (ev->value > 0.5f) || (ev->data2 > 0);
+                if (high) {
+                    ds_trigger_on(inst, (ev->value > 0.0f) ? ev->value : 0.85f);
+                } else {
+                    ds_trigger_off(inst);
+                }
+                break;
+            }
+            case SYNAPS_DSP_EVENT_PITCH_CV:
+                if (isfinite(ev->value)) {
+                    inst->pitch_cv = clampf(ev->value, -48.0f, 48.0f);
+                }
+                break;
+            case SYNAPS_DSP_EVENT_CC:
+                if (ev->data1 >= 0 && (uint32_t)ev->data1 < PARAM_COUNT) {
+                    uint32_t p = (uint32_t)ev->data1;
+                    inst->params[p] = clampf(ev->value, g_params[p].min_val, g_params[p].max_val);
+                }
+                break;
+            default:
+                break;
+        }
     }
 }
 
-typedef enum deep_sub_param_id_e {
-PARAM_NOTE = 0,
-        PARAM_DECAY,
-        PARAM_WARMTH,
-        PARAM_CUTOFF,
-        PARAM_GLIDE,
-        PARAM_DRIVE,
-        PARAM_SUB_BOOST,
-        PARAM_LEVEL,
-        PARAM_COUNT
-} deep_sub_param_id_t;
+static synaps_dsp_status_t ds_create(double sample_rate,
+                                   uint32_t max_block_size,
+                                   synaps_dsp_instance_t** out_instance) {
+    if (!out_instance || !(sample_rate > 0.0) || max_block_size == 0u) {
+        return SYNAPS_DSP_ERR_INVALID_ARG;
+    }
+    ds_inst_t* inst = (ds_inst_t*)calloc(1u, sizeof(ds_inst_t));
+    if (!inst) return SYNAPS_DSP_ERR_ALLOC;
 
-typedef struct synaps_dsp_instance {
-    float sr;
-    uint32_t max_block;
-    float params[PARAM_COUNT];
-    float pitch_cv;
-    float velocity;
-    int gate_high;
-    double phase;
-    float current_hz;
-    float env;
-    float lp1;
-    float lp2;
-    deep_rng_t rng;
-} synaps_dsp_instance_t;
-
-static void deep_sub_trigger_on(synaps_dsp_instance_t* inst, float vel);
-static void deep_sub_trigger_off(synaps_dsp_instance_t* inst);
-static float deep_sub_clamp_p(synaps_dsp_instance_t* inst, uint32_t idx, float v);
-static void deep_sub_reset_state(synaps_dsp_instance_t* inst);
-static void deep_sub_handle_events(synaps_dsp_instance_t* inst, const synaps_dsp_process_ctx_t* ctx);
-static synaps_dsp_status_t deep_sub_process(synaps_dsp_instance_t* inst, const synaps_dsp_process_ctx_t* ctx);
-
-static void deep_sub_trigger_on(synaps_dsp_instance_t* inst, float vel) {
-        inst->velocity = deep_clampf(vel, 0.05f, 1.0f);
-        inst->gate_high = 1;
-        inst->env = 1.0f;
-    
-}
-
-static void deep_sub_trigger_off(synaps_dsp_instance_t* inst) {
-        inst->gate_high = 0;
-    
-}
-
-static float deep_sub_clamp_p(synaps_dsp_instance_t* inst, uint32_t idx, float v) {
-    (void)inst;
-        if (!isfinite(v)) return 0.0f;
-        if (idx == PARAM_NOTE) return deep_clampf(v, 0.0f, 127.0f);
-        if (idx == PARAM_LEVEL) return deep_clampf(v, 0.0f, 1.5f);
-        return deep_clampf(v, 0.0f, 1.0f);
-    
-}
-
-static void deep_sub_reset_state(synaps_dsp_instance_t* inst) {
-        inst->phase = 0.0;
-        inst->env = 0.0f;
-        inst->lp1 = 0.0f;
-        inst->lp2 = 0.0f;
-        inst->pitch_cv = 0.0f;
-        inst->gate_high = 0;
-        inst->current_hz = deep_midi_to_hz(inst->params[PARAM_NOTE]);
-    
-}
-
-static void deep_sub_handle_events(synaps_dsp_instance_t* inst, const synaps_dsp_process_ctx_t* ctx) {
-        if (!ctx || !ctx->events || ctx->num_events == 0) return;
-        for (uint32_t i = 0; i < ctx->num_events; ++i) {
-            const synaps_dsp_event_t* ev_p = &ctx->events[i];
-            switch (ev_p->type) {
-                case SYNAPS_DSP_EVENT_NOTE_ON:
-                    if (ev_p->data2 > 0) {
-                        inst->params[PARAM_NOTE] = deep_clampf((ev_p->data1), 0.0f, 127.0f);
-                        deep_sub_trigger_on(inst, (ev_p->data2) / 127.0f);
-                    } else {
-                        deep_sub_trigger_off(inst);
-                    }
-                    break;
-                case SYNAPS_DSP_EVENT_NOTE_OFF:
-                    deep_sub_trigger_off(inst);
-                    break;
-                case SYNAPS_DSP_EVENT_GATE: {
-                    const int high = (ev_p->value > 0.5f) || (ev_p->data2 > 0);
-                    if (high) {
-                        deep_sub_trigger_on(inst, (ev_p->value > 0.0f) ? ev_p->value : 0.85f);
-                    } else {
-                        deep_sub_trigger_off(inst);
-                    }
-                    break;
-                }
-                case SYNAPS_DSP_EVENT_PITCH_CV:
-                    if (isfinite(ev_p->value)) {
-                        inst->pitch_cv = deep_clampf(ev_p->value, -48.0f, 48.0f);
-                    }
-                    break;
-                case SYNAPS_DSP_EVENT_CC:
-                    if (ev_p->data1 >= 0 && (ev_p->data1) < PARAM_COUNT) {
-                        const uint32_t p = (ev_p->data1);
-                        inst->params[p] = deep_sub_clamp_p(inst, p, ev_p->value);
-                    }
-                    break;
-                default:
-                    break;
-            }
-        }
-    
-}
-
-static synaps_dsp_status_t deep_sub_process(synaps_dsp_instance_t* inst, const synaps_dsp_process_ctx_t* ctx) {
-
-
-
-        if (!ctx || !ctx->audio_out || ctx->num_frames == 0) {
-            return SYNAPS_DSP_ERR_INVALID_ARG;
-        }
-        float* out_l = ctx->audio_out[0];
-        float* out_r = ctx->audio_out[1];
-        if (!out_l) return SYNAPS_DSP_ERR_INVALID_ARG;
-
-        const float eff_sr = (ctx->sample_rate > 0.0) ? (ctx->sample_rate) : inst->sr;
-        deep_sub_handle_events(inst, ctx);
-
-        const float mod_note = (ctx->mod_in && ctx->mod_in[0]) ? ctx->mod_in[0][0] * 12.0f : 0.0f;
-        const float mod_warm = (ctx->mod_in && ctx->mod_in[1]) ? ctx->mod_in[1][0] : 0.0f;
-        const float mod_cut = (ctx->mod_in && ctx->mod_in[2]) ? ctx->mod_in[2][0] : 0.0f;
-        const float mod_dec = (ctx->mod_in && ctx->mod_in[3]) ? ctx->mod_in[3][0] : 0.0f;
-
-        const float target_hz = deep_midi_to_hz(inst->params[PARAM_NOTE] + inst->pitch_cv + mod_note);
-        const float warmth = deep_clampf(inst->params[PARAM_WARMTH] + mod_warm, 0.0f, 1.0f);
-        const float cutoff = deep_clampf(inst->params[PARAM_CUTOFF] + mod_cut, 0.0f, 1.0f);
-        const float dec_norm = deep_clampf(inst->params[PARAM_DECAY] + mod_dec, 0.0f, 1.0f);
-
-        const float glide_s = 0.002f + powf(inst->params[PARAM_GLIDE], 2.0f) * 0.25f;
-        const float glide_coeff = expf(-1.0f / (glide_s * eff_sr));
-
-        const float rel_s = inst->gate_high
-            ? (0.20f + powf(dec_norm, 2.0f) * 2.50f)
-            : (0.04f + powf(dec_norm, 1.8f) * 1.20f);
-        const float env_coeff = expf(-1.0f / (rel_s * eff_sr));
-
-        const float cut_hz = 60.0f * powf(2.0f, cutoff * 5.0f);
-        const float lp_alpha = deep_clampf(1.0f - expf(-DEEP_TWO_PI * cut_hz / eff_sr), 0.002f, 0.85f);
-        const float gain = inst->params[PARAM_LEVEL] * inst->velocity * (0.85f + inst->params[PARAM_SUB_BOOST] * 0.35f);
-
-        for (uint32_t i = 0; i < ctx->num_frames; ++i) {
-            inst->current_hz = target_hz + (inst->current_hz - target_hz) * glide_coeff;
-            inst->phase += (inst->current_hz) / (eff_sr);
-            if (inst->phase >= 1.0) inst->phase -= floorf(inst->phase);
-
-            const float p = (inst->phase);
-            const float sine = sinf(p * DEEP_TWO_PI);
-            const float tri = 1.0f - 4.0f * fabsf(roundf(p - 0.25f) - (p - 0.25f));
-            const float osc = sine * (1.0f - warmth * 0.65f) + tri * (warmth * 0.65f);
-
-            inst->lp1 += lp_alpha * (osc - inst->lp1);
-            inst->lp2 += lp_alpha * (inst->lp1 - inst->lp2);
-
-            const float shaped = deep_soft_sat(inst->lp2 * inst->env, inst->params[PARAM_DRIVE]);
-            deep_write_mono_to_outputs(shaped, gain, out_l, out_r, i);
-
-            inst->env *= env_coeff;
-        }
-
-        return SYNAPS_DSP_OK;
-    
-}
-
-static synaps_dsp_status_t api_create(double sample_rate, uint32_t max_block_size, synaps_dsp_instance_t** out_inst) {
-    if (!out_inst || sample_rate <= 0.0) return SYNAPS_DSP_ERR_INVALID_ARG;
-    synaps_dsp_instance_t* d = (synaps_dsp_instance_t*)calloc(1u, sizeof(synaps_dsp_instance_t));
-    if (!d) return SYNAPS_DSP_ERR_ALLOC;
-    d->params[0] = 33.0f;
-    d->params[1] = 0.70f;
-    d->params[2] = 0.25f;
-    d->params[3] = 0.35f;
-    d->params[4] = 0.15f;
-    d->params[5] = 0.20f;
-    d->params[6] = 0.60f;
-    d->params[7] = 0.85f;
-    d->velocity = 0.85f;
-    d->sr = (sample_rate);
-    d->max_block = (max_block_size > 0) ? max_block_size : 4096;
-    deep_sub_reset_state(d);
-    *out_inst = d;
+    inst->sr = sample_rate;
+    inst->max_block = max_block_size;
+    for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
+        inst->params[i] = g_params[i].default_val;
+    }
+    ds_reset_state(inst, DS_DEFAULT_SEED);
+    *out_instance = (synaps_dsp_instance_t*)inst;
     return SYNAPS_DSP_OK;
-
 }
 
-static void api_destroy(synaps_dsp_instance_t* inst) {
-    free(inst);
-
+static void ds_destroy(synaps_dsp_instance_t* instance) {
+    free(instance);
 }
 
-static synaps_dsp_status_t api_reset(synaps_dsp_instance_t* inst, uint64_t seed) {
-    (void)seed;
-    if (!inst) return SYNAPS_DSP_ERR_INVALID_ARG;
-    deep_sub_reset_state(inst);
+static synaps_dsp_status_t ds_reset(synaps_dsp_instance_t* instance, uint64_t seed) {
+    if (!instance) return SYNAPS_DSP_ERR_INVALID_ARG;
+    ds_reset_state((ds_inst_t*)instance, seed);
     return SYNAPS_DSP_OK;
-
 }
 
-static synaps_dsp_status_t api_set_sample_rate(synaps_dsp_instance_t* inst, double sample_rate, uint32_t max_block_size) {
-    if (!inst || sample_rate <= 0.0) return SYNAPS_DSP_ERR_INVALID_ARG;
-    inst->sr = (sample_rate);
-    if (max_block_size > 0) inst->max_block = max_block_size;
+static synaps_dsp_status_t ds_set_sample_rate(synaps_dsp_instance_t* instance,
+                                            double sample_rate,
+                                            uint32_t max_block_size) {
+    if (!instance || !(sample_rate > 0.0) || max_block_size == 0u) {
+        return SYNAPS_DSP_ERR_INVALID_ARG;
+    }
+    ds_inst_t* inst = (ds_inst_t*)instance;
+    inst->sr = sample_rate;
+    inst->max_block = max_block_size;
+    ds_reset_state(inst, inst->seed);
     return SYNAPS_DSP_OK;
-
 }
 
-static void api_get_io_spec(const synaps_dsp_instance_t* inst, synaps_dsp_io_spec_t* out_spec) {
+static void ds_get_io_spec(const synaps_dsp_instance_t* instance, synaps_dsp_io_spec_t* out_spec) {
     if (!out_spec) return;
-    out_spec->audio_inputs = 0;
-    out_spec->audio_outputs = 2;
-    out_spec->mod_inputs = 4;
-    out_spec->mod_outputs = 0;
-    out_spec->max_block_size = inst ? inst->max_block : 4096;
-
+    const ds_inst_t* inst = (const ds_inst_t*)instance;
+    out_spec->audio_inputs = 0u;
+    out_spec->audio_outputs = 2u;
+    out_spec->mod_inputs = 4u;
+    out_spec->mod_outputs = 0u;
+    out_spec->max_block_size = inst ? inst->max_block : 4096u;
 }
 
-static uint32_t api_get_param_count(const synaps_dsp_instance_t* inst) {
-    (void)inst;
+static uint32_t ds_get_param_count(const synaps_dsp_instance_t* instance) {
+    (void)instance;
     return PARAM_COUNT;
-
 }
 
-static synaps_dsp_status_t api_get_param_info(const synaps_dsp_instance_t* inst, uint32_t index, synaps_dsp_param_info_t* out_info) {
-    (void)inst;
+static synaps_dsp_status_t ds_get_param_info(const synaps_dsp_instance_t* instance,
+                                           uint32_t index,
+                                           synaps_dsp_param_info_t* out_info) {
+    (void)instance;
     if (!out_info || index >= PARAM_COUNT) return SYNAPS_DSP_ERR_INVALID_ARG;
-    static const char* const kIds[PARAM_COUNT] = {
-        "note", "decay", "warmth", "cutoff", "glide", "drive", "sub_boost", "level"
-    };
-    static const char* const kUnits[PARAM_COUNT] = {
-        "midi", "", "", "", "", "", "", ""
-    };
-    static const float kMin[PARAM_COUNT] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
-    static const float kMax[PARAM_COUNT] = {127.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.5f};
-    static const float kDef[PARAM_COUNT] = {33.0f, 0.70f, 0.25f, 0.35f, 0.15f, 0.20f, 0.60f, 0.85f};
-    static const float kStep[PARAM_COUNT] = {1.0f, 0.01f, 0.01f, 0.01f, 0.01f, 0.01f, 0.01f, 0.01f};
-
-    memset(out_info, 0, sizeof(*out_info));
-    out_info->index = index;
-    snprintf(out_info->id, sizeof(out_info->id), "%s", kIds[index]);
-    snprintf(out_info->name, sizeof(out_info->name), "%s", kIds[index]);
-    snprintf(out_info->unit, sizeof(out_info->unit), "%s", kUnits[index]);
-    snprintf(out_info->group, sizeof(out_info->group), "%s", "deep_sub");
-    out_info->min_val = kMin[index];
-    out_info->max_val = kMax[index];
-    out_info->default_val = kDef[index];
-    out_info->step_val = kStep[index];
-    out_info->curve = SYNAPS_DSP_CURVE_LINEAR;
-    out_info->flags = SYNAPS_DSP_PARAM_NONE;
+    *out_info = g_params[index];
     return SYNAPS_DSP_OK;
-
 }
 
-static synaps_dsp_status_t api_set_param(synaps_dsp_instance_t* inst, uint32_t index, float value) {
-    if (!inst || index >= PARAM_COUNT) return SYNAPS_DSP_ERR_INVALID_ARG;
-    inst->params[index] = deep_sub_clamp_p(inst, index, value);
+static synaps_dsp_status_t ds_set_param(synaps_dsp_instance_t* instance, uint32_t index, float value) {
+    if (!instance || index >= PARAM_COUNT || !isfinite(value)) return SYNAPS_DSP_ERR_INVALID_ARG;
+    ds_inst_t* inst = (ds_inst_t*)instance;
+    inst->params[index] = clampf(value, g_params[index].min_val, g_params[index].max_val);
     return SYNAPS_DSP_OK;
-
 }
 
-static float api_get_param(const synaps_dsp_instance_t* inst, uint32_t index) {
-    if (!inst || index >= PARAM_COUNT) return 0.0f;
-    return inst->params[index];
-
+static float ds_get_param(const synaps_dsp_instance_t* instance, uint32_t index) {
+    if (!instance || index >= PARAM_COUNT) return 0.0f;
+    return ((const ds_inst_t*)instance)->params[index];
 }
 
-static synaps_dsp_status_t api_process(synaps_dsp_instance_t* inst, const synaps_dsp_process_ctx_t* ctx) {
-    if (!inst) return SYNAPS_DSP_ERR_INVALID_ARG;
-    return deep_sub_process(inst, ctx);
+static synaps_dsp_status_t ds_process(synaps_dsp_instance_t* instance,
+                                    const synaps_dsp_process_ctx_t* ctx) {
+    if (!instance || !ctx || !ctx->audio_out || !ctx->audio_out[0] || ctx->num_frames == 0u) {
+        return SYNAPS_DSP_ERR_INVALID_ARG;
+    }
+    ds_inst_t* inst = (ds_inst_t*)instance;
+    ds_handle_events(inst, ctx);
 
+    float* out_l = ctx->audio_out[0];
+    float* out_r = ctx->audio_out[1];
+    const float* m0 = (ctx->mod_in && ctx->mod_in[0]) ? ctx->mod_in[0] : NULL;
+    const float* m1 = (ctx->mod_in && ctx->mod_in[1]) ? ctx->mod_in[1] : NULL;
+    const float* m2 = (ctx->mod_in && ctx->mod_in[2]) ? ctx->mod_in[2] : NULL;
+    const float* m3 = (ctx->mod_in && ctx->mod_in[3]) ? ctx->mod_in[3] : NULL;
+
+    double sr = (ctx->sample_rate > 0.0) ? ctx->sample_rate : inst->sr;
+    if (!(sr > 0.0)) sr = 48000.0;
+    float inv_sr = (float)(1.0 / sr);
+
+    float smooth_coeff = clampf(DS_TWO_PI * 24.0f * inv_sr, 0.001f, 0.20f);
+    float dc_r = expf(-DS_TWO_PI * 12.0f * inv_sr);
+
+    for (uint32_t i = 0u; i < ctx->num_frames; ++i) {
+        for (uint32_t p = 0u; p < PARAM_COUNT; ++p) {
+            inst->smooth[p] += (inst->params[p] - inst->smooth[p]) * smooth_coeff;
+        }
+
+        float cv0 = m0 ? clampf(m0[i], -1.5f, 1.5f) : 0.0f;
+        float cv1 = m1 ? clampf(m1[i], -1.5f, 1.5f) : 0.0f;
+        float cv2 = m2 ? clampf(m2[i], -1.5f, 1.5f) : 0.0f;
+        float cv3 = m3 ? clampf(m3[i], -1.5f, 1.5f) : 0.0f;
+
+        int trig_high = (fabsf(cv1) > 0.85f || fabsf(cv2) > 0.85f) ? 1 : 0;
+        if (trig_high && !inst->last_trig_high) {
+            ds_trigger_on(inst, 0.90f);
+        }
+        inst->last_trig_high = trig_high;
+
+        float note          = clampf(inst->smooth[PARAM_NOTE] + inst->pitch_cv + cv0 * 12.0f, 16.0f, 84.0f);
+        float decay_norm    = clampf(inst->smooth[PARAM_DECAY] + cv3 * 0.25f, 0.0f, 1.0f);
+        float warmth        = clampf(inst->smooth[PARAM_WARMTH] + cv1 * 0.25f, 0.0f, 1.0f);
+        float cutoff_norm   = clampf(inst->smooth[PARAM_CUTOFF] + cv2 * 0.25f, 0.0f, 1.0f);
+        float glide_norm    = clampf(inst->smooth[PARAM_GLIDE], 0.0f, 1.0f);
+        float drive         = clampf(inst->smooth[PARAM_DRIVE], 0.0f, 1.0f);
+        float sub_boost     = clampf(inst->smooth[PARAM_SUB_BOOST], 0.0f, 1.0f);
+        float sub_oct       = clampf(inst->smooth[PARAM_SUB_OCT], 0.0f, 1.0f);
+        float pulse_rate    = clampf(inst->smooth[PARAM_PULSE_RATE], 0.0f, 1.0f);
+        float stereo_detune = clampf(inst->smooth[PARAM_STEREO_DETUNE], 0.0f, 1.0f);
+        float level         = clampf(inst->smooth[PARAM_LEVEL], 0.0f, 1.5f);
+
+        if (level <= 0.005f) {
+            out_l[i] = 0.0f;
+            if (out_r) out_r[i] = 0.0f;
+            continue;
+        }
+
+        float target_hz = clampf(midi_to_hz(note), 24.0f, 880.0f);
+        float glide_s = 0.003f + powf(glide_norm, 2.0f) * 0.28f;
+        float glide_coeff = expf(-1.0f / (glide_s * (float)sr));
+        inst->current_hz = target_hz + (inst->current_hz - target_hz) * glide_coeff;
+
+        inst->drift_ph = wrap_two_pi(inst->drift_ph + DS_TWO_PI * (0.04f + 0.14f * stereo_detune) * inv_sr);
+        float drift_s = sinf(inst->drift_ph);
+
+        float det_cents = stereo_detune * (2.5f + 4.0f * warmth);
+        float ratio_l = powf(2.0f, -det_cents / 1200.0f);
+        float ratio_r = powf(2.0f,  det_cents / 1200.0f);
+
+        float hz_l = clampf(inst->current_hz * ratio_l * (1.0f + 0.0015f * drift_s * stereo_detune), 24.0f, 960.0f);
+        float hz_r = clampf(inst->current_hz * ratio_r * (1.0f - 0.0015f * drift_s * stereo_detune), 24.0f, 960.0f);
+        float sub_hz = clampf(inst->current_hz * 0.5f, 22.0f, 440.0f);
+        float oct_hz = clampf(inst->current_hz * 0.25f, 20.0f, 220.0f);
+
+        inst->phase_l = wrap_unit_d(inst->phase_l + (double)hz_l / sr);
+        inst->phase_r = wrap_unit_d(inst->phase_r + (double)hz_r / sr);
+        inst->sub_phase = wrap_unit_d(inst->sub_phase + (double)sub_hz / sr);
+        inst->oct_phase = wrap_unit_d(inst->oct_phase + (double)oct_hz / sr);
+
+        float sine_l = sinf((float)(inst->phase_l * DS_TWO_PI));
+        float sine_r = sinf((float)(inst->phase_r * DS_TWO_PI));
+        float tri_l  = tri_from_phase(inst->phase_l);
+        float tri_r  = tri_from_phase(inst->phase_r);
+
+        float sub_sine = sinf((float)(inst->sub_phase * DS_TWO_PI));
+        float oct_sine = sinf((float)(inst->oct_phase * DS_TWO_PI));
+
+        float sub_raw = sub_sine * (0.65f + 0.55f * sub_boost) + oct_sine * (0.15f + 0.65f * sub_oct);
+        float sub_alpha = clampf(DS_TWO_PI * 110.0f * inv_sr, 0.002f, 0.25f);
+        inst->sub_lp += sub_alpha * (sub_raw - inst->sub_lp);
+
+        float harm_l = sinf((float)(inst->phase_l * DS_TWO_PI * 2.0)) * 0.22f + sinf((float)(inst->phase_l * DS_TWO_PI * 3.0)) * 0.09f;
+        float harm_r = sinf((float)(inst->phase_r * DS_TWO_PI * 2.0)) * 0.22f + sinf((float)(inst->phase_r * DS_TWO_PI * 3.0)) * 0.09f;
+
+        float osc_l = (sine_l * (1.0f - warmth * 0.45f) + tri_l * (warmth * 0.55f) + harm_l * warmth) * 0.72f + inst->sub_lp * (0.45f + 0.55f * sub_boost);
+        float osc_r = (sine_r * (1.0f - warmth * 0.45f) + tri_r * (warmth * 0.55f) + harm_r * warmth) * 0.72f + inst->sub_lp * (0.45f + 0.55f * sub_boost);
+
+        float cut_hz = clampf(55.0f * powf(2.0f, cutoff_norm * 5.2f) + warmth * 140.0f, 45.0f, 4200.0f);
+        float lp_alpha = clampf(1.0f - expf(-DS_TWO_PI * cut_hz * inv_sr), 0.002f, 0.85f);
+
+        inst->lp1_l += lp_alpha * (osc_l - inst->lp1_l);
+        inst->lp2_l += lp_alpha * (inst->lp1_l - inst->lp2_l);
+        inst->lp1_r += lp_alpha * (osc_r - inst->lp1_r);
+        inst->lp2_r += lp_alpha * (inst->lp1_r - inst->lp2_r);
+
+        float pulse_hz = 0.25f + pulse_rate * 4.5f;
+        inst->pulse_ph = wrap_two_pi(inst->pulse_ph + DS_TWO_PI * pulse_hz * inv_sr);
+        float pulse_mod = 1.0f - (0.08f + 0.24f * pulse_rate) * (0.5f - 0.5f * cosf(inst->pulse_ph));
+
+        float env_floor = inst->gate_high ? 0.55f : 0.62f;
+        float env_eff = env_floor + (1.0f - env_floor) * inst->env;
+        float shaped_l = soft_sat(inst->lp2_l * env_eff * pulse_mod, drive) + inst->sub_lp * 0.25f;
+        float shaped_r = soft_sat(inst->lp2_r * env_eff * pulse_mod, drive) + inst->sub_lp * 0.25f;
+
+        float rel_s = inst->gate_high
+            ? (0.25f + powf(decay_norm, 2.0f) * 2.40f)
+            : (0.12f + powf(decay_norm, 1.8f) * 1.40f);
+        float env_coeff = expf(-1.0f / (rel_s * (float)sr));
+        inst->env = 0.25f + (inst->env - 0.25f) * env_coeff;
+
+        float dc_l = shaped_l - inst->dc_x_l + dc_r * inst->dc_y_l;
+        inst->dc_x_l = shaped_l;
+        inst->dc_y_l = dc_l;
+
+        float dc_r_val = shaped_r - inst->dc_x_r + dc_r * inst->dc_y_r;
+        inst->dc_x_r = shaped_r;
+        inst->dc_y_r = dc_r_val;
+
+        float norm_lvl = clampf(level / 1.5f, 0.0f, 1.0f);
+        float out_gain = (norm_lvl <= 0.01f) ? 0.0f : (powf(norm_lvl, 0.72f) * inst->velocity * 1.95f);
+
+        float final_l = soft_limit(dc_l * out_gain, 0.88f);
+        float final_r = soft_limit(dc_r_val * out_gain, 0.88f);
+        out_l[i] = final_l;
+        if (out_r) {
+            out_r[i] = final_r;
+        }
+    }
+
+    return SYNAPS_DSP_OK;
 }
 
-static const synaps_dsp_api_t kApi = {
+static const synaps_dsp_api_t g_ds_api = {
     SYNAPS_DSP_ABI_VERSION_MAJOR,
     SYNAPS_DSP_ABI_VERSION_MINOR,
-    api_create,
-    api_destroy,
-    api_reset,
-    api_set_sample_rate,
-    api_get_io_spec,
-    api_get_param_count,
-    api_get_param_info,
-    api_set_param,
-    api_get_param,
-    api_process
-
+    ds_create,
+    ds_destroy,
+    ds_reset,
+    ds_set_sample_rate,
+    ds_get_io_spec,
+    ds_get_param_count,
+    ds_get_param_info,
+    ds_set_param,
+    ds_get_param,
+    ds_process
 };
 
 const synaps_dsp_api_t* synaps_dsp_get_api(void) {
-    return &kApi;
+    return &g_ds_api;
 }

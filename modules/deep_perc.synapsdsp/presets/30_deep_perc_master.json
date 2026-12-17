@@ -1,0 +1,17 @@
+{
+  "name": "Deep Perc Master",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 60.0,
+    "decay": 0.24,
+    "fm_amt": 0.64,
+    "reso": 0.6,
+    "freq_hz": 0.52,
+    "noise": 0.38,
+    "dub_tail": 0.46,
+    "stereo": 0.4,
+    "drive": 0.38,
+    "level": 0.79
+  }
+}

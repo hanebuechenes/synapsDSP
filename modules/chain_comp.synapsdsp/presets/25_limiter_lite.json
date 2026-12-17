@@ -1,0 +1,12 @@
+{
+  "name": "25_limiter_lite_25",
+  "seed": 18525,
+  "params": {
+    "thresh": 0.15,
+    "ratio": 9.5,
+    "atk_ms": 71.5,
+    "rel_ms": 470.0,
+    "mix": 0.75,
+    "level": 0.82
+  }
+}

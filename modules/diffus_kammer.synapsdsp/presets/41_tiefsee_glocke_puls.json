@@ -1,0 +1,17 @@
+{
+  "name": "Tiefsee Glocke Puls",
+  "seed": 2503,
+  "params": {
+    "base_hz": 43.0,
+    "rate": 0.42,
+    "timbre": 0.55,
+    "chamber_mode": 0.0,
+    "diffusion": 0.7,
+    "damp_hz": 1420.0,
+    "feedback": 0.61,
+    "width": 0.64,
+    "impulse": 0.84,
+    "space": 0.5,
+    "level": 0.75
+  }
+}

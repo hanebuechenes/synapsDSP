@@ -1,0 +1,18 @@
+{
+  "name": "15_echo_ladder_15",
+  "seed": 1592,
+  "params": {
+    "root_hz": 122.9,
+    "rate_hz": 8.0,
+    "pattern": 3,
+    "gate": 0.62,
+    "glide": 0.85,
+    "cutoff_hz": 3015.0,
+    "reso": 0.25,
+    "env_amt": 0.8,
+    "detune": 0.23,
+    "echo_fb": 0.15,
+    "stereo_w": 0.4,
+    "level": 0.72
+  }
+}

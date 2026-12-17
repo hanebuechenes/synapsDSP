@@ -1,0 +1,14 @@
+{
+  "name": "32_dub_sweep_32",
+  "seed": 13644,
+  "params": {
+    "base_hz": 344.1,
+    "lfo_hz": 5.15,
+    "lfo_depth": 0.25,
+    "echo_ms": 796.0,
+    "feedback": 0.58,
+    "cutoff_hz": 1424.0,
+    "drive": 0.39,
+    "level": 0.76
+  }
+}

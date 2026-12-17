@@ -1,0 +1,14 @@
+{
+  "name": "42_m9_dub_42",
+  "seed": 8814,
+  "params": {
+    "root_hz": 219.3,
+    "chord_type": 0,
+    "voicing": 0,
+    "delay_ms": 331.0,
+    "feedback": 0.61,
+    "lp_cutoff": 3062.0,
+    "wet_dry": 0.18,
+    "level": 0.72
+  }
+}

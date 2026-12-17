@@ -1,0 +1,18 @@
+{
+  "name": "Stahlsaiten Dub Stab",
+  "seed": 4177,
+  "params": {
+    "root_hz": 88.0,
+    "chord_mode": 0.0,
+    "detune": 0.25,
+    "cutoff_hz": 1920.0,
+    "reso": 0.5,
+    "env_amt": 0.8,
+    "decay_ms": 150.0,
+    "drive": 0.64,
+    "echo_fb": 0.46,
+    "echo_time": 0.35,
+    "stereo_w": 0.72,
+    "level": 0.74
+  }
+}

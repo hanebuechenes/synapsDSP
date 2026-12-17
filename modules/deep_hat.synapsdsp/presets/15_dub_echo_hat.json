@@ -1,0 +1,17 @@
+{
+  "name": "Dub Echo Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 71.0,
+    "decay": 0.46,
+    "metal": 0.48,
+    "noise": 0.78,
+    "hpf": 0.48,
+    "lpf": 0.62,
+    "inharm": 0.38,
+    "stereo": 0.72,
+    "drive": 0.18,
+    "level": 1.01
+  }
+}

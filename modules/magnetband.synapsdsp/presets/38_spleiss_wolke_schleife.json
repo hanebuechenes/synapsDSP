@@ -1,0 +1,19 @@
+{
+  "name": "Spleiss Wolke Schleife",
+  "seed": 3331,
+  "params": {
+    "tone_hz": 168.0,
+    "wow_flt": 0.7,
+    "flutter_spd": 0.66,
+    "sat_drive": 0.58,
+    "hiss_lp": 2580.0,
+    "hiss_amt": 0.52,
+    "tape_stage": 3.0,
+    "splice": 0.86,
+    "drift": 0.72,
+    "loop_fb": 0.75,
+    "loop_sp": 0.87,
+    "stereo_w": 0.91,
+    "level": 0.72
+  }
+}

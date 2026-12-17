@@ -1,0 +1,11 @@
+{
+  "name": "32_plate_hit_32",
+  "seed": 10644,
+  "params": {
+    "pitch_hz": 777.8,
+    "inharmonic": 0.43,
+    "decay_ms": 326.0,
+    "lp_hz": 7686.0,
+    "level": 0.7
+  }
+}

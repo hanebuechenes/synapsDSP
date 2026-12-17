@@ -1,0 +1,14 @@
+{
+  "name": "Sub Cave Transition",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 55.0,
+    "fifth": 0.6,
+    "drip_rt": 0.44,
+    "cave_lp": 490.0,
+    "space": 0.85,
+    "stereo_w": 0.72,
+    "level": 0.84
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Ghost Hit Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 56.0,
+    "decay": 0.14,
+    "snap": 0.4,
+    "noise": 0.58,
+    "tone": 0.46,
+    "metal": 0.44,
+    "dub_tail": 0.38,
+    "stereo": 0.36,
+    "drive": 0.22,
+    "level": 0.96
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Dark Dub Clave",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 59.0,
+    "decay": 0.22,
+    "fm_amt": 0.66,
+    "reso": 0.64,
+    "freq_hz": 0.48,
+    "noise": 0.28,
+    "dub_tail": 0.62,
+    "stereo": 0.4,
+    "drive": 0.36,
+    "level": 0.64
+  }
+}

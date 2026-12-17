@@ -1,0 +1,18 @@
+{
+  "name": "03_foghorn_sweep_3",
+  "seed": 2083,
+  "params": {
+    "base_hz": 205.5,
+    "sweep_amt": 0.48,
+    "lfo_rate": 5.45,
+    "lfo_wave": 0,
+    "glide": 0.37,
+    "cutoff_hz": 1077.0,
+    "reso": 0.43,
+    "drive": 0.51,
+    "echo_time": 0.36,
+    "echo_fb": 0.38,
+    "stereo_w": 0.5,
+    "level": 0.72
+  }
+}

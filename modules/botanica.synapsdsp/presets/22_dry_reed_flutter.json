@@ -1,0 +1,21 @@
+{
+  "name": "Dry Reed Flutter",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 277.18,
+    "scale_mode": 7,
+    "micro_bio": 0.54,
+    "sap_flow": 0.24,
+    "growth": 0.48,
+    "cavity_res": 0.34,
+    "wood_modal": 0.56,
+    "leaf_canopy": 0.88,
+    "pulse_rate": 0.78,
+    "bio_coupling": 0.36,
+    "warmth": 0.54,
+    "space_3d": 0.74,
+    "stereo_w": 0.94,
+    "level": 0.43
+  }
+}

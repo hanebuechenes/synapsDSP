@@ -1,0 +1,13 @@
+{
+  "name": "38_wood_fm_38",
+  "seed": 5746,
+  "params": {
+    "base_hz": 909.9,
+    "ratio": 4.6,
+    "mod_index": 0.6,
+    "idx_dec_ms": 129.0,
+    "amp_dec_ms": 43.0,
+    "tone_lp_hz": 2118.0,
+    "level": 0.72
+  }
+}

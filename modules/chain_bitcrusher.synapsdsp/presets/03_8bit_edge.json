@@ -1,0 +1,11 @@
+{
+  "name": "03_8bit_edge_3",
+  "seed": 21151,
+  "params": {
+    "sr_div": 18.0,
+    "bits": 6.5,
+    "tone_hz": 1173.0,
+    "mix": 0.51,
+    "level": 0.78
+  }
+}

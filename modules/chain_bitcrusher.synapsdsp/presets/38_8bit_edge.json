@@ -1,0 +1,11 @@
+{
+  "name": "38_8bit_edge_38",
+  "seed": 21746,
+  "params": {
+    "sr_div": 7.5,
+    "bits": 14.5,
+    "tone_hz": 1008.0,
+    "mix": 0.92,
+    "level": 0.78
+  }
+}

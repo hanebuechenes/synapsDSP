@@ -1,0 +1,17 @@
+{
+  "name": "Deep Cavern Boom",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 27.0,
+    "decay": 0.84,
+    "pitch_env": 0.54,
+    "pitch_decay": 0.44,
+    "punch": 0.64,
+    "sub_weight": 0.95,
+    "tone": 0.34,
+    "drive": 0.38,
+    "click": 0.2,
+    "level": 0.25
+  }
+}

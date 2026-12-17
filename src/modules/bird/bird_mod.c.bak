@@ -1,0 +1,913 @@
+#include "synaps_dsp.h"
+
+#include <math.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
+#define BIRD_TWO_PI (6.28318530717958647692f)
+#define BIRD_HALF_PI (1.57079632679489661923f)
+#define BIRD_VOICES 2u
+#define BIRD_MAX_DELAY_SEC 1.5f
+
+enum {
+    BIRD_MODE_CHIRP_ARCH = 0,
+    BIRD_MODE_TRILL_WARBLE = 1,
+    BIRD_MODE_THROATY_FM = 2,
+    BIRD_MODE_CANOPY_CALL = 3,
+    BIRD_MODE_WOOD_TOCK = 4
+};
+
+typedef enum bird_param_idx {
+    PARAM_BASE_HZ = 0,
+    PARAM_RATE = 1,
+    PARAM_TIMBRE = 2,
+    PARAM_SPACE = 3,
+    PARAM_LEVEL = 4,
+    PARAM_COUNT = 5
+} bird_param_idx_t;
+
+typedef struct bird_voice {
+    int active;
+    int mode;
+    int species;
+    int syllables_left;
+    int group_remaining;
+    int step_idx;
+
+    float dist;
+    float syl_duration_sec;
+    float syl_attack_sec;
+    float syl_release_sec;
+    float syl_elapsed_sec;
+    float gap_timer_sec;
+    float breath_arch;
+
+    float start_freq_hz;
+    float mid_freq_hz;
+    float end_freq_hz;
+    float pitch_curve_exp;
+    float scoop_hz;
+    float hook_bend_hz;
+    float hook_peak_pos;
+    float tail_drop_hz;
+
+    float mod_rate_hz;
+    float mod_depth_hz;
+    float fm_ratio;
+    float fm_index;
+    float harm_mix;
+    float syrinx_drive;
+    float form_cut_hz;
+    float formant_track;
+    float amp;
+
+    float pan_center;
+    float pan_drift;
+    float pan_l;
+    float pan_r;
+
+    float current_freq_hz;
+    float current_amp;
+    float current_cut_hz;
+    float phase_main;
+    float phase_harm2;
+    float phase_fm;
+    float phase_mod;
+    float syrinx_prev;
+    float lp_form1;
+    float lp_form2;
+} bird_voice_t;
+
+typedef struct synaps_dsp_instance {
+    double sample_rate;
+    uint32_t max_block_frames;
+    uint64_t rng_state;
+    uint64_t seed;
+
+    float params[PARAM_COUNT];
+    float smooth[PARAM_COUNT];
+
+    bird_voice_t voices[BIRD_VOICES];
+    float pause_timer_sec;
+    int pending_reply;
+    int reply_species;
+    float reply_base_hz;
+    float reply_pan_norm;
+    float note_pitch_mul;
+
+    float* echo_l;
+    float* echo_r;
+    uint32_t echo_cap;
+    uint32_t echo_idx;
+    float lp_echo_l;
+    float lp_echo_r;
+    float lp_far_echo_l;
+    float lp_far_echo_r;
+    float lp_final_l;
+    float lp_final_r;
+
+    float dc_x_l;
+    float dc_x_r;
+    float dc_y_l;
+    float dc_y_r;
+} synaps_dsp_instance_t;
+
+static const synaps_dsp_param_info_t g_bird_params[PARAM_COUNT] = {
+    { 0u, "base_hz", "Base Hz", "Hz", "core",   36.0f, 240.0f, 65.0f, 1.0f,  1u, SYNAPS_DSP_PARAM_NONE },
+    { 1u, "rate",    "Rate",    "",   "motion", 0.0f,  1.0f,   0.40f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 2u, "timbre",  "Timbre",  "",   "timbre", 0.0f,  1.0f,   0.50f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 3u, "space",   "Space",   "",   "space",  0.0f,  1.0f,   0.50f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 4u, "level",   "Level",   "",   "out",    0.0f,  1.0f,   0.75f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE }
+};
+
+static inline float clampf(float v, float lo, float hi) {
+    if (!isfinite(v)) return lo;
+    if (v < lo) return lo;
+    if (v > hi) return hi;
+    return v;
+}
+
+static inline float lerpf(float a, float b, float t) {
+    return a + (b - a) * t;
+}
+
+static inline float wrap_two_pi(float ph) {
+    ph = fmodf(ph, BIRD_TWO_PI);
+    if (ph < 0.0f) ph += BIRD_TWO_PI;
+    return ph;
+}
+
+static inline float soft_clip(float x, float lim) {
+    if (!isfinite(x)) return 0.0f;
+    float ax = fabsf(x);
+    float knee = lim * 0.65f;
+    if (ax <= knee) return x;
+    float sign = (x < 0.0f) ? -1.0f : 1.0f;
+    float over = ax - knee;
+    float span = lim - knee;
+    if (span <= 1e-6f) return sign * lim;
+    return sign * (knee + span * (over / (over + span * 1.15f)));
+}
+
+static inline uint64_t splitmix64_next(uint64_t* state) {
+    uint64_t z = (*state += 0x9e3779b97f4a7c15ULL);
+    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;
+    z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;
+    return z ^ (z >> 31);
+}
+
+static inline float rand01(synaps_dsp_instance_t* inst) {
+    uint64_t r = splitmix64_next(&inst->rng_state);
+    return (float)((r >> 40) & 0xFFFFFFu) / 16777216.0f;
+}
+
+static inline int rand_int(synaps_dsp_instance_t* inst, int lo, int hi_incl) {
+    if (hi_incl <= lo) return lo;
+    int span = hi_incl - lo + 1;
+    int v = lo + (int)(rand01(inst) * (float)span);
+    return (v > hi_incl) ? hi_incl : v;
+}
+
+static inline int is_voice_busy(const bird_voice_t* v) {
+    return (v->active && (v->syl_elapsed_sec < v->syl_duration_sec || v->syllables_left > 0)) ? 1 : 0;
+}
+
+static void step_voice_syllable(synaps_dsp_instance_t* inst,
+                               bird_voice_t* v,
+                               float wildness,
+                               float lo_pitch,
+                               float hi_pitch) {
+    float rA = rand01(inst);
+    float rB = rand01(inst);
+    float rC = rand01(inst);
+
+    float span_hz = fmaxf(240.0f, hi_pitch - lo_pitch);
+    float base_hz = clampf(
+        lerpf(lo_pitch, hi_pitch, clampf(0.18f + 0.64f * rA + (rC - 0.5f) * 0.25f * wildness, 0.0f, 1.0f)),
+        240.0f,
+        3100.0f
+    );
+
+    float step_sign = (rand01(inst) < 0.55f) ? 1.0f : -1.0f;
+    float step_hz = step_sign * (0.04f + 0.16f * wildness) * span_hz * (0.35f + 0.85f * rB);
+    float target_hz = clampf(base_hz + step_hz, lo_pitch, hi_pitch);
+
+    v->start_freq_hz = base_hz;
+    v->mid_freq_hz = clampf(
+        lerpf(base_hz, target_hz, 0.52f) + (rB - 0.5f) * span_hz * (0.08f + 0.14f * wildness),
+        lo_pitch * 0.92f,
+        hi_pitch * 1.06f
+    );
+    v->end_freq_hz = target_hz;
+    v->pitch_curve_exp = clampf(0.65f + 1.35f * rC, 0.55f, 2.2f);
+    v->hook_peak_pos = clampf(0.25f + 0.50f * rA, 0.18f, 0.82f);
+
+    switch (v->mode) {
+        case BIRD_MODE_CHIRP_ARCH: {
+            v->syl_duration_sec = 0.065f + 0.125f * rA;
+            v->syl_attack_sec = v->syl_duration_sec * (0.14f + 0.12f * rB);
+            v->syl_release_sec = v->syl_duration_sec * (0.28f + 0.18f * rC);
+            v->scoop_hz = (0.06f + 0.10f * rB) * span_hz;
+            v->hook_bend_hz = (0.08f + 0.16f * wildness) * span_hz * (rC < 0.5f ? 1.0f : -0.7f);
+            v->tail_drop_hz = -(0.04f + 0.12f * rA) * span_hz;
+            v->mod_rate_hz = 2.0f + 5.0f * rB;
+            v->mod_depth_hz = 4.0f + 14.0f * wildness * rC;
+            v->fm_ratio = (rA < 0.5f) ? 1.5f : 2.0f;
+            v->fm_index = 0.08f + 0.24f * wildness * rB;
+            v->harm_mix = 0.22f + 0.18f * wildness;
+            v->syrinx_drive = 0.10f + 0.20f * wildness;
+            v->form_cut_hz = 2100.0f + 900.0f * rA;
+            v->formant_track = 0.70f;
+            v->gap_timer_sec = 0.07f + 0.15f * rB;
+            break;
+        }
+        case BIRD_MODE_TRILL_WARBLE: {
+            v->syl_duration_sec = 0.045f + 0.065f * rA;
+            v->syl_attack_sec = v->syl_duration_sec * 0.15f;
+            v->syl_release_sec = v->syl_duration_sec * 0.25f;
+            v->scoop_hz = 0.03f * span_hz * rB;
+            v->hook_bend_hz = (0.05f + 0.12f * wildness) * span_hz * (rA < 0.5f ? 1.0f : -1.0f);
+            v->tail_drop_hz = -0.05f * span_hz * rC;
+            v->mod_rate_hz = 11.0f + 15.0f * rB;
+            v->mod_depth_hz = 22.0f + 48.0f * wildness * rC;
+            v->fm_ratio = 1.25f + 0.75f * rA;
+            v->fm_index = 0.12f + 0.30f * wildness * rB;
+            v->harm_mix = 0.18f + 0.14f * wildness;
+            v->syrinx_drive = 0.14f + 0.22f * wildness;
+            v->form_cut_hz = 2400.0f + 1100.0f * rB;
+            v->formant_track = 0.78f;
+            v->gap_timer_sec = 0.032f + 0.055f * rC;
+            break;
+        }
+        case BIRD_MODE_THROATY_FM: {
+            v->syl_duration_sec = 0.095f + 0.165f * rA;
+            v->syl_attack_sec = v->syl_duration_sec * 0.22f;
+            v->syl_release_sec = v->syl_duration_sec * 0.34f;
+            v->scoop_hz = -0.04f * span_hz * rB;
+            v->hook_bend_hz = -(0.07f + 0.14f * wildness) * span_hz;
+            v->tail_drop_hz = -(0.10f + 0.16f * rC) * span_hz;
+            v->mod_rate_hz = 3.5f + 8.5f * rB;
+            v->mod_depth_hz = 8.0f + 18.0f * wildness * rA;
+            v->fm_ratio = 0.6667f + 0.5833f * rC;
+            v->fm_index = 0.45f + 0.85f * wildness * rB;
+            v->harm_mix = 0.38f + 0.24f * wildness;
+            v->syrinx_drive = 0.35f + 0.40f * wildness;
+            v->form_cut_hz = 1350.0f + 650.0f * rA;
+            v->formant_track = 0.55f;
+            v->gap_timer_sec = 0.11f + 0.19f * rB;
+            break;
+        }
+        case BIRD_MODE_CANOPY_CALL: {
+            v->syl_duration_sec = 0.11f + 0.19f * rA;
+            v->syl_attack_sec = v->syl_duration_sec * 0.18f;
+            v->syl_release_sec = v->syl_duration_sec * 0.36f;
+            v->scoop_hz = (0.08f + 0.14f * rB) * span_hz;
+            v->hook_bend_hz = (0.10f + 0.18f * wildness) * span_hz;
+            v->tail_drop_hz = -(0.06f + 0.14f * rC) * span_hz;
+            v->mod_rate_hz = 1.5f + 4.5f * rC;
+            v->mod_depth_hz = 5.0f + 12.0f * wildness * rB;
+            v->fm_ratio = 2.0f;
+            v->fm_index = 0.06f + 0.18f * wildness * rA;
+            v->harm_mix = 0.16f + 0.12f * wildness;
+            v->syrinx_drive = 0.08f + 0.16f * wildness;
+            v->form_cut_hz = 2300.0f + 1000.0f * rA;
+            v->formant_track = 0.82f;
+            v->gap_timer_sec = 0.14f + 0.24f * rB;
+            break;
+        }
+        case BIRD_MODE_WOOD_TOCK:
+        default: {
+            v->syl_duration_sec = 0.034f + 0.042f * rA;
+            v->syl_attack_sec = v->syl_duration_sec * 0.12f;
+            v->syl_release_sec = v->syl_duration_sec * 0.32f;
+            v->scoop_hz = 0.02f * span_hz * rC;
+            v->hook_bend_hz = -0.04f * span_hz * rA;
+            v->tail_drop_hz = -0.08f * span_hz * rB;
+            v->mod_rate_hz = 4.0f + 9.0f * rC;
+            v->mod_depth_hz = 1.4f + 2.2f * wildness * rB;
+            v->fm_ratio = 1.5f;
+            v->fm_index = 0.22f + 0.35f * wildness * rA;
+            v->harm_mix = 0.10f + 0.04f * wildness;
+            v->syrinx_drive = 0.22f + 0.25f * wildness;
+            v->form_cut_hz = 1520.0f + 360.0f * rA;
+            v->formant_track = 0.60f;
+            v->gap_timer_sec = 0.12f + 0.18f * rB;
+            break;
+        }
+    }
+
+    v->step_idx += 1;
+    v->group_remaining -= 1;
+    if (v->group_remaining <= 0) {
+        v->group_remaining = 1 + (int)(rand01(inst) * (2.0f + 2.5f * wildness));
+        v->gap_timer_sec *= (1.20f + 0.60f * rand01(inst));
+    } else {
+        v->gap_timer_sec *= (0.45f + 0.34f * rand01(inst));
+    }
+
+    if (v->syl_duration_sec < 0.032f) v->syl_duration_sec = 0.032f;
+    if (v->syl_attack_sec + v->syl_release_sec > v->syl_duration_sec * 0.85f) {
+        v->syl_attack_sec = v->syl_duration_sec * 0.28f;
+        v->syl_release_sec = v->syl_duration_sec * 0.50f;
+    }
+
+    v->syl_elapsed_sec = 0.0f;
+
+    float near_boost = lerpf(1.18f, 0.42f, v->dist);
+    float mode_trim = 0.96f;
+    if (v->mode == BIRD_MODE_THROATY_FM) mode_trim = 0.78f;
+    else if (v->mode == BIRD_MODE_CANOPY_CALL) mode_trim = 0.76f;
+    else if (v->mode == BIRD_MODE_WOOD_TOCK) mode_trim = 0.84f;
+
+    float dyn_rand = 0.82f + 0.42f * rand01(inst) * (0.35f + 0.65f * wildness);
+    v->amp = clampf(0.46f * near_boost * mode_trim * dyn_rand, 0.12f, 0.62f);
+}
+
+static void apply_near_far_separation(synaps_dsp_instance_t* inst, float wildness) {
+    bird_voice_t* a = &inst->voices[0];
+    bird_voice_t* b = &inst->voices[1];
+    if (!is_voice_busy(a) || !is_voice_busy(b)) return;
+    if (fabsf(a->dist - b->dist) < (0.28f + 0.15f * wildness)) {
+        b->dist = clampf((a->dist < 0.5f) ? (a->dist + 0.45f) : (a->dist - 0.45f), 0.08f, 0.92f);
+    }
+}
+
+static void start_phrase(synaps_dsp_instance_t* inst,
+                         bird_voice_t* v,
+                         int is_reply,
+                         int forced_species,
+                         float forced_base_hz,
+                         float pan_norm,
+                         float wildness,
+                         float lo_pitch,
+                         float hi_pitch,
+                         float stereo_w) {
+    v->active = 1;
+    v->species = is_reply ? forced_species : rand_int(inst, 0, 4);
+    v->mode = v->species;
+    v->step_idx = 0;
+
+    int base_syls = 2 + (int)(rand01(inst) * (3.0f + 4.0f * wildness));
+    if (v->mode == BIRD_MODE_TRILL_WARBLE) base_syls += 2;
+    else if (v->mode == BIRD_MODE_WOOD_TOCK) base_syls = 1 + (int)(rand01(inst) * 3.0f);
+    v->syllables_left = (int)clampf((float)base_syls, 1.0f, 12.0f);
+    v->group_remaining = 1 + (int)(rand01(inst) * (2.0f + 2.0f * wildness));
+
+    v->dist = is_reply
+        ? clampf(0.25f + 0.65f * rand01(inst), 0.10f, 0.92f)
+        : clampf(0.12f + 0.76f * rand01(inst), 0.08f, 0.92f);
+    v->breath_arch = clampf(0.35f + 0.55f * rand01(inst), 0.20f, 0.95f);
+
+    float p_center = clampf(pan_norm, 0.05f, 0.95f);
+    float width_scale = lerpf(0.20f, 1.0f, stereo_w);
+    v->pan_center = clampf(0.5f + (p_center - 0.5f) * width_scale, 0.04f, 0.96f);
+    v->pan_drift = (rand01(inst) * 2.0f - 1.0f) * (0.04f + 0.14f * wildness) * width_scale;
+
+    float drift_pan = clampf(v->pan_center + v->pan_drift * 0.5f, 0.03f, 0.97f);
+    v->pan_l = cosf(drift_pan * BIRD_HALF_PI);
+    v->pan_r = sinf(drift_pan * BIRD_HALF_PI);
+
+    float seed_hz = is_reply
+        ? clampf(forced_base_hz * (0.88f + 0.24f * rand01(inst)), lo_pitch, hi_pitch)
+        : clampf(lerpf(lo_pitch, hi_pitch, 0.20f + 0.60f * rand01(inst)), lo_pitch, hi_pitch);
+    v->current_freq_hz = seed_hz;
+    v->current_amp = 0.0f;
+    v->current_cut_hz = 2200.0f;
+    v->syl_elapsed_sec = 0.0f;
+    v->syl_duration_sec = 0.0f;
+    v->gap_timer_sec = 0.0f;
+
+    if (!is_reply && wildness > 0.22f && rand01(inst) < (0.25f + 0.35f * wildness)) {
+        inst->pending_reply = 1;
+        inst->reply_species = v->species;
+        inst->reply_base_hz = seed_hz;
+        inst->reply_pan_norm = (p_center > 0.5f)
+            ? (0.12f + 0.28f * rand01(inst))
+            : (0.60f + 0.28f * rand01(inst));
+    }
+}
+
+static void schedule_next_event(synaps_dsp_instance_t* inst,
+                               int force_immediate,
+                               float wild,
+                               float pace,
+                               float space_sec,
+                               float lo,
+                               float hi,
+                               float stereo_w) {
+    if (hi - lo < 260.0f) hi = lo + 260.0f;
+
+    bird_voice_t* a = &inst->voices[0];
+    bird_voice_t* b = &inst->voices[1];
+
+    if (force_immediate) {
+        inst->pause_timer_sec = 0.0f;
+        start_phrase(inst, a, 0, 0, 980.0f, 0.25f + 0.50f * rand01(inst), wild, lo, hi, stereo_w);
+        step_voice_syllable(inst, a, wild, lo, hi);
+        return;
+    }
+
+    if (inst->pending_reply) {
+        inst->pending_reply = 0;
+        inst->pause_timer_sec = clampf((0.16f + 0.52f * rand01(inst)) * (1.15f - 0.62f * pace), 0.14f, 2.0f);
+        bird_voice_t* target = (!a->active || a->syllables_left <= 0) ? a : b;
+        start_phrase(inst, target, 1, inst->reply_species, inst->reply_base_hz, inst->reply_pan_norm,
+                     wild, lo, hi, stereo_w);
+        step_voice_syllable(inst, target, wild, lo, hi);
+        apply_near_far_separation(inst, wild);
+        return;
+    }
+
+    float scaled_space = 0.28f + (space_sec - 1.0f) * 0.42f;
+    float pace_factor = 1.18f - 0.68f * pace;
+    float dyn_jitter = 0.30f + 1.15f * rand01(inst);
+    inst->pause_timer_sec = clampf(scaled_space * pace_factor * dyn_jitter, 0.18f, 8.5f);
+
+    bird_voice_t* primary = (!a->active || a->syllables_left <= 0) ? a : b;
+    start_phrase(inst, primary, 0, 0, 980.0f, 0.25f + 0.50f * rand01(inst), wild, lo, hi, stereo_w);
+    step_voice_syllable(inst, primary, wild, lo, hi);
+
+    if (!is_voice_busy(b) && wild > 0.18f && rand01(inst) < (0.30f + 0.40f * wild)) {
+        float other_pan = (a->pan_l > a->pan_r)
+            ? (0.70f + 0.22f * rand01(inst))
+            : (0.08f + 0.22f * rand01(inst));
+        start_phrase(inst, b, 0, 0, 980.0f, other_pan, wild, lo, hi, stereo_w);
+        step_voice_syllable(inst, b, wild, lo, hi);
+        b->gap_timer_sec = 0.08f + 0.22f * rand01(inst);
+        apply_near_far_separation(inst, wild);
+    }
+}
+
+static void advance_voice_clock(synaps_dsp_instance_t* inst,
+                                bird_voice_t* v,
+                                float dt_sample,
+                                float wild,
+                                float lo,
+                                float hi) {
+    if (!v->active) return;
+
+    if (v->syl_elapsed_sec < v->syl_duration_sec) {
+        v->syl_elapsed_sec += dt_sample;
+        if (v->syl_elapsed_sec >= v->syl_duration_sec) {
+            v->syl_elapsed_sec = v->syl_duration_sec;
+            if (v->syllables_left <= 0) {
+                v->active = 0;
+            }
+        }
+        return;
+    }
+
+    if (v->syllables_left > 0) {
+        v->gap_timer_sec -= dt_sample;
+        if (v->gap_timer_sec <= 0.0f) {
+            v->syllables_left -= 1;
+            step_voice_syllable(inst, v, wild, lo, hi);
+        }
+    } else {
+        v->active = 0;
+    }
+}
+
+static float render_voice_sample(bird_voice_t* v,
+                                 float inv_sr,
+                                 float syrinx_nl,
+                                 float formant,
+                                 float depth_ext) {
+    float amp_smooth_alpha = clampf(BIRD_TWO_PI * 180.0f * inv_sr, 0.005f, 0.12f);
+
+    if (!v->active || v->syl_elapsed_sec >= v->syl_duration_sec) {
+        v->current_amp += amp_smooth_alpha * (0.0f - v->current_amp);
+        v->syrinx_prev *= 0.80f;
+        if (fabsf(v->current_amp) < 0.00005f) {
+            v->current_amp = 0.0f;
+            return 0.0f;
+        }
+        v->phase_main = wrap_two_pi(v->phase_main + BIRD_TWO_PI * clampf(v->current_freq_hz, 320.0f, 2200.0f) * inv_sr);
+        return sinf(v->phase_main) * v->current_amp * 0.14f;
+    }
+
+    float safe_dur = fmaxf(v->syl_duration_sec, 0.008f);
+    float pos = clampf(v->syl_elapsed_sec / safe_dur, 0.0f, 1.0f);
+    float env = 1.0f;
+
+    if (v->syl_elapsed_sec < v->syl_attack_sec) {
+        float a_pos = clampf(v->syl_elapsed_sec / fmaxf(v->syl_attack_sec, 0.001f), 0.0f, 1.0f);
+        env = a_pos * a_pos * (3.0f - 2.0f * a_pos);
+    } else if (v->syl_elapsed_sec > (safe_dur - v->syl_release_sec)) {
+        float r_pos = clampf((safe_dur - v->syl_elapsed_sec) / fmaxf(v->syl_release_sec, 0.001f), 0.0f, 1.0f);
+        env = r_pos * r_pos * (3.0f - 2.0f * r_pos);
+    }
+
+    float breath_env = lerpf(1.0f, 0.78f + 0.22f * sinf(pos * (float)M_PI), v->breath_arch);
+    float target_eff_env = env * breath_env * v->amp;
+    v->current_amp += amp_smooth_alpha * (target_eff_env - v->current_amp);
+    float eff_amp = v->current_amp;
+
+    float drift_pan = clampf(v->pan_center + v->pan_drift * sinf(pos * (float)M_PI), 0.03f, 0.97f);
+    float target_pan_l = cosf(drift_pan * BIRD_HALF_PI);
+    float target_pan_r = sinf(drift_pan * BIRD_HALF_PI);
+    v->pan_l += 0.005f * (target_pan_l - v->pan_l);
+    v->pan_r += 0.005f * (target_pan_r - v->pan_r);
+
+    float arch_pos = (pos < v->hook_peak_pos)
+        ? (pos / fmaxf(v->hook_peak_pos, 0.05f))
+        : (1.0f - (pos - v->hook_peak_pos) / fmaxf(1.0f - v->hook_peak_pos, 0.05f));
+    float hook_contour = v->hook_bend_hz * sinf(clampf(arch_pos, 0.0f, 1.0f) * (float)M_PI);
+    float tail_contour = v->tail_drop_hz * powf(pos, 2.2f);
+    float scoop_curve = sinf(clampf(pos, 0.0f, 1.0f) * (float)M_PI) * expf(-pos * 3.2f);
+
+    float two_stage_base = (pos < 0.5f)
+        ? lerpf(v->start_freq_hz, v->mid_freq_hz, powf(pos * 2.0f, v->pitch_curve_exp))
+        : lerpf(v->mid_freq_hz, v->end_freq_hz, powf((pos - 0.5f) * 2.0f, v->pitch_curve_exp));
+
+    float target_freq_hz = two_stage_base + v->scoop_hz * scoop_curve + hook_contour + tail_contour;
+    float freq_smooth_alpha = clampf(BIRD_TWO_PI * 240.0f * inv_sr, 0.01f, 0.18f);
+    v->current_freq_hz += freq_smooth_alpha * (target_freq_hz - v->current_freq_hz);
+
+    v->phase_mod = wrap_two_pi(v->phase_mod + BIRD_TWO_PI * clampf(v->mod_rate_hz, 0.5f, 28.0f) * inv_sr);
+    float vibrato_hz = sinf(v->phase_mod) * v->mod_depth_hz * (0.35f + 0.65f * sinf(pos * (float)M_PI));
+
+    float fm_phase_mod = 0.0f;
+    if (v->fm_index > 0.001f) {
+        float fm_freq_hz = clampf(v->current_freq_hz * v->fm_ratio, 120.0f, 4200.0f);
+        v->phase_fm = wrap_two_pi(v->phase_fm + BIRD_TWO_PI * fm_freq_hz * inv_sr);
+        fm_phase_mod = sinf(v->phase_fm) * v->fm_index * (0.4f + 0.6f * sinf(pos * (float)M_PI));
+    }
+
+    float inst_freq_hz = clampf(v->current_freq_hz + vibrato_hz, 220.0f, 3200.0f);
+    v->phase_main = wrap_two_pi(v->phase_main + BIRD_TWO_PI * inst_freq_hz * inv_sr);
+
+    float harm_freq_hz = clampf(inst_freq_hz * 2.0f, 440.0f, 4800.0f);
+    v->phase_harm2 = wrap_two_pi(v->phase_harm2 + BIRD_TWO_PI * harm_freq_hz * inv_sr);
+
+    float fund_sample = sinf(v->phase_main + fm_phase_mod);
+    float harm2_sample = sinf(v->phase_harm2 + fm_phase_mod * 0.5f) * 0.55f;
+    float raw_voice = fund_sample + harm2_sample * v->harm_mix;
+
+    float nl_amount = clampf(syrinx_nl * 0.75f + v->syrinx_drive * 0.55f, 0.0f, 0.95f);
+    if (nl_amount > 0.01f) {
+        float diff = raw_voice - v->syrinx_prev;
+        v->syrinx_prev = raw_voice;
+        float asym = raw_voice + nl_amount * 0.35f * (raw_voice * raw_voice) + nl_amount * 0.25f * diff;
+        raw_voice = soft_clip(asym, 0.92f);
+    }
+
+    float target_cut_hz = clampf(
+        lerpf(v->form_cut_hz * 0.65f, v->form_cut_hz * 1.45f, formant) * lerpf(1.0f, v->formant_track, 0.5f),
+        450.0f,
+        4600.0f
+    );
+    v->current_cut_hz += 0.02f * (target_cut_hz - v->current_cut_hz);
+    float form_alpha = clampf(BIRD_TWO_PI * v->current_cut_hz * inv_sr, 0.02f, 0.75f);
+    v->lp_form1 += form_alpha * (raw_voice - v->lp_form1);
+    v->lp_form2 += form_alpha * (v->lp_form1 - v->lp_form2);
+
+    float air_atten = lerpf(1.0f, 0.42f, v->dist * (0.5f + 0.5f * depth_ext));
+    return v->lp_form2 * eff_amp * air_atten * 1.25f;
+}
+
+static synaps_dsp_status_t bird_reset_internal(synaps_dsp_instance_t* inst, uint64_t seed) {
+    inst->seed = (seed != 0ULL) ? seed : 1337ULL;
+    inst->rng_state = inst->seed;
+    inst->echo_idx = 0u;
+    inst->lp_echo_l = 0.0f;
+    inst->lp_echo_r = 0.0f;
+    inst->lp_far_echo_l = 0.0f;
+    inst->lp_far_echo_r = 0.0f;
+    inst->lp_final_l = 0.0f;
+    inst->lp_final_r = 0.0f;
+    inst->dc_x_l = 0.0f;
+    inst->dc_x_r = 0.0f;
+    inst->dc_y_l = 0.0f;
+    inst->dc_y_r = 0.0f;
+
+    inst->pause_timer_sec = 0.0f;
+    inst->pending_reply = 0;
+    inst->reply_species = 0;
+    inst->reply_base_hz = 980.0f;
+    inst->reply_pan_norm = 0.5f;
+    inst->note_pitch_mul = 1.0f;
+
+    if (inst->echo_l && inst->echo_cap > 0u) memset(inst->echo_l, 0, (size_t)inst->echo_cap * sizeof(float));
+    if (inst->echo_r && inst->echo_cap > 0u) memset(inst->echo_r, 0, (size_t)inst->echo_cap * sizeof(float));
+
+    for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
+        inst->smooth[i] = inst->params[i];
+    }
+
+    for (uint32_t v = 0u; v < BIRD_VOICES; ++v) {
+        memset(&inst->voices[v], 0, sizeof(bird_voice_t));
+        inst->voices[v].pan_center = 0.5f;
+        inst->voices[v].pan_l = 0.70710678f;
+        inst->voices[v].pan_r = 0.70710678f;
+        inst->voices[v].current_freq_hz = 980.0f;
+        inst->voices[v].current_cut_hz = 2200.0f;
+        inst->voices[v].phase_main = wrap_two_pi(rand01(inst) * BIRD_TWO_PI);
+        inst->voices[v].phase_harm2 = wrap_two_pi(rand01(inst) * BIRD_TWO_PI);
+        inst->voices[v].phase_fm = wrap_two_pi(rand01(inst) * BIRD_TWO_PI);
+        inst->voices[v].phase_mod = wrap_two_pi(rand01(inst) * BIRD_TWO_PI);
+    }
+
+    float base_hz = inst->smooth[PARAM_BASE_HZ];
+    float rate = inst->smooth[PARAM_RATE];
+    float timbre = inst->smooth[PARAM_TIMBRE];
+    float space = inst->smooth[PARAM_SPACE];
+
+    float wildness = clampf(0.45f + 0.50f * timbre, 0.0f, 1.0f);
+    float pace = clampf(0.25f + 0.70f * rate, 0.0f, 1.0f);
+    float space_sec = clampf(1.2f + space * 8.5f, 1.0f, 20.0f);
+    float lo_pitch = clampf(base_hz * 9.5f, 320.0f, 1400.0f);
+    float hi_pitch = clampf(fmaxf(lo_pitch + 650.0f, base_hz * (26.0f + 12.0f * timbre)), 900.0f, 3200.0f);
+    float stereo_w = clampf(0.65f + 0.35f * space, 0.0f, 1.0f);
+
+    schedule_next_event(inst, 1, wildness, pace, space_sec, lo_pitch, hi_pitch, stereo_w);
+    return SYNAPS_DSP_OK;
+}
+
+static synaps_dsp_status_t bird_create(double sample_rate,
+                                     uint32_t max_block_frames,
+                                     synaps_dsp_instance_t** out_instance) {
+    if (!out_instance || !(sample_rate > 0.0) || max_block_frames == 0u) {
+        return SYNAPS_DSP_ERR_INVALID_ARG;
+    }
+    synaps_dsp_instance_t* inst = (synaps_dsp_instance_t*)calloc(1u, sizeof(synaps_dsp_instance_t));
+    if (!inst) return SYNAPS_DSP_ERR_ALLOC;
+
+    inst->sample_rate = sample_rate;
+    inst->max_block_frames = max_block_frames;
+
+    uint32_t cap = (uint32_t)(sample_rate * (double)BIRD_MAX_DELAY_SEC) + 32u;
+    if (cap < 512u) cap = 512u;
+    inst->echo_cap = cap;
+    inst->echo_l = (float*)calloc((size_t)cap, sizeof(float));
+    inst->echo_r = (float*)calloc((size_t)cap, sizeof(float));
+    if (!inst->echo_l || !inst->echo_r) {
+        free(inst->echo_l);
+        free(inst->echo_r);
+        free(inst);
+        return SYNAPS_DSP_ERR_ALLOC;
+    }
+
+    for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
+        inst->params[i] = g_bird_params[i].default_val;
+    }
+    bird_reset_internal(inst, 1337ULL);
+    *out_instance = inst;
+    return SYNAPS_DSP_OK;
+}
+
+static void bird_destroy(synaps_dsp_instance_t* instance) {
+    if (!instance) return;
+    free(instance->echo_l);
+    free(instance->echo_r);
+    free(instance);
+}
+
+static synaps_dsp_status_t bird_reset(synaps_dsp_instance_t* instance, uint64_t seed) {
+    if (!instance) return SYNAPS_DSP_ERR_INVALID_ARG;
+    return bird_reset_internal(instance, seed);
+}
+
+static synaps_dsp_status_t bird_set_sample_rate(synaps_dsp_instance_t* instance,
+                                              double sample_rate,
+                                              uint32_t max_block_frames) {
+    if (!instance || !(sample_rate > 0.0) || max_block_frames == 0u) {
+        return SYNAPS_DSP_ERR_INVALID_ARG;
+    }
+    uint32_t cap = (uint32_t)(sample_rate * (double)BIRD_MAX_DELAY_SEC) + 32u;
+    if (cap < 512u) cap = 512u;
+    float* nl = (float*)calloc((size_t)cap, sizeof(float));
+    float* nr = (float*)calloc((size_t)cap, sizeof(float));
+    if (!nl || !nr) {
+        free(nl);
+        free(nr);
+        return SYNAPS_DSP_ERR_ALLOC;
+    }
+    free(instance->echo_l);
+    free(instance->echo_r);
+    instance->echo_l = nl;
+    instance->echo_r = nr;
+    instance->echo_cap = cap;
+    instance->sample_rate = sample_rate;
+    instance->max_block_frames = max_block_frames;
+    return bird_reset_internal(instance, instance->seed);
+}
+
+static void bird_get_io_spec(const synaps_dsp_instance_t* instance,
+                            synaps_dsp_io_spec_t* out_spec) {
+    (void)instance;
+    if (!out_spec) return;
+    memset(out_spec, 0, sizeof(*out_spec));
+    out_spec->audio_inputs = 0u;
+    out_spec->audio_outputs = 2u;
+    out_spec->mod_inputs = 4u;
+    out_spec->mod_outputs = 0u;
+    out_spec->max_block_size = instance ? instance->max_block_frames : 0u;
+}
+
+static uint32_t bird_get_param_count(const synaps_dsp_instance_t* instance) {
+    (void)instance;
+    return PARAM_COUNT;
+}
+
+static synaps_dsp_status_t bird_get_param_info(const synaps_dsp_instance_t* instance,
+                                             uint32_t index,
+                                             synaps_dsp_param_info_t* out_info) {
+    (void)instance;
+    if (!out_info || index >= PARAM_COUNT) return SYNAPS_DSP_ERR_INVALID_ARG;
+    *out_info = g_bird_params[index];
+    return SYNAPS_DSP_OK;
+}
+
+static synaps_dsp_status_t bird_set_param(synaps_dsp_instance_t* instance,
+                                        uint32_t index,
+                                        float value) {
+    if (!instance || index >= PARAM_COUNT) return SYNAPS_DSP_ERR_INVALID_ARG;
+    const synaps_dsp_param_info_t* info = &g_bird_params[index];
+    instance->params[index] = clampf(value, info->min_val, info->max_val);
+    return SYNAPS_DSP_OK;
+}
+
+static float bird_get_param(const synaps_dsp_instance_t* instance, uint32_t index) {
+    if (!instance || index >= PARAM_COUNT) return 0.0f;
+    return instance->params[index];
+}
+
+static void handle_event(synaps_dsp_instance_t* inst,
+                         const synaps_dsp_event_t* ev,
+                         float wild,
+                         float pace,
+                         float space_sec,
+                         float lo,
+                         float hi,
+                         float stereo_w) {
+    if (!ev) return;
+    if (ev->type == SYNAPS_DSP_EVENT_NOTE_ON) {
+        if (ev->data1 > 0 && ev->data1 < 128) {
+            float semitones = (float)(ev->data1 - 60);
+            inst->note_pitch_mul = clampf(powf(2.0f, semitones / 12.0f), 0.25f, 4.0f);
+        }
+        if (ev->data2 != 0) {
+            schedule_next_event(inst, 1, wild, pace, space_sec, lo, hi, stereo_w);
+        }
+    } else if (ev->type == SYNAPS_DSP_EVENT_GATE) {
+        if (ev->value > 0.5f || ev->data1 != 0) {
+            schedule_next_event(inst, 1, wild, pace, space_sec, lo, hi, stereo_w);
+        }
+    } else if (ev->type == SYNAPS_DSP_EVENT_CC) {
+        float norm = clampf(ev->value, 0.0f, 1.0f);
+        if (ev->data1 == 1) {
+            inst->params[PARAM_TIMBRE] = norm;
+        } else if (ev->data1 == 74) {
+            inst->params[PARAM_BASE_HZ] = lerpf(g_bird_params[PARAM_BASE_HZ].min_val,
+                                                 g_bird_params[PARAM_BASE_HZ].max_val,
+                                                 norm);
+        }
+    }
+}
+
+static synaps_dsp_status_t bird_process(synaps_dsp_instance_t* instance,
+                                      const synaps_dsp_process_ctx_t* ctx) {
+    if (!instance || !ctx || !ctx->audio_out || !ctx->audio_out[0] || !ctx->audio_out[1]) {
+        return SYNAPS_DSP_ERR_INVALID_ARG;
+    }
+    uint32_t frames = ctx->num_frames;
+    if (frames == 0u) return SYNAPS_DSP_OK;
+
+    double sr = (ctx->sample_rate > 0.0) ? ctx->sample_rate : instance->sample_rate;
+    if (!(sr > 0.0)) sr = 48000.0;
+    float inv_sr = (float)(1.0 / sr);
+    uint32_t cap = instance->echo_cap;
+
+    float* out_l = ctx->audio_out[0];
+    float* out_r = ctx->audio_out[1];
+    float smooth_coeff = clampf(BIRD_TWO_PI * 25.0f * inv_sr, 0.0008f, 0.20f);
+    float dc_r = expf(-BIRD_TWO_PI * 20.0f * inv_sr);
+
+    uint32_t ev_idx = 0u;
+
+    for (uint32_t i = 0u; i < frames; ++i) {
+        for (uint32_t p = 0u; p < PARAM_COUNT; ++p) {
+            instance->smooth[p] += (instance->params[p] - instance->smooth[p]) * smooth_coeff;
+        }
+
+        float m0 = (ctx->mod_in && ctx->mod_in[0]) ? clampf(ctx->mod_in[0][i], -1.5f, 1.5f) : 0.0f;
+        float m1 = (ctx->mod_in && ctx->mod_in[1]) ? clampf(ctx->mod_in[1][i], -1.5f, 1.5f) : 0.0f;
+        float m2 = (ctx->mod_in && ctx->mod_in[2]) ? clampf(ctx->mod_in[2][i], -1.5f, 1.5f) : 0.0f;
+        float m3 = (ctx->mod_in && ctx->mod_in[3]) ? clampf(ctx->mod_in[3][i], -1.5f, 1.5f) : 0.0f;
+
+        float base_hz = clampf(instance->smooth[PARAM_BASE_HZ] * powf(2.0f, m0 * 0.45f) * instance->note_pitch_mul,
+                               36.0f, 320.0f);
+        float rate = clampf(instance->smooth[PARAM_RATE] + 0.35f * m1, 0.0f, 1.0f);
+        float timbre = clampf(instance->smooth[PARAM_TIMBRE] + 0.35f * m2, 0.0f, 1.0f);
+        float space = clampf(instance->smooth[PARAM_SPACE] + 0.30f * m3, 0.0f, 1.0f);
+        float level = clampf(instance->smooth[PARAM_LEVEL], 0.0f, 1.0f);
+
+        float wild = clampf(0.45f + 0.50f * timbre, 0.0f, 1.0f);
+        float pace = clampf(0.25f + 0.70f * rate, 0.0f, 1.0f);
+        float space_sec = clampf(1.2f + space * 8.5f, 1.0f, 20.0f);
+        float lo = clampf(base_hz * 9.5f, 320.0f, 1400.0f);
+        float hi = clampf(fmaxf(lo + 650.0f, base_hz * (26.0f + 12.0f * timbre)), 900.0f, 3200.0f);
+        float room_size = clampf(0.18f + 0.65f * space, 0.0f, 1.0f);
+        float depth_ext = clampf(0.20f + 0.70f * space, 0.0f, 1.0f);
+        float stereo_w = clampf(0.65f + 0.35f * space, 0.0f, 1.0f);
+        float syrinx_nl = clampf(0.15f + 0.70f * timbre, 0.0f, 1.0f);
+        float formant = clampf(0.35f + 0.60f * timbre, 0.0f, 1.0f);
+        float warmth = clampf(0.82f - 0.45f * timbre + 0.10f * space, 0.1f, 1.0f);
+
+        while (ctx->events && ev_idx < ctx->num_events && ctx->events[ev_idx].sample_offset <= i) {
+            handle_event(instance, &ctx->events[ev_idx], wild, pace, space_sec, lo, hi, stereo_w);
+            ev_idx++;
+        }
+
+        advance_voice_clock(instance, &instance->voices[0], inv_sr, wild, lo, hi);
+        advance_voice_clock(instance, &instance->voices[1], inv_sr, wild, lo, hi);
+
+        if (!is_voice_busy(&instance->voices[0]) && !is_voice_busy(&instance->voices[1])) {
+            instance->pause_timer_sec -= inv_sr;
+            if (instance->pause_timer_sec <= 0.0f) {
+                schedule_next_event(instance, 0, wild, pace, space_sec, lo, hi, stereo_w);
+            }
+        }
+
+        float s_a = render_voice_sample(&instance->voices[0], inv_sr, syrinx_nl, formant, depth_ext);
+        float s_b = render_voice_sample(&instance->voices[1], inv_sr, syrinx_nl, formant, depth_ext);
+
+        float dry_l = s_a * instance->voices[0].pan_l + s_b * instance->voices[1].pan_l;
+        float dry_r = s_a * instance->voices[0].pan_r + s_b * instance->voices[1].pan_r;
+
+        float base_delay_sec = clampf(0.06f + room_size * 0.42f, 0.05f, 0.55f);
+        float far_delay_sec = clampf(base_delay_sec * (1.45f + depth_ext * 0.85f), 0.12f, 1.15f);
+        uint32_t d_near = (uint32_t)clampf(floorf(base_delay_sec * (float)sr), 64.0f, (float)(cap - 8u));
+        uint32_t d_far = (uint32_t)clampf(floorf(far_delay_sec * (float)sr), 128.0f, (float)(cap - 8u));
+
+        float tap_near_l = instance->echo_l[(instance->echo_idx + cap - d_near) % cap];
+        float tap_near_r = instance->echo_r[(instance->echo_idx + cap - d_near) % cap];
+        float tap_far_l = instance->echo_l[(instance->echo_idx + cap - d_far) % cap];
+        float tap_far_r = instance->echo_r[(instance->echo_idx + cap - d_far) % cap];
+
+        float echo_tone_alpha = clampf(BIRD_TWO_PI * (950.0f + 1350.0f * warmth) * inv_sr, 0.02f, 0.35f);
+        instance->lp_echo_l += echo_tone_alpha * (tap_near_l - instance->lp_echo_l);
+        instance->lp_echo_r += echo_tone_alpha * (tap_near_r - instance->lp_echo_r);
+        instance->lp_far_echo_l += echo_tone_alpha * (tap_far_l - instance->lp_far_echo_l);
+        instance->lp_far_echo_r += echo_tone_alpha * (tap_far_r - instance->lp_far_echo_r);
+
+        float mix_echo_l = instance->lp_echo_l * 0.62f + instance->lp_far_echo_l * 0.38f;
+        float mix_echo_r = instance->lp_echo_r * 0.62f + instance->lp_far_echo_r * 0.38f;
+
+        float fb_gain = clampf(0.18f + room_size * 0.44f + depth_ext * 0.12f, 0.10f, 0.72f);
+        float wet_gain = clampf(0.16f + room_size * 0.42f + depth_ext * 0.14f, 0.10f, 0.72f);
+
+        instance->echo_l[instance->echo_idx] = soft_clip(dry_l * 0.72f + mix_echo_r * fb_gain, 0.85f);
+        instance->echo_r[instance->echo_idx] = soft_clip(dry_r * 0.72f + mix_echo_l * fb_gain, 0.85f);
+        instance->echo_idx = (instance->echo_idx + 1u) % cap;
+
+        float mid_l = dry_l + mix_echo_l * wet_gain;
+        float mid_r = dry_r + mix_echo_r * wet_gain;
+
+        float mid = 0.5f * (mid_l + mid_r);
+        float side = 0.5f * (mid_l - mid_r) * stereo_w;
+
+        float final_tone_alpha = clampf(BIRD_TWO_PI * (1800.0f + 2600.0f * warmth) * inv_sr, 0.05f, 0.55f);
+        instance->lp_final_l += final_tone_alpha * ((mid + side) - instance->lp_final_l);
+        instance->lp_final_r += final_tone_alpha * ((mid - side) - instance->lp_final_r);
+
+        float dc_l = instance->lp_final_l - instance->dc_x_l + dc_r * instance->dc_y_l;
+        instance->dc_x_l = instance->lp_final_l;
+        instance->dc_y_l = dc_l;
+
+        float dc_r_val = instance->lp_final_r - instance->dc_x_r + dc_r * instance->dc_y_r;
+        instance->dc_x_r = instance->lp_final_r;
+        instance->dc_y_r = dc_r_val;
+
+        float eff_level = (level <= 0.01f) ? 0.0f : powf(clampf(level, 0.0f, 1.0f), 0.72f) * 1.45f;
+        out_l[i] = soft_clip(dc_l * eff_level, 0.96f);
+        out_r[i] = soft_clip(dc_r_val * eff_level, 0.96f);
+    }
+
+    return SYNAPS_DSP_OK;
+}
+
+static const synaps_dsp_api_t g_bird_api = {
+    SYNAPS_DSP_ABI_VERSION_MAJOR,
+    SYNAPS_DSP_ABI_VERSION_MINOR,
+    bird_create,
+    bird_destroy,
+    bird_reset,
+    bird_set_sample_rate,
+    bird_get_io_spec,
+    bird_get_param_count,
+    bird_get_param_info,
+    bird_set_param,
+    bird_get_param,
+    bird_process
+};
+
+const synaps_dsp_api_t* synaps_dsp_get_api(void) {
+    return &g_bird_api;
+}

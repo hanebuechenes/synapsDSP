@@ -1,0 +1,18 @@
+{
+  "name": "25_tape_siren_25",
+  "seed": 2501,
+  "params": {
+    "base_hz": 548.9,
+    "sweep_amt": 0.5,
+    "lfo_rate": 8.35,
+    "lfo_wave": 1,
+    "glide": 0.65,
+    "cutoff_hz": 5455.0,
+    "reso": 0.67,
+    "drive": 0.37,
+    "echo_time": 0.48,
+    "echo_fb": 0.46,
+    "stereo_w": 0.36,
+    "level": 0.72
+  }
+}

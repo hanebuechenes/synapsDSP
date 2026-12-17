@@ -1,0 +1,18 @@
+{
+  "name": "Dub Echo Sub Bed",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 30.0,
+    "decay": 0.88,
+    "warmth": 0.54,
+    "cutoff": 0.38,
+    "glide": 0.48,
+    "drive": 0.36,
+    "sub_boost": 0.8,
+    "sub_oct": 0.46,
+    "pulse_rate": 0.44,
+    "stereo_detune": 0.42,
+    "level": 0.25
+  }
+}

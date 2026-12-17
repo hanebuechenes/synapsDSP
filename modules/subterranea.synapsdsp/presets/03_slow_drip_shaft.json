@@ -1,0 +1,14 @@
+{
+  "name": "Slow Drip Shaft",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 49.0,
+    "fifth": 0.4,
+    "drip_rt": 0.62,
+    "cave_lp": 620.0,
+    "space": 0.78,
+    "stereo_w": 0.7,
+    "level": 0.85
+  }
+}

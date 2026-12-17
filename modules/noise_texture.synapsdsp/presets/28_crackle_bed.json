@@ -1,0 +1,12 @@
+{
+  "name": "28_crackle_bed_28",
+  "seed": 6576,
+  "params": {
+    "color": 1,
+    "bp_hz": 6616.0,
+    "q": 1.7,
+    "burst_ms": 408.0,
+    "fade_ms": 312.0,
+    "level": 0.68
+  }
+}

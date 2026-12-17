@@ -1,0 +1,17 @@
+{
+  "name": "Schacht Resonanz Dub",
+  "seed": 2609,
+  "params": {
+    "base_hz": 47.0,
+    "rate": 0.3,
+    "timbre": 0.46,
+    "chamber_mode": 2.0,
+    "diffusion": 0.78,
+    "damp_hz": 1580.0,
+    "feedback": 0.77,
+    "width": 0.83,
+    "impulse": 0.38,
+    "space": 0.87,
+    "level": 0.74
+  }
+}

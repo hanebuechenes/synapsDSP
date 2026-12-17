@@ -1,0 +1,43 @@
+{
+  "format": "synaps_fx_chain_preset",
+  "version": 1,
+  "enabled": true,
+  "selected_slot": "FX1",
+  "slots": [
+    {
+      "slot": 1,
+      "module": "chain_bitcrusher.synapsdsp",
+      "bypass": false,
+      "params": {
+        "sr_div": 7.244803,
+        "#0": 7.244803,
+        "bits": 10.495476,
+        "#1": 10.495476,
+        "tone_hz": 8646.834631,
+        "#2": 8646.834631,
+        "mix": 0.999538,
+        "#3": 0.999538,
+        "level": 0.11108,
+        "#4": 0.11108
+      }
+    },
+    {
+      "slot": 2,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    },
+    {
+      "slot": 3,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    },
+    {
+      "slot": 4,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

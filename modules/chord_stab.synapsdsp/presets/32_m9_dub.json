@@ -1,0 +1,14 @@
+{
+  "name": "32_m9_dub_32",
+  "seed": 8644,
+  "params": {
+    "root_hz": 187.1,
+    "chord_type": 2,
+    "voicing": 1,
+    "delay_ms": 781.0,
+    "feedback": 0.53,
+    "lp_cutoff": 1252.0,
+    "wet_dry": 0.78,
+    "level": 0.72
+  }
+}

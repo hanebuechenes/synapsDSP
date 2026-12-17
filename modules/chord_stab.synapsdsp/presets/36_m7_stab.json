@@ -1,0 +1,14 @@
+{
+  "name": "36_m7_stab_36",
+  "seed": 8712,
+  "params": {
+    "root_hz": 101.0,
+    "chord_type": 0,
+    "voicing": 0,
+    "delay_ms": 993.0,
+    "feedback": 0.19,
+    "lp_cutoff": 1976.0,
+    "wet_dry": 0.39,
+    "level": 0.72
+  }
+}

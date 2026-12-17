@@ -1,0 +1,19 @@
+{
+  "name": "Echo Schleier Dub Chord",
+  "seed": 3373,
+  "params": {
+    "tone_hz": 158.0,
+    "wow_flt": 0.5,
+    "flutter_spd": 0.4,
+    "sat_drive": 0.5,
+    "hiss_lp": 2380.0,
+    "hiss_amt": 0.42,
+    "tape_stage": 1.0,
+    "splice": 0.22,
+    "drift": 0.56,
+    "loop_fb": 0.69,
+    "loop_sp": 0.79,
+    "stereo_w": 0.86,
+    "level": 0.73
+  }
+}

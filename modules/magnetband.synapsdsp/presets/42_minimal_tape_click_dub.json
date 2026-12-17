@@ -1,0 +1,19 @@
+{
+  "name": "Minimal Tape Click Dub",
+  "seed": 3361,
+  "params": {
+    "tone_hz": 136.0,
+    "wow_flt": 0.34,
+    "flutter_spd": 0.58,
+    "sat_drive": 0.52,
+    "hiss_lp": 2700.0,
+    "hiss_amt": 0.3,
+    "tape_stage": 0.0,
+    "splice": 0.78,
+    "drift": 0.28,
+    "loop_fb": 0.5,
+    "loop_sp": 0.6,
+    "stereo_w": 0.78,
+    "level": 0.75
+  }
+}

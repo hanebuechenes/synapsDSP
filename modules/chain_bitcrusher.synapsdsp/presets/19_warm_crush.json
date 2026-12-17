@@ -1,0 +1,11 @@
+{
+  "name": "19_warm_crush_19",
+  "seed": 21423,
+  "params": {
+    "sr_div": 19.0,
+    "bits": 9.5,
+    "tone_hz": 5029.0,
+    "mix": 0.95,
+    "level": 0.78
+  }
+}

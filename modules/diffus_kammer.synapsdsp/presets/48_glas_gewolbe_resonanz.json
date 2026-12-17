@@ -1,0 +1,17 @@
+{
+  "name": "Glas Gewoelbe Resonanz",
+  "seed": 2749,
+  "params": {
+    "base_hz": 156.0,
+    "rate": 0.4,
+    "timbre": 0.69,
+    "chamber_mode": 3.0,
+    "diffusion": 0.87,
+    "damp_hz": 5600.0,
+    "feedback": 0.6,
+    "width": 0.93,
+    "impulse": 0.36,
+    "space": 0.78,
+    "level": 0.7
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "11_svf_lp_11",
+  "seed": 14287,
+  "params": {
+    "cutoff_hz": 2749.0,
+    "reso": 0.29,
+    "mode": 2,
+    "drive": 0.41,
+    "mix": 0.47,
+    "level": 0.8
+  }
+}

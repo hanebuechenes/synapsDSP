@@ -1,0 +1,18 @@
+{
+  "name": "Rime Wind Resonance",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 310.0,
+    "drift": 0.48,
+    "shimmer": 0.68,
+    "crack_amt": 0.54,
+    "calve_amt": 0.42,
+    "frost_hz": 3300.0,
+    "echo_decay": 0.68,
+    "chaos_rate": 0.46,
+    "space": 0.8,
+    "stereo_w": 0.88,
+    "level": 0.28
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "47_echo_beacon_47",
+  "seed": 2919,
+  "params": {
+    "base_hz": 372.3,
+    "sweep_amt": 0.52,
+    "lfo_rate": 11.25,
+    "lfo_wave": 2,
+    "glide": 0.93,
+    "cutoff_hz": 4633.0,
+    "reso": 0.26,
+    "drive": 0.23,
+    "echo_time": 0.6,
+    "echo_fb": 0.54,
+    "stereo_w": 0.84,
+    "level": 0.72
+  }
+}

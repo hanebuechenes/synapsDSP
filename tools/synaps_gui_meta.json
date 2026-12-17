@@ -1,0 +1,405 @@
+{
+  "projects": [
+    "SamplePack1"
+  ],
+  "engines": {
+    "aether.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "air.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "atomic.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "biolumineszenz.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "biorhythm.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "bird.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "botanica.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "cantor_gitter.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "chaos_lab.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "chrono_drift.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "cymatics.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "deep_hat.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "deep_kick.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "deep_perc.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "deep_snare.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "deep_sub.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "diffus_kammer.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "electronic.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "elektro_statik.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "ferrofluid.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "glacier.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "glitch.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "hydro_akustik.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "jungle.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "kaskaden_impuls.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "koch_kante.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "kryo_glas.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "lorenz_rauschen.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "magma.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "magnetband.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "mandel_orbit.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "mechanica.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "membran_feld.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "mycelium.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "phasor_field.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "plaits_voice.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "planet.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "planetensynth.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "pulsar.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "quantum_radio.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "resonator.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "resonator_bank.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "schumann.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "solaris.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "spacedrone.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "spark.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "spektral_streuung.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "stereo_delay.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "stochastik_regen.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "subterranea.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "techno_drum.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "tectonic.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": true
+    },
+    "tibetan_bowls.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "water.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "water_bach.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "water_core.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "water_dschungel.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "water_meer.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "water_regen.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "water_tropfen.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "water_wasserfall.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "zeta.synapsdsp": {
+      "style": "deep_techno",
+      "project": "SamplePack1",
+      "ready": false
+    },
+    "dub_chord.synapsdsp": {
+      "ready": true,
+      "style": "deep_techno"
+    },
+    "hypnotic_arp.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "dark_pad_drone.synapsdsp": {
+      "ready": true,
+      "style": "deep_techno"
+    },
+    "dub_siren.synapsdsp": {
+      "ready": true,
+      "style": "deep_techno"
+    },
+    "fm_blip.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "noise_texture.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "reso_bleep.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "sub_voice.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "chord_stab.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "granular_cloud.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "metal_perc.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "pulse_seq.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "tape_echo.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "chain_bitcrusher.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "chain_chorus.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "chain_comp.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "chain_delay.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "chain_duck.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "chain_filter.synapsdsp": {
+      "ready": true,
+      "style": "filter"
+    },
+    "chain_phaser.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "chain_reverb.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    },
+    "chain_saturator.synapsdsp": {
+      "ready": true,
+      "style": "none"
+    }
+  }
+}

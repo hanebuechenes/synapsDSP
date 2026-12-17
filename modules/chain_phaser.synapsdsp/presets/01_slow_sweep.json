@@ -1,0 +1,12 @@
+{
+  "name": "01_slow_sweep_1",
+  "seed": 19117,
+  "params": {
+    "rate_hz": 1.78,
+    "depth": 0.29,
+    "feedback": 0.18,
+    "spread": 0.26,
+    "mix": 0.37,
+    "level": 0.8
+  }
+}

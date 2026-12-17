@@ -1,0 +1,13 @@
+{
+  "name": "19_fold_sub_19",
+  "seed": 3423,
+  "params": {
+    "freq_hz": 60.2,
+    "waveform": 1,
+    "drive": 0.29,
+    "decay_ms": 973.0,
+    "sub_octave": 0.73,
+    "lp_hz": 317.0,
+    "level": 0.75
+  }
+}

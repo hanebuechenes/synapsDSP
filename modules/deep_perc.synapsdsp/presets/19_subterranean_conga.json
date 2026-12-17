@@ -1,0 +1,17 @@
+{
+  "name": "Subterranean Conga",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 52.0,
+    "decay": 0.4,
+    "fm_amt": 0.42,
+    "reso": 0.56,
+    "freq_hz": 0.34,
+    "noise": 0.24,
+    "dub_tail": 0.42,
+    "stereo": 0.3,
+    "drive": 0.34,
+    "level": 0.4
+  }
+}

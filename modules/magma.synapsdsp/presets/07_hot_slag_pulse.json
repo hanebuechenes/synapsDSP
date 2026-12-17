@@ -1,0 +1,17 @@
+{
+  "name": "Hot Slag Pulse",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.62,
+    "crackle": 0.65,
+    "plasma": 0.45,
+    "heat_lp": 760.0,
+    "plasma_hz": 680.0,
+    "erupt_dec": 0.42,
+    "echo_fb": 0.36,
+    "space": 0.52,
+    "stereo_w": 0.72,
+    "level": 0.88
+  }
+}

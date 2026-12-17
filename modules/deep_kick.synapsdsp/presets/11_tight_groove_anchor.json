@@ -1,0 +1,17 @@
+{
+  "name": "Tight Groove Anchor",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 35.0,
+    "decay": 0.44,
+    "pitch_env": 0.56,
+    "pitch_decay": 0.2,
+    "punch": 0.64,
+    "sub_weight": 0.76,
+    "tone": 0.44,
+    "drive": 0.36,
+    "click": 0.3,
+    "level": 0.35
+  }
+}

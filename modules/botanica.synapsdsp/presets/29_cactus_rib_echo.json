@@ -1,0 +1,21 @@
+{
+  "name": "Cactus Rib Echo",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 155.56,
+    "scale_mode": 8,
+    "micro_bio": 0.44,
+    "sap_flow": 0.34,
+    "growth": 0.62,
+    "cavity_res": 0.84,
+    "wood_modal": 0.82,
+    "leaf_canopy": 0.24,
+    "pulse_rate": 0.48,
+    "bio_coupling": 0.46,
+    "warmth": 0.72,
+    "space_3d": 0.78,
+    "stereo_w": 0.86,
+    "level": 0.19
+  }
+}

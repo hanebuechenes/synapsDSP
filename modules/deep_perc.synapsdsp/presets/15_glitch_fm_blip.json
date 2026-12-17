@@ -1,0 +1,17 @@
+{
+  "name": "Glitch FM Blip",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 72.0,
+    "decay": 0.14,
+    "fm_amt": 0.9,
+    "reso": 0.64,
+    "freq_hz": 0.72,
+    "noise": 0.36,
+    "dub_tail": 0.28,
+    "stereo": 0.54,
+    "drive": 0.44,
+    "level": 0.96
+  }
+}

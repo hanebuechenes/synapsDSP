@@ -1,0 +1,13 @@
+{
+  "name": "14_metal_pluck_14",
+  "seed": 5338,
+  "params": {
+    "base_hz": 739.8,
+    "ratio": 2.8,
+    "mod_index": 5.4,
+    "idx_dec_ms": 337.0,
+    "amp_dec_ms": 459.0,
+    "tone_lp_hz": 3554.0,
+    "level": 0.72
+  }
+}

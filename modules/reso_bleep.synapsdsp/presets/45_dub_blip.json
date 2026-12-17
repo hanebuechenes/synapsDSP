@@ -1,0 +1,12 @@
+{
+  "name": "45_dub_blip_45",
+  "seed": 7865,
+  "params": {
+    "ping_hz": 1487.6,
+    "resonance": 0.8,
+    "decay_ms": 273.0,
+    "pulse_width": 0.13,
+    "drive": 0.55,
+    "level": 0.72
+  }
+}

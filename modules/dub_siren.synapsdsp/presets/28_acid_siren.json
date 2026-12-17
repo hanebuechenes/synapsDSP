@@ -1,0 +1,18 @@
+{
+  "name": "28_acid_siren_28",
+  "seed": 2558,
+  "params": {
+    "base_hz": 666.6,
+    "sweep_amt": 0.83,
+    "lfo_rate": 1.95,
+    "lfo_wave": 1,
+    "glide": 0.92,
+    "cutoff_hz": 852.0,
+    "reso": 0.23,
+    "drive": 0.76,
+    "echo_time": 0.72,
+    "echo_fb": 0.64,
+    "stereo_w": 0.51,
+    "level": 0.72
+  }
+}

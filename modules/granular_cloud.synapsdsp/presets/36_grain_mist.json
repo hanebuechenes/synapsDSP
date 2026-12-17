@@ -1,0 +1,13 @@
+{
+  "name": "36_grain_mist_36",
+  "seed": 9712,
+  "params": {
+    "pitch_hz": 365.3,
+    "grain_ms": 212.0,
+    "density": 0.74,
+    "freeze": 0.49,
+    "filter_hz": 2032.0,
+    "spread": 0.61,
+    "level": 0.7
+  }
+}

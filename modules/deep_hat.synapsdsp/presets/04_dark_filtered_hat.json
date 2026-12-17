@@ -1,0 +1,17 @@
+{
+  "name": "Dark Filtered Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 67.0,
+    "decay": 0.24,
+    "metal": 0.54,
+    "noise": 0.72,
+    "hpf": 0.38,
+    "lpf": 0.48,
+    "inharm": 0.4,
+    "stereo": 0.34,
+    "drive": 0.24,
+    "level": 1.01
+  }
+}

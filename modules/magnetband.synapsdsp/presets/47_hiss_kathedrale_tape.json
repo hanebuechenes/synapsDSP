@@ -1,0 +1,19 @@
+{
+  "name": "Hiss Kathedrale Tape",
+  "seed": 3407,
+  "params": {
+    "tone_hz": 144.0,
+    "wow_flt": 0.58,
+    "flutter_spd": 0.34,
+    "sat_drive": 0.48,
+    "hiss_lp": 2650.0,
+    "hiss_amt": 0.76,
+    "tape_stage": 3.0,
+    "splice": 0.18,
+    "drift": 0.84,
+    "loop_fb": 0.77,
+    "loop_sp": 0.86,
+    "stereo_w": 0.92,
+    "level": 0.72
+  }
+}

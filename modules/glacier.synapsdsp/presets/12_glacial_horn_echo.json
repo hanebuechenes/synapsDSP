@@ -1,0 +1,18 @@
+{
+  "name": "Glacial Horn Echo",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 185.0,
+    "drift": 0.26,
+    "shimmer": 0.58,
+    "crack_amt": 0.34,
+    "calve_amt": 0.62,
+    "frost_hz": 2400.0,
+    "echo_decay": 0.86,
+    "chaos_rate": 0.24,
+    "space": 0.94,
+    "stereo_w": 0.88,
+    "level": 0.29
+  }
+}

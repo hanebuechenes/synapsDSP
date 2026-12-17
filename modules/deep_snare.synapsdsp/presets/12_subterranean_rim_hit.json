@@ -1,0 +1,17 @@
+{
+  "name": "Subterranean Rim Hit",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 47.0,
+    "decay": 0.24,
+    "snap": 0.74,
+    "noise": 0.52,
+    "tone": 0.4,
+    "metal": 0.78,
+    "dub_tail": 0.38,
+    "stereo": 0.34,
+    "drive": 0.46,
+    "level": 0.85
+  }
+}

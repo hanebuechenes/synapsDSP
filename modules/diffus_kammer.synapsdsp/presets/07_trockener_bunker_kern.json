@@ -1,0 +1,17 @@
+{
+  "name": "Trockener Bunker Kern",
+  "seed": 1289,
+  "params": {
+    "base_hz": 48.0,
+    "rate": 0.12,
+    "timbre": 0.3,
+    "chamber_mode": 0.0,
+    "diffusion": 0.28,
+    "damp_hz": 860.0,
+    "feedback": 0.26,
+    "width": 0.3,
+    "impulse": 0.35,
+    "space": 0.24,
+    "level": 0.76
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "05_submerged_bed_5",
+  "seed": 4185,
+  "params": {
+    "root_hz": 107.9,
+    "detune": 0.55,
+    "spread": 0.6,
+    "filter_hz": 865.0,
+    "reso": 0.47,
+    "attack_ms": 345.0,
+    "release_ms": 505.0,
+    "freeze": 0.65,
+    "level": 0.7
+  }
+}

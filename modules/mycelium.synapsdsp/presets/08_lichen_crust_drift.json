@@ -1,0 +1,18 @@
+{
+  "name": "Lichen Crust Drift",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.32,
+    "toxicity": 0.42,
+    "space_3d": 0.86,
+    "spore_rm": 0.8,
+    "fm_depth": 0.38,
+    "spores": 0.58,
+    "root": 7.0,
+    "stereo_w": 0.92,
+    "orbit_3d": 0.78,
+    "wave_pulse": 0.36,
+    "level": 0.61
+  }
+}

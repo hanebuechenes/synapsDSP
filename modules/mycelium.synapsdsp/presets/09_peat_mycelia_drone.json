@@ -1,0 +1,18 @@
+{
+  "name": "Peat Mycelia Drone",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.74,
+    "toxicity": 0.26,
+    "space_3d": 0.9,
+    "spore_rm": 0.74,
+    "fm_depth": 0.3,
+    "spores": 0.32,
+    "root": -12.0,
+    "stereo_w": 0.86,
+    "orbit_3d": 0.7,
+    "wave_pulse": 0.4,
+    "level": 0.6
+  }
+}

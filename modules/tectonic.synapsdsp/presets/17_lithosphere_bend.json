@@ -1,0 +1,14 @@
+{
+  "name": "Lithosphere Bend",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.34,
+    "plate_hz": 40.0,
+    "magma_bl": 0.5,
+    "scree_lp": 360.0,
+    "space": 0.76,
+    "stereo_w": 0.8,
+    "level": 0.69
+  }
+}

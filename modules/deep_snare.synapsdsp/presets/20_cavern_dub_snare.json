@@ -1,0 +1,17 @@
+{
+  "name": "Cavern Dub Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 48.0,
+    "decay": 0.48,
+    "snap": 0.44,
+    "noise": 0.62,
+    "tone": 0.38,
+    "metal": 0.6,
+    "dub_tail": 0.78,
+    "stereo": 0.78,
+    "drive": 0.34,
+    "level": 0.63
+  }
+}

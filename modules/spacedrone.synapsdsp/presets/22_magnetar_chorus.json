@@ -1,0 +1,15 @@
+{
+  "name": "Magnetar Chorus",
+  "engine": "spacedrone",
+  "version": "2.0.0",
+  "params": {
+    "drone": 0.8,
+    "detune": 0.88,
+    "sub": 0.52,
+    "space": 0.76,
+    "sweep": 0.74,
+    "root": 6.0,
+    "stereo": 0.88,
+    "level": 0.74
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "34_fold_sub_34",
+  "seed": 3678,
+  "params": {
+    "freq_hz": 137.8,
+    "waveform": 1,
+    "drive": 0.14,
+    "decay_ms": 528.0,
+    "sub_octave": 0.28,
+    "lp_hz": 162.0,
+    "level": 0.75
+  }
+}

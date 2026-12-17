@@ -1,0 +1,15 @@
+{
+  "name": "Phase Horizon Glide",
+  "engine": "spacedrone",
+  "version": "2.0.0",
+  "params": {
+    "drone": 0.66,
+    "detune": 0.64,
+    "sub": 0.5,
+    "space": 0.8,
+    "sweep": 0.64,
+    "root": 5.0,
+    "stereo": 0.84,
+    "level": 0.74
+  }
+}

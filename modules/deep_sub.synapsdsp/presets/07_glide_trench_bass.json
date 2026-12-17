@@ -1,0 +1,18 @@
+{
+  "name": "Glide Trench Bass",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 35.0,
+    "decay": 0.74,
+    "warmth": 0.4,
+    "cutoff": 0.38,
+    "glide": 0.68,
+    "drive": 0.36,
+    "sub_boost": 0.76,
+    "sub_oct": 0.4,
+    "pulse_rate": 0.34,
+    "stereo_detune": 0.24,
+    "level": 0.25
+  }
+}

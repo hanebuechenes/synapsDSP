@@ -1,0 +1,19 @@
+{
+  "name": "Schwarzwald Spule Nebelfeld",
+  "seed": 3347,
+  "params": {
+    "tone_hz": 84.0,
+    "wow_flt": 0.62,
+    "flutter_spd": 0.32,
+    "sat_drive": 0.52,
+    "hiss_lp": 1540.0,
+    "hiss_amt": 0.47,
+    "tape_stage": 3.0,
+    "splice": 0.2,
+    "drift": 0.94,
+    "loop_fb": 0.79,
+    "loop_sp": 0.89,
+    "stereo_w": 0.89,
+    "level": 0.73
+  }
+}

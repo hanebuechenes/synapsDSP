@@ -1,0 +1,13 @@
+{
+  "name": "15_micro_ping_15",
+  "seed": 5355,
+  "params": {
+    "base_hz": 786.4,
+    "ratio": 3.5,
+    "mod_index": 1.3,
+    "idx_dec_ms": 360.0,
+    "amp_dec_ms": 490.0,
+    "tone_lp_hz": 3765.0,
+    "level": 0.72
+  }
+}

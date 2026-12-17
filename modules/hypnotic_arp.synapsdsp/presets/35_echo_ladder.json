@@ -1,0 +1,18 @@
+{
+  "name": "35_echo_ladder_35",
+  "seed": 1932,
+  "params": {
+    "root_hz": 136.2,
+    "rate_hz": 6.0,
+    "pattern": 3,
+    "gate": 0.72,
+    "glide": 0.5,
+    "cutoff_hz": 1675.0,
+    "reso": 0.75,
+    "env_amt": 0.6,
+    "detune": 0.68,
+    "echo_fb": 0.55,
+    "stereo_w": 0.75,
+    "level": 0.72
+  }
+}

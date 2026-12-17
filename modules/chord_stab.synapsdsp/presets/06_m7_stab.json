@@ -1,0 +1,14 @@
+{
+  "name": "06_m7_stab_6",
+  "seed": 8202,
+  "params": {
+    "root_hz": 169.6,
+    "chord_type": 0,
+    "voicing": 0,
+    "delay_ms": 383.0,
+    "feedback": 0.57,
+    "lp_cutoff": 1346.0,
+    "wet_dry": 0.69,
+    "level": 0.72
+  }
+}

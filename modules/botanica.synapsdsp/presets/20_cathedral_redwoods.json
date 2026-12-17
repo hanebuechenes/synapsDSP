@@ -1,0 +1,21 @@
+{
+  "name": "Cathedral Redwoods",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 82.41,
+    "scale_mode": 10,
+    "micro_bio": 0.36,
+    "sap_flow": 0.76,
+    "growth": 0.72,
+    "cavity_res": 0.9,
+    "wood_modal": 0.78,
+    "leaf_canopy": 0.64,
+    "pulse_rate": 0.2,
+    "bio_coupling": 0.76,
+    "warmth": 0.85,
+    "space_3d": 0.98,
+    "stereo_w": 0.96,
+    "level": 0.28
+  }
+}

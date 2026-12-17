@@ -1,0 +1,12 @@
+{
+  "name": "36_deep_blop_36",
+  "seed": 7712,
+  "params": {
+    "ping_hz": 844.1,
+    "resonance": 0.7,
+    "decay_ms": 30.0,
+    "pulse_width": 0.28,
+    "drive": 0.31,
+    "level": 0.72
+  }
+}

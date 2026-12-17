@@ -1,0 +1,17 @@
+{
+  "name": "Sandstein Halle Drift",
+  "seed": 1747,
+  "params": {
+    "base_hz": 87.0,
+    "rate": 0.29,
+    "timbre": 0.54,
+    "chamber_mode": 1.0,
+    "diffusion": 0.76,
+    "damp_hz": 2520.0,
+    "feedback": 0.61,
+    "width": 0.8,
+    "impulse": 0.12,
+    "space": 0.72,
+    "level": 0.74
+  }
+}

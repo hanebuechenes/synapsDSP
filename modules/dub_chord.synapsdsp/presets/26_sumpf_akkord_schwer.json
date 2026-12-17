@@ -1,0 +1,18 @@
+{
+  "name": "Sumpf Akkord Schwer",
+  "seed": 4219,
+  "params": {
+    "root_hz": 60.0,
+    "chord_mode": 0.0,
+    "detune": 0.4,
+    "cutoff_hz": 880.0,
+    "reso": 0.48,
+    "env_amt": 0.6,
+    "decay_ms": 330.0,
+    "drive": 0.7,
+    "echo_fb": 0.58,
+    "echo_time": 0.6,
+    "stereo_w": 0.76,
+    "level": 0.75
+  }
+}

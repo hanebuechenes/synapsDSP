@@ -1,0 +1,17 @@
+{
+  "name": "Heavy Core Rumble",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.25,
+    "crackle": 0.48,
+    "plasma": 0.22,
+    "heat_lp": 410.0,
+    "plasma_hz": 460.0,
+    "erupt_dec": 0.52,
+    "echo_fb": 0.38,
+    "space": 0.55,
+    "stereo_w": 0.62,
+    "level": 0.9
+  }
+}

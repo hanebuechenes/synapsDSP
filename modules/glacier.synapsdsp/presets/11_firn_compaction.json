@@ -1,0 +1,18 @@
+{
+  "name": "Firn Compaction",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 155.0,
+    "drift": 0.32,
+    "shimmer": 0.38,
+    "crack_amt": 0.5,
+    "calve_amt": 0.68,
+    "frost_hz": 1550.0,
+    "echo_decay": 0.54,
+    "chaos_rate": 0.32,
+    "space": 0.66,
+    "stereo_w": 0.78,
+    "level": 0.25
+  }
+}

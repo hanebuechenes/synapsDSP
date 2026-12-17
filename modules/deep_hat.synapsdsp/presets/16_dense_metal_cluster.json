@@ -1,0 +1,17 @@
+{
+  "name": "Dense Metal Cluster",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 75.0,
+    "decay": 0.24,
+    "metal": 0.94,
+    "noise": 0.48,
+    "hpf": 0.58,
+    "lpf": 0.8,
+    "inharm": 0.8,
+    "stereo": 0.5,
+    "drive": 0.36,
+    "level": 1.01
+  }
+}

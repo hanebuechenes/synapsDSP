@@ -1,0 +1,18 @@
+{
+  "name": "24_sub_alarm_24",
+  "seed": 2482,
+  "params": {
+    "base_hz": 509.6,
+    "sweep_amt": 0.39,
+    "lfo_rate": 6.65,
+    "lfo_wave": 0,
+    "glide": 0.56,
+    "cutoff_hz": 5256.0,
+    "reso": 0.6,
+    "drive": 0.24,
+    "echo_time": 0.4,
+    "echo_fb": 0.4,
+    "stereo_w": 0.93,
+    "level": 0.72
+  }
+}

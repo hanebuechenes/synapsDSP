@@ -1,0 +1,12 @@
+{
+  "name": "06_hypno_pulse_6",
+  "seed": 11202,
+  "params": {
+    "rate_hz": 9.3,
+    "gate": 0.6,
+    "accent": 0.76,
+    "pitch_hz": 236.1,
+    "cutoff_hz": 1398.0,
+    "level": 0.72
+  }
+}

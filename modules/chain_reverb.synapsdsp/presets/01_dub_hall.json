@@ -1,0 +1,12 @@
+{
+  "name": "01_dub_hall_1",
+  "seed": 15117,
+  "params": {
+    "room": 0.29,
+    "damp": 0.18,
+    "predelay_ms": 21.0,
+    "width": 0.37,
+    "wet": 0.23,
+    "level": 0.8
+  }
+}

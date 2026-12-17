@@ -1,0 +1,17 @@
+{
+  "name": "Dry Basalt Crackle",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.44,
+    "crackle": 0.86,
+    "plasma": 0.18,
+    "heat_lp": 980.0,
+    "plasma_hz": 790.0,
+    "erupt_dec": 0.28,
+    "echo_fb": 0.24,
+    "space": 0.38,
+    "stereo_w": 0.7,
+    "level": 0.88
+  }
+}

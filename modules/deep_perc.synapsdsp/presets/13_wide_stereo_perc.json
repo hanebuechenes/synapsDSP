@@ -1,0 +1,17 @@
+{
+  "name": "Wide Stereo Perc",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 63.0,
+    "decay": 0.28,
+    "fm_amt": 0.62,
+    "reso": 0.6,
+    "freq_hz": 0.54,
+    "noise": 0.4,
+    "dub_tail": 0.52,
+    "stereo": 0.82,
+    "drive": 0.3,
+    "level": 0.69
+  }
+}

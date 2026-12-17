@@ -1,0 +1,12 @@
+{
+  "name": "06_svf_lp_6",
+  "seed": 14202,
+  "params": {
+    "cutoff_hz": 1554.0,
+    "reso": 0.62,
+    "mode": 0,
+    "drive": 0.71,
+    "mix": 0.77,
+    "level": 0.8
+  }
+}

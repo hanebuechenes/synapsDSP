@@ -1,0 +1,11 @@
+{
+  "name": "15_crisp_sat_15",
+  "seed": 17355,
+  "params": {
+    "drive": 0.9,
+    "fold": 0.52,
+    "tone_hz": 4305.0,
+    "mix": 0.7,
+    "level": 0.78
+  }
+}

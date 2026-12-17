@@ -1,0 +1,18 @@
+{
+  "name": "Tief Hall Stab Dub",
+  "seed": 4327,
+  "params": {
+    "root_hz": 68.0,
+    "chord_mode": 1.0,
+    "detune": 0.38,
+    "cutoff_hz": 1160.0,
+    "reso": 0.42,
+    "env_amt": 0.7,
+    "decay_ms": 255.0,
+    "drive": 0.54,
+    "echo_fb": 0.74,
+    "echo_time": 0.77,
+    "stereo_w": 0.84,
+    "level": 0.74
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Metallic Trench Click",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 67.0,
+    "decay": 0.16,
+    "fm_amt": 0.78,
+    "reso": 0.72,
+    "freq_hz": 0.68,
+    "noise": 0.38,
+    "dub_tail": 0.26,
+    "stereo": 0.42,
+    "drive": 0.42,
+    "level": 0.93
+  }
+}

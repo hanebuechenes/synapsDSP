@@ -1,0 +1,20 @@
+{
+  "name": "Cassini Division Harm",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.32,
+    "doppler": 0.38,
+    "focus": 7,
+    "proxim": 0.7,
+    "corona": 0.3,
+    "storm_jup": 0.2,
+    "ring_sat": 0.88,
+    "gravity_res": 0.76,
+    "trans": 7.0,
+    "warmth": 0.76,
+    "space_3d": 0.86,
+    "stereo_w": 0.94,
+    "level": 0.67
+  }
+}

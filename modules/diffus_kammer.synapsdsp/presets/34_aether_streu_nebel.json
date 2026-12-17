@@ -1,0 +1,17 @@
+{
+  "name": "Aether Streu Nebel",
+  "seed": 2287,
+  "params": {
+    "base_hz": 84.0,
+    "rate": 0.19,
+    "timbre": 0.51,
+    "chamber_mode": 3.0,
+    "diffusion": 0.95,
+    "damp_hz": 3850.0,
+    "feedback": 0.73,
+    "width": 0.95,
+    "impulse": 0.05,
+    "space": 0.88,
+    "level": 0.71
+  }
+}

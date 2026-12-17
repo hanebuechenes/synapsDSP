@@ -1,0 +1,20 @@
+{
+  "name": "Magnetic Reconnection",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.62,
+    "doppler": 0.56,
+    "focus": 1,
+    "proxim": 0.78,
+    "corona": 0.82,
+    "storm_jup": 0.7,
+    "ring_sat": 0.72,
+    "gravity_res": 0.76,
+    "trans": 5.0,
+    "warmth": 0.62,
+    "space_3d": 0.8,
+    "stereo_w": 0.92,
+    "level": 0.63
+  }
+}

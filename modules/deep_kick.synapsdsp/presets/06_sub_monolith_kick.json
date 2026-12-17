@@ -1,0 +1,17 @@
+{
+  "name": "Sub Monolith Kick",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 28.0,
+    "decay": 0.8,
+    "pitch_env": 0.5,
+    "pitch_decay": 0.4,
+    "punch": 0.62,
+    "sub_weight": 0.96,
+    "tone": 0.3,
+    "drive": 0.42,
+    "click": 0.18,
+    "level": 0.25
+  }
+}

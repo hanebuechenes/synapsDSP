@@ -1,0 +1,12 @@
+{
+  "name": "18_soft_level_18",
+  "seed": 18406,
+  "params": {
+    "thresh": 0.27,
+    "ratio": 4.6,
+    "atk_ms": 65.5,
+    "rel_ms": 211.0,
+    "mix": 0.9,
+    "level": 0.82
+  }
+}

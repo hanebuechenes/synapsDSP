@@ -1,0 +1,14 @@
+{
+  "name": "08_sus_echo_8",
+  "seed": 8236,
+  "params": {
+    "root_hz": 209.0,
+    "chord_type": 2,
+    "voicing": 1,
+    "delay_ms": 489.0,
+    "feedback": 0.71,
+    "lp_cutoff": 1708.0,
+    "wet_dry": 0.87,
+    "level": 0.72
+  }
+}

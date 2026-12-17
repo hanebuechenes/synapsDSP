@@ -1,0 +1,12 @@
+{
+  "name": "04_pulse_drop_4",
+  "seed": 7168,
+  "params": {
+    "ping_hz": 356.5,
+    "resonance": 0.62,
+    "decay_ms": 126.0,
+    "pulse_width": 0.38,
+    "drive": 0.54,
+    "level": 0.72
+  }
+}

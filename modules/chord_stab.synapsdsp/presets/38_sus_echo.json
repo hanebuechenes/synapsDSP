@@ -1,0 +1,14 @@
+{
+  "name": "38_sus_echo_38",
+  "seed": 8746,
+  "params": {
+    "root_hz": 140.4,
+    "chord_type": 2,
+    "voicing": 1,
+    "delay_ms": 119.0,
+    "feedback": 0.33,
+    "lp_cutoff": 2338.0,
+    "wet_dry": 0.57,
+    "level": 0.72
+  }
+}

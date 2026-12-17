@@ -1,0 +1,11 @@
+{
+  "name": "36_pump_sub_36",
+  "seed": 22712,
+  "params": {
+    "sens": 0.39,
+    "depth": 0.25,
+    "atk_ms": 45.5,
+    "rel_ms": 476.0,
+    "level": 0.82
+  }
+}

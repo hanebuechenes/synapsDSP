@@ -1,0 +1,17 @@
+{
+  "name": "Deep Echo Mantle",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.24,
+    "crackle": 0.36,
+    "plasma": 0.34,
+    "heat_lp": 460.0,
+    "plasma_hz": 520.0,
+    "erupt_dec": 0.72,
+    "echo_fb": 0.6,
+    "space": 0.92,
+    "stereo_w": 0.82,
+    "level": 0.86
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Fault Line Rupture",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.88,
+    "plate_hz": 52.0,
+    "magma_bl": 0.66,
+    "scree_lp": 920.0,
+    "space": 0.58,
+    "stereo_w": 0.86,
+    "level": 0.65
+  }
+}

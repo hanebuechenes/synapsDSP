@@ -1,0 +1,18 @@
+{
+  "name": "Nutrient Bloom Surge",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.8,
+    "toxicity": 0.25,
+    "space_3d": 0.76,
+    "spore_rm": 0.7,
+    "fm_depth": 0.68,
+    "spores": 0.56,
+    "root": 3.0,
+    "stereo_w": 0.88,
+    "orbit_3d": 0.74,
+    "wave_pulse": 0.8,
+    "level": 0.56
+  }
+}

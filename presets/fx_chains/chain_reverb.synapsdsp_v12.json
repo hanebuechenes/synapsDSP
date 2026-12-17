@@ -1,0 +1,45 @@
+{
+  "format": "synaps_fx_chain_preset",
+  "version": 1,
+  "enabled": true,
+  "selected_slot": "FX1",
+  "slots": [
+    {
+      "slot": 1,
+      "module": "chain_reverb.synapsdsp",
+      "bypass": false,
+      "params": {
+        "room": 0.406724,
+        "#0": 0.406724,
+        "damp": 0.666693,
+        "#1": 0.666693,
+        "predelay_ms": 144.641553,
+        "#2": 144.641553,
+        "width": 0.029002,
+        "#3": 0.029002,
+        "wet": 0.257676,
+        "#4": 0.257676,
+        "level": 0.607457,
+        "#5": 0.607457
+      }
+    },
+    {
+      "slot": 2,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    },
+    {
+      "slot": 3,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    },
+    {
+      "slot": 4,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "32_frozen_mist_32",
+  "seed": 4644,
+  "params": {
+    "root_hz": 148.1,
+    "detune": 0.37,
+    "spread": 0.86,
+    "filter_hz": 1964.0,
+    "reso": 0.56,
+    "attack_ms": 838.0,
+    "release_ms": 976.0,
+    "freeze": 0.2,
+    "level": 0.7
+  }
+}

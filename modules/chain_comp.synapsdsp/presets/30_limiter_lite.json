@@ -1,0 +1,12 @@
+{
+  "name": "30_limiter_lite_30",
+  "seed": 18610,
+  "params": {
+    "thresh": 0.6,
+    "ratio": 3.5,
+    "atk_ms": 51.5,
+    "rel_ms": 175.0,
+    "mix": 0.5,
+    "level": 0.82
+  }
+}

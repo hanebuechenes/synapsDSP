@@ -1,0 +1,14 @@
+{
+  "name": "Sub Pulse Drift",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 41.2,
+    "fifth": 0.38,
+    "drip_rt": 0.55,
+    "cave_lp": 340.0,
+    "space": 0.68,
+    "stereo_w": 0.55,
+    "level": 0.86
+  }
+}

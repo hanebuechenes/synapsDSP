@@ -1,0 +1,18 @@
+{
+  "name": "Deep Core Sub Mass",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 26.0,
+    "decay": 0.86,
+    "warmth": 0.34,
+    "cutoff": 0.28,
+    "glide": 0.26,
+    "drive": 0.48,
+    "sub_boost": 0.94,
+    "sub_oct": 0.86,
+    "pulse_rate": 0.18,
+    "stereo_detune": 0.2,
+    "level": 0.25
+  }
+}

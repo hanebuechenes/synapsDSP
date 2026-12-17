@@ -1,0 +1,13 @@
+{
+  "name": "44_fold_sub_44",
+  "seed": 3848,
+  "params": {
+    "freq_hz": 62.9,
+    "waveform": 2,
+    "drive": 0.29,
+    "decay_ms": 998.0,
+    "sub_octave": 0.23,
+    "lp_hz": 992.0,
+    "level": 0.75
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Void Echo Chamber",
+  "engine": "spacedrone",
+  "version": "2.0.0",
+  "params": {
+    "drone": 0.44,
+    "detune": 0.24,
+    "sub": 0.7,
+    "space": 0.96,
+    "sweep": 0.26,
+    "root": -4.0,
+    "stereo": 0.84,
+    "level": 0.75
+  }
+}

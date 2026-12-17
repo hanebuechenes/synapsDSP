@@ -1,0 +1,18 @@
+{
+  "name": "39_deep_harbor_39",
+  "seed": 2767,
+  "params": {
+    "base_hz": 578.3,
+    "sweep_amt": 0.44,
+    "lfo_rate": 9.15,
+    "lfo_wave": 0,
+    "glide": 0.21,
+    "cutoff_hz": 3041.0,
+    "reso": 0.35,
+    "drive": 0.69,
+    "echo_time": 0.78,
+    "echo_fb": 0.68,
+    "stereo_w": 0.44,
+    "level": 0.72
+  }
+}

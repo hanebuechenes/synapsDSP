@@ -1,0 +1,17 @@
+{
+  "name": "Dub Rim Ping",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 62.0,
+    "decay": 0.22,
+    "fm_amt": 0.64,
+    "reso": 0.66,
+    "freq_hz": 0.54,
+    "noise": 0.24,
+    "dub_tail": 0.54,
+    "stereo": 0.36,
+    "drive": 0.3,
+    "level": 0.85
+  }
+}

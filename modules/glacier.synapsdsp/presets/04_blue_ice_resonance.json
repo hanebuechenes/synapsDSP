@@ -1,0 +1,18 @@
+{
+  "name": "Blue Ice Resonance",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 220.0,
+    "drift": 0.3,
+    "shimmer": 0.62,
+    "crack_amt": 0.42,
+    "calve_amt": 0.52,
+    "frost_hz": 2600.0,
+    "echo_decay": 0.7,
+    "chaos_rate": 0.28,
+    "space": 0.8,
+    "stereo_w": 0.86,
+    "level": 0.26
+  }
+}

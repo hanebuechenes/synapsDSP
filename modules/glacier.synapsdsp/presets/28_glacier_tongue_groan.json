@@ -1,0 +1,18 @@
+{
+  "name": "Glacier Tongue Groan",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 134.0,
+    "drift": 0.3,
+    "shimmer": 0.42,
+    "crack_amt": 0.48,
+    "calve_amt": 0.72,
+    "frost_hz": 1400.0,
+    "echo_decay": 0.64,
+    "chaos_rate": 0.28,
+    "space": 0.74,
+    "stereo_w": 0.78,
+    "level": 0.27
+  }
+}

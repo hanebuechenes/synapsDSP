@@ -1,0 +1,17 @@
+{
+  "name": "Spark Fissure",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.5,
+    "crackle": 0.92,
+    "plasma": 0.5,
+    "heat_lp": 1420.0,
+    "plasma_hz": 1250.0,
+    "erupt_dec": 0.38,
+    "echo_fb": 0.32,
+    "space": 0.58,
+    "stereo_w": 0.88,
+    "level": 0.86
+  }
+}

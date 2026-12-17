@@ -1,0 +1,12 @@
+{
+  "name": "04_band_mist_4",
+  "seed": 6168,
+  "params": {
+    "color": 1,
+    "bp_hz": 1168.0,
+    "q": 4.1,
+    "burst_ms": 204.0,
+    "fade_ms": 136.0,
+    "level": 0.68
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Ringing Steel Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 59.0,
+    "decay": 0.28,
+    "snap": 0.7,
+    "noise": 0.42,
+    "tone": 0.62,
+    "metal": 0.92,
+    "dub_tail": 0.46,
+    "stereo": 0.46,
+    "drive": 0.34,
+    "level": 0.88
+  }
+}

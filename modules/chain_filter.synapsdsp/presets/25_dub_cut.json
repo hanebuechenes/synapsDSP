@@ -1,0 +1,12 @@
+{
+  "name": "25_dub_cut_25",
+  "seed": 14525,
+  "params": {
+    "cutoff_hz": 6095.0,
+    "reso": 0.77,
+    "mode": 1,
+    "drive": 0.25,
+    "mix": 0.8,
+    "level": 0.8
+  }
+}

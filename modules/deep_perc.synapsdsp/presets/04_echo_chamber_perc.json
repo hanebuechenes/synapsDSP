@@ -1,0 +1,17 @@
+{
+  "name": "Echo Chamber Perc",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 60.0,
+    "decay": 0.34,
+    "fm_amt": 0.56,
+    "reso": 0.58,
+    "freq_hz": 0.48,
+    "noise": 0.42,
+    "dub_tail": 0.76,
+    "stereo": 0.58,
+    "drive": 0.34,
+    "level": 0.4
+  }
+}

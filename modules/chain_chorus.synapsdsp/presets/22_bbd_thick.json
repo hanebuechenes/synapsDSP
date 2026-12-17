@@ -1,0 +1,12 @@
+{
+  "name": "22_bbd_thick_22",
+  "seed": 20474,
+  "params": {
+    "rate_hz": 1.25,
+    "depth": 0.68,
+    "delay_ms": 19.0,
+    "spread": 0.4,
+    "mix": 0.49,
+    "level": 0.8
+  }
+}

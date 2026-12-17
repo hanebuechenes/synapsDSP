@@ -1,0 +1,18 @@
+{
+  "name": "49_deep_orbit_49",
+  "seed": 2170,
+  "params": {
+    "root_hz": 165.1,
+    "rate_hz": 10.2,
+    "pattern": 1,
+    "gate": 0.4,
+    "glide": 0.34,
+    "cutoff_hz": 4097.0,
+    "reso": 0.71,
+    "env_amt": 0.32,
+    "detune": 0.77,
+    "echo_fb": 0.47,
+    "stereo_w": 0.8,
+    "level": 0.72
+  }
+}

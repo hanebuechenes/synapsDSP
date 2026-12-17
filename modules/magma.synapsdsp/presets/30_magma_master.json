@@ -1,0 +1,17 @@
+{
+  "name": "Magma Master",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.42,
+    "crackle": 0.56,
+    "plasma": 0.46,
+    "heat_lp": 920.0,
+    "plasma_hz": 860.0,
+    "erupt_dec": 0.64,
+    "echo_fb": 0.42,
+    "space": 0.68,
+    "stereo_w": 0.78,
+    "level": 0.86
+  }
+}

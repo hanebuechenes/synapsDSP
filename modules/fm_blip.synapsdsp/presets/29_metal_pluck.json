@@ -1,0 +1,13 @@
+{
+  "name": "29_metal_pluck_29",
+  "seed": 5593,
+  "params": {
+    "base_hz": 489.9,
+    "ratio": 5.8,
+    "mod_index": 1.1,
+    "idx_dec_ms": 302.0,
+    "amp_dec_ms": 344.0,
+    "tone_lp_hz": 6719.0,
+    "level": 0.72
+  }
+}

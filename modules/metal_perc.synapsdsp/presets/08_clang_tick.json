@@ -1,0 +1,11 @@
+{
+  "name": "08_clang_tick_8",
+  "seed": 10236,
+  "params": {
+    "pitch_hz": 758.3,
+    "inharmonic": 0.82,
+    "decay_ms": 250.0,
+    "lp_hz": 2334.0,
+    "level": 0.7
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Subterranea Master",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 48.0,
+    "fifth": 0.42,
+    "drip_rt": 0.46,
+    "cave_lp": 460.0,
+    "space": 0.72,
+    "stereo_w": 0.64,
+    "level": 0.85
+  }
+}

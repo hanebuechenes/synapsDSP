@@ -1,0 +1,17 @@
+{
+  "name": "Crisp Click Trench",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 34.0,
+    "decay": 0.54,
+    "pitch_env": 0.64,
+    "pitch_decay": 0.26,
+    "punch": 0.68,
+    "sub_weight": 0.78,
+    "tone": 0.62,
+    "drive": 0.44,
+    "click": 0.64,
+    "level": 0.37
+  }
+}

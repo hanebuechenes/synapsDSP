@@ -1,0 +1,17 @@
+{
+  "name": "Metallic Cymbal Tick",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 79.0,
+    "decay": 0.18,
+    "metal": 0.9,
+    "noise": 0.34,
+    "hpf": 0.68,
+    "lpf": 0.82,
+    "inharm": 0.62,
+    "stereo": 0.42,
+    "drive": 0.26,
+    "level": 1.13
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "09_velvet_cloud_9",
+  "seed": 4253,
+  "params": {
+    "root_hz": 52.7,
+    "detune": 0.87,
+    "spread": 0.84,
+    "filter_hz": 1413.0,
+    "reso": 0.15,
+    "attack_ms": 581.0,
+    "release_ms": 797.0,
+    "freeze": 0.29,
+    "level": 0.7
+  }
+}

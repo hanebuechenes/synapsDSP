@@ -1,0 +1,17 @@
+{
+  "name": "Smolder Loop",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.32,
+    "crackle": 0.44,
+    "plasma": 0.28,
+    "heat_lp": 610.0,
+    "plasma_hz": 650.0,
+    "erupt_dec": 0.58,
+    "echo_fb": 0.46,
+    "space": 0.68,
+    "stereo_w": 0.74,
+    "level": 0.88
+  }
+}

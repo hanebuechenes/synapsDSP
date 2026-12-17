@@ -1,0 +1,17 @@
+{
+  "name": "Velvet Silk Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 74.0,
+    "decay": 0.26,
+    "metal": 0.34,
+    "noise": 0.84,
+    "hpf": 0.58,
+    "lpf": 0.64,
+    "inharm": 0.28,
+    "stereo": 0.52,
+    "drive": 0.12,
+    "level": 1.01
+  }
+}

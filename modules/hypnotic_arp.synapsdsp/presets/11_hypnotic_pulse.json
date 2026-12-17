@@ -1,0 +1,18 @@
+{
+  "name": "11_hypnotic_pulse_11",
+  "seed": 1524,
+  "params": {
+    "root_hz": 198.2,
+    "rate_hz": 2.8,
+    "pattern": 3,
+    "gate": 0.34,
+    "glide": 0.41,
+    "cutoff_hz": 2323.0,
+    "reso": 0.54,
+    "env_amt": 0.28,
+    "detune": 0.74,
+    "echo_fb": 0.43,
+    "stereo_w": 0.85,
+    "level": 0.72
+  }
+}

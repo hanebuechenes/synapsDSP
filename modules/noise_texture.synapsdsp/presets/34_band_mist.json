@@ -1,0 +1,12 @@
+{
+  "name": "34_band_mist_34",
+  "seed": 6678,
+  "params": {
+    "color": 1,
+    "bp_hz": 1178.0,
+    "q": 2.3,
+    "burst_ms": 654.0,
+    "fade_ms": 486.0,
+    "level": 0.68
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "48_tri_bass_48",
+  "seed": 3916,
+  "params": {
+    "freq_hz": 109.0,
+    "waveform": 0,
+    "drive": 0.65,
+    "decay_ms": 1186.0,
+    "sub_octave": 0.51,
+    "lp_hz": 1324.0,
+    "level": 0.75
+  }
+}

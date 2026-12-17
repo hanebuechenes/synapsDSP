@@ -1,0 +1,14 @@
+{
+  "name": "05_sub_alarm_5",
+  "seed": 13185,
+  "params": {
+    "base_hz": 205.3,
+    "lfo_hz": 8.75,
+    "lfo_depth": 0.7,
+    "echo_ms": 345.0,
+    "feedback": 0.55,
+    "cutoff_hz": 1305.0,
+    "drive": 0.7,
+    "level": 0.76
+  }
+}

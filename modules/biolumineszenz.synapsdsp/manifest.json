@@ -4,7 +4,14 @@
   "name": "Biolumineszenz",
   "version": "0.2.0",
   "category": "generator",
-  "tags": ["biolumineszenz", "abyssal", "reef", "swarm", "vent", "synapsneuro"],
+  "tags": [
+    "biolumineszenz",
+    "abyssal",
+    "reef",
+    "swarm",
+    "vent",
+    "synapsneuro"
+  ],
   "entry_symbol": "synaps_dsp_get_api",
   "determinism": {
     "supports_seed": true,
@@ -14,13 +21,50 @@
     "audio_inputs": 0,
     "audio_outputs": 2,
     "mod_inputs": [
-      {"index": 0, "id": "mod_drift", "name": "Drift / Swarm Mod", "range": [-1.0, 1.0]},
-      {"index": 1, "id": "mod_glow", "name": "Glow Hz Mod", "range": [-1.0, 1.0]},
-      {"index": 2, "id": "mod_shimmer", "name": "Shimmer Mod", "range": [-1.0, 1.0]},
-      {"index": 3, "id": "mod_pulse", "name": "Pulse / Level Mod", "range": [-1.0, 1.0]}
+      {
+        "index": 0,
+        "id": "mod_drift",
+        "name": "Drift / Swarm Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_glow",
+        "name": "Glow Hz Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_shimmer",
+        "name": "Shimmer Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_pulse",
+        "name": "Pulse / Level Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
     ],
     "mod_outputs": [],
-    "events": ["gate", "note_on", "note_off", "cc"]
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
   },
   "params": [
     {
@@ -111,5 +155,7 @@
   "targets": {
     "linux_x86_64": "bin/linux_x86_64/libbiolumineszenz.so"
   },
-  "presets_dir": "presets"
+  "presets_dir": "presets",
+  "type": "synthesizer",
+  "style": "none"
 }

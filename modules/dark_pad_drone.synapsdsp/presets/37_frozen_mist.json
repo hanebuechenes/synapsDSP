@@ -1,0 +1,15 @@
+{
+  "name": "37_frozen_mist_37",
+  "seed": 4729,
+  "params": {
+    "root_hz": 106.7,
+    "detune": 0.77,
+    "spread": 0.48,
+    "filter_hz": 2649.0,
+    "reso": 0.31,
+    "attack_ms": 1133.0,
+    "release_ms": 1341.0,
+    "freeze": 0.65,
+    "level": 0.7
+  }
+}

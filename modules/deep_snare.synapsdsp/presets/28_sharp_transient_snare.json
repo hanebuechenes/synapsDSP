@@ -1,0 +1,17 @@
+{
+  "name": "Sharp Transient Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 57.0,
+    "decay": 0.18,
+    "snap": 0.82,
+    "noise": 0.68,
+    "tone": 0.66,
+    "metal": 0.7,
+    "dub_tail": 0.22,
+    "stereo": 0.36,
+    "drive": 0.42,
+    "level": 0.91
+  }
+}

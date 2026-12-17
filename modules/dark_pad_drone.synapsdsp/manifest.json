@@ -1,0 +1,123 @@
+{
+  "id": "dark_pad_drone",
+  "name": "Dark Pad Drone",
+  "version": "0.1.0",
+  "category": "Texture Synth",
+  "library": "libdark_pad_drone.so",
+  "audio_inputs": 0,
+  "audio_outputs": 2,
+  "mod_inputs": 4,
+  "mod_outputs": 0,
+  "type": "synthesizer",
+  "style": "deep_techno",
+  "params": [
+    {
+      "index": 0,
+      "id": "root_hz",
+      "name": "Root Hz",
+      "unit": "Hz",
+      "group": "Drone",
+      "min": 36.0,
+      "max": 220.0,
+      "default": 65.0,
+      "step": 0.5,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "detune",
+      "name": "Detune",
+      "unit": "",
+      "group": "Pad",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.42,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "spread",
+      "name": "Spread",
+      "unit": "",
+      "group": "Pad",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.75,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "filter_hz",
+      "name": "Filter Hz",
+      "unit": "Hz",
+      "group": "Filter",
+      "min": 110.0,
+      "max": 3600.0,
+      "default": 780.0,
+      "step": 5.0,
+      "curve": "log"
+    },
+    {
+      "index": 4,
+      "id": "reso",
+      "name": "Reso",
+      "unit": "",
+      "group": "Filter",
+      "min": 0.0,
+      "max": 0.85,
+      "default": 0.34,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "attack_ms",
+      "name": "Attack ms",
+      "unit": "ms",
+      "group": "Env",
+      "min": 20.0,
+      "max": 1500.0,
+      "default": 240.0,
+      "step": 5.0,
+      "curve": "log"
+    },
+    {
+      "index": 6,
+      "id": "release_ms",
+      "name": "Release ms",
+      "unit": "ms",
+      "group": "Env",
+      "min": 60.0,
+      "max": 2000.0,
+      "default": 620.0,
+      "step": 5.0,
+      "curve": "log"
+    },
+    {
+      "index": 7,
+      "id": "freeze",
+      "name": "Freeze",
+      "unit": "",
+      "group": "Space",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "level",
+      "name": "Level",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.7,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

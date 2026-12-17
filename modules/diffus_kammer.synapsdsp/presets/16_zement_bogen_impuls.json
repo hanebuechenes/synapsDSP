@@ -1,0 +1,17 @@
+{
+  "name": "Zement Bogen Impuls",
+  "seed": 1637,
+  "params": {
+    "base_hz": 54.0,
+    "rate": 0.52,
+    "timbre": 0.64,
+    "chamber_mode": 1.0,
+    "diffusion": 0.6,
+    "damp_hz": 2240.0,
+    "feedback": 0.56,
+    "width": 0.72,
+    "impulse": 0.82,
+    "space": 0.6,
+    "level": 0.76
+  }
+}

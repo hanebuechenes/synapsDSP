@@ -1,0 +1,17 @@
+{
+  "name": "Wolkenkammer Glas Schleier",
+  "seed": 2179,
+  "params": {
+    "base_hz": 138.0,
+    "rate": 0.32,
+    "timbre": 0.68,
+    "chamber_mode": 3.0,
+    "diffusion": 0.92,
+    "damp_hz": 5400.0,
+    "feedback": 0.62,
+    "width": 0.96,
+    "impulse": 0.08,
+    "space": 0.82,
+    "level": 0.7
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Deep Heliopause Drift",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.16,
+    "doppler": 0.24,
+    "focus": 0,
+    "proxim": 0.6,
+    "corona": 0.48,
+    "storm_jup": 0.34,
+    "ring_sat": 0.64,
+    "gravity_res": 0.88,
+    "trans": -8.0,
+    "warmth": 0.88,
+    "space_3d": 0.98,
+    "stereo_w": 0.94,
+    "level": 0.66
+  }
+}

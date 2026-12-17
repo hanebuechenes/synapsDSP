@@ -1,0 +1,12 @@
+{
+  "name": "38_acid_bleep_38",
+  "seed": 7746,
+  "params": {
+    "ping_hz": 987.1,
+    "resonance": 0.86,
+    "decay_ms": 84.0,
+    "pulse_width": 0.42,
+    "drive": 0.53,
+    "level": 0.72
+  }
+}

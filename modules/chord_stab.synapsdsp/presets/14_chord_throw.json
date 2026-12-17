@@ -1,0 +1,14 @@
+{
+  "name": "14_chord_throw_14",
+  "seed": 8338,
+  "params": {
+    "root_hz": 162.3,
+    "chord_type": 2,
+    "voicing": 1,
+    "delay_ms": 807.0,
+    "feedback": 0.51,
+    "lp_cutoff": 2794.0,
+    "wet_dry": 0.66,
+    "level": 0.72
+  }
+}

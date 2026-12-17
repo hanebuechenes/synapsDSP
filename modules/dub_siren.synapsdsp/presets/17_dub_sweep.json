@@ -1,0 +1,14 @@
+{
+  "name": "17_dub_sweep_17",
+  "seed": 13389,
+  "params": {
+    "base_hz": 229.2,
+    "lfo_hz": 12.65,
+    "lfo_depth": 0.34,
+    "echo_ms": 981.0,
+    "feedback": 0.77,
+    "cutoff_hz": 3669.0,
+    "drive": 0.38,
+    "level": 0.76
+  }
+}

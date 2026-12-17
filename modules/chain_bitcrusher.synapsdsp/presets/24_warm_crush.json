@@ -1,0 +1,11 @@
+{
+  "name": "24_warm_crush_24",
+  "seed": 21508,
+  "params": {
+    "sr_div": 17.5,
+    "bits": 9.0,
+    "tone_hz": 6234.0,
+    "mix": 0.62,
+    "level": 0.78
+  }
+}

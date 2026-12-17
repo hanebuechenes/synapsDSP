@@ -1,0 +1,18 @@
+{
+  "name": "Icefall Rumble",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 128.0,
+    "drift": 0.58,
+    "shimmer": 0.54,
+    "crack_amt": 0.74,
+    "calve_amt": 0.88,
+    "frost_hz": 1650.0,
+    "echo_decay": 0.64,
+    "chaos_rate": 0.72,
+    "space": 0.76,
+    "stereo_w": 0.9,
+    "level": 0.25
+  }
+}

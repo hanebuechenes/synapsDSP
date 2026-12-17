@@ -1,0 +1,15 @@
+{
+  "name": "Interstellar Fifth",
+  "engine": "spacedrone",
+  "version": "2.0.0",
+  "params": {
+    "drone": 0.6,
+    "detune": 0.28,
+    "sub": 0.62,
+    "space": 0.72,
+    "sweep": 0.34,
+    "root": 0.0,
+    "stereo": 0.7,
+    "level": 0.74
+  }
+}

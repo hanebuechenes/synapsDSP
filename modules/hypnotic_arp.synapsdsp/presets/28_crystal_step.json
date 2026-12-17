@@ -1,0 +1,18 @@
+{
+  "name": "28_crystal_step_28",
+  "seed": 1813,
+  "params": {
+    "root_hz": 121.8,
+    "rate_hz": 10.9,
+    "pattern": 0,
+    "gate": 0.23,
+    "glide": 0.58,
+    "cutoff_hz": 464.0,
+    "reso": 0.77,
+    "env_amt": 0.39,
+    "detune": 0.26,
+    "echo_fb": 0.59,
+    "stereo_w": 0.4,
+    "level": 0.72
+  }
+}

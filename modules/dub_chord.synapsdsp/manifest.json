@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.dub_chord",
+  "name": "DubChord",
+  "version": "0.1.0",
+  "category": "synth",
+  "tags": [
+    "dub_chord",
+    "synapsdsp",
+    "deep_techno",
+    "chord"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1337
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_pitch",
+        "name": "Pitch Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_detune",
+        "name": "Detune Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 2,
+        "id": "mod_filter",
+        "name": "Filter Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 3,
+        "id": "mod_echo",
+        "name": "Echo Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": [],
+    "events": [
+      "gate",
+      "note_on",
+      "note_off",
+      "cc"
+    ]
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "root_hz",
+      "name": "Root Hz",
+      "group": "Chord",
+      "unit": "Hz",
+      "min": 45.0,
+      "max": 260.0,
+      "default": 82.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "chord_mode",
+      "name": "Chord Mode",
+      "group": "Chord",
+      "unit": "",
+      "min": 0.0,
+      "max": 3.0,
+      "default": 1.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "detune",
+      "name": "Detune",
+      "group": "Chord",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.32,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "cutoff_hz",
+      "name": "Cutoff Hz",
+      "group": "Filter",
+      "unit": "Hz",
+      "min": 140.0,
+      "max": 6400.0,
+      "default": 1450.0,
+      "step": 10.0,
+      "curve": "log"
+    },
+    {
+      "index": 4,
+      "id": "reso",
+      "name": "Reso",
+      "group": "Filter",
+      "unit": "",
+      "min": 0.0,
+      "max": 0.92,
+      "default": 0.38,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "env_amt",
+      "name": "Env Amt",
+      "group": "Stab",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.65,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "decay_ms",
+      "name": "Decay ms",
+      "group": "Stab",
+      "unit": "ms",
+      "min": 45.0,
+      "max": 1200.0,
+      "default": 260.0,
+      "step": 5.0,
+      "curve": "log"
+    },
+    {
+      "index": 7,
+      "id": "drive",
+      "name": "Drive",
+      "group": "Stab",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 8,
+      "id": "echo_fb",
+      "name": "Echo FB",
+      "group": "Echo",
+      "unit": "",
+      "min": 0.0,
+      "max": 0.85,
+      "default": 0.46,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 9,
+      "id": "echo_time",
+      "name": "Echo Time",
+      "group": "Echo",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 10,
+      "id": "stereo_w",
+      "name": "Stereo W",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.76,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 11,
+      "id": "level",
+      "name": "Level",
+      "group": "Output",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.74,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ],
+  "targets": {
+    "linux_x86_64": "bin/linux_x86_64/libdub_chord.so"
+  },
+  "presets_dir": "presets",
+  "type": "synthesizer",
+  "style": "none"
+}

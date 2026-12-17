@@ -1,0 +1,14 @@
+{
+  "name": "28_sus_echo_28",
+  "seed": 8576,
+  "params": {
+    "root_hz": 108.3,
+    "chord_type": 1,
+    "voicing": 2,
+    "delay_ms": 569.0,
+    "feedback": 0.25,
+    "lp_cutoff": 528.0,
+    "wet_dry": 0.42,
+    "level": 0.72
+  }
+}

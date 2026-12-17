@@ -1,0 +1,17 @@
+{
+  "name": "Saturated Closed Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 71.0,
+    "decay": 0.13,
+    "metal": 0.72,
+    "noise": 0.72,
+    "hpf": 0.54,
+    "lpf": 0.74,
+    "inharm": 0.52,
+    "stereo": 0.34,
+    "drive": 0.62,
+    "level": 0.96
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Deep Room Backbeat",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 49.0,
+    "decay": 0.4,
+    "snap": 0.54,
+    "noise": 0.58,
+    "tone": 0.42,
+    "metal": 0.52,
+    "dub_tail": 0.68,
+    "stereo": 0.68,
+    "drive": 0.36,
+    "level": 0.74
+  }
+}

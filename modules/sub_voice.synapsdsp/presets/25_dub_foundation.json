@@ -1,0 +1,13 @@
+{
+  "name": "25_dub_foundation_25",
+  "seed": 3525,
+  "params": {
+    "freq_hz": 129.2,
+    "waveform": 1,
+    "drive": 0.08,
+    "decay_ms": 105.0,
+    "sub_octave": 0.4,
+    "lp_hz": 815.0,
+    "level": 0.75
+  }
+}

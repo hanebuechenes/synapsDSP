@@ -1,0 +1,21 @@
+{
+  "name": "Hollow Trunk",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 73.42,
+    "scale_mode": 4,
+    "micro_bio": 0.22,
+    "sap_flow": 0.66,
+    "growth": 0.64,
+    "cavity_res": 0.94,
+    "wood_modal": 0.85,
+    "leaf_canopy": 0.14,
+    "pulse_rate": 0.24,
+    "bio_coupling": 0.58,
+    "warmth": 0.88,
+    "space_3d": 0.84,
+    "stereo_w": 0.76,
+    "level": 0.19
+  }
+}

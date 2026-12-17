@@ -1,0 +1,13 @@
+{
+  "name": "38_freeze_bed_38",
+  "seed": 9746,
+  "params": {
+    "pitch_hz": 431.0,
+    "grain_ms": 36.0,
+    "density": 0.9,
+    "freeze": 0.71,
+    "filter_hz": 2366.0,
+    "spread": 0.75,
+    "level": 0.7
+  }
+}

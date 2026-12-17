@@ -1,0 +1,14 @@
+{
+  "name": "14_echo_wail_14",
+  "seed": 13338,
+  "params": {
+    "base_hz": 138.2,
+    "lfo_hz": 7.55,
+    "lfo_depth": 0.79,
+    "echo_ms": 822.0,
+    "feedback": 0.56,
+    "cutoff_hz": 3078.0,
+    "drive": 0.87,
+    "level": 0.76
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Spleiss Rhythmus Band",
+  "seed": 3413,
+  "params": {
+    "tone_hz": 114.0,
+    "wow_flt": 0.48,
+    "flutter_spd": 0.64,
+    "sat_drive": 0.64,
+    "hiss_lp": 2300.0,
+    "hiss_amt": 0.38,
+    "tape_stage": 1.0,
+    "splice": 0.92,
+    "drift": 0.36,
+    "loop_fb": 0.49,
+    "loop_sp": 0.58,
+    "stereo_w": 0.77,
+    "level": 0.74
+  }
+}

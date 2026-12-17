@@ -1,0 +1,12 @@
+{
+  "name": "48_dub_swirl_48",
+  "seed": 19916,
+  "params": {
+    "rate_hz": 2.48,
+    "depth": 0.77,
+    "feedback": 0.22,
+    "spread": 0.63,
+    "mix": 0.41,
+    "level": 0.8
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Morning Dew Fern",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 220.0,
+    "scale_mode": 7,
+    "micro_bio": 0.68,
+    "sap_flow": 0.54,
+    "growth": 0.5,
+    "cavity_res": 0.42,
+    "wood_modal": 0.38,
+    "leaf_canopy": 0.66,
+    "pulse_rate": 0.46,
+    "bio_coupling": 0.46,
+    "warmth": 0.72,
+    "space_3d": 0.75,
+    "stereo_w": 0.9,
+    "level": 0.44
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Gritty Trench Perc",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 56.0,
+    "decay": 0.24,
+    "fm_amt": 0.7,
+    "reso": 0.66,
+    "freq_hz": 0.5,
+    "noise": 0.58,
+    "dub_tail": 0.4,
+    "stereo": 0.42,
+    "drive": 0.68,
+    "level": 0.65
+  }
+}

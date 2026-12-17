@@ -1,0 +1,12 @@
+{
+  "name": "19_wide_space_19",
+  "seed": 15423,
+  "params": {
+    "room": 0.51,
+    "damp": 0.12,
+    "predelay_ms": 3.0,
+    "width": 0.95,
+    "wet": 0.23,
+    "level": 0.8
+  }
+}

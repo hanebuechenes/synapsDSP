@@ -1,0 +1,11 @@
+{
+  "name": "22_sr_step_22",
+  "seed": 21474,
+  "params": {
+    "sr_div": 6.5,
+    "bits": 11.5,
+    "tone_hz": 5752.0,
+    "mix": 0.48,
+    "level": 0.78
+  }
+}

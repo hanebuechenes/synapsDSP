@@ -1,0 +1,17 @@
+{
+  "name": "Trench Snare Final",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 51.0,
+    "decay": 0.28,
+    "snap": 0.66,
+    "noise": 0.68,
+    "tone": 0.52,
+    "metal": 0.66,
+    "dub_tail": 0.48,
+    "stereo": 0.46,
+    "drive": 0.46,
+    "level": 0.85
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Subterranean Bulb",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 61.74,
+    "scale_mode": 1,
+    "micro_bio": 0.7,
+    "sap_flow": 0.8,
+    "growth": 0.64,
+    "cavity_res": 0.95,
+    "wood_modal": 0.52,
+    "leaf_canopy": 0.08,
+    "pulse_rate": 0.25,
+    "bio_coupling": 0.84,
+    "warmth": 0.92,
+    "space_3d": 0.86,
+    "stereo_w": 0.75,
+    "level": 0.23
+  }
+}

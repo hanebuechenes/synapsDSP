@@ -1,0 +1,17 @@
+{
+  "name": "Velvet Heat Wave",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.3,
+    "crackle": 0.28,
+    "plasma": 0.32,
+    "heat_lp": 490.0,
+    "plasma_hz": 600.0,
+    "erupt_dec": 0.7,
+    "echo_fb": 0.46,
+    "space": 0.78,
+    "stereo_w": 0.76,
+    "level": 0.88
+  }
+}

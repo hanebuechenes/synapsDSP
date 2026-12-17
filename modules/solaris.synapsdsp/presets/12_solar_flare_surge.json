@@ -1,0 +1,20 @@
+{
+  "name": "Solar Flare Surge",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.68,
+    "doppler": 0.7,
+    "focus": 1,
+    "proxim": 0.84,
+    "corona": 0.92,
+    "storm_jup": 0.76,
+    "ring_sat": 0.52,
+    "gravity_res": 0.64,
+    "trans": 3.0,
+    "warmth": 0.64,
+    "space_3d": 0.78,
+    "stereo_w": 0.92,
+    "level": 0.66
+  }
+}

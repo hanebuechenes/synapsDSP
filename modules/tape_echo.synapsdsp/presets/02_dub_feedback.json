@@ -1,0 +1,13 @@
+{
+  "name": "02_dub_feedback_2",
+  "seed": 12134,
+  "params": {
+    "root_hz": 112.2,
+    "time_ms": 154.0,
+    "feedback": 0.31,
+    "wow": 0.23,
+    "lp_hz": 598.0,
+    "wet_dry": 0.34,
+    "level": 0.72
+  }
+}

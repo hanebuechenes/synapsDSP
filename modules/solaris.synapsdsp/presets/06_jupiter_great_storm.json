@@ -1,0 +1,20 @@
+{
+  "name": "Jupiter Great Storm",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.58,
+    "doppler": 0.64,
+    "focus": 6,
+    "proxim": 0.82,
+    "corona": 0.62,
+    "storm_jup": 0.94,
+    "ring_sat": 0.56,
+    "gravity_res": 0.78,
+    "trans": -5.0,
+    "warmth": 0.8,
+    "space_3d": 0.86,
+    "stereo_w": 0.94,
+    "level": 0.61
+  }
+}

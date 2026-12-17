@@ -1,0 +1,17 @@
+{
+  "name": "Foerderturm Nachhall",
+  "seed": 1861,
+  "params": {
+    "base_hz": 62.0,
+    "rate": 0.26,
+    "timbre": 0.49,
+    "chamber_mode": 2.0,
+    "diffusion": 0.82,
+    "damp_hz": 2150.0,
+    "feedback": 0.78,
+    "width": 0.9,
+    "impulse": 0.45,
+    "space": 0.9,
+    "level": 0.73
+  }
+}

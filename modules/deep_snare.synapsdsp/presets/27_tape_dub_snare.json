@@ -1,0 +1,17 @@
+{
+  "name": "Tape Dub Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 52.0,
+    "decay": 0.34,
+    "snap": 0.48,
+    "noise": 0.66,
+    "tone": 0.4,
+    "metal": 0.44,
+    "dub_tail": 0.76,
+    "stereo": 0.6,
+    "drive": 0.54,
+    "level": 0.69
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "24_velvet_cloud_24",
+  "seed": 4508,
+  "params": {
+    "root_hz": 148.4,
+    "detune": 0.51,
+    "spread": 0.38,
+    "filter_hz": 868.0,
+    "reso": 0.6,
+    "attack_ms": 366.0,
+    "release_ms": 392.0,
+    "freeze": 0.2,
+    "level": 0.7
+  }
+}

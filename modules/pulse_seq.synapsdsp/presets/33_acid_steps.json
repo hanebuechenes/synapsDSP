@@ -1,0 +1,12 @@
+{
+  "name": "33_acid_steps_33",
+  "seed": 11661,
+  "params": {
+    "rate_hz": 9.4,
+    "gate": 0.54,
+    "accent": 0.33,
+    "pitch_hz": 297.7,
+    "cutoff_hz": 1409.0,
+    "level": 0.72
+  }
+}

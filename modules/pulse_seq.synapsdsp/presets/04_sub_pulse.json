@@ -1,0 +1,12 @@
+{
+  "name": "04_sub_pulse_4",
+  "seed": 11168,
+  "params": {
+    "rate_hz": 6.7,
+    "gate": 0.44,
+    "accent": 0.54,
+    "pitch_hz": 175.3,
+    "cutoff_hz": 1012.0,
+    "level": 0.72
+  }
+}

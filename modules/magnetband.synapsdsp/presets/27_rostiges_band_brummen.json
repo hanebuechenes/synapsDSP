@@ -1,0 +1,19 @@
+{
+  "name": "Rostiges Band Brummen",
+  "seed": 3253,
+  "params": {
+    "tone_hz": 74.0,
+    "wow_flt": 0.7,
+    "flutter_spd": 0.58,
+    "sat_drive": 0.82,
+    "hiss_lp": 960.0,
+    "hiss_amt": 0.72,
+    "tape_stage": 2.0,
+    "splice": 0.48,
+    "drift": 0.6,
+    "loop_fb": 0.5,
+    "loop_sp": 0.58,
+    "stereo_w": 0.72,
+    "level": 0.75
+  }
+}

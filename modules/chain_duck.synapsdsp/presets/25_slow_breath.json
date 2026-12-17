@@ -1,0 +1,11 @@
+{
+  "name": "25_slow_breath_25",
+  "seed": 22525,
+  "params": {
+    "sens": 0.15,
+    "depth": 0.81,
+    "atk_ms": 20.5,
+    "rel_ms": 135.0,
+    "level": 0.82
+  }
+}

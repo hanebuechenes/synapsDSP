@@ -1,0 +1,18 @@
+{
+  "name": "Sub-Ice Vortex",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 160.0,
+    "drift": 0.56,
+    "shimmer": 0.56,
+    "crack_amt": 0.6,
+    "calve_amt": 0.68,
+    "frost_hz": 2000.0,
+    "echo_decay": 0.76,
+    "chaos_rate": 0.58,
+    "space": 0.85,
+    "stereo_w": 0.92,
+    "level": 0.25
+  }
+}

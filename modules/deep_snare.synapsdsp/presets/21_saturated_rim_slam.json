@@ -1,0 +1,17 @@
+{
+  "name": "Saturated Rim Slam",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 52.0,
+    "decay": 0.22,
+    "snap": 0.84,
+    "noise": 0.6,
+    "tone": 0.56,
+    "metal": 0.8,
+    "dub_tail": 0.28,
+    "stereo": 0.38,
+    "drive": 0.78,
+    "level": 0.85
+  }
+}

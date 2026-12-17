@@ -1,0 +1,17 @@
+{
+  "name": "Noisy Trench Hit",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 61.0,
+    "decay": 0.24,
+    "fm_amt": 0.42,
+    "reso": 0.54,
+    "freq_hz": 0.56,
+    "noise": 0.78,
+    "dub_tail": 0.38,
+    "stereo": 0.48,
+    "drive": 0.46,
+    "level": 0.92
+  }
+}

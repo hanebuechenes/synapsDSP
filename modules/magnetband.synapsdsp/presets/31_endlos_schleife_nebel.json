@@ -1,0 +1,19 @@
+{
+  "name": "Endlos Schleife Nebel",
+  "seed": 3299,
+  "params": {
+    "tone_hz": 112.0,
+    "wow_flt": 0.58,
+    "flutter_spd": 0.42,
+    "sat_drive": 0.54,
+    "hiss_lp": 1880.0,
+    "hiss_amt": 0.46,
+    "tape_stage": 3.0,
+    "splice": 0.24,
+    "drift": 0.82,
+    "loop_fb": 0.78,
+    "loop_sp": 0.88,
+    "stereo_w": 0.9,
+    "level": 0.73
+  }
+}

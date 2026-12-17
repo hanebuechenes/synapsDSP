@@ -1,0 +1,17 @@
+{
+  "name": "Active Caldera",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.75,
+    "crackle": 0.8,
+    "plasma": 0.82,
+    "heat_lp": 1380.0,
+    "plasma_hz": 1200.0,
+    "erupt_dec": 0.48,
+    "echo_fb": 0.4,
+    "space": 0.66,
+    "stereo_w": 0.84,
+    "level": 0.86
+  }
+}

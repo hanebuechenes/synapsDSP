@@ -1,0 +1,17 @@
+{
+  "name": "Wide Stereo Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 53.0,
+    "decay": 0.3,
+    "snap": 0.56,
+    "noise": 0.66,
+    "tone": 0.52,
+    "metal": 0.56,
+    "dub_tail": 0.64,
+    "stereo": 0.92,
+    "drive": 0.32,
+    "level": 0.85
+  }
+}

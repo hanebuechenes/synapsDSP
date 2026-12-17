@@ -1,0 +1,11 @@
+{
+  "name": "40_crisp_sat_40",
+  "seed": 17780,
+  "params": {
+    "drive": 0.25,
+    "fold": 0.13,
+    "tone_hz": 1530.0,
+    "mix": 0.4,
+    "level": 0.78
+  }
+}

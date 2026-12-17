@@ -1,0 +1,17 @@
+{
+  "name": "Hollow Tube Hit",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 53.0,
+    "decay": 0.38,
+    "fm_amt": 0.52,
+    "reso": 0.76,
+    "freq_hz": 0.38,
+    "noise": 0.28,
+    "dub_tail": 0.46,
+    "stereo": 0.38,
+    "drive": 0.32,
+    "level": 0.46
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Long Outro Heat",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.22,
+    "crackle": 0.32,
+    "plasma": 0.26,
+    "heat_lp": 440.0,
+    "plasma_hz": 490.0,
+    "erupt_dec": 0.9,
+    "echo_fb": 0.54,
+    "space": 0.92,
+    "stereo_w": 0.85,
+    "level": 0.86
+  }
+}

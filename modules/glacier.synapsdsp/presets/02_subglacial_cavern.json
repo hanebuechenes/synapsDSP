@@ -1,0 +1,18 @@
+{
+  "name": "Subglacial Cavern",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 110.0,
+    "drift": 0.24,
+    "shimmer": 0.3,
+    "crack_amt": 0.28,
+    "calve_amt": 0.64,
+    "frost_hz": 1100.0,
+    "echo_decay": 0.82,
+    "chaos_rate": 0.22,
+    "space": 0.92,
+    "stereo_w": 0.78,
+    "level": 0.26
+  }
+}

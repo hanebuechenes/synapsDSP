@@ -1,0 +1,12 @@
+{
+  "name": "32_bbd_thick_32",
+  "seed": 20644,
+  "params": {
+    "rate_hz": 3.25,
+    "depth": 0.83,
+    "delay_ms": 5.0,
+    "spread": 0.42,
+    "mix": 0.54,
+    "level": 0.8
+  }
+}

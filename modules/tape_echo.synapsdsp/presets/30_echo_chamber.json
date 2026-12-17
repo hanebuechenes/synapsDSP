@@ -1,0 +1,13 @@
+{
+  "name": "30_echo_chamber_30",
+  "seed": 12610,
+  "params": {
+    "root_hz": 210.5,
+    "time_ms": 350.0,
+    "feedback": 0.63,
+    "wow": 0.11,
+    "lp_hz": 1510.0,
+    "wet_dry": 0.78,
+    "level": 0.72
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Dark Echo Drift",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 51.9,
+    "fifth": 0.5,
+    "drip_rt": 0.42,
+    "cave_lp": 390.0,
+    "space": 0.89,
+    "stereo_w": 0.76,
+    "level": 0.84
+  }
+}

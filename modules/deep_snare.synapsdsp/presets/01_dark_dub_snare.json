@@ -1,0 +1,17 @@
+{
+  "name": "Dark Dub Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 50.0,
+    "decay": 0.3,
+    "snap": 0.54,
+    "noise": 0.64,
+    "tone": 0.42,
+    "metal": 0.48,
+    "dub_tail": 0.62,
+    "stereo": 0.44,
+    "drive": 0.34,
+    "level": 0.88
+  }
+}

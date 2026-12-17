@@ -1,0 +1,20 @@
+{
+  "name": "Plasma Arc Corona",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.48,
+    "doppler": 0.34,
+    "focus": 1,
+    "proxim": 0.66,
+    "corona": 0.88,
+    "storm_jup": 0.48,
+    "ring_sat": 0.4,
+    "gravity_res": 0.52,
+    "trans": 2.0,
+    "warmth": 0.66,
+    "space_3d": 0.8,
+    "stereo_w": 0.92,
+    "level": 0.68
+  }
+}

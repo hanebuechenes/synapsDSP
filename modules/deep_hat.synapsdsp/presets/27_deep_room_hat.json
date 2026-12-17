@@ -1,0 +1,17 @@
+{
+  "name": "Deep Room Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 69.0,
+    "decay": 0.42,
+    "metal": 0.52,
+    "noise": 0.76,
+    "hpf": 0.42,
+    "lpf": 0.58,
+    "inharm": 0.44,
+    "stereo": 0.7,
+    "drive": 0.2,
+    "level": 0.99
+  }
+}

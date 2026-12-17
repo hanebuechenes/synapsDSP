@@ -1,0 +1,14 @@
+{
+  "name": "07_dub_sweep_7",
+  "seed": 13219,
+  "params": {
+    "base_hz": 266.0,
+    "lfo_hz": 12.15,
+    "lfo_depth": 0.88,
+    "echo_ms": 451.0,
+    "feedback": 0.69,
+    "cutoff_hz": 1699.0,
+    "drive": 0.92,
+    "level": 0.76
+  }
+}

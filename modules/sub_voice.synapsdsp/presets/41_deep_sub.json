@@ -1,0 +1,13 @@
+{
+  "name": "41_deep_sub_41",
+  "seed": 3797,
+  "params": {
+    "freq_hz": 123.4,
+    "waveform": 2,
+    "drive": 0.77,
+    "decay_ms": 857.0,
+    "sub_octave": 0.77,
+    "lp_hz": 743.0,
+    "level": 0.75
+  }
+}

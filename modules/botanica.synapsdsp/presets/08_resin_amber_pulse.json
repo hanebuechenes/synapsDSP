@@ -1,0 +1,21 @@
+{
+  "name": "Resin Amber Pulse",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 98.0,
+    "scale_mode": 3,
+    "micro_bio": 0.56,
+    "sap_flow": 0.88,
+    "growth": 0.7,
+    "cavity_res": 0.72,
+    "wood_modal": 0.62,
+    "leaf_canopy": 0.18,
+    "pulse_rate": 0.4,
+    "bio_coupling": 0.78,
+    "warmth": 0.9,
+    "space_3d": 0.72,
+    "stereo_w": 0.74,
+    "level": 0.32
+  }
+}

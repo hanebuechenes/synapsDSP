@@ -1,0 +1,12 @@
+{
+  "name": "50_clock_stab_50",
+  "seed": 11950,
+  "params": {
+    "rate_hz": 14.0,
+    "gate": 0.42,
+    "accent": 0.5,
+    "pitch_hz": 435.0,
+    "cutoff_hz": 4690.0,
+    "level": 0.72
+  }
+}

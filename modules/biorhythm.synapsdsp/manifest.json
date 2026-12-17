@@ -238,5 +238,7 @@
   "targets": {
     "linux_x86_64": "bin/linux_x86_64/libbiorhythm.so"
   },
-  "presets_dir": "presets"
+  "presets_dir": "presets",
+  "type": "synthesizer",
+  "style": "none"
 }

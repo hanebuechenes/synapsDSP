@@ -1,0 +1,111 @@
+{
+  "id": "dub_siren",
+  "name": "Dub Siren",
+  "version": "0.1.0",
+  "type": "synthesizer",
+  "category": "Dub & Siren",
+  "library": "libdub_siren.so",
+  "audio_inputs": 0,
+  "audio_outputs": 2,
+  "mod_inputs": 4,
+  "mod_outputs": 0,
+  "style": "deep_techno",
+  "params": [
+    {
+      "index": 0,
+      "id": "base_hz",
+      "name": "Base Hz",
+      "unit": "Hz",
+      "group": "Siren",
+      "min": 45.0,
+      "max": 520.0,
+      "default": 130.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "lfo_hz",
+      "name": "LFO Rate",
+      "unit": "Hz",
+      "group": "Siren",
+      "min": 0.15,
+      "max": 18.0,
+      "default": 2.4,
+      "step": 0.05,
+      "curve": "log"
+    },
+    {
+      "index": 2,
+      "id": "lfo_depth",
+      "name": "LFO Depth",
+      "unit": "",
+      "group": "Siren",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.68,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "echo_ms",
+      "name": "Echo Time",
+      "unit": "ms",
+      "group": "Echo",
+      "min": 50.0,
+      "max": 1200.0,
+      "default": 360.0,
+      "step": 5.0,
+      "curve": "log"
+    },
+    {
+      "index": 4,
+      "id": "feedback",
+      "name": "Feedback",
+      "unit": "",
+      "group": "Echo",
+      "min": 0.0,
+      "max": 0.85,
+      "default": 0.58,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "cutoff_hz",
+      "name": "Filter Hz",
+      "unit": "Hz",
+      "group": "Filter",
+      "min": 180.0,
+      "max": 6800.0,
+      "default": 1850.0,
+      "step": 10.0,
+      "curve": "log"
+    },
+    {
+      "index": 6,
+      "id": "drive",
+      "name": "Drive",
+      "unit": "",
+      "group": "Siren",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "level",
+      "name": "Level",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.76,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

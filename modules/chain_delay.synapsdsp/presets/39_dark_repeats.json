@@ -1,0 +1,12 @@
+{
+  "name": "39_dark_repeats_39",
+  "seed": 16763,
+  "params": {
+    "time_ms": 1166.0,
+    "feedback": 0.17,
+    "lp_hz": 2069.0,
+    "pingpong": 0.14,
+    "wet_dry": 0.68,
+    "level": 0.8
+  }
+}

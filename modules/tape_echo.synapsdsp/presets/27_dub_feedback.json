@@ -1,0 +1,13 @@
+{
+  "name": "27_dub_feedback_27",
+  "seed": 12559,
+  "params": {
+    "root_hz": 137.8,
+    "time_ms": 209.0,
+    "feedback": 0.39,
+    "wow": 0.72,
+    "lp_hz": 973.0,
+    "wet_dry": 0.57,
+    "level": 0.72
+  }
+}

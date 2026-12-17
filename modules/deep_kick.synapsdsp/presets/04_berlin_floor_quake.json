@@ -1,0 +1,17 @@
+{
+  "name": "Berlin Floor Quake",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 29.0,
+    "decay": 0.76,
+    "pitch_env": 0.64,
+    "pitch_decay": 0.38,
+    "punch": 0.7,
+    "sub_weight": 0.94,
+    "tone": 0.4,
+    "drive": 0.48,
+    "click": 0.26,
+    "level": 0.25
+  }
+}

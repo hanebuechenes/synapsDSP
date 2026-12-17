@@ -1,0 +1,19 @@
+{
+  "name": "Capstan Prall Puls",
+  "seed": 3037,
+  "params": {
+    "tone_hz": 146.0,
+    "wow_flt": 0.25,
+    "flutter_spd": 0.52,
+    "sat_drive": 0.62,
+    "hiss_lp": 3150.0,
+    "hiss_amt": 0.25,
+    "tape_stage": 0.0,
+    "splice": 0.55,
+    "drift": 0.24,
+    "loop_fb": 0.42,
+    "loop_sp": 0.52,
+    "stereo_w": 0.74,
+    "level": 0.75
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "30_dub_cut_30",
+  "seed": 14610,
+  "params": {
+    "cutoff_hz": 7290.0,
+    "reso": 0.44,
+    "mode": 0,
+    "drive": 0.8,
+    "mix": 0.5,
+    "level": 0.8
+  }
+}

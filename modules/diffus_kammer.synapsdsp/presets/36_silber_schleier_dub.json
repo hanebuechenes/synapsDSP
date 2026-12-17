@@ -1,0 +1,17 @@
+{
+  "name": "Silber Schleier Dub",
+  "seed": 2347,
+  "params": {
+    "base_hz": 74.0,
+    "rate": 0.39,
+    "timbre": 0.58,
+    "chamber_mode": 3.0,
+    "diffusion": 0.83,
+    "damp_hz": 4200.0,
+    "feedback": 0.66,
+    "width": 0.87,
+    "impulse": 0.28,
+    "space": 0.75,
+    "level": 0.72
+  }
+}

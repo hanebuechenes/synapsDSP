@@ -1,0 +1,14 @@
+{
+  "name": "Landslide Talus Wash",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.8,
+    "plate_hz": 62.0,
+    "magma_bl": 0.46,
+    "scree_lp": 1220.0,
+    "space": 0.82,
+    "stereo_w": 0.94,
+    "level": 0.64
+  }
+}

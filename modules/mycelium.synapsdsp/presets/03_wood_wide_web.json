@@ -1,0 +1,18 @@
+{
+  "name": "Wood Wide Web",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.58,
+    "toxicity": 0.2,
+    "space_3d": 0.88,
+    "spore_rm": 0.82,
+    "fm_depth": 0.4,
+    "spores": 0.38,
+    "root": -5.0,
+    "stereo_w": 0.9,
+    "orbit_3d": 0.76,
+    "wave_pulse": 0.48,
+    "level": 0.59
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "35_dub_dirt_35",
+  "seed": 21695,
+  "params": {
+    "sr_div": 20.0,
+    "bits": 12.5,
+    "tone_hz": 8885.0,
+    "mix": 0.71,
+    "level": 0.78
+  }
+}

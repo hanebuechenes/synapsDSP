@@ -1,0 +1,17 @@
+{
+  "name": "Long Dub Tail Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 51.0,
+    "decay": 0.52,
+    "snap": 0.48,
+    "noise": 0.68,
+    "tone": 0.46,
+    "metal": 0.46,
+    "dub_tail": 0.9,
+    "stereo": 0.74,
+    "drive": 0.3,
+    "level": 0.57
+  }
+}

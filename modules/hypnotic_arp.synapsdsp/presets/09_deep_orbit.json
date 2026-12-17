@@ -1,0 +1,18 @@
+{
+  "name": "09_deep_orbit_9",
+  "seed": 1490,
+  "params": {
+    "root_hz": 138.3,
+    "rate_hz": 14.2,
+    "pattern": 1,
+    "gate": 0.85,
+    "glide": 0.19,
+    "cutoff_hz": 1977.0,
+    "reso": 0.36,
+    "env_amt": 0.72,
+    "detune": 0.62,
+    "echo_fb": 0.27,
+    "stereo_w": 0.75,
+    "level": 0.72
+  }
+}

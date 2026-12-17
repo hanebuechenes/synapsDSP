@@ -1,0 +1,21 @@
+{
+  "name": "Aquatic Kelp Sway",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 110.0,
+    "scale_mode": 6,
+    "micro_bio": 0.56,
+    "sap_flow": 0.9,
+    "growth": 0.58,
+    "cavity_res": 0.76,
+    "wood_modal": 0.4,
+    "leaf_canopy": 0.42,
+    "pulse_rate": 0.24,
+    "bio_coupling": 0.8,
+    "warmth": 0.86,
+    "space_3d": 0.92,
+    "stereo_w": 0.9,
+    "level": 0.28
+  }
+}

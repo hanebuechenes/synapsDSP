@@ -1,0 +1,13 @@
+{
+  "name": "25_micro_ping_25",
+  "seed": 5525,
+  "params": {
+    "base_hz": 303.2,
+    "ratio": 3.0,
+    "mod_index": 1.9,
+    "idx_dec_ms": 210.0,
+    "amp_dec_ms": 220.0,
+    "tone_lp_hz": 5875.0,
+    "level": 0.72
+  }
+}

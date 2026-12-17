@@ -1,0 +1,18 @@
+{
+  "name": "Tight Kick Companion",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 35.0,
+    "decay": 0.52,
+    "warmth": 0.28,
+    "cutoff": 0.34,
+    "glide": 0.06,
+    "drive": 0.42,
+    "sub_boost": 0.86,
+    "sub_oct": 0.34,
+    "pulse_rate": 0.2,
+    "stereo_detune": 0.08,
+    "level": 0.25
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "50_velvet_wail_50",
+  "seed": 2976,
+  "params": {
+    "base_hz": 490.0,
+    "sweep_amt": 0.85,
+    "lfo_rate": 4.85,
+    "lfo_wave": 2,
+    "glide": 0.35,
+    "cutoff_hz": 5230.0,
+    "reso": 0.47,
+    "drive": 0.62,
+    "echo_time": 0.84,
+    "echo_fb": 0.72,
+    "stereo_w": 0.37,
+    "level": 0.72
+  }
+}

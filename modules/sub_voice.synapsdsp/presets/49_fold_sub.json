@@ -1,0 +1,13 @@
+{
+  "name": "49_fold_sub_49",
+  "seed": 3933,
+  "params": {
+    "freq_hz": 120.5,
+    "waveform": 1,
+    "drive": 0.74,
+    "decay_ms": 83.0,
+    "sub_octave": 0.58,
+    "lp_hz": 1407.0,
+    "level": 0.75
+  }
+}

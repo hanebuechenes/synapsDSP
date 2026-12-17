@@ -1,0 +1,11 @@
+{
+  "name": "22_wave_fold_22",
+  "seed": 17474,
+  "params": {
+    "drive": 0.82,
+    "fold": 0.27,
+    "tone_hz": 6104.0,
+    "mix": 0.52,
+    "level": 0.78
+  }
+}

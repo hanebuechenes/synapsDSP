@@ -1,0 +1,12 @@
+{
+  "name": "09_band_mist_9",
+  "seed": 6253,
+  "params": {
+    "color": 0,
+    "bp_hz": 2303.0,
+    "q": 3.8,
+    "burst_ms": 409.0,
+    "fade_ms": 281.0,
+    "level": 0.68
+  }
+}

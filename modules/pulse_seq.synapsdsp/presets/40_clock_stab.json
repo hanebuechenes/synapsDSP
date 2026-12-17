@@ -1,0 +1,12 @@
+{
+  "name": "40_clock_stab_40",
+  "seed": 11780,
+  "params": {
+    "rate_hz": 18.5,
+    "gate": 0.36,
+    "accent": 0.25,
+    "pitch_hz": 130.7,
+    "cutoff_hz": 2760.0,
+    "level": 0.72
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "34_deep_notches_34",
+  "seed": 19678,
+  "params": {
+    "rate_hz": 0.28,
+    "depth": 0.26,
+    "feedback": 0.34,
+    "spread": 0.69,
+    "mix": 0.73,
+    "level": 0.8
+  }
+}

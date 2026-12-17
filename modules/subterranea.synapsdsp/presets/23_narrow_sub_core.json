@@ -1,0 +1,14 @@
+{
+  "name": "Narrow Sub Core",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 48.0,
+    "fifth": 0.2,
+    "drip_rt": 0.2,
+    "cave_lp": 290.0,
+    "space": 0.3,
+    "stereo_w": 0.15,
+    "level": 0.88
+  }
+}

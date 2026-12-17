@@ -1,0 +1,19 @@
+{
+  "name": "Andruckrolle Feinlauf",
+  "seed": 3061,
+  "params": {
+    "tone_hz": 220.0,
+    "wow_flt": 0.16,
+    "flutter_spd": 0.38,
+    "sat_drive": 0.38,
+    "hiss_lp": 3900.0,
+    "hiss_amt": 0.18,
+    "tape_stage": 0.0,
+    "splice": 0.12,
+    "drift": 0.18,
+    "loop_fb": 0.34,
+    "loop_sp": 0.45,
+    "stereo_w": 0.68,
+    "level": 0.75
+  }
+}

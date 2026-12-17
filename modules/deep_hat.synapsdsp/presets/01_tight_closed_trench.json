@@ -1,0 +1,17 @@
+{
+  "name": "Tight Closed Trench",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 74.0,
+    "decay": 0.1,
+    "metal": 0.62,
+    "noise": 0.68,
+    "hpf": 0.64,
+    "lpf": 0.76,
+    "inharm": 0.46,
+    "stereo": 0.28,
+    "drive": 0.2,
+    "level": 1.08
+  }
+}

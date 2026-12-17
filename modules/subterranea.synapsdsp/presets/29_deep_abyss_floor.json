@@ -1,0 +1,14 @@
+{
+  "name": "Deep Abyss Floor",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 32.7,
+    "fifth": 0.55,
+    "drip_rt": 0.25,
+    "cave_lp": 230.0,
+    "space": 0.75,
+    "stereo_w": 0.52,
+    "level": 0.9
+  }
+}

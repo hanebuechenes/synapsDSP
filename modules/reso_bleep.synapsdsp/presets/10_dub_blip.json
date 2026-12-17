@@ -1,0 +1,12 @@
+{
+  "name": "10_dub_blip_10",
+  "seed": 7270,
+  "params": {
+    "ping_hz": 785.4,
+    "resonance": 0.48,
+    "decay_ms": 288.0,
+    "pulse_width": 0.8,
+    "drive": 0.45,
+    "level": 0.72
+  }
+}

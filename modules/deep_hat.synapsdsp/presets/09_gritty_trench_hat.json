@@ -1,0 +1,17 @@
+{
+  "name": "Gritty Trench Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 70.0,
+    "decay": 0.2,
+    "metal": 0.74,
+    "noise": 0.76,
+    "hpf": 0.5,
+    "lpf": 0.7,
+    "inharm": 0.66,
+    "stereo": 0.4,
+    "drive": 0.52,
+    "level": 0.96
+  }
+}

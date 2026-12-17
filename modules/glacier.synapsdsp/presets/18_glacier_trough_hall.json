@@ -1,0 +1,18 @@
+{
+  "name": "Glacier Trough Hall",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 175.0,
+    "drift": 0.28,
+    "shimmer": 0.5,
+    "crack_amt": 0.4,
+    "calve_amt": 0.58,
+    "frost_hz": 2200.0,
+    "echo_decay": 0.88,
+    "chaos_rate": 0.26,
+    "space": 0.96,
+    "stereo_w": 0.92,
+    "level": 0.25
+  }
+}

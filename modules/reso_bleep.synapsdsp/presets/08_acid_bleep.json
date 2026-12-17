@@ -1,0 +1,12 @@
+{
+  "name": "08_acid_bleep_8",
+  "seed": 7236,
+  "params": {
+    "ping_hz": 642.4,
+    "resonance": 0.32,
+    "decay_ms": 234.0,
+    "pulse_width": 0.66,
+    "drive": 0.23,
+    "level": 0.72
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Abyss Sine Foundation",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 33.0,
+    "decay": 0.72,
+    "warmth": 0.18,
+    "cutoff": 0.28,
+    "glide": 0.12,
+    "drive": 0.18,
+    "sub_boost": 0.85,
+    "sub_oct": 0.45,
+    "pulse_rate": 0.18,
+    "stereo_detune": 0.1,
+    "level": 0.25
+  }
+}

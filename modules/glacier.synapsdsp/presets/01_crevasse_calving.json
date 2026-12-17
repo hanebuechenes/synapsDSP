@@ -1,0 +1,18 @@
+{
+  "name": "Crevasse Calving",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 165.0,
+    "drift": 0.36,
+    "shimmer": 0.44,
+    "crack_amt": 0.56,
+    "calve_amt": 0.78,
+    "frost_hz": 1850.0,
+    "echo_decay": 0.62,
+    "chaos_rate": 0.38,
+    "space": 0.72,
+    "stereo_w": 0.84,
+    "level": 0.25
+  }
+}

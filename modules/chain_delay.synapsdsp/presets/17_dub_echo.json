@@ -1,0 +1,12 @@
+{
+  "name": "17_dub_echo_17",
+  "seed": 16389,
+  "params": {
+    "time_ms": 1048.0,
+    "feedback": 0.27,
+    "lp_hz": 3827.0,
+    "pingpong": 0.27,
+    "wet_dry": 0.64,
+    "level": 0.8
+  }
+}

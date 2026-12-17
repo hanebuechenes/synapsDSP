@@ -1,0 +1,18 @@
+{
+  "name": "Slime Mold Pathways",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.66,
+    "toxicity": 0.44,
+    "space_3d": 0.78,
+    "spore_rm": 0.74,
+    "fm_depth": 0.58,
+    "spores": 0.5,
+    "root": -1.0,
+    "stereo_w": 0.88,
+    "orbit_3d": 0.78,
+    "wave_pulse": 0.72,
+    "level": 0.57
+  }
+}

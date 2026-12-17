@@ -1,0 +1,19 @@
+{
+  "name": "Braunes Band Dub Warm",
+  "seed": 3083,
+  "params": {
+    "tone_hz": 104.0,
+    "wow_flt": 0.45,
+    "flutter_spd": 0.44,
+    "sat_drive": 0.58,
+    "hiss_lp": 2100.0,
+    "hiss_amt": 0.4,
+    "tape_stage": 1.0,
+    "splice": 0.28,
+    "drift": 0.36,
+    "loop_fb": 0.58,
+    "loop_sp": 0.68,
+    "stereo_w": 0.76,
+    "level": 0.75
+  }
+}

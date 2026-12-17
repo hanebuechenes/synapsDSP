@@ -1,0 +1,11 @@
+{
+  "name": "50_dub_dirt_50",
+  "seed": 21950,
+  "params": {
+    "sr_div": 15.5,
+    "bits": 11.0,
+    "tone_hz": 3900.0,
+    "mix": 0.4,
+    "level": 0.78
+  }
+}

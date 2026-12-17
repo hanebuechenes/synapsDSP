@@ -1,0 +1,17 @@
+{
+  "name": "Tongewoelbe Warm Dub",
+  "seed": 1709,
+  "params": {
+    "base_hz": 49.0,
+    "rate": 0.41,
+    "timbre": 0.42,
+    "chamber_mode": 1.0,
+    "diffusion": 0.68,
+    "damp_hz": 1380.0,
+    "feedback": 0.67,
+    "width": 0.74,
+    "impulse": 0.28,
+    "space": 0.68,
+    "level": 0.75
+  }
+}

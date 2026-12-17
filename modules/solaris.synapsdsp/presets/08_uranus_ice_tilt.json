@@ -1,0 +1,20 @@
+{
+  "name": "Uranus Ice Tilt",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.3,
+    "doppler": 0.4,
+    "focus": 8,
+    "proxim": 0.62,
+    "corona": 0.34,
+    "storm_jup": 0.22,
+    "ring_sat": 0.64,
+    "gravity_res": 0.7,
+    "trans": 4.0,
+    "warmth": 0.68,
+    "space_3d": 0.92,
+    "stereo_w": 0.95,
+    "level": 0.68
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "21_deep_blop_21",
+  "seed": 7457,
+  "params": {
+    "ping_hz": 1571.8,
+    "resonance": 0.74,
+    "decay_ms": 105.0,
+    "pulse_width": 0.79,
+    "drive": 0.16,
+    "level": 0.72
+  }
+}

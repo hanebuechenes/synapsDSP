@@ -1,0 +1,20 @@
+{
+  "name": "Titan Haze Echo",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.22,
+    "doppler": 0.3,
+    "focus": 7,
+    "proxim": 0.68,
+    "corona": 0.42,
+    "storm_jup": 0.32,
+    "ring_sat": 0.76,
+    "gravity_res": 0.74,
+    "trans": -4.0,
+    "warmth": 0.9,
+    "space_3d": 0.92,
+    "stereo_w": 0.88,
+    "level": 0.68
+  }
+}

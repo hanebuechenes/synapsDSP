@@ -1,0 +1,14 @@
+{
+  "name": "Geologic Epoch Drift",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.12,
+    "plate_hz": 39.0,
+    "magma_bl": 0.4,
+    "scree_lp": 290.0,
+    "space": 0.94,
+    "stereo_w": 0.88,
+    "level": 0.65
+  }
+}

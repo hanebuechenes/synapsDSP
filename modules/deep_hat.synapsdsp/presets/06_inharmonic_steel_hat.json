@@ -1,0 +1,17 @@
+{
+  "name": "Inharmonic Steel Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 76.0,
+    "decay": 0.22,
+    "metal": 0.86,
+    "noise": 0.42,
+    "hpf": 0.6,
+    "lpf": 0.78,
+    "inharm": 0.88,
+    "stereo": 0.48,
+    "drive": 0.32,
+    "level": 1.06
+  }
+}

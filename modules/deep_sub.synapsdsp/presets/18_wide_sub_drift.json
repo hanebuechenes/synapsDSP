@@ -1,0 +1,18 @@
+{
+  "name": "Wide Sub Drift",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 33.0,
+    "decay": 0.82,
+    "warmth": 0.5,
+    "cutoff": 0.4,
+    "glide": 0.28,
+    "drive": 0.26,
+    "sub_boost": 0.76,
+    "sub_oct": 0.4,
+    "pulse_rate": 0.24,
+    "stereo_detune": 0.74,
+    "level": 0.25
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "07_sine_anchor_7",
+  "seed": 3219,
+  "params": {
+    "freq_hz": 112.1,
+    "waveform": 1,
+    "drive": 0.71,
+    "decay_ms": 409.0,
+    "sub_octave": 0.64,
+    "lp_hz": 721.0,
+    "level": 0.75
+  }
+}

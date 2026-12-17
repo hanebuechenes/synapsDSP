@@ -1,0 +1,11 @@
+{
+  "name": "18_tube_push_18",
+  "seed": 17406,
+  "params": {
+    "drive": 0.38,
+    "fold": 0.79,
+    "tone_hz": 5076.0,
+    "mix": 0.88,
+    "level": 0.78
+  }
+}

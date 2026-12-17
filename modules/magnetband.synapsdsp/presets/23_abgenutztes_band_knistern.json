@@ -1,0 +1,19 @@
+{
+  "name": "Abgenutztes Band Knistern",
+  "seed": 3217,
+  "params": {
+    "tone_hz": 96.0,
+    "wow_flt": 0.72,
+    "flutter_spd": 0.76,
+    "sat_drive": 0.74,
+    "hiss_lp": 1120.0,
+    "hiss_amt": 0.84,
+    "tape_stage": 2.0,
+    "splice": 0.92,
+    "drift": 0.58,
+    "loop_fb": 0.61,
+    "loop_sp": 0.73,
+    "stereo_w": 0.8,
+    "level": 0.73
+  }
+}

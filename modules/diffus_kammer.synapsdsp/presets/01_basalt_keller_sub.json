@@ -1,0 +1,17 @@
+{
+  "name": "Basalt Keller Sub",
+  "seed": 1041,
+  "params": {
+    "base_hz": 38.0,
+    "rate": 0.16,
+    "timbre": 0.28,
+    "chamber_mode": 0.0,
+    "diffusion": 0.42,
+    "damp_hz": 720.0,
+    "feedback": 0.36,
+    "width": 0.38,
+    "impulse": 0.08,
+    "space": 0.28,
+    "level": 0.78
+  }
+}

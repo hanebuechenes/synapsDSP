@@ -1,0 +1,14 @@
+{
+  "name": "Dark Underfloor",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 32.7,
+    "fifth": 0.2,
+    "drip_rt": 0.15,
+    "cave_lp": 210.0,
+    "space": 0.5,
+    "stereo_w": 0.3,
+    "level": 0.9
+  }
+}

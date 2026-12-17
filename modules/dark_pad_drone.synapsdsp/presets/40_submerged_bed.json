@@ -1,0 +1,15 @@
+{
+  "name": "40_submerged_bed_40",
+  "seed": 4780,
+  "params": {
+    "root_hz": 147.9,
+    "detune": 0.23,
+    "spread": 0.66,
+    "filter_hz": 460.0,
+    "reso": 0.52,
+    "attack_ms": 210.0,
+    "release_ms": 1560.0,
+    "freeze": 0.2,
+    "level": 0.7
+  }
+}

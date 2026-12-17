@@ -1,0 +1,13 @@
+{
+  "name": "20_micro_ping_20",
+  "seed": 5440,
+  "params": {
+    "base_hz": 1019.8,
+    "ratio": 7.0,
+    "mod_index": 1.6,
+    "idx_dec_ms": 95.0,
+    "amp_dec_ms": 65.0,
+    "tone_lp_hz": 4820.0,
+    "level": 0.72
+  }
+}

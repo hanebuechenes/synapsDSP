@@ -1,0 +1,12 @@
+{
+  "name": "08_acid_steps_8",
+  "seed": 11236,
+  "params": {
+    "rate_hz": 11.9,
+    "gate": 0.76,
+    "accent": 0.13,
+    "pitch_hz": 297.0,
+    "cutoff_hz": 1784.0,
+    "level": 0.72
+  }
+}

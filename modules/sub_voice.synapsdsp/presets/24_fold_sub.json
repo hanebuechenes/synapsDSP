@@ -1,0 +1,13 @@
+{
+  "name": "24_fold_sub_24",
+  "seed": 3508,
+  "params": {
+    "freq_hz": 117.7,
+    "waveform": 0,
+    "drive": 0.74,
+    "decay_ms": 1208.0,
+    "sub_octave": 0.33,
+    "lp_hz": 732.0,
+    "level": 0.75
+  }
+}

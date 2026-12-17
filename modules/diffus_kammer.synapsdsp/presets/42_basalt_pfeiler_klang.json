@@ -1,0 +1,17 @@
+{
+  "name": "Basalt Pfeiler Klang",
+  "seed": 2539,
+  "params": {
+    "base_hz": 63.0,
+    "rate": 0.28,
+    "timbre": 0.53,
+    "chamber_mode": 1.0,
+    "diffusion": 0.77,
+    "damp_hz": 2280.0,
+    "feedback": 0.65,
+    "width": 0.79,
+    "impulse": 0.48,
+    "space": 0.71,
+    "level": 0.74
+  }
+}

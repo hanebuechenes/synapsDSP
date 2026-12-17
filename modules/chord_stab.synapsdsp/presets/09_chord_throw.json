@@ -1,0 +1,14 @@
+{
+  "name": "09_chord_throw_9",
+  "seed": 8253,
+  "params": {
+    "root_hz": 63.7,
+    "chord_type": 0,
+    "voicing": 0,
+    "delay_ms": 542.0,
+    "feedback": 0.16,
+    "lp_cutoff": 1889.0,
+    "wet_dry": 0.21,
+    "level": 0.72
+  }
+}

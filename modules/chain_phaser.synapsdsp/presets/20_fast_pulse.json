@@ -1,0 +1,12 @@
+{
+  "name": "20_fast_pulse_20",
+  "seed": 19440,
+  "params": {
+    "rate_hz": 5.28,
+    "depth": 0.5,
+    "feedback": 0.46,
+    "spread": 0.75,
+    "mix": 0.4,
+    "level": 0.8
+  }
+}

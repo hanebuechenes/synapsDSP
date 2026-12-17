@@ -1,0 +1,13 @@
+{
+  "name": "17_ice_cloud_17",
+  "seed": 9389,
+  "params": {
+    "pitch_hz": 181.4,
+    "grain_ms": 99.0,
+    "density": 0.78,
+    "freeze": 0.16,
+    "filter_hz": 3059.0,
+    "spread": 0.72,
+    "level": 0.7
+  }
+}

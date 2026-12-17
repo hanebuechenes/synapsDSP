@@ -1,0 +1,21 @@
+{
+  "name": "Bamboo Culm Chimes",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 246.94,
+    "scale_mode": 3,
+    "micro_bio": 0.32,
+    "sap_flow": 0.36,
+    "growth": 0.74,
+    "cavity_res": 0.76,
+    "wood_modal": 0.88,
+    "leaf_canopy": 0.38,
+    "pulse_rate": 0.72,
+    "bio_coupling": 0.48,
+    "warmth": 0.66,
+    "space_3d": 0.76,
+    "stereo_w": 0.9,
+    "level": 0.19
+  }
+}

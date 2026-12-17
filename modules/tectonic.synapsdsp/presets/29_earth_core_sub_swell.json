@@ -1,0 +1,14 @@
+{
+  "name": "Earth Core Sub Swell",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.2,
+    "plate_hz": 26.0,
+    "magma_bl": 0.74,
+    "scree_lp": 150.0,
+    "space": 0.86,
+    "stereo_w": 0.76,
+    "level": 0.85
+  }
+}

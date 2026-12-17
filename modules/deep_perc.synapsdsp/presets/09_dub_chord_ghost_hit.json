@@ -1,0 +1,17 @@
+{
+  "name": "Dub Chord Ghost Hit",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 64.0,
+    "decay": 0.26,
+    "fm_amt": 0.6,
+    "reso": 0.62,
+    "freq_hz": 0.5,
+    "noise": 0.34,
+    "dub_tail": 0.68,
+    "stereo": 0.52,
+    "drive": 0.28,
+    "level": 0.69
+  }
+}

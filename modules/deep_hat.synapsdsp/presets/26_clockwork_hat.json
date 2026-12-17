@@ -1,0 +1,17 @@
+{
+  "name": "Clockwork Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 76.0,
+    "decay": 0.15,
+    "metal": 0.84,
+    "noise": 0.46,
+    "hpf": 0.66,
+    "lpf": 0.8,
+    "inharm": 0.7,
+    "stereo": 0.42,
+    "drive": 0.3,
+    "level": 1.1
+  }
+}

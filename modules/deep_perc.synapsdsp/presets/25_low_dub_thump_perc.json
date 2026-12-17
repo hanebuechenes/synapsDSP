@@ -1,0 +1,17 @@
+{
+  "name": "Low Dub Thump Perc",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 49.0,
+    "decay": 0.32,
+    "fm_amt": 0.46,
+    "reso": 0.52,
+    "freq_hz": 0.32,
+    "noise": 0.3,
+    "dub_tail": 0.56,
+    "stereo": 0.3,
+    "drive": 0.4,
+    "level": 0.45
+  }
+}

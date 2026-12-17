@@ -1,0 +1,12 @@
+{
+  "name": "31_bus_glue_31",
+  "seed": 18627,
+  "params": {
+    "thresh": 0.69,
+    "ratio": 4.2,
+    "atk_ms": 64.5,
+    "rel_ms": 212.0,
+    "mix": 0.55,
+    "level": 0.82
+  }
+}

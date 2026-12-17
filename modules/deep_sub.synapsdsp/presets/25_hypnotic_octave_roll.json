@@ -1,0 +1,18 @@
+{
+  "name": "Hypnotic Octave Roll",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 34.0,
+    "decay": 0.66,
+    "warmth": 0.46,
+    "cutoff": 0.4,
+    "glide": 0.18,
+    "drive": 0.36,
+    "sub_boost": 0.78,
+    "sub_oct": 0.84,
+    "pulse_rate": 0.62,
+    "stereo_detune": 0.24,
+    "level": 0.25
+  }
+}

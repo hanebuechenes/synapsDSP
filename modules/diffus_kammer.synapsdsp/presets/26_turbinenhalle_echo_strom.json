@@ -1,0 +1,17 @@
+{
+  "name": "Turbinenhalle Echo Strom",
+  "seed": 2011,
+  "params": {
+    "base_hz": 56.0,
+    "rate": 0.43,
+    "timbre": 0.57,
+    "chamber_mode": 2.0,
+    "diffusion": 0.79,
+    "damp_hz": 2040.0,
+    "feedback": 0.75,
+    "width": 0.86,
+    "impulse": 0.65,
+    "space": 0.85,
+    "level": 0.74
+  }
+}

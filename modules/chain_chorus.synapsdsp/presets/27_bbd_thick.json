@@ -1,0 +1,12 @@
+{
+  "name": "27_bbd_thick_27",
+  "seed": 20559,
+  "params": {
+    "rate_hz": 2.25,
+    "depth": 0.38,
+    "delay_ms": 26.0,
+    "spread": 0.8,
+    "mix": 0.84,
+    "level": 0.8
+  }
+}

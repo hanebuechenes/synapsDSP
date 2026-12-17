@@ -1,0 +1,47 @@
+{
+  "format": "synaps_fx_chain_preset",
+  "version": 1,
+  "enabled": true,
+  "selected_slot": "FX1",
+  "slots": [
+    {
+      "slot": 1,
+      "module": "tape_echo.synapsdsp",
+      "bypass": false,
+      "params": {
+        "root_hz": 141.946159,
+        "#0": 141.946159,
+        "time_ms": 761.429093,
+        "#1": 761.429093,
+        "feedback": 0.748401,
+        "#2": 0.748401,
+        "wow": 6.8e-05,
+        "#3": 6.8e-05,
+        "lp_hz": 834.923157,
+        "#4": 834.923157,
+        "wet_dry": 0.445544,
+        "#5": 0.445544,
+        "level": 0.787841,
+        "#6": 0.787841
+      }
+    },
+    {
+      "slot": 2,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    },
+    {
+      "slot": 3,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    },
+    {
+      "slot": 4,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

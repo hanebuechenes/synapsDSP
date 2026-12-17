@@ -1,0 +1,17 @@
+{
+  "name": "Stollenportal Windzug",
+  "seed": 2111,
+  "params": {
+    "base_hz": 81.0,
+    "rate": 0.47,
+    "timbre": 0.47,
+    "chamber_mode": 2.0,
+    "diffusion": 0.89,
+    "damp_hz": 1820.0,
+    "feedback": 0.73,
+    "width": 0.89,
+    "impulse": 0.16,
+    "space": 0.87,
+    "level": 0.73
+  }
+}

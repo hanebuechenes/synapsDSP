@@ -1,0 +1,19 @@
+{
+  "name": "Sub Keller Band Schub",
+  "seed": 3371,
+  "params": {
+    "tone_hz": 67.0,
+    "wow_flt": 0.44,
+    "flutter_spd": 0.26,
+    "sat_drive": 0.72,
+    "hiss_lp": 1460.0,
+    "hiss_amt": 0.38,
+    "tape_stage": 1.0,
+    "splice": 0.16,
+    "drift": 0.42,
+    "loop_fb": 0.56,
+    "loop_sp": 0.64,
+    "stereo_w": 0.68,
+    "level": 0.76
+  }
+}

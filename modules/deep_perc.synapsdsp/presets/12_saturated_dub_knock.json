@@ -1,0 +1,17 @@
+{
+  "name": "Saturated Dub Knock",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 57.0,
+    "decay": 0.24,
+    "fm_amt": 0.58,
+    "reso": 0.58,
+    "freq_hz": 0.46,
+    "noise": 0.38,
+    "dub_tail": 0.48,
+    "stereo": 0.34,
+    "drive": 0.64,
+    "level": 0.56
+  }
+}

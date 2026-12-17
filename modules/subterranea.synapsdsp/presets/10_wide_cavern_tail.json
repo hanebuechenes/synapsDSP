@@ -1,0 +1,14 @@
+{
+  "name": "Wide Cavern Tail",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 51.9,
+    "fifth": 0.55,
+    "drip_rt": 0.4,
+    "cave_lp": 510.0,
+    "space": 0.92,
+    "stereo_w": 0.92,
+    "level": 0.84
+  }
+}

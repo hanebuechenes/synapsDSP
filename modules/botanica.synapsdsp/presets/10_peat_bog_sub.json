@@ -1,0 +1,21 @@
+{
+  "name": "Peat Bog Sub",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 55.0,
+    "scale_mode": 4,
+    "micro_bio": 0.48,
+    "sap_flow": 0.82,
+    "growth": 0.44,
+    "cavity_res": 0.92,
+    "wood_modal": 0.48,
+    "leaf_canopy": 0.2,
+    "pulse_rate": 0.18,
+    "bio_coupling": 0.72,
+    "warmth": 0.92,
+    "space_3d": 0.94,
+    "stereo_w": 0.82,
+    "level": 0.2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Orbital Hyphae Pan",
+  "engine": "mycelium",
+  "version": "2.0.0",
+  "params": {
+    "moisture": 0.54,
+    "toxicity": 0.32,
+    "space_3d": 0.82,
+    "spore_rm": 0.8,
+    "fm_depth": 0.5,
+    "spores": 0.54,
+    "root": 0.0,
+    "stereo_w": 0.98,
+    "orbit_3d": 0.96,
+    "wave_pulse": 0.6,
+    "level": 0.59
+  }
+}

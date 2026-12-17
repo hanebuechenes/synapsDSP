@@ -1,0 +1,12 @@
+{
+  "name": "41_hypno_pulse_41",
+  "seed": 11797,
+  "params": {
+    "rate_hz": 2.3,
+    "gate": 0.44,
+    "accent": 0.36,
+    "pitch_hz": 161.1,
+    "cutoff_hz": 2953.0,
+    "level": 0.72
+  }
+}

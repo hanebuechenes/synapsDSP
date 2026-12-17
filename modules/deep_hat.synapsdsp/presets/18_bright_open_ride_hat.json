@@ -1,0 +1,17 @@
+{
+  "name": "Bright Open Ride Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 78.0,
+    "decay": 0.6,
+    "metal": 0.78,
+    "noise": 0.56,
+    "hpf": 0.64,
+    "lpf": 0.9,
+    "inharm": 0.58,
+    "stereo": 0.62,
+    "drive": 0.2,
+    "level": 0.97
+  }
+}

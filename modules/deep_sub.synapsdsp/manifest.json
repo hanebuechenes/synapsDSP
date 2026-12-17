@@ -1,39 +1,25 @@
 {
-  "schema_version": 1,
-  "id": "org.synapslabs.dsp.deep_sub",
+  "id": "deep_sub",
   "name": "Deep Sub",
-  "version": "0.1.0",
   "category": "bass",
-  "tags": [
-    "sub",
-    "bass",
-    "deep",
-    "techno",
-    "sine"
-  ],
-  "entry_symbol": "synaps_dsp_get_api",
-  "determinism": {
-    "supports_seed": true,
-    "default_seed": 1337
+  "version": "2.0.0",
+  "abi_major": 1,
+  "abi_minor": 0,
+  "entry": {
+    "linux_x86_64": "bin/linux_x86_64/libdeep_sub.so"
   },
   "io": {
     "audio_inputs": 0,
     "audio_outputs": 2,
-    "mod_inputs": [],
-    "mod_outputs": [],
-    "events": [
-      "note_on"
-    ]
-  },
-  "targets": {
-    "linux_x86_64": "bin/linux_x86_64/libdeep_sub.so"
+    "mod_inputs": 4,
+    "mod_outputs": 0
   },
   "params": [
     {
       "index": 0,
       "id": "note",
       "name": "Note",
-      "group": "deep_sub",
+      "group": "core",
       "unit": "midi",
       "min": 0.0,
       "max": 127.0,
@@ -45,7 +31,7 @@
       "index": 1,
       "id": "decay",
       "name": "Decay",
-      "group": "deep_sub",
+      "group": "env",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
@@ -57,11 +43,11 @@
       "index": 2,
       "id": "warmth",
       "name": "Warmth",
-      "group": "deep_sub",
+      "group": "timbre",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.25,
+      "default": 0.34,
       "step": 0.01,
       "curve": "linear"
     },
@@ -69,7 +55,55 @@
       "index": 3,
       "id": "cutoff",
       "name": "Cutoff",
-      "group": "deep_sub",
+      "group": "filter",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.38,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "glide",
+      "name": "Glide",
+      "group": "pitch",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.18,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "drive",
+      "name": "Drive",
+      "group": "sat",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.28,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "sub_boost",
+      "name": "Sub Boost",
+      "group": "sub",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.65,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "sub_oct",
+      "name": "Sub Oct",
+      "group": "sub",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
@@ -78,46 +112,34 @@
       "curve": "linear"
     },
     {
-      "index": 4,
-      "id": "glide",
-      "name": "Glide",
-      "group": "deep_sub",
+      "index": 8,
+      "id": "pulse_rate",
+      "name": "Pulse Rate",
+      "group": "motion",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.15,
+      "default": 0.3,
       "step": 0.01,
       "curve": "linear"
     },
     {
-      "index": 5,
-      "id": "drive",
-      "name": "Drive",
-      "group": "deep_sub",
+      "index": 9,
+      "id": "stereo_detune",
+      "name": "Stereo Detune",
+      "group": "space",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.2,
+      "default": 0.22,
       "step": 0.01,
       "curve": "linear"
     },
     {
-      "index": 6,
-      "id": "sub_boost",
-      "name": "Sub Boost",
-      "group": "deep_sub",
-      "unit": "",
-      "min": 0.0,
-      "max": 1.0,
-      "default": 0.6,
-      "step": 0.01,
-      "curve": "linear"
-    },
-    {
-      "index": 7,
+      "index": 10,
       "id": "level",
       "name": "Level",
-      "group": "deep_sub",
+      "group": "out",
       "unit": "",
       "min": 0.0,
       "max": 1.5,
@@ -125,5 +147,39 @@
       "step": 0.01,
       "curve": "linear"
     }
-  ]
+  ],
+  "presets": [
+    "presets/01_abyss_sine_foundation.json",
+    "presets/02_dub_chord_sub_anchor.json",
+    "presets/03_hypnotic_low_pulse.json",
+    "presets/04_berlin_basement_sub.json",
+    "presets/05_sub_octave_monolith.json",
+    "presets/06_warm_tube_lowend.json",
+    "presets/07_glide_trench_bass.json",
+    "presets/08_minimal_sub_breath.json",
+    "presets/09_dark_trench_rumble.json",
+    "presets/10_detuned_low_chamber.json",
+    "presets/11_sub_harmonic_swell.json",
+    "presets/12_night_club_pillar.json",
+    "presets/13_undercurrent_glide.json",
+    "presets/14_saturated_low_weight.json",
+    "presets/15_deep_cavern_drone.json",
+    "presets/16_tri_sub_overtone.json",
+    "presets/17_sub_step_pulse.json",
+    "presets/18_wide_sub_drift.json",
+    "presets/19_low_pressure_core.json",
+    "presets/20_dub_echo_sub_bed.json",
+    "presets/21_tight_kick_companion.json",
+    "presets/22_slow_pitch_sink.json",
+    "presets/23_sub_grind_low.json",
+    "presets/24_pure_40hz_anchor.json",
+    "presets/25_hypnotic_octave_roll.json",
+    "presets/26_velvet_sub_cushion.json",
+    "presets/27_sub_tremor_wave.json",
+    "presets/28_dark_dub_sub_line.json",
+    "presets/29_deep_core_sub_mass.json",
+    "presets/30_sub_horizon_tail.json"
+  ],
+  "type": "synthesizer",
+  "style": "none"
 }

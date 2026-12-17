@@ -1,0 +1,17 @@
+{
+  "name": "Muffled Dust Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 49.0,
+    "decay": 0.26,
+    "snap": 0.38,
+    "noise": 0.72,
+    "tone": 0.26,
+    "metal": 0.3,
+    "dub_tail": 0.46,
+    "stereo": 0.48,
+    "drive": 0.28,
+    "level": 0.95
+  }
+}

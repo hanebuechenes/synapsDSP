@@ -1,0 +1,18 @@
+{
+  "name": "33_sub_seq_33",
+  "seed": 1898,
+  "params": {
+    "root_hz": 271.4,
+    "rate_hz": 3.4,
+    "pattern": 1,
+    "gate": 0.58,
+    "glide": 0.28,
+    "cutoff_hz": 1329.0,
+    "reso": 0.57,
+    "env_amt": 0.34,
+    "detune": 0.56,
+    "echo_fb": 0.39,
+    "stereo_w": 0.65,
+    "level": 0.72
+  }
+}

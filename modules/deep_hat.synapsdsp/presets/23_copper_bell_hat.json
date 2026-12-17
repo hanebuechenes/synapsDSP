@@ -1,0 +1,17 @@
+{
+  "name": "Copper Bell Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 77.0,
+    "decay": 0.32,
+    "metal": 0.88,
+    "noise": 0.36,
+    "hpf": 0.62,
+    "lpf": 0.8,
+    "inharm": 0.76,
+    "stereo": 0.44,
+    "drive": 0.28,
+    "level": 1.08
+  }
+}

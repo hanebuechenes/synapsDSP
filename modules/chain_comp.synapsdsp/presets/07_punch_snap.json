@@ -1,0 +1,12 @@
+{
+  "name": "07_punch_snap_7",
+  "seed": 18219,
+  "params": {
+    "thresh": 0.78,
+    "ratio": 6.4,
+    "atk_ms": 7.5,
+    "rel_ms": 284.0,
+    "mix": 0.85,
+    "level": 0.82
+  }
+}

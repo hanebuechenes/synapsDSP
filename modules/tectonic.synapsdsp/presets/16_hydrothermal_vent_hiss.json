@@ -1,0 +1,14 @@
+{
+  "name": "Hydrothermal Vent Hiss",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.64,
+    "plate_hz": 72.0,
+    "magma_bl": 0.76,
+    "scree_lp": 1340.0,
+    "space": 0.62,
+    "stereo_w": 0.86,
+    "level": 0.54
+  }
+}

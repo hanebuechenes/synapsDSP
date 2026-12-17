@@ -1,5 +1,15 @@
 #include "synaps_dsp.h"
 
+static const synaps_dsp_param_info_t g_params[] = {
+    { 0u, "pitch_hz", "Pitch Hz", "Hz", "Osc", 32.0f, 4000.0f, 220.0f, 1.0f, SYNAPS_DSP_CURVE_LOG, SYNAPS_DSP_PARAM_NONE },
+    { 1u, "cutoff_hz", "Cutoff Hz", "Hz", "Filter", 80.0f, 12000.0f, 1800.0f, 10.0f, SYNAPS_DSP_CURVE_LOG, SYNAPS_DSP_PARAM_NONE },
+    { 2u, "reso", "Resonance", "", "Filter", 0.0f, 0.9f, 0.35f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 3u, "mod", "Mod Depth", "", "Mod", 0.0f, 1.0f, 0.4f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 4u, "decay_ms", "Decay ms", "ms", "Env", 15.0f, 2500.0f, 320.0f, 5.0f, SYNAPS_DSP_CURVE_LOG, SYNAPS_DSP_PARAM_NONE },
+    { 5u, "level", "Level", "", "Output", 0.0f, 1.0f, 0.8f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE }
+};
+
+
 #include <math.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -11,34 +21,24 @@
 
 #define MAG_TWO_PI (6.28318530717958647692f)
 #define MAG_HALF_PI (1.57079632679489661923f)
-#define MAG_NUM_STREAMS 5u
-#define MAG_MAX_DELAY_SEC 2.4f
+#define MAG_HEAD_RADIUS_M (0.0875f)
+#define MAG_SOUND_SPEED_MPS (343.0f)
+#define MAG_MAX_BUF_SEC (1.6f)
 
 typedef enum mag_param_idx {
-    PARAM_BASE_HZ = 0,
-    PARAM_RATE = 1,
-    PARAM_TIMBRE = 2,
-    PARAM_SPACE = 3,
-    PARAM_LEVEL = 4,
-    PARAM_COUNT = 5
+    PARAM_LAVA_SPD = 0,
+    PARAM_CRACKLE = 1,
+    PARAM_PLASMA = 2,
+    PARAM_HEAT_LP = 3,
+    PARAM_PLASMA_HZ = 4,
+    PARAM_ERUPT_DEC = 5,
+    PARAM_MAGMA_ZONE = 6,
+    PARAM_ECHO_FB = 7,
+    PARAM_SPACE = 8,
+    PARAM_STEREO_W = 9,
+    PARAM_LEVEL = 10,
+    PARAM_COUNT = 11
 } mag_param_idx_t;
-
-typedef struct mag_stream {
-    uint32_t idx;
-    float base_hz;
-    float target_hz;
-    float surge_env;
-    float bubble_env;
-    float ph_low;
-    float ph_mid;
-    float ph_bub;
-    float drift_phase;
-    float pan_pos;
-    float pan_l;
-    float pan_r;
-    float lp1;
-    float lp2;
-} mag_stream_t;
 
 typedef struct synaps_dsp_instance {
     double sample_rate;
@@ -49,57 +49,77 @@ typedef struct synaps_dsp_instance {
     float params[PARAM_COUNT];
     float smooth[PARAM_COUNT];
 
-    mag_stream_t streams[MAG_NUM_STREAMS];
-    double surge_accum_sec;
-    uint32_t surge_counter;
-    float conv_lfo_phase;
+    float lava_phase;
+    float lava_sub_phase;
+    float mantle_phase;
+    float plasma_phase;
+    float arc_phase;
+    float slow_phase;
 
-    float* dly_l;
-    float* dly_r;
-    uint32_t dly_cap;
-    uint32_t dly_idx;
-    float dly_lp_l;
-    float dly_lp_r;
-    float hp_l;
-    float hp_r;
+    float crackle_env;
+    float erupt_env;
+    float spark_az;
+    float plasma_el;
+
+    float svf_lp_l;
+    float svf_bp_l;
+    float svf_lp_r;
+    float svf_bp_r;
+
+    float lp_l;
+    float lp_r;
+
+    float* buf_l;
+    float* buf_r;
+    uint32_t buf_cap;
+    uint32_t buf_idx;
 
     float dc_x_l;
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
+
+    uint8_t last_gate_high;
 } synaps_dsp_instance_t;
 
 static const synaps_dsp_param_info_t g_mag_params[PARAM_COUNT] = {
-    { 0u, "base_hz", "Base Hz", "Hz", "core", 40.0f, 360.0f, 82.41f, 0.1f, 1u, SYNAPS_DSP_PARAM_NONE },
-    { 1u, "rate",    "Rate",    "",   "mod",   0.0f,  1.0f,   0.34f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 2u, "timbre",  "Timbre",  "",   "dsp",   0.0f,  1.0f,   0.52f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 3u, "space",   "Space",   "",   "fx",    0.0f,  1.0f,   0.54f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 4u, "level",   "Level",   "",   "out",   0.0f,  1.0f,   0.75f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE }
+    { 0u,  "lava_spd",   "Lava Speed",  "",   "core", 0.0f,   1.0f,    0.42f,  0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 1u,  "crackle",    "Crackle",     "",   "dsp",  0.0f,   1.0f,    0.55f,  0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 2u,  "plasma",     "Plasma",      "",   "dsp",  0.0f,   1.0f,    0.40f,  0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 3u,  "heat_lp",    "Heat LP",     "Hz", "dsp",  160.0f, 3200.0f, 950.0f, 1.0f,  1u, SYNAPS_DSP_PARAM_NONE },
+    { 4u,  "plasma_hz",  "Plasma Hz",   "Hz", "mod",  240.0f, 3600.0f, 880.0f, 1.0f,  1u, SYNAPS_DSP_PARAM_NONE },
+    { 5u,  "erupt_dec",  "Erupt Decay", "",   "mod",  0.0f,   1.0f,    0.45f,  0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 6u,  "magma_zone", "Magma Zone",  "",   "dsp",  0.0f,   3.0f,    1.0f,   1.0f,  0u, SYNAPS_DSP_PARAM_INTEGER },
+    { 7u,  "echo_fb",    "Echo FB",     "",   "fx",   0.0f,   1.0f,    0.36f,  0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 8u,  "space",      "Space",       "",   "fx",   0.0f,   1.0f,    0.52f,  0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 9u,  "stereo_w",   "Stereo W",    "",   "fx",   0.0f,   1.0f,    0.75f,  0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 10u, "level",      "Level",       "",   "out",  0.0f,   1.0f,    0.74f,  0.01f, 0u, SYNAPS_DSP_PARAM_NONE }
 };
 
 static inline float clampf(float v, float lo, float hi) {
-    if (isnan(v)) return lo;
+    if (!isfinite(v)) return lo;
     if (v < lo) return lo;
     if (v > hi) return hi;
     return v;
 }
 
-static inline float wrap_two_pi(float ph) {
-    ph = fmodf(ph, MAG_TWO_PI);
-    if (ph < 0.0f) ph += MAG_TWO_PI;
-    return ph;
+static inline float wrap_two_pi(float a) {
+    if (!isfinite(a)) return 0.0f;
+    float x = fmodf(a, MAG_TWO_PI);
+    if (x < 0.0f) x += MAG_TWO_PI;
+    return x;
 }
 
 static inline float soft_clip(float x, float lim) {
     if (!isfinite(x)) return 0.0f;
+    float ceiling = (lim > 0.05f) ? lim : 0.05f;
     float ax = fabsf(x);
-    float knee = lim * 0.65f;
+    float knee = ceiling * 0.72f;
     if (ax <= knee) return x;
-    float sign = (x < 0.0f) ? -1.0f : 1.0f;
+    float sign = (x >= 0.0f) ? 1.0f : -1.0f;
     float over = ax - knee;
-    float span = lim - knee;
-    if (span <= 1e-6f) return sign * lim;
-    return sign * (knee + span * (over / (over + span * 1.15f)));
+    float span = ceiling - knee;
+    return sign * (knee + span * (over / (over + span)));
 }
 
 static inline uint64_t splitmix64_next(uint64_t* state) {
@@ -109,79 +129,86 @@ static inline uint64_t splitmix64_next(uint64_t* state) {
     return z ^ (z >> 31);
 }
 
-static inline float rng_unit(synaps_dsp_instance_t* inst) {
+static inline float rand01_inst(synaps_dsp_instance_t* inst) {
     uint64_t r = splitmix64_next(&inst->rng_state);
     return (float)((r >> 40) & 0xFFFFFFu) / 16777216.0f;
 }
 
-static inline float rng_signed(synaps_dsp_instance_t* inst) {
-    return rng_unit(inst) * 2.0f - 1.0f;
+static inline float rand_signed_inst(synaps_dsp_instance_t* inst) {
+    return rand01_inst(inst) * 2.0f - 1.0f;
 }
 
-static void trigger_magma_surge(synaps_dsp_instance_t* inst,
-                                uint32_t s_idx,
-                                float base_hz,
-                                float timb_n) {
-    static const float ratios[6] = { 0.5f, 0.75f, 1.0f, 1.25f, 1.5f, 2.0f };
-    mag_stream_t* s = &inst->streams[s_idx % MAG_NUM_STREAMS];
-    uint32_t idx = (inst->surge_counter + s_idx * 2u) % 6u;
+static inline float rand_range_inst(synaps_dsp_instance_t* inst, float lo, float hi) {
+    return lo + rand01_inst(inst) * (hi - lo);
+}
 
-    s->target_hz = clampf(base_hz * ratios[idx] * (1.0f + rng_signed(inst) * 0.02f), 25.0f, 900.0f);
-    s->surge_env = clampf(s->surge_env + (0.35f + 0.55f * rng_unit(inst)), 0.20f, 1.0f);
-    s->bubble_env = clampf((0.25f + 0.75f * rng_unit(inst)) * (0.35f + 0.65f * timb_n), 0.0f, 1.0f);
+static inline float tap_read_linear(const float* buf, uint32_t cap, uint32_t write_idx, float delay_samples) {
+    if (!buf || cap < 4u) return 0.0f;
+    float max_d = (float)(cap - 3u);
+    float d = clampf(delay_samples, 1.0f, max_d);
+    uint32_t d_int = (uint32_t)d;
+    float frac = d - (float)d_int;
 
-    float slot = (MAG_NUM_STREAMS > 1u)
-        ? ((float)s_idx / (float)(MAG_NUM_STREAMS - 1u))
-        : 0.5f;
-    s->pan_pos = clampf((slot * 2.0f - 1.0f) * 0.88f + rng_signed(inst) * 0.10f, -0.94f, 0.94f);
+    uint32_t idx0 = (write_idx + cap - d_int) % cap;
+    uint32_t idx1 = (idx0 + cap - 1u) % cap;
+    float s0 = buf[idx0];
+    float s1 = buf[idx1];
+    return s0 + frac * (s1 - s0);
+}
+
+static void trigger_eruption_inst(synaps_dsp_instance_t* inst, float strength) {
+    float s = clampf(strength * rand_range_inst(inst, 0.70f, 1.25f), 0.30f, 1.35f);
+    float prev_e = inst->erupt_env * 0.35f;
+    float prev_c = inst->crackle_env * 0.35f;
+    inst->erupt_env = clampf((prev_e > s) ? prev_e : s, 0.25f, 1.0f);
+    inst->crackle_env = clampf((prev_c > s) ? prev_c : s, 0.25f, 1.0f);
+    inst->spark_az = rand_range_inst(inst, -0.95f, 0.95f);
+    inst->plasma_el = rand_range_inst(inst, -0.85f, 0.85f);
 }
 
 static synaps_dsp_status_t mag_reset_internal(synaps_dsp_instance_t* inst, uint64_t seed) {
     inst->seed = (seed != 0ULL) ? seed : 424242ULL;
-    inst->rng_state = inst->seed;
-    inst->surge_accum_sec = 0.0;
-    inst->surge_counter = 0u;
-    inst->conv_lfo_phase = wrap_two_pi(rng_unit(inst) * MAG_TWO_PI);
-    inst->dly_idx = 0u;
-    inst->dly_lp_l = 0.0f;
-    inst->dly_lp_r = 0.0f;
-    inst->hp_l = 0.0f;
-    inst->hp_r = 0.0f;
+    inst->rng_state = (inst->seed ^ 0xA5A55A5A1337ULL);
+    if (inst->rng_state == 0ULL) inst->rng_state = 1337ULL;
+
+    inst->lava_phase = wrap_two_pi(rand_range_inst(inst, 0.0f, MAG_TWO_PI));
+    inst->lava_sub_phase = wrap_two_pi(rand_range_inst(inst, 0.0f, MAG_TWO_PI));
+    inst->mantle_phase = wrap_two_pi(rand_range_inst(inst, 0.0f, MAG_TWO_PI));
+    inst->plasma_phase = wrap_two_pi(rand_range_inst(inst, 0.0f, MAG_TWO_PI));
+    inst->arc_phase = wrap_two_pi(rand_range_inst(inst, 0.0f, MAG_TWO_PI));
+    inst->slow_phase = wrap_two_pi(rand_range_inst(inst, 0.0f, MAG_TWO_PI));
+
+    inst->crackle_env = 0.0f;
+    inst->erupt_env = 0.0f;
+    inst->spark_az = rand_signed_inst(inst) * 0.85f;
+    inst->plasma_el = rand_signed_inst(inst) * 0.75f;
+
+    inst->svf_lp_l = 0.0f;
+    inst->svf_bp_l = 0.0f;
+    inst->svf_lp_r = 0.0f;
+    inst->svf_bp_r = 0.0f;
+
+    inst->lp_l = 0.0f;
+    inst->lp_r = 0.0f;
 
     inst->dc_x_l = 0.0f;
     inst->dc_x_r = 0.0f;
     inst->dc_y_l = 0.0f;
     inst->dc_y_r = 0.0f;
 
-    if (inst->dly_l && inst->dly_cap > 0u) {
-        memset(inst->dly_l, 0, (size_t)inst->dly_cap * sizeof(float));
-    }
-    if (inst->dly_r && inst->dly_cap > 0u) {
-        memset(inst->dly_r, 0, (size_t)inst->dly_cap * sizeof(float));
-    }
+    inst->last_gate_high = 0u;
+    inst->buf_idx = 0u;
 
+    if (inst->buf_l && inst->buf_cap > 0u) {
+        memset(inst->buf_l, 0, (size_t)inst->buf_cap * sizeof(float));
+    }
+    if (inst->buf_r && inst->buf_cap > 0u) {
+        memset(inst->buf_r, 0, (size_t)inst->buf_cap * sizeof(float));
+    }
     for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
         inst->smooth[i] = inst->params[i];
     }
-
-    float base_hz = inst->smooth[PARAM_BASE_HZ];
-    float timb_n = inst->smooth[PARAM_TIMBRE];
-    for (uint32_t i = 0u; i < MAG_NUM_STREAMS; ++i) {
-        mag_stream_t* s = &inst->streams[i];
-        memset(s, 0, sizeof(*s));
-        s->idx = i;
-        s->base_hz = clampf(base_hz * (0.6f + 0.25f * (float)i), 25.0f, 900.0f);
-        s->target_hz = s->base_hz;
-        s->ph_low = wrap_two_pi(rng_unit(inst) * MAG_TWO_PI);
-        s->ph_mid = wrap_two_pi(rng_unit(inst) * MAG_TWO_PI);
-        s->ph_bub = wrap_two_pi(rng_unit(inst) * MAG_TWO_PI);
-        s->drift_phase = wrap_two_pi(rng_unit(inst) * MAG_TWO_PI);
-        s->pan_l = 0.70710678f;
-        s->pan_r = 0.70710678f;
-        trigger_magma_surge(inst, i, base_hz, timb_n);
-        s->surge_env *= (i < 2u) ? 0.85f : 0.40f;
-    }
-
+    trigger_eruption_inst(inst, 0.75f);
     return SYNAPS_DSP_OK;
 }
 
@@ -197,14 +224,14 @@ static synaps_dsp_status_t mag_create(double sample_rate,
     inst->sample_rate = sample_rate;
     inst->max_block_frames = max_block_frames;
 
-    uint32_t cap = (uint32_t)(sample_rate * (double)MAG_MAX_DELAY_SEC) + 16u;
-    if (cap < 256u) cap = 256u;
-    inst->dly_cap = cap;
-    inst->dly_l = (float*)calloc((size_t)cap, sizeof(float));
-    inst->dly_r = (float*)calloc((size_t)cap, sizeof(float));
-    if (!inst->dly_l || !inst->dly_r) {
-        free(inst->dly_l);
-        free(inst->dly_r);
+    uint32_t cap = (uint32_t)(sample_rate * (double)MAG_MAX_BUF_SEC) + 128u;
+    if (cap < 24576u) cap = 24576u;
+    inst->buf_cap = cap;
+    inst->buf_l = (float*)calloc((size_t)cap, sizeof(float));
+    inst->buf_r = (float*)calloc((size_t)cap, sizeof(float));
+    if (!inst->buf_l || !inst->buf_r) {
+        free(inst->buf_l);
+        free(inst->buf_r);
         free(inst);
         return SYNAPS_DSP_ERR_ALLOC;
     }
@@ -219,8 +246,8 @@ static synaps_dsp_status_t mag_create(double sample_rate,
 
 static void mag_destroy(synaps_dsp_instance_t* instance) {
     if (!instance) return;
-    free(instance->dly_l);
-    free(instance->dly_r);
+    free(instance->buf_l);
+    free(instance->buf_r);
     free(instance);
 }
 
@@ -235,8 +262,8 @@ static synaps_dsp_status_t mag_set_sample_rate(synaps_dsp_instance_t* instance,
     if (!instance || !(sample_rate > 0.0) || max_block_frames == 0u) {
         return SYNAPS_DSP_ERR_INVALID_ARG;
     }
-    uint32_t cap = (uint32_t)(sample_rate * (double)MAG_MAX_DELAY_SEC) + 16u;
-    if (cap < 256u) cap = 256u;
+    uint32_t cap = (uint32_t)(sample_rate * (double)MAG_MAX_BUF_SEC) + 128u;
+    if (cap < 24576u) cap = 24576u;
     float* nl = (float*)calloc((size_t)cap, sizeof(float));
     float* nr = (float*)calloc((size_t)cap, sizeof(float));
     if (!nl || !nr) {
@@ -244,11 +271,11 @@ static synaps_dsp_status_t mag_set_sample_rate(synaps_dsp_instance_t* instance,
         free(nr);
         return SYNAPS_DSP_ERR_ALLOC;
     }
-    free(instance->dly_l);
-    free(instance->dly_r);
-    instance->dly_l = nl;
-    instance->dly_r = nr;
-    instance->dly_cap = cap;
+    free(instance->buf_l);
+    free(instance->buf_r);
+    instance->buf_l = nl;
+    instance->buf_r = nr;
+    instance->buf_cap = cap;
     instance->sample_rate = sample_rate;
     instance->max_block_frames = max_block_frames;
     return mag_reset_internal(instance, instance->seed);
@@ -304,16 +331,31 @@ static synaps_dsp_status_t mag_process(synaps_dsp_instance_t* instance,
     double sr = (ctx->sample_rate > 0.0) ? ctx->sample_rate : instance->sample_rate;
     if (!(sr > 0.0)) sr = 48000.0;
     float inv_sr = (float)(1.0 / sr);
-    uint32_t cap = instance->dly_cap;
+    uint32_t cap = instance->buf_cap;
 
     float* out_l = ctx->audio_out[0];
     float* out_r = ctx->audio_out[1];
-    float smooth_coeff = clampf(MAG_TWO_PI * 35.0f * inv_sr, 0.001f, 0.25f);
-    float hp_alpha = clampf(MAG_TWO_PI * 26.0f * inv_sr, 0.0003f, 0.03f);
+    float smooth_a = clampf(1.0f - expf(-inv_sr / 0.015f), 0.0005f, 0.25f);
+    float dc_pole = expf(-MAG_TWO_PI * 16.0f * inv_sr);
+
+    for (uint32_t e = 0u; e < ctx->num_events; ++e) {
+        const synaps_dsp_event_t* ev = &ctx->events[e];
+        if (ev->type == SYNAPS_DSP_EVENT_GATE && ev->value > 0.5f) {
+            trigger_eruption_inst(instance, rand_range_inst(instance, 0.80f, 1.20f));
+        } else if (ev->type == SYNAPS_DSP_EVENT_NOTE_ON && (ev->data2 > 0 || ev->value > 0.0f)) {
+            if (ev->data1 > 0 && ev->data1 < 128) {
+                float freq = 440.0f * powf(2.0f, ((float)ev->data1 - 69.0f) / 12.0f);
+                while (freq > 107.0f) freq *= 0.5f;
+                while (freq < 42.0f) freq *= 2.0f;
+                instance->params[PARAM_LAVA_SPD] = clampf((freq - 42.0f) / 65.0f, 0.0f, 1.0f);
+            }
+            trigger_eruption_inst(instance, 0.75f + 0.35f * clampf((float)ev->data2 / 127.0f, 0.0f, 1.0f));
+        }
+    }
 
     for (uint32_t i = 0u; i < frames; ++i) {
         for (uint32_t p = 0u; p < PARAM_COUNT; ++p) {
-            instance->smooth[p] += (instance->params[p] - instance->smooth[p]) * smooth_coeff;
+            instance->smooth[p] += (instance->params[p] - instance->smooth[p]) * smooth_a;
         }
 
         float m0 = (ctx->mod_in && ctx->mod_in[0]) ? clampf(ctx->mod_in[0][i], -1.5f, 1.5f) : 0.0f;
@@ -321,114 +363,173 @@ static synaps_dsp_status_t mag_process(synaps_dsp_instance_t* instance,
         float m2 = (ctx->mod_in && ctx->mod_in[2]) ? clampf(ctx->mod_in[2][i], -1.5f, 1.5f) : 0.0f;
         float m3 = (ctx->mod_in && ctx->mod_in[3]) ? clampf(ctx->mod_in[3][i], -1.5f, 1.5f) : 0.0f;
 
-        float base_hz = clampf(instance->smooth[PARAM_BASE_HZ] * powf(2.0f, m0 * 0.5f), 40.0f, 360.0f);
-        float rate_n = clampf(instance->smooth[PARAM_RATE] + 0.35f * m1, 0.0f, 1.0f);
-        float timb_n = clampf(instance->smooth[PARAM_TIMBRE] + 0.35f * m2, 0.0f, 1.0f);
-        float space_n = clampf(instance->smooth[PARAM_SPACE] + 0.35f * m3, 0.0f, 1.0f);
+        uint8_t gate_high = (fabsf(m1) > 0.82f) ? 1u : 0u;
+        if (gate_high && !instance->last_gate_high) {
+            trigger_eruption_inst(instance, rand_range_inst(instance, 0.75f, 1.20f));
+        }
+        instance->last_gate_high = gate_high;
+
+        float lava_n = clampf(instance->smooth[PARAM_LAVA_SPD] + 0.14f * m0, 0.0f, 1.0f);
+        float crack_n = clampf(instance->smooth[PARAM_CRACKLE] + 0.14f * m1, 0.0f, 1.0f);
+        float plasma_n = clampf(instance->smooth[PARAM_PLASMA] + 0.14f * m2, 0.0f, 1.0f);
+        float heat_hz = clampf(instance->smooth[PARAM_HEAT_LP] * powf(2.0f, m0 * 0.30f), 160.0f, 3200.0f);
+        float plasma_hz = clampf(instance->smooth[PARAM_PLASMA_HZ] * powf(2.0f, m2 * 0.30f), 240.0f, 3600.0f);
+        float erupt_dec_n = clampf(instance->smooth[PARAM_ERUPT_DEC] + 0.14f * m2, 0.0f, 1.0f);
+        int zone = (int)lroundf(clampf(instance->smooth[PARAM_MAGMA_ZONE], 0.0f, 3.0f));
+        float echo_fb_n = clampf(instance->smooth[PARAM_ECHO_FB] + 0.14f * m3, 0.0f, 1.0f);
+        float space_n = clampf(instance->smooth[PARAM_SPACE] + 0.16f * m3, 0.0f, 1.0f);
+        float stereo_n = clampf(instance->smooth[PARAM_STEREO_W] + 0.16f * m3, 0.0f, 1.0f);
         float level_n = clampf(instance->smooth[PARAM_LEVEL], 0.0f, 1.0f);
+        if (level_n <= 0.005f) level_n = 0.0f;
 
-        float surge_hz = 0.30f + 2.8f * rate_n;
-        instance->surge_accum_sec += (double)inv_sr;
-        double period = 1.0 / (double)surge_hz;
-        while (instance->surge_accum_sec >= period) {
-            instance->surge_accum_sec -= period;
-            instance->surge_counter += 1u;
-            uint32_t s_idx = (uint32_t)floorf(rng_unit(instance) * (float)MAG_NUM_STREAMS) % MAG_NUM_STREAMS;
-            trigger_magma_surge(instance, s_idx, base_hz, timb_n);
+        /* Zone: 0=Schlund, 1=Kammer, 2=Riss, 3=Krater */
+        float zone_fb_mul = 1.0f;
+        float zone_space_mul = 1.0f;
+        float zone_formant_hz = 640.0f;
+        float zone_arc_mul = 1.0f;
+        switch (zone) {
+            case 0: /* Schlund: schwerer Tiefdruck, enges Echo */
+                zone_fb_mul = 0.85f;
+                zone_space_mul = 0.72f;
+                zone_formant_hz = 360.0f;
+                zone_arc_mul = 0.80f;
+                break;
+            case 1: /* Kammer: zähe Konvektion, ausgewogene Bögen */
+                zone_fb_mul = 1.00f;
+                zone_space_mul = 1.00f;
+                zone_formant_hz = 620.0f;
+                zone_arc_mul = 1.00f;
+                break;
+            case 2: /* Riss: gerichtete Entladungen & Funken */
+                zone_fb_mul = 0.95f;
+                zone_space_mul = 0.92f;
+                zone_formant_hz = 1080.0f;
+                zone_arc_mul = 1.25f;
+                break;
+            default: /* Krater: weite Bögen, lange Raumfahnen */
+                zone_fb_mul = 1.15f;
+                zone_space_mul = 1.30f;
+                zone_formant_hz = 780.0f;
+                zone_arc_mul = 1.15f;
+                break;
         }
 
-        instance->conv_lfo_phase = wrap_two_pi(instance->conv_lfo_phase + MAG_TWO_PI * (0.05f + 0.42f * rate_n) * inv_sr);
-        float conv_lfo = sinf(instance->conv_lfo_phase);
+        /* Langsame Konvektions- & Bogenbewegung */
+        instance->slow_phase = wrap_two_pi(instance->slow_phase + MAG_TWO_PI * (0.012f + 0.055f * lava_n + rand_signed_inst(instance) * 0.004f) * inv_sr);
+        float slow_drift = sinf(instance->slow_phase);
+        float slow_arc = 0.5f + 0.5f * sinf(instance->slow_phase * 0.5f + 0.7f);
 
-        float sum_l = 0.0f;
-        float sum_r = 0.0f;
-        for (uint32_t s_idx = 0u; s_idx < MAG_NUM_STREAMS; ++s_idx) {
-            mag_stream_t* s = &instance->streams[s_idx];
-
-            s->surge_env *= expf(-(0.48f + 0.72f * (1.0f - 0.30f * space_n)) * inv_sr);
-            s->bubble_env *= expf(-(7.5f + 11.0f * timb_n) * inv_sr);
-            if (s->surge_env < 1e-6f) s->surge_env = 0.0f;
-            if (s->bubble_env < 1e-6f) s->bubble_env = 0.0f;
-
-            s->drift_phase = wrap_two_pi(s->drift_phase + MAG_TWO_PI * (0.07f + 0.30f * rate_n + 0.035f * (float)s_idx) * inv_sr);
-            float glide = clampf(MAG_TWO_PI * (1.8f + 5.2f * rate_n) * inv_sr, 0.0002f, 0.035f);
-            s->base_hz += glide * (s->target_hz - s->base_hz);
-
-            float f_low = clampf(s->base_hz * (0.5f + 0.015f * sinf(s->drift_phase)), 22.0f, 900.0f);
-            float f_mid = clampf(s->base_hz * (1.5f + 0.015f * conv_lfo + 0.18f * s->bubble_env), 35.0f, 1800.0f);
-            float f_bub = clampf(f_mid * (2.2f + 1.4f * timb_n * s->bubble_env), 80.0f, 3600.0f);
-
-            s->ph_low = wrap_two_pi(s->ph_low + MAG_TWO_PI * f_low * inv_sr);
-            s->ph_mid = wrap_two_pi(s->ph_mid + MAG_TWO_PI * f_mid * inv_sr);
-            s->ph_bub = wrap_two_pi(s->ph_bub + MAG_TWO_PI * f_bub * inv_sr);
-
-            float s_low = sinf(s->ph_low);
-            float s_mid = sinf(s->ph_mid + (0.35f + 1.25f * timb_n) * s_low);
-            float s_bub = sinf(s->ph_bub) * s->bubble_env;
-
-            float raw = s_low * (0.52f + 0.28f * s->surge_env)
-                      + s_mid * (0.22f + 0.36f * timb_n) * (0.30f + 0.70f * s->surge_env)
-                      + s_bub * (0.10f + 0.35f * timb_n);
-            raw = soft_clip(raw, 1.05f);
-
-            float cut_hz = clampf(160.0f + 2100.0f * timb_n * (0.35f + 0.65f * s->bubble_env) + 460.0f * s->surge_env, 90.0f, 4800.0f);
-            float lp_a = clampf(MAG_TWO_PI * cut_hz * inv_sr, 0.003f, 0.60f);
-            s->lp1 += lp_a * (raw - s->lp1);
-            s->lp2 += lp_a * (s->lp1 - s->lp2);
-
-            float amp = (0.16f + 0.36f * s->surge_env) * 0.40f;
-            float sig = soft_clip(s->lp2 * amp, 0.95f);
-
-            float p_pos = clampf(s->pan_pos + 0.14f * conv_lfo, -0.94f, 0.94f);
-            float tl = cosf((p_pos * 0.5f + 0.5f) * MAG_HALF_PI);
-            float tr = sinf((p_pos * 0.5f + 0.5f) * MAG_HALF_PI);
-            s->pan_l += 0.004f * (tl - s->pan_l);
-            s->pan_r += 0.004f * (tr - s->pan_r);
-
-            sum_l += sig * s->pan_l;
-            sum_r += sig * s->pan_r;
+        if (rand01_inst(instance) < (1.5f + crack_n * 28.0f) * inv_sr) {
+            instance->crackle_env = clampf(0.45f + 0.55f * rand01_inst(instance), 0.15f, 1.0f);
+            if (rand01_inst(instance) < 0.35f) {
+                instance->spark_az = rand_range_inst(instance, -0.95f, 0.95f);
+            }
         }
 
-        uint32_t d_l = (uint32_t)clampf((float)sr * (0.18f + 0.64f * space_n + 0.05f * conv_lfo), 64.0f, (float)(cap - 16u));
-        uint32_t d_r = (uint32_t)clampf((float)sr * (0.27f + 0.80f * space_n - 0.05f * conv_lfo), 64.0f, (float)(cap - 16u));
+        float erupt_tau = 0.14f + 0.65f * erupt_dec_n;
+        float erupt_decay = expf(-inv_sr / erupt_tau);
+        float crack_decay = expf(-inv_sr / 0.006f);
+        instance->erupt_env *= erupt_decay;
+        instance->crackle_env *= crack_decay;
 
-        float tap_l = instance->dly_l ? instance->dly_l[(instance->dly_idx + cap - d_l) % cap] : 0.0f;
-        float tap_r = instance->dly_r ? instance->dly_r[(instance->dly_idx + cap - d_r) % cap] : 0.0f;
+        float eff_erupt = clampf(instance->erupt_env * (0.45f + 0.55f * slow_arc) * zone_arc_mul, 0.0f, 1.25f);
 
-        instance->dly_lp_l += 0.018f * (tap_l - instance->dly_lp_l);
-        instance->dly_lp_r += 0.018f * (tap_r - instance->dly_lp_r);
+        /* Mehrere gekoppelte Stimmen: zähe Lava, Sub-Schicht, Mantel-Drift & Plasma-Bogen */
+        float lava_hz = 40.0f + lava_n * 62.0f + slow_drift * 5.5f;
+        float sub_hz = clampf(lava_hz * 0.5f * (1.0f + 0.006f * slow_drift), 18.0f, 85.0f);
+        float mantle_hz = clampf(lava_hz * 1.4983f * (1.0f - 0.005f * slow_drift), 55.0f, 220.0f);
+        float plasma_f = clampf(plasma_hz * (0.75f + 0.50f * slow_arc) + eff_erupt * 1450.0f + rand_signed_inst(instance) * 35.0f, 80.0f, 6500.0f);
+        float arc_f = clampf(plasma_f * 0.6667f + 25.0f * slow_drift, 60.0f, 4800.0f);
 
-        float fb = clampf(0.24f + 0.36f * space_n, 0.0f, 0.60f);
-        if (instance->dly_l && cap > 0u) {
-            instance->dly_l[instance->dly_idx] = soft_clip(sum_l + instance->dly_lp_r * fb, 1.2f);
-        }
-        if (instance->dly_r && cap > 0u) {
-            instance->dly_r[instance->dly_idx] = soft_clip(sum_r + instance->dly_lp_l * fb, 1.2f);
-        }
-        instance->dly_idx = (instance->dly_idx + 1u) % cap;
+        instance->lava_phase = wrap_two_pi(instance->lava_phase + MAG_TWO_PI * lava_hz * (0.85f + 0.28f * eff_erupt) * inv_sr);
+        instance->lava_sub_phase = wrap_two_pi(instance->lava_sub_phase + MAG_TWO_PI * sub_hz * inv_sr);
+        instance->mantle_phase = wrap_two_pi(instance->mantle_phase + MAG_TWO_PI * mantle_hz * inv_sr);
+        instance->plasma_phase = wrap_two_pi(instance->plasma_phase + MAG_TWO_PI * plasma_f * inv_sr);
+        instance->arc_phase = wrap_two_pi(instance->arc_phase + MAG_TWO_PI * arc_f * inv_sr);
 
-        float wet = clampf(0.12f + 0.46f * space_n, 0.0f, 0.58f);
-        float mix_l = sum_l * (1.0f - 0.15f * wet) + instance->dly_lp_l * wet;
-        float mix_r = sum_r * (1.0f - 0.15f * wet) + instance->dly_lp_r * wet;
+        float raw_lava = sinf(instance->lava_phase) * (1.4f + lava_n * 2.1f);
+        float lava_core = soft_clip(raw_lava, 0.65f) * 0.28f;
+        float lava_sub = soft_clip(sinf(instance->lava_sub_phase) * 1.3f, 0.85f) * 0.16f;
+        float mantle_voice = sinf(instance->mantle_phase) * (0.09f + 0.07f * lava_n);
+        float lava_sum = lava_core + lava_sub + mantle_voice;
 
-        instance->hp_l += hp_alpha * (mix_l - instance->hp_l);
-        instance->hp_r += hp_alpha * (mix_r - instance->hp_r);
+        float spark = rand_signed_inst(instance) * instance->crackle_env * 0.24f * crack_n * rand_range_inst(instance, 0.75f, 1.2f);
+        float arc_gate = (rand01_inst(instance) < (0.03f + plasma_n * 0.09f)) ? 1.0f : 0.30f;
+        float plasma_voice = (0.65f * sinf(instance->plasma_phase) + 0.35f * sinf(instance->arc_phase))
+                           * arc_gate * eff_erupt * 0.22f * plasma_n;
 
-        float raw_l = mix_l - instance->hp_l;
-        float raw_r = mix_r - instance->hp_r;
+        /* Räumliche Ortung (ITD & ILD) */
+        float az = clampf(instance->spark_az * (0.25f + 0.75f * stereo_n), -1.0f, 1.0f);
+        float theta = az * MAG_HALF_PI;
+        float itd_sec = (MAG_HEAD_RADIUS_M / MAG_SOUND_SPEED_MPS) * (theta + sinf(theta));
+        float itd_samples = itd_sec * (float)sr;
 
-        float dc_r = expf(-MAG_TWO_PI * 20.0f * inv_sr);
-        float dc_l = raw_l - instance->dc_x_l + dc_r * instance->dc_y_l;
-        instance->dc_x_l = raw_l;
+        float pan_pos = 0.5f * (1.0f + az);
+        float ild_l = cosf(pan_pos * MAG_HALF_PI);
+        float ild_r = sinf(pan_pos * MAG_HALF_PI);
+        float elev = 1.0f + instance->plasma_el * 0.12f * stereo_n;
+
+        float d_itd_l = (itd_samples > 0.0f)
+            ? tap_read_linear(instance->buf_l, cap, instance->buf_idx, itd_samples) * 0.16f
+            : 0.0f;
+        float d_itd_r = (itd_samples < 0.0f)
+            ? tap_read_linear(instance->buf_r, cap, instance->buf_idx, -itd_samples) * 0.16f
+            : 0.0f;
+
+        float s_l = (lava_sum + spark * ild_l * 1.4f + plasma_voice * (0.5f + 0.45f * stereo_n) + d_itd_l) * elev;
+        float s_r = (lava_sum + spark * ild_r * 1.4f + plasma_voice * (0.5f - 0.45f * stereo_n) + d_itd_r) * (2.0f - elev);
+
+        /* Multi-Tap-Echo / Diffusnetzwerk */
+        float eff_space = clampf(space_n * zone_space_mul, 0.0f, 1.0f);
+        float tap_l = (float)sr * (0.045f + 0.18f * eff_space);
+        float tap_r = (float)sr * (0.075f + 0.24f * eff_space);
+        float tap_wide_l = (float)sr * (0.160f + 0.26f * eff_space);
+        float tap_wide_r = (float)sr * (0.210f + 0.28f * eff_space);
+
+        float d_l = tap_read_linear(instance->buf_l, cap, instance->buf_idx, tap_l);
+        float d_r = tap_read_linear(instance->buf_r, cap, instance->buf_idx, tap_r);
+        float dw_l = tap_read_linear(instance->buf_l, cap, instance->buf_idx, tap_wide_l);
+        float dw_r = tap_read_linear(instance->buf_r, cap, instance->buf_idx, tap_wide_r);
+
+        float fb = clampf((0.10f + 0.18f * eff_space + 0.30f * echo_fb_n) * zone_fb_mul, 0.0f, 0.60f);
+        float wet = clampf(0.12f + 0.40f * eff_space, 0.0f, 0.56f);
+        float dry = 1.0f - 0.25f * wet;
+
+        instance->buf_l[instance->buf_idx] = soft_clip(s_l * 0.46f + (d_r * 0.72f + dw_l * 0.28f) * fb, 0.66f);
+        instance->buf_r[instance->buf_idx] = soft_clip(s_r * 0.46f + (d_l * 0.72f + dw_r * 0.28f) * fb, 0.66f);
+        instance->buf_idx = (instance->buf_idx + 1u) % cap;
+
+        float room_l = 0.65f * d_l + 0.35f * dw_r;
+        float room_r = 0.65f * d_r + 0.35f * dw_l;
+        float mix_l = s_l * dry + room_l * wet;
+        float mix_r = s_r * dry + room_r * wet;
+
+        /* Sanfte Zonen-Resonanz (SVF) + thermischer Tiefpass */
+        float f_svf = clampf(MAG_TWO_PI * zone_formant_hz * inv_sr, 0.003f, 0.40f);
+        float q_svf = 0.26f;
+        instance->svf_bp_l += f_svf * (mix_l - instance->svf_lp_l - q_svf * instance->svf_bp_l);
+        instance->svf_lp_l += f_svf * instance->svf_bp_l;
+        instance->svf_bp_r += f_svf * (mix_r - instance->svf_lp_r - q_svf * instance->svf_bp_r);
+        instance->svf_lp_r += f_svf * instance->svf_bp_r;
+
+        float res_mix_l = mix_l + instance->svf_bp_l * 0.14f;
+        float res_mix_r = mix_r + instance->svf_bp_r * 0.14f;
+
+        float lp_alpha = clampf(MAG_TWO_PI * (heat_hz * (0.70f + 0.55f * eff_erupt)) * inv_sr, 0.02f, 0.80f);
+        instance->lp_l += lp_alpha * (res_mix_l - instance->lp_l);
+        instance->lp_r += lp_alpha * (res_mix_r - instance->lp_r);
+
+        float dc_l = instance->lp_l - instance->dc_x_l + dc_pole * instance->dc_y_l;
+        instance->dc_x_l = instance->lp_l;
         instance->dc_y_l = dc_l;
 
-        float dc_r_val = raw_r - instance->dc_x_r + dc_r * instance->dc_y_r;
-        instance->dc_x_r = raw_r;
+        float dc_r_val = instance->lp_r - instance->dc_x_r + dc_pole * instance->dc_y_r;
+        instance->dc_x_r = instance->lp_r;
         instance->dc_y_r = dc_r_val;
 
-        float gain_out = (level_n <= 0.01f) ? 0.0f : (powf(level_n, 0.72f) * 1.20f);
-        out_l[i] = soft_clip(dc_l * gain_out, 0.72f);
-        out_r[i] = soft_clip(dc_r_val * gain_out, 0.72f);
+        float gain = (level_n <= 0.01f) ? 0.0f : (powf(level_n, 0.72f) * 1.65f);
+        out_l[i] = soft_clip(dc_l * gain, 0.90f);
+        out_r[i] = soft_clip(dc_r_val * gain, 0.90f);
     }
 
     return SYNAPS_DSP_OK;

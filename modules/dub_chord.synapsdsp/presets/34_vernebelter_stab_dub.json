@@ -1,0 +1,18 @@
+{
+  "name": "Vernebelter Stab Dub",
+  "seed": 4271,
+  "params": {
+    "root_hz": 84.0,
+    "chord_mode": 1.0,
+    "detune": 0.47,
+    "cutoff_hz": 1360.0,
+    "reso": 0.46,
+    "env_amt": 0.66,
+    "decay_ms": 285.0,
+    "drive": 0.52,
+    "echo_fb": 0.71,
+    "echo_time": 0.73,
+    "stereo_w": 0.85,
+    "level": 0.74
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Kristall Raum Funken",
+  "seed": 2251,
+  "params": {
+    "base_hz": 164.0,
+    "rate": 0.61,
+    "timbre": 0.76,
+    "chamber_mode": 3.0,
+    "diffusion": 0.86,
+    "damp_hz": 6100.0,
+    "feedback": 0.54,
+    "width": 0.92,
+    "impulse": 0.68,
+    "space": 0.76,
+    "level": 0.7
+  }
+}

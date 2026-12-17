@@ -1,0 +1,19 @@
+{
+  "name": "Klebeband Spleiss Dub",
+  "seed": 3163,
+  "params": {
+    "tone_hz": 123.0,
+    "wow_flt": 0.5,
+    "flutter_spd": 0.54,
+    "sat_drive": 0.62,
+    "hiss_lp": 2320.0,
+    "hiss_amt": 0.42,
+    "tape_stage": 1.0,
+    "splice": 0.84,
+    "drift": 0.44,
+    "loop_fb": 0.6,
+    "loop_sp": 0.7,
+    "stereo_w": 0.8,
+    "level": 0.74
+  }
+}

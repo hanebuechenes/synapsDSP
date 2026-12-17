@@ -1,0 +1,19 @@
+{
+  "name": "Masterband Klar Fundament",
+  "seed": 3001,
+  "params": {
+    "tone_hz": 98.0,
+    "wow_flt": 0.14,
+    "flutter_spd": 0.2,
+    "sat_drive": 0.32,
+    "hiss_lp": 3850.0,
+    "hiss_amt": 0.16,
+    "tape_stage": 0.0,
+    "splice": 0.05,
+    "drift": 0.15,
+    "loop_fb": 0.24,
+    "loop_sp": 0.35,
+    "stereo_w": 0.62,
+    "level": 0.76
+  }
+}

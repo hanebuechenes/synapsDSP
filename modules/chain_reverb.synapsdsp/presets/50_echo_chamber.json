@@ -1,0 +1,12 @@
+{
+  "name": "50_echo_chamber_50",
+  "seed": 15950,
+  "params": {
+    "room": 0.5,
+    "damp": 0.35,
+    "predelay_ms": 112.0,
+    "width": 0.4,
+    "wet": 0.55,
+    "level": 0.8
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "chain_bitcrusher",
+  "name": "Chain Bitcrusher",
+  "version": "0.1.0",
+  "type": "effect",
+  "category": "Chain FX",
+  "style": "none",
+  "library": "libchain_bitcrusher.so",
+  "audio_inputs": 2,
+  "audio_outputs": 2,
+  "mod_inputs": 4,
+  "mod_outputs": 0,
+  "params": [
+    {
+      "index": 0,
+      "id": "sr_div",
+      "name": "SR Divider",
+      "unit": "",
+      "group": "Crush",
+      "min": 1.0,
+      "max": 32.0,
+      "default": 4.0,
+      "step": 0.5,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "bits",
+      "name": "Bit Depth",
+      "unit": "b",
+      "group": "Crush",
+      "min": 4.0,
+      "max": 16.0,
+      "default": 10.0,
+      "step": 0.5,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "tone_hz",
+      "name": "Tone Hz",
+      "unit": "Hz",
+      "group": "Filter",
+      "min": 300.0,
+      "max": 10000.0,
+      "default": 4200.0,
+      "step": 10.0,
+      "curve": "log"
+    },
+    {
+      "index": 3,
+      "id": "mix",
+      "name": "Mix",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.65,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "level",
+      "name": "Level",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.78,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

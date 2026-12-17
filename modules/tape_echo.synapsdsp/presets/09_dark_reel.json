@@ -1,0 +1,13 @@
+{
+  "name": "09_dark_reel_9",
+  "seed": 12253,
+  "params": {
+    "root_hz": 281.8,
+    "time_ms": 483.0,
+    "feedback": 0.23,
+    "wow": 0.86,
+    "lp_hz": 1851.0,
+    "wet_dry": 0.83,
+    "level": 0.72
+  }
+}

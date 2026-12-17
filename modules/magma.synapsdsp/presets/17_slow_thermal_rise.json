@@ -1,0 +1,17 @@
+{
+  "name": "Slow Thermal Rise",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.27,
+    "crackle": 0.38,
+    "plasma": 0.46,
+    "heat_lp": 790.0,
+    "plasma_hz": 820.0,
+    "erupt_dec": 0.88,
+    "echo_fb": 0.48,
+    "space": 0.76,
+    "stereo_w": 0.78,
+    "level": 0.86
+  }
+}

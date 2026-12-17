@@ -1,0 +1,19 @@
+{
+  "name": "Studer Tonkopf Dub",
+  "seed": 3011,
+  "params": {
+    "tone_hz": 130.0,
+    "wow_flt": 0.28,
+    "flutter_spd": 0.34,
+    "sat_drive": 0.56,
+    "hiss_lp": 2900.0,
+    "hiss_amt": 0.28,
+    "tape_stage": 0.0,
+    "splice": 0.25,
+    "drift": 0.28,
+    "loop_fb": 0.54,
+    "loop_sp": 0.66,
+    "stereo_w": 0.78,
+    "level": 0.75
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Crystalline Refraction",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 490.0,
+    "drift": 0.38,
+    "shimmer": 0.9,
+    "crack_amt": 0.58,
+    "calve_amt": 0.3,
+    "frost_hz": 5200.0,
+    "echo_decay": 0.8,
+    "chaos_rate": 0.4,
+    "space": 0.9,
+    "stereo_w": 0.94,
+    "level": 0.3
+  }
+}

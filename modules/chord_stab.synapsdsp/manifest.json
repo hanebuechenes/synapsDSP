@@ -1,0 +1,111 @@
+{
+  "id": "chord_stab",
+  "name": "Chord Stab",
+  "version": "0.1.0",
+  "category": "Chord & Echo",
+  "library": "libchord_stab.so",
+  "audio_inputs": 0,
+  "audio_outputs": 2,
+  "mod_inputs": 4,
+  "mod_outputs": 0,
+  "type": "effect",
+  "style": "deep_techno",
+  "params": [
+    {
+      "index": 0,
+      "id": "root_hz",
+      "name": "Root Hz",
+      "unit": "Hz",
+      "group": "Chord",
+      "min": 45.0,
+      "max": 260.0,
+      "default": 82.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "chord_type",
+      "name": "Chord Type",
+      "unit": "",
+      "group": "Chord",
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 2,
+      "id": "voicing",
+      "name": "Voicing",
+      "unit": "",
+      "group": "Chord",
+      "min": 0.0,
+      "max": 2.0,
+      "default": 1.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "delay_ms",
+      "name": "Delay ms",
+      "unit": "ms",
+      "group": "Echo",
+      "min": 40.0,
+      "max": 1200.0,
+      "default": 340.0,
+      "step": 5.0,
+      "curve": "log"
+    },
+    {
+      "index": 4,
+      "id": "feedback",
+      "name": "Feedback",
+      "unit": "",
+      "group": "Echo",
+      "min": 0.0,
+      "max": 0.85,
+      "default": 0.48,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "lp_cutoff",
+      "name": "LP Cutoff",
+      "unit": "Hz",
+      "group": "Filter",
+      "min": 160.0,
+      "max": 6800.0,
+      "default": 1650.0,
+      "step": 10.0,
+      "curve": "log"
+    },
+    {
+      "index": 6,
+      "id": "wet_dry",
+      "name": "Wet/Dry",
+      "unit": "",
+      "group": "Echo",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "level",
+      "name": "Level",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

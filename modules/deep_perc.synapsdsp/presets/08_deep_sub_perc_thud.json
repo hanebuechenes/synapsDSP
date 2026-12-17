@@ -1,0 +1,17 @@
+{
+  "name": "Deep Sub Perc Thud",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 48.0,
+    "decay": 0.36,
+    "fm_amt": 0.44,
+    "reso": 0.5,
+    "freq_hz": 0.34,
+    "noise": 0.26,
+    "dub_tail": 0.44,
+    "stereo": 0.24,
+    "drive": 0.36,
+    "level": 0.37
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "26_king_siren_26",
+  "seed": 13542,
+  "params": {
+    "base_hz": 162.2,
+    "lfo_hz": 11.45,
+    "lfo_depth": 0.43,
+    "echo_ms": 478.0,
+    "feedback": 0.78,
+    "cutoff_hz": 5442.0,
+    "drive": 0.55,
+    "level": 0.76
+  }
+}

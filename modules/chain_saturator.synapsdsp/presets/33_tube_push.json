@@ -1,0 +1,11 @@
+{
+  "name": "33_tube_push_33",
+  "seed": 17661,
+  "params": {
+    "drive": 0.33,
+    "fold": 0.38,
+    "tone_hz": 8931.0,
+    "mix": 0.58,
+    "level": 0.78
+  }
+}

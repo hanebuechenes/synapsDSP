@@ -1,0 +1,18 @@
+{
+  "name": "Glocken Schleier Sus4",
+  "seed": 4339,
+  "params": {
+    "root_hz": 152.0,
+    "chord_mode": 3.0,
+    "detune": 0.44,
+    "cutoff_hz": 3800.0,
+    "reso": 0.4,
+    "env_amt": 0.58,
+    "decay_ms": 390.0,
+    "drive": 0.35,
+    "echo_fb": 0.68,
+    "echo_time": 0.74,
+    "stereo_w": 0.92,
+    "level": 0.72
+  }
+}

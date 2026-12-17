@@ -1,0 +1,13 @@
+{
+  "name": "43_tri_bass_43",
+  "seed": 3831,
+  "params": {
+    "freq_hz": 146.4,
+    "waveform": 1,
+    "drive": 0.2,
+    "decay_ms": 951.0,
+    "sub_octave": 0.16,
+    "lp_hz": 909.0,
+    "level": 0.75
+  }
+}

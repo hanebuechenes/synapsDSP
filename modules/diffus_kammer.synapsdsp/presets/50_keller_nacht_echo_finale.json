@@ -1,0 +1,17 @@
+{
+  "name": "Keller Nacht Echo Finale",
+  "seed": 2833,
+  "params": {
+    "base_hz": 46.0,
+    "rate": 0.23,
+    "timbre": 0.41,
+    "chamber_mode": 1.0,
+    "diffusion": 0.75,
+    "damp_hz": 1640.0,
+    "feedback": 0.68,
+    "width": 0.78,
+    "impulse": 0.32,
+    "space": 0.73,
+    "level": 0.74
+  }
+}

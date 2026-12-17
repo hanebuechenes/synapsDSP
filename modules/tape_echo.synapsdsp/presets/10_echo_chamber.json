@@ -1,0 +1,13 @@
+{
+  "name": "10_echo_chamber_10",
+  "seed": 12270,
+  "params": {
+    "root_hz": 306.0,
+    "time_ms": 530.0,
+    "feedback": 0.31,
+    "wow": 0.07,
+    "lp_hz": 2030.0,
+    "wet_dry": 0.9,
+    "level": 0.72
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "30_clock_stab_30",
+  "seed": 11610,
+  "params": {
+    "rate_hz": 5.5,
+    "gate": 0.3,
+    "accent": 0.85,
+    "pitch_hz": 206.4,
+    "cutoff_hz": 830.0,
+    "level": 0.72
+  }
+}

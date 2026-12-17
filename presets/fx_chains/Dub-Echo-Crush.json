@@ -1,0 +1,69 @@
+{
+  "format": "synaps_fx_chain_preset",
+  "version": 1,
+  "enabled": true,
+  "selected_slot": "FX1",
+  "slots": [
+    {
+      "slot": 1,
+      "module": "chain_bitcrusher.synapsdsp",
+      "bypass": false,
+      "params": {
+        "sr_div": 12.0,
+        "#0": 12.0,
+        "bits": 10.0,
+        "#1": 10.0,
+        "tone_hz": 4200.0,
+        "#2": 4200.0,
+        "mix": 0.65,
+        "#3": 0.65,
+        "level": 0.78,
+        "#4": 0.78
+      }
+    },
+    {
+      "slot": 2,
+      "module": "chain_chorus.synapsdsp",
+      "bypass": false,
+      "params": {
+        "rate_hz": 0.45,
+        "#0": 0.45,
+        "depth": 0.55,
+        "#1": 0.55,
+        "delay_ms": 14.0,
+        "#2": 14.0,
+        "spread": 0.7,
+        "#3": 0.7,
+        "mix": 0.4,
+        "#4": 0.4,
+        "level": 0.8,
+        "#5": 0.8
+      }
+    },
+    {
+      "slot": 3,
+      "module": "chain_delay.synapsdsp",
+      "bypass": false,
+      "params": {
+        "time_ms": 30.0,
+        "#0": 30.0,
+        "feedback": 0.58,
+        "#1": 0.58,
+        "lp_hz": 2200.0,
+        "#2": 2200.0,
+        "pingpong": 0.65,
+        "#3": 0.65,
+        "wet_dry": 0.45,
+        "#4": 0.45,
+        "level": 0.8,
+        "#5": 0.8
+      }
+    },
+    {
+      "slot": 4,
+      "module": "(Kein FX)",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

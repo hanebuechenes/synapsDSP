@@ -1,0 +1,11 @@
+{
+  "name": "06_steel_bell_6",
+  "seed": 10202,
+  "params": {
+    "pitch_hz": 602.5,
+    "inharmonic": 0.64,
+    "decay_ms": 192.0,
+    "lp_hz": 1888.0,
+    "level": 0.7
+  }
+}

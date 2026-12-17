@@ -1,0 +1,17 @@
+{
+  "name": "Crisp Transient Hat",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 77.0,
+    "decay": 0.14,
+    "metal": 0.7,
+    "noise": 0.66,
+    "hpf": 0.72,
+    "lpf": 0.88,
+    "inharm": 0.5,
+    "stereo": 0.36,
+    "drive": 0.3,
+    "level": 1.01
+  }
+}

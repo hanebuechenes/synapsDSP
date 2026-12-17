@@ -1,0 +1,18 @@
+{
+  "name": "Berlin Basement Sub",
+  "engine": "deep_sub",
+  "version": "2.0.0",
+  "params": {
+    "note": 31.0,
+    "decay": 0.76,
+    "warmth": 0.48,
+    "cutoff": 0.32,
+    "glide": 0.26,
+    "drive": 0.46,
+    "sub_boost": 0.88,
+    "sub_oct": 0.55,
+    "pulse_rate": 0.32,
+    "stereo_detune": 0.2,
+    "level": 0.25
+  }
+}

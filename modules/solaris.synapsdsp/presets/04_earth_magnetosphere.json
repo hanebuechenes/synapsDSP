@@ -1,0 +1,20 @@
+{
+  "name": "Earth Magnetosphere",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.4,
+    "doppler": 0.52,
+    "focus": 4,
+    "proxim": 0.74,
+    "corona": 0.52,
+    "storm_jup": 0.34,
+    "ring_sat": 0.48,
+    "gravity_res": 0.6,
+    "trans": 0.0,
+    "warmth": 0.78,
+    "space_3d": 0.76,
+    "stereo_w": 0.86,
+    "level": 0.66
+  }
+}

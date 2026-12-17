@@ -1,0 +1,17 @@
+{
+  "name": "Velvet Low End Bomb",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 32.0,
+    "decay": 0.7,
+    "pitch_env": 0.48,
+    "pitch_decay": 0.34,
+    "punch": 0.56,
+    "sub_weight": 0.88,
+    "tone": 0.28,
+    "drive": 0.24,
+    "click": 0.14,
+    "level": 0.25
+  }
+}

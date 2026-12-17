@@ -1,0 +1,12 @@
+{
+  "name": "32_dub_echo_32",
+  "seed": 16644,
+  "params": {
+    "time_ms": 753.0,
+    "feedback": 0.23,
+    "lp_hz": 592.0,
+    "pingpong": 0.22,
+    "wet_dry": 0.94,
+    "level": 0.8
+  }
+}

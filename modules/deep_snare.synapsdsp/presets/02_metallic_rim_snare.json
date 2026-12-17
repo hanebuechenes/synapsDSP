@@ -1,0 +1,17 @@
+{
+  "name": "Metallic Rim Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 57.0,
+    "decay": 0.22,
+    "snap": 0.76,
+    "noise": 0.48,
+    "tone": 0.64,
+    "metal": 0.86,
+    "dub_tail": 0.34,
+    "stereo": 0.42,
+    "drive": 0.4,
+    "level": 0.91
+  }
+}

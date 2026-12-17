@@ -1,0 +1,18 @@
+{
+  "name": "10_shadow_ratchet_10",
+  "seed": 1507,
+  "params": {
+    "root_hz": 168.3,
+    "rate_hz": 15.5,
+    "pattern": 2,
+    "gate": 0.27,
+    "glide": 0.3,
+    "cutoff_hz": 2150.0,
+    "reso": 0.45,
+    "env_amt": 0.85,
+    "detune": 0.68,
+    "echo_fb": 0.35,
+    "stereo_w": 0.8,
+    "level": 0.72
+  }
+}

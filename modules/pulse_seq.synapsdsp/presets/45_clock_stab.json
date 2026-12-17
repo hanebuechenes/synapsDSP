@@ -1,0 +1,12 @@
+{
+  "name": "45_clock_stab_45",
+  "seed": 11865,
+  "params": {
+    "rate_hz": 7.5,
+    "gate": 0.76,
+    "accent": 0.8,
+    "pitch_hz": 282.9,
+    "cutoff_hz": 3725.0,
+    "level": 0.72
+  }
+}

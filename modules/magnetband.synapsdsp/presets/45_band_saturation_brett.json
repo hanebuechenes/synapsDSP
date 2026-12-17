@@ -1,0 +1,19 @@
+{
+  "name": "Band Saturation Brett",
+  "seed": 3389,
+  "params": {
+    "tone_hz": 102.0,
+    "wow_flt": 0.42,
+    "flutter_spd": 0.5,
+    "sat_drive": 0.88,
+    "hiss_lp": 2480.0,
+    "hiss_amt": 0.46,
+    "tape_stage": 1.0,
+    "splice": 0.4,
+    "drift": 0.38,
+    "loop_fb": 0.52,
+    "loop_sp": 0.62,
+    "stereo_w": 0.74,
+    "level": 0.75
+  }
+}

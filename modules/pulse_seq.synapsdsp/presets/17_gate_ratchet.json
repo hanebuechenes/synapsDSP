@@ -1,0 +1,12 @@
+{
+  "name": "17_gate_ratchet_17",
+  "seed": 11389,
+  "params": {
+    "rate_hz": 6.1,
+    "gate": 0.74,
+    "accent": 0.27,
+    "pitch_hz": 190.9,
+    "cutoff_hz": 3521.0,
+    "level": 0.72
+  }
+}

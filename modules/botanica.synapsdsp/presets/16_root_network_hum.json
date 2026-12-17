@@ -1,0 +1,21 @@
+{
+  "name": "Root Network Hum",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 65.41,
+    "scale_mode": 8,
+    "micro_bio": 0.62,
+    "sap_flow": 0.92,
+    "growth": 0.52,
+    "cavity_res": 0.84,
+    "wood_modal": 0.54,
+    "leaf_canopy": 0.1,
+    "pulse_rate": 0.22,
+    "bio_coupling": 0.94,
+    "warmth": 0.9,
+    "space_3d": 0.8,
+    "stereo_w": 0.72,
+    "level": 0.33
+  }
+}

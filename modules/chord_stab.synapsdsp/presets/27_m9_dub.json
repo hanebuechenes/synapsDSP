@@ -1,0 +1,14 @@
+{
+  "name": "27_m9_dub_27",
+  "seed": 8559,
+  "params": {
+    "root_hz": 88.6,
+    "chord_type": 0,
+    "voicing": 0,
+    "delay_ms": 516.0,
+    "feedback": 0.18,
+    "lp_cutoff": 347.0,
+    "wet_dry": 0.33,
+    "level": 0.72
+  }
+}

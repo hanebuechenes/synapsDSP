@@ -1,0 +1,12 @@
+{
+  "name": "44_reso_drive_44",
+  "seed": 14848,
+  "params": {
+    "cutoff_hz": 1836.0,
+    "reso": 0.14,
+    "mode": 2,
+    "drive": 0.64,
+    "mix": 0.83,
+    "level": 0.8
+  }
+}

@@ -38,6 +38,28 @@ CHAOS_LAB_SO := modules/chaos_lab.synapsdsp/bin/linux_x86_64/libchaos_lab.so
 CHRONO_DRIFT_SO := modules/chrono_drift.synapsdsp/bin/linux_x86_64/libchrono_drift.so
 CYMATICS_SO := modules/cymatics.synapsdsp/bin/linux_x86_64/libcymatics.so
 DIFFUS_KAMMER_SO := modules/diffus_kammer.synapsdsp/bin/linux_x86_64/libdiffus_kammer.so
+DUB_CHORD_SO     := modules/dub_chord.synapsdsp/bin/linux_x86_64/libdub_chord.so
+DUB_SIREN_SO     := modules/dub_siren.synapsdsp/bin/linux_x86_64/libdub_siren.so
+CHAIN_COMP_SO    := modules/chain_comp.synapsdsp/bin/linux_x86_64/libchain_comp.so
+CHAIN_DUCK_SO    := modules/chain_duck.synapsdsp/bin/linux_x86_64/libchain_duck.so
+CHAIN_BITCRUSHER_SO := modules/chain_bitcrusher.synapsdsp/bin/linux_x86_64/libchain_bitcrusher.so
+CHAIN_CHORUS_SO  := modules/chain_chorus.synapsdsp/bin/linux_x86_64/libchain_chorus.so
+CHAIN_PHASER_SO  := modules/chain_phaser.synapsdsp/bin/linux_x86_64/libchain_phaser.so
+CHAIN_SATURATOR_SO := modules/chain_saturator.synapsdsp/bin/linux_x86_64/libchain_saturator.so
+CHAIN_DELAY_SO   := modules/chain_delay.synapsdsp/bin/linux_x86_64/libchain_delay.so
+CHAIN_REVERB_SO  := modules/chain_reverb.synapsdsp/bin/linux_x86_64/libchain_reverb.so
+CHAIN_FILTER_SO  := modules/chain_filter.synapsdsp/bin/linux_x86_64/libchain_filter.so
+RESO_BLEEP_SO    := modules/reso_bleep.synapsdsp/bin/linux_x86_64/libreso_bleep.so
+TAPE_ECHO_SO     := modules/tape_echo.synapsdsp/bin/linux_x86_64/libtape_echo.so
+PULSE_SEQ_SO     := modules/pulse_seq.synapsdsp/bin/linux_x86_64/libpulse_seq.so
+METAL_PERC_SO    := modules/metal_perc.synapsdsp/bin/linux_x86_64/libmetal_perc.so
+GRANULAR_CLOUD_SO := modules/granular_cloud.synapsdsp/bin/linux_x86_64/libgranular_cloud.so
+CHORD_STAB_SO    := modules/chord_stab.synapsdsp/bin/linux_x86_64/libchord_stab.so
+NOISE_TEXTURE_SO := modules/noise_texture.synapsdsp/bin/linux_x86_64/libnoise_texture.so
+FM_BLIP_SO       := modules/fm_blip.synapsdsp/bin/linux_x86_64/libfm_blip.so
+DARK_PAD_DRONE_SO := modules/dark_pad_drone.synapsdsp/bin/linux_x86_64/libdark_pad_drone.so
+SUB_VOICE_SO     := modules/sub_voice.synapsdsp/bin/linux_x86_64/libsub_voice.so
+HYPNOTIC_ARP_SO  := modules/hypnotic_arp.synapsdsp/bin/linux_x86_64/libhypnotic_arp.so
 ELECTRONIC_SO := modules/electronic.synapsdsp/bin/linux_x86_64/libelectronic.so
 ELEKTRO_STATIK_SO := modules/elektro_statik.synapsdsp/bin/linux_x86_64/libelektro_statik.so
 FERROFLUID_SO := modules/ferrofluid.synapsdsp/bin/linux_x86_64/libferrofluid.so
@@ -540,3 +562,135 @@ $(DEEP_HAT_SO): src/modules/deep_hat/deep_hat_mod.cpp src/modules/deep_drums/dee
 $(DEEP_PERC_SO): src/modules/deep_perc/deep_perc_mod.cpp src/modules/deep_drums/deep_drum_common.h
 	@mkdir -p $(dir $@)
 	$(CXX) $(DEEP_CXXFLAGS) $< $(DEEP_LDFLAGS) -o $@
+
+$(DUB_CHORD_SO): src/modules/dub_chord/dub_chord_mod.c include/synaps_dsp.h | modules/dub_chord.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/dub_chord.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(HYPNOTIC_ARP_SO): src/modules/hypnotic_arp/hypnotic_arp_mod.c include/synaps_dsp.h | modules/hypnotic_arp.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/hypnotic_arp.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(DUB_SIREN_SO): src/modules/dub_siren/dub_siren_mod.c include/synaps_dsp.h | modules/dub_siren.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/dub_siren.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(SUB_VOICE_SO): src/modules/sub_voice/sub_voice_mod.c include/synaps_dsp.h | modules/sub_voice.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/sub_voice.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(DARK_PAD_DRONE_SO): src/modules/dark_pad_drone/dark_pad_drone_mod.c include/synaps_dsp.h | modules/dark_pad_drone.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/dark_pad_drone.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(FM_BLIP_SO): src/modules/fm_blip/fm_blip_mod.c include/synaps_dsp.h | modules/fm_blip.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/fm_blip.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(NOISE_TEXTURE_SO): src/modules/noise_texture/noise_texture_mod.c include/synaps_dsp.h | modules/noise_texture.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/noise_texture.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(RESO_BLEEP_SO): src/modules/reso_bleep/reso_bleep_mod.c include/synaps_dsp.h | modules/reso_bleep.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/reso_bleep.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(CHORD_STAB_SO): src/modules/chord_stab/chord_stab_mod.c include/synaps_dsp.h | modules/chord_stab.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/chord_stab.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(GRANULAR_CLOUD_SO): src/modules/granular_cloud/granular_cloud_mod.c include/synaps_dsp.h | modules/granular_cloud.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/granular_cloud.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(METAL_PERC_SO): src/modules/metal_perc/metal_perc_mod.c include/synaps_dsp.h | modules/metal_perc.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/metal_perc.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(PULSE_SEQ_SO): src/modules/pulse_seq/pulse_seq_mod.c include/synaps_dsp.h | modules/pulse_seq.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/pulse_seq.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(TAPE_ECHO_SO): src/modules/tape_echo/tape_echo_mod.c include/synaps_dsp.h | modules/tape_echo.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/tape_echo.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(CHAIN_FILTER_SO): src/modules/chain_filter/chain_filter_mod.c include/synaps_dsp.h | modules/chain_filter.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/chain_filter.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(CHAIN_REVERB_SO): src/modules/chain_reverb/chain_reverb_mod.c include/synaps_dsp.h | modules/chain_reverb.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/chain_reverb.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(CHAIN_DELAY_SO): src/modules/chain_delay/chain_delay_mod.c include/synaps_dsp.h | modules/chain_delay.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/chain_delay.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(CHAIN_SATURATOR_SO): src/modules/chain_saturator/chain_saturator_mod.c include/synaps_dsp.h | modules/chain_saturator.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/chain_saturator.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(CHAIN_COMP_SO): src/modules/chain_comp/chain_comp_mod.c include/synaps_dsp.h | modules/chain_comp.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/chain_comp.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(CHAIN_PHASER_SO): src/modules/chain_phaser/chain_phaser_mod.c include/synaps_dsp.h | modules/chain_phaser.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/chain_phaser.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(CHAIN_CHORUS_SO): src/modules/chain_chorus/chain_chorus_mod.c include/synaps_dsp.h | modules/chain_chorus.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/chain_chorus.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(CHAIN_BITCRUSHER_SO): src/modules/chain_bitcrusher/chain_bitcrusher_mod.c include/synaps_dsp.h | modules/chain_bitcrusher.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/chain_bitcrusher.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+$(CHAIN_DUCK_SO): src/modules/chain_duck/chain_duck_mod.c include/synaps_dsp.h | modules/chain_duck.synapsdsp/bin/linux_x86_64
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+
+modules/chain_duck.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@

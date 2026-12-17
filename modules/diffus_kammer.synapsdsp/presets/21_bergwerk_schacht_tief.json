@@ -1,0 +1,17 @@
+{
+  "name": "Bergwerk Schacht Tief",
+  "seed": 1823,
+  "params": {
+    "base_hz": 37.0,
+    "rate": 0.14,
+    "timbre": 0.33,
+    "chamber_mode": 2.0,
+    "diffusion": 0.68,
+    "damp_hz": 890.0,
+    "feedback": 0.74,
+    "width": 0.78,
+    "impulse": 0.2,
+    "space": 0.86,
+    "level": 0.76
+  }
+}

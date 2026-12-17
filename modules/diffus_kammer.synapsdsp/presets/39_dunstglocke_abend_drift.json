@@ -1,0 +1,17 @@
+{
+  "name": "Dunstglocke Abend Drift",
+  "seed": 2441,
+  "params": {
+    "base_hz": 66.0,
+    "rate": 0.15,
+    "timbre": 0.44,
+    "chamber_mode": 3.0,
+    "diffusion": 0.87,
+    "damp_hz": 2950.0,
+    "feedback": 0.7,
+    "width": 0.85,
+    "impulse": 0.1,
+    "space": 0.81,
+    "level": 0.72
+  }
+}

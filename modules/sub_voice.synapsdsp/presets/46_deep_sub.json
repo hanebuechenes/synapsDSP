@@ -1,0 +1,13 @@
+{
+  "name": "46_deep_sub_46",
+  "seed": 3882,
+  "params": {
+    "freq_hz": 86.0,
+    "waveform": 1,
+    "drive": 0.47,
+    "decay_ms": 1092.0,
+    "sub_octave": 0.37,
+    "lp_hz": 1158.0,
+    "level": 0.75
+  }
+}

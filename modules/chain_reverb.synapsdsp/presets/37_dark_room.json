@@ -1,0 +1,12 @@
+{
+  "name": "37_dark_room_37",
+  "seed": 15729,
+  "params": {
+    "room": 0.73,
+    "damp": 0.81,
+    "predelay_ms": 105.0,
+    "width": 0.85,
+    "wet": 0.23,
+    "level": 0.8
+  }
+}

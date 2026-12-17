@@ -1,0 +1,14 @@
+{
+  "name": "Sub Pressure Line",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 36.7,
+    "fifth": 0.4,
+    "drip_rt": 0.32,
+    "cave_lp": 250.0,
+    "space": 0.62,
+    "stereo_w": 0.44,
+    "level": 0.9
+  }
+}

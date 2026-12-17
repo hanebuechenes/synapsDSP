@@ -1,0 +1,21 @@
+{
+  "name": "Ancient Beech Grove",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 130.81,
+    "scale_mode": 6,
+    "micro_bio": 0.38,
+    "sap_flow": 0.74,
+    "growth": 0.6,
+    "cavity_res": 0.78,
+    "wood_modal": 0.76,
+    "leaf_canopy": 0.58,
+    "pulse_rate": 0.3,
+    "bio_coupling": 0.68,
+    "warmth": 0.82,
+    "space_3d": 0.92,
+    "stereo_w": 0.92,
+    "level": 0.42
+  }
+}

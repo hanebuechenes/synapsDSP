@@ -1,0 +1,13 @@
+{
+  "name": "04_metal_pluck_4",
+  "seed": 5168,
+  "params": {
+    "base_hz": 273.0,
+    "ratio": 3.3,
+    "mod_index": 4.8,
+    "idx_dec_ms": 107.0,
+    "amp_dec_ms": 149.0,
+    "tone_lp_hz": 1444.0,
+    "level": 0.72
+  }
+}

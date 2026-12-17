@@ -1,0 +1,18 @@
+{
+  "name": "Hoarfrost Needle Ping",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 680.0,
+    "drift": 0.44,
+    "shimmer": 0.94,
+    "crack_amt": 0.76,
+    "calve_amt": 0.22,
+    "frost_hz": 5800.0,
+    "echo_decay": 0.66,
+    "chaos_rate": 0.54,
+    "space": 0.78,
+    "stereo_w": 0.92,
+    "level": 0.36
+  }
+}

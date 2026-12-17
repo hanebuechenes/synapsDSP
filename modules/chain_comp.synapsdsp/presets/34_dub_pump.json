@@ -1,0 +1,12 @@
+{
+  "name": "34_dub_pump_34",
+  "seed": 18678,
+  "params": {
+    "thresh": 0.21,
+    "ratio": 6.3,
+    "atk_ms": 18.5,
+    "rel_ms": 323.0,
+    "mix": 0.7,
+    "level": 0.82
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Heavy Trench Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 46.0,
+    "decay": 0.36,
+    "snap": 0.8,
+    "noise": 0.7,
+    "tone": 0.44,
+    "metal": 0.74,
+    "dub_tail": 0.5,
+    "stereo": 0.44,
+    "drive": 0.72,
+    "level": 0.64
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Dunkler Kopf Echo Zug",
+  "seed": 3187,
+  "params": {
+    "tone_hz": 78.0,
+    "wow_flt": 0.55,
+    "flutter_spd": 0.38,
+    "sat_drive": 0.52,
+    "hiss_lp": 1380.0,
+    "hiss_amt": 0.48,
+    "tape_stage": 1.0,
+    "splice": 0.22,
+    "drift": 0.46,
+    "loop_fb": 0.67,
+    "loop_sp": 0.8,
+    "stereo_w": 0.78,
+    "level": 0.74
+  }
+}

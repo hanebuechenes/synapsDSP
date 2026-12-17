@@ -1,0 +1,17 @@
+{
+  "name": "Tight Groove Perc",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 62.0,
+    "decay": 0.16,
+    "fm_amt": 0.58,
+    "reso": 0.54,
+    "freq_hz": 0.54,
+    "noise": 0.4,
+    "dub_tail": 0.24,
+    "stereo": 0.28,
+    "drive": 0.34,
+    "level": 0.92
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "tape_echo",
+  "name": "Tape Echo",
+  "version": "0.1.0",
+  "category": "Delay & Echo",
+  "library": "libtape_echo.so",
+  "audio_inputs": 0,
+  "audio_outputs": 2,
+  "mod_inputs": 4,
+  "mod_outputs": 0,
+  "type": "effect",
+  "style": "deep_techno",
+  "params": [
+    {
+      "index": 0,
+      "id": "root_hz",
+      "name": "Root Hz",
+      "unit": "Hz",
+      "group": "Source",
+      "min": 55.0,
+      "max": 440.0,
+      "default": 110.0,
+      "step": 1.0,
+      "curve": "log"
+    },
+    {
+      "index": 1,
+      "id": "time_ms",
+      "name": "Time ms",
+      "unit": "ms",
+      "group": "Tape",
+      "min": 45.0,
+      "max": 1300.0,
+      "default": 380.0,
+      "step": 5.0,
+      "curve": "log"
+    },
+    {
+      "index": 2,
+      "id": "feedback",
+      "name": "Feedback",
+      "unit": "",
+      "group": "Tape",
+      "min": 0.0,
+      "max": 0.85,
+      "default": 0.56,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "wow",
+      "name": "Wow",
+      "unit": "",
+      "group": "Tape",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.32,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 4,
+      "id": "lp_hz",
+      "name": "LP Hz",
+      "unit": "Hz",
+      "group": "Filter",
+      "min": 180.0,
+      "max": 5200.0,
+      "default": 1550.0,
+      "step": 10.0,
+      "curve": "log"
+    },
+    {
+      "index": 5,
+      "id": "wet_dry",
+      "name": "Wet/Dry",
+      "unit": "",
+      "group": "Tape",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.62,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "level",
+      "name": "Level",
+      "unit": "",
+      "group": "Output",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01,
+      "curve": "linear"
+    }
+  ]
+}

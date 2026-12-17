@@ -1,0 +1,18 @@
+{
+  "name": "Serac Collapse",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 265.0,
+    "drift": 0.64,
+    "shimmer": 0.72,
+    "crack_amt": 0.86,
+    "calve_amt": 0.82,
+    "frost_hz": 3400.0,
+    "echo_decay": 0.68,
+    "chaos_rate": 0.78,
+    "space": 0.82,
+    "stereo_w": 0.92,
+    "level": 0.25
+  }
+}

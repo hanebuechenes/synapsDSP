@@ -1,0 +1,19 @@
+{
+  "name": "Vergilbtes Tonband Echo",
+  "seed": 3257,
+  "params": {
+    "tone_hz": 162.0,
+    "wow_flt": 0.8,
+    "flutter_spd": 0.7,
+    "sat_drive": 0.58,
+    "hiss_lp": 1420.0,
+    "hiss_amt": 0.6,
+    "tape_stage": 2.0,
+    "splice": 0.34,
+    "drift": 0.7,
+    "loop_fb": 0.66,
+    "loop_sp": 0.82,
+    "stereo_w": 0.88,
+    "level": 0.73
+  }
+}

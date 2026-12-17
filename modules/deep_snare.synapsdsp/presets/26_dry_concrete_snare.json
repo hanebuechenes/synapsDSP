@@ -1,0 +1,17 @@
+{
+  "name": "Dry Concrete Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 50.0,
+    "decay": 0.14,
+    "snap": 0.7,
+    "noise": 0.74,
+    "tone": 0.44,
+    "metal": 0.68,
+    "dub_tail": 0.1,
+    "stereo": 0.2,
+    "drive": 0.48,
+    "level": 0.88
+  }
+}

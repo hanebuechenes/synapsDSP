@@ -1,0 +1,17 @@
+{
+  "name": "Long Tail Sub Roll",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 30.0,
+    "decay": 0.88,
+    "pitch_env": 0.46,
+    "pitch_decay": 0.38,
+    "punch": 0.52,
+    "sub_weight": 0.92,
+    "tone": 0.26,
+    "drive": 0.32,
+    "click": 0.12,
+    "level": 0.25
+  }
+}

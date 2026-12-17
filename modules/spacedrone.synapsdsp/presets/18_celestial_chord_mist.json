@@ -1,0 +1,15 @@
+{
+  "name": "Celestial Chord Mist",
+  "engine": "spacedrone",
+  "version": "2.0.0",
+  "params": {
+    "drone": 0.72,
+    "detune": 0.56,
+    "sub": 0.44,
+    "space": 0.88,
+    "sweep": 0.54,
+    "root": 7.0,
+    "stereo": 0.86,
+    "level": 0.74
+  }
+}

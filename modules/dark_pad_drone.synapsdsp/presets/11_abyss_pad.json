@@ -1,0 +1,15 @@
+{
+  "name": "11_abyss_pad_11",
+  "seed": 4287,
+  "params": {
+    "root_hz": 80.1,
+    "detune": 0.25,
+    "spread": 0.96,
+    "filter_hz": 1687.0,
+    "reso": 0.29,
+    "attack_ms": 699.0,
+    "release_ms": 943.0,
+    "freeze": 0.47,
+    "level": 0.7
+  }
+}

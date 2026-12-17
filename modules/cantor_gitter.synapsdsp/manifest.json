@@ -66,22 +66,46 @@
   "params": [
     {
       "index": 0,
-      "id": "base_hz",
-      "name": "Base Hz",
-      "group": "core",
+      "id": "pitch_hz",
+      "name": "Pitch Hz",
       "unit": "Hz",
-      "min": 36.0,
-      "max": 240.0,
-      "default": 65.0,
+      "group": "Osc",
+      "min": 32.0,
+      "max": 4000.0,
+      "default": 220.0,
       "step": 1.0,
       "curve": "log"
     },
     {
       "index": 1,
-      "id": "rate",
-      "name": "Rate",
-      "group": "motion",
+      "id": "cutoff_hz",
+      "name": "Cutoff Hz",
+      "unit": "Hz",
+      "group": "Filter",
+      "min": 80.0,
+      "max": 12000.0,
+      "default": 1800.0,
+      "step": 10.0,
+      "curve": "log"
+    },
+    {
+      "index": 2,
+      "id": "reso",
+      "name": "Resonance",
       "unit": "",
+      "group": "Filter",
+      "min": 0.0,
+      "max": 0.9,
+      "default": 0.35,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 3,
+      "id": "mod",
+      "name": "Mod Depth",
+      "unit": "",
+      "group": "Mod",
       "min": 0.0,
       "max": 1.0,
       "default": 0.4,
@@ -89,38 +113,26 @@
       "curve": "linear"
     },
     {
-      "index": 2,
-      "id": "timbre",
-      "name": "Timbre",
-      "group": "timbre",
-      "unit": "",
-      "min": 0.0,
-      "max": 1.0,
-      "default": 0.5,
-      "step": 0.01,
-      "curve": "linear"
-    },
-    {
-      "index": 3,
-      "id": "space",
-      "name": "Space",
-      "group": "space",
-      "unit": "",
-      "min": 0.0,
-      "max": 1.0,
-      "default": 0.5,
-      "step": 0.01,
-      "curve": "linear"
-    },
-    {
       "index": 4,
+      "id": "decay_ms",
+      "name": "Decay ms",
+      "unit": "ms",
+      "group": "Env",
+      "min": 15.0,
+      "max": 2500.0,
+      "default": 320.0,
+      "step": 5.0,
+      "curve": "log"
+    },
+    {
+      "index": 5,
       "id": "level",
       "name": "Level",
-      "group": "out",
       "unit": "",
+      "group": "Output",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.75,
+      "default": 0.8,
       "step": 0.01,
       "curve": "linear"
     }
@@ -128,5 +140,7 @@
   "targets": {
     "linux_x86_64": "bin/linux_x86_64/libcantor_gitter.so"
   },
-  "presets_dir": "presets"
+  "presets_dir": "presets",
+  "type": "synthesizer",
+  "style": "none"
 }

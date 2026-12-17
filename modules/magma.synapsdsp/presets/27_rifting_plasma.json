@@ -1,0 +1,17 @@
+{
+  "name": "Rifting Plasma",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.66,
+    "crackle": 0.58,
+    "plasma": 0.92,
+    "heat_lp": 1480.0,
+    "plasma_hz": 1900.0,
+    "erupt_dec": 0.6,
+    "echo_fb": 0.45,
+    "space": 0.72,
+    "stereo_w": 0.9,
+    "level": 0.84
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Frost Crystal Shimmer",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 520.0,
+    "drift": 0.42,
+    "shimmer": 0.92,
+    "crack_amt": 0.68,
+    "calve_amt": 0.26,
+    "frost_hz": 5400.0,
+    "echo_decay": 0.74,
+    "chaos_rate": 0.46,
+    "space": 0.84,
+    "stereo_w": 0.94,
+    "level": 0.31
+  }
+}

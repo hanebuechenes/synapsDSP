@@ -1,0 +1,17 @@
+{
+  "name": "Sub Chamber Slam",
+  "engine": "deep_kick",
+  "version": "2.0.0",
+  "params": {
+    "note": 30.0,
+    "decay": 0.7,
+    "pitch_env": 0.64,
+    "pitch_decay": 0.34,
+    "punch": 0.76,
+    "sub_weight": 0.9,
+    "tone": 0.42,
+    "drive": 0.48,
+    "click": 0.3,
+    "level": 0.25
+  }
+}

@@ -1,98 +1,49 @@
 {
-  "schema_version": 1,
-  "id": "org.synapslabs.dsp.spacedrone",
+  "id": "spacedrone",
   "name": "Spacedrone",
-  "version": "0.1.0",
   "category": "generator",
-  "tags": [
-    "spacedrone",
-    "synapsdsp",
-    "procedural"
-  ],
-  "entry_symbol": "synaps_dsp_get_api",
-  "determinism": {
-    "supports_seed": true,
-    "default_seed": 1337
+  "version": "2.0.0",
+  "abi_major": 1,
+  "abi_minor": 0,
+  "entry": {
+    "linux_x86_64": "bin/linux_x86_64/libspacedrone.so"
   },
   "io": {
     "audio_inputs": 0,
     "audio_outputs": 2,
-    "mod_inputs": [
-      {
-        "index": 0,
-        "id": "mod_pitch",
-        "name": "Pitch Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 1,
-        "id": "mod_rate",
-        "name": "Rate Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 2,
-        "id": "mod_timbre",
-        "name": "Timbre Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 3,
-        "id": "mod_space",
-        "name": "Space Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      }
-    ],
-    "mod_outputs": [],
-    "events": [
-      "gate",
-      "note_on",
-      "note_off",
-      "cc"
-    ]
+    "mod_inputs": 4,
+    "mod_outputs": 0
   },
   "params": [
     {
       "index": 0,
-      "id": "base_hz",
-      "name": "Base Hz",
-      "group": "Core",
-      "unit": "Hz",
-      "min": 36.0,
-      "max": 240.0,
-      "default": 65.0,
-      "step": 1.0,
-      "curve": "log"
-    },
-    {
-      "index": 1,
-      "id": "rate",
-      "name": "Rate",
-      "group": "Motion",
+      "id": "drone",
+      "name": "Drone",
+      "group": "Field",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.4,
+      "default": 0.58,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 1,
+      "id": "detune",
+      "name": "Detune",
+      "group": "Field",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.42,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 2,
-      "id": "timbre",
-      "name": "Timbre",
-      "group": "Timbre",
+      "id": "sub",
+      "name": "Sub",
+      "group": "Core",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
@@ -108,25 +59,91 @@
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.5,
+      "default": 0.62,
       "step": 0.01,
       "curve": "linear"
     },
     {
       "index": 4,
+      "id": "sweep",
+      "name": "Sweep",
+      "group": "Motion",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.46,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "root",
+      "name": "Root",
+      "group": "Pitch",
+      "unit": "st",
+      "min": -24.0,
+      "max": 24.0,
+      "default": 0.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "stereo",
+      "name": "Stereo",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.7,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
       "id": "level",
       "name": "Level",
       "group": "Output",
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.75,
+      "default": 0.74,
       "step": 0.01,
       "curve": "linear"
     }
   ],
-  "targets": {
-    "linux_x86_64": "bin/linux_x86_64/libspacedrone.so"
-  },
-  "presets_dir": "presets"
+  "presets": [
+    "presets/01_orbital_drift_pad.json",
+    "presets/02_deep_void_sub.json",
+    "presets/03_solar_corona_swell.json",
+    "presets/04_event_horizon_hum.json",
+    "presets/05_nebula_phase_cloud.json",
+    "presets/06_cryo_satellite_drone.json",
+    "presets/07_magnetosphere_roar.json",
+    "presets/08_interstellar_fifth.json",
+    "presets/09_pulsar_tide_wash.json",
+    "presets/10_dark_matter_bed.json",
+    "presets/11_quasar_harmonic_field.json",
+    "presets/12_ion_tail_shimmer.json",
+    "presets/13_lagrange_point_still.json",
+    "presets/14_hyperion_tumble.json",
+    "presets/15_astroid_belt_echo.json",
+    "presets/16_sub_gravity_well.json",
+    "presets/17_heliosphere_breath.json",
+    "presets/18_celestial_chord_mist.json",
+    "presets/19_tethered_probe_hum.json",
+    "presets/20_galactic_core_rumble.json",
+    "presets/21_oort_cloud_drift.json",
+    "presets/22_magnetar_chorus.json",
+    "presets/23_void_echo_chamber.json",
+    "presets/24_stellar_wind_sweep.json",
+    "presets/25_abyssal_orbit_sub.json",
+    "presets/26_resonant_ring_system.json",
+    "presets/27_supernova_remnant.json",
+    "presets/28_deep_space_monolith.json",
+    "presets/29_phase_horizon_glide.json",
+    "presets/30_cosmic_background_bath.json"
+  ],
+  "type": "synthesizer",
+  "style": "none"
 }

@@ -1,0 +1,12 @@
+{
+  "name": "04_dub_pump_4",
+  "seed": 18168,
+  "params": {
+    "thresh": 0.51,
+    "ratio": 4.3,
+    "atk_ms": 53.5,
+    "rel_ms": 173.0,
+    "mix": 0.7,
+    "level": 0.82
+  }
+}

@@ -31,6 +31,7 @@ struct synaps_dsp_instance {
 
     double phase = 0.0;
     float env = 0.0f;
+    float declick_env = 1.0f;
     float sweep_env = 0.0f;
     float bp_low = 0.0f;
     float bp_band = 0.0f;
@@ -40,6 +41,7 @@ struct synaps_dsp_instance {
         env = 1.0f;
         sweep_env = 1.0f;
         phase = 0.0;
+        declick_env = 0.05f;
     }
 
     static float clamp_p(uint32_t idx, float v) {
@@ -130,6 +132,7 @@ struct synaps_dsp_instance {
 
         const float tau_s = 0.010f + std::pow(dec_norm, 2.0f) * 0.55f;
         const float env_coeff = std::exp(-1.0f / (tau_s * eff_sr));
+        const float declick_coeff = 1.0f - std::exp(-1.0f / (0.002f * eff_sr));
         const float sweep_coeff = std::exp(-1.0f / (0.015f * eff_sr));
 
         const float bp_freq = std::clamp(base_hz * (0.5f + params[PARAM_FREQ_HZ] * 2.5f), 80.0f, eff_sr * 0.35f);
@@ -155,6 +158,9 @@ struct synaps_dsp_instance {
             const float out_sample = soft_sat((bp_band * 0.7f + osc * 0.3f) * env, params[PARAM_DRIVE]);
             write_mono_to_outputs(out_sample, gain, out_l, out_r, i);
 
+            declick_env += declick_coeff * (1.0f - declick_env);
+            out_l[i] *= declick_env;
+            if (out_r) out_r[i] *= declick_env;
             env *= env_coeff;
             sweep_env *= sweep_coeff;
         }

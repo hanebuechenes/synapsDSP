@@ -1,0 +1,17 @@
+{
+  "name": "Deep Hat Master",
+  "engine": "deep_hat",
+  "version": "2.0.0",
+  "params": {
+    "note": 73.0,
+    "decay": 0.24,
+    "metal": 0.64,
+    "noise": 0.7,
+    "hpf": 0.58,
+    "lpf": 0.76,
+    "inharm": 0.48,
+    "stereo": 0.44,
+    "drive": 0.24,
+    "level": 1.01
+  }
+}

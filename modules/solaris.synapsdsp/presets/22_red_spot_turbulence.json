@@ -1,0 +1,20 @@
+{
+  "name": "Red Spot Turbulence",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.7,
+    "doppler": 0.68,
+    "focus": 6,
+    "proxim": 0.82,
+    "corona": 0.66,
+    "storm_jup": 0.98,
+    "ring_sat": 0.68,
+    "gravity_res": 0.8,
+    "trans": -3.0,
+    "warmth": 0.72,
+    "space_3d": 0.84,
+    "stereo_w": 0.92,
+    "level": 0.62
+  }
+}

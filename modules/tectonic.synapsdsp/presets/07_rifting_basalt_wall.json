@@ -1,0 +1,14 @@
+{
+  "name": "Rifting Basalt Wall",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.62,
+    "plate_hz": 42.0,
+    "magma_bl": 0.78,
+    "scree_lp": 620.0,
+    "space": 0.6,
+    "stereo_w": 0.84,
+    "level": 0.65
+  }
+}

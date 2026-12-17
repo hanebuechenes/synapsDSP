@@ -1,0 +1,18 @@
+{
+  "name": "Basal Sliding Hum",
+  "engine": "glacier",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 88.0,
+    "drift": 0.22,
+    "shimmer": 0.32,
+    "crack_amt": 0.3,
+    "calve_amt": 0.7,
+    "frost_hz": 850.0,
+    "echo_decay": 0.62,
+    "chaos_rate": 0.2,
+    "space": 0.72,
+    "stereo_w": 0.72,
+    "level": 0.25
+  }
+}

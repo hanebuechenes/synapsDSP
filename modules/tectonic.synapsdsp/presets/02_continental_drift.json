@@ -1,0 +1,14 @@
+{
+  "name": "Continental Drift",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.24,
+    "plate_hz": 38.0,
+    "magma_bl": 0.42,
+    "scree_lp": 340.0,
+    "space": 0.68,
+    "stereo_w": 0.76,
+    "level": 0.6
+  }
+}

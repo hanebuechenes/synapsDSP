@@ -1,0 +1,14 @@
+{
+  "name": "Dense Fault Anchor",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 43.7,
+    "fifth": 0.52,
+    "drip_rt": 0.28,
+    "cave_lp": 310.0,
+    "space": 0.58,
+    "stereo_w": 0.48,
+    "level": 0.88
+  }
+}

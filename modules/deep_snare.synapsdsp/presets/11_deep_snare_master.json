@@ -1,0 +1,17 @@
+{
+  "name": "Deep Snare Master",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 52.0,
+    "decay": 0.28,
+    "snap": 0.58,
+    "noise": 0.64,
+    "tone": 0.5,
+    "metal": 0.54,
+    "dub_tail": 0.44,
+    "stereo": 0.4,
+    "drive": 0.34,
+    "level": 0.88
+  }
+}

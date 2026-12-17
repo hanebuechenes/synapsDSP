@@ -1,0 +1,12 @@
+{
+  "name": "22_white_hiss_22",
+  "seed": 6474,
+  "params": {
+    "color": 1,
+    "bp_hz": 5254.0,
+    "q": 1.1,
+    "burst_ms": 162.0,
+    "fade_ms": 138.0,
+    "level": 0.68
+  }
+}

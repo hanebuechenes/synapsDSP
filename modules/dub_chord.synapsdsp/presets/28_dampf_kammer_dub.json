@@ -1,0 +1,18 @@
+{
+  "name": "Dampf Kammer Dub",
+  "seed": 4231,
+  "params": {
+    "root_hz": 80.0,
+    "chord_mode": 1.0,
+    "detune": 0.44,
+    "cutoff_hz": 1460.0,
+    "reso": 0.54,
+    "env_amt": 0.7,
+    "decay_ms": 250.0,
+    "drive": 0.6,
+    "echo_fb": 0.64,
+    "echo_time": 0.62,
+    "stereo_w": 0.82,
+    "level": 0.74
+  }
+}

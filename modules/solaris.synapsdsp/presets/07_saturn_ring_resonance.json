@@ -1,0 +1,20 @@
+{
+  "name": "Saturn Ring Resonance",
+  "engine": "solaris",
+  "version": "2.0.0",
+  "params": {
+    "warp_spd": 0.36,
+    "doppler": 0.44,
+    "focus": 7,
+    "proxim": 0.76,
+    "corona": 0.38,
+    "storm_jup": 0.3,
+    "ring_sat": 0.95,
+    "gravity_res": 0.82,
+    "trans": -3.0,
+    "warmth": 0.84,
+    "space_3d": 0.9,
+    "stereo_w": 0.96,
+    "level": 0.62
+  }
+}

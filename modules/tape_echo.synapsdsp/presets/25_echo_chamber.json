@@ -1,0 +1,13 @@
+{
+  "name": "25_echo_chamber_25",
+  "seed": 12525,
+  "params": {
+    "root_hz": 379.4,
+    "time_ms": 115.0,
+    "feedback": 0.23,
+    "wow": 0.54,
+    "lp_hz": 615.0,
+    "wet_dry": 0.43,
+    "level": 0.72
+  }
+}

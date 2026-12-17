@@ -1,0 +1,14 @@
+{
+  "name": "Tectonic Plate Creak",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.44,
+    "plate_hz": 64.0,
+    "magma_bl": 0.38,
+    "scree_lp": 760.0,
+    "space": 0.54,
+    "stereo_w": 0.72,
+    "level": 0.53
+  }
+}

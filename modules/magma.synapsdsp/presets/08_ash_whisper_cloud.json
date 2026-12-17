@@ -1,0 +1,17 @@
+{
+  "name": "Ash Whisper Cloud",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.18,
+    "crackle": 0.55,
+    "plasma": 0.15,
+    "heat_lp": 640.0,
+    "plasma_hz": 1100.0,
+    "erupt_dec": 0.6,
+    "echo_fb": 0.5,
+    "space": 0.86,
+    "stereo_w": 0.92,
+    "level": 0.84
+  }
+}

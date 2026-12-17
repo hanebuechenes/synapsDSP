@@ -1,0 +1,14 @@
+{
+  "name": "Dub Echo Cavern",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 55.0,
+    "fifth": 0.5,
+    "drip_rt": 0.48,
+    "cave_lp": 540.0,
+    "space": 0.88,
+    "stereo_w": 0.8,
+    "level": 0.84
+  }
+}

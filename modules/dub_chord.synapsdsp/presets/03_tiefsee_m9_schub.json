@@ -1,0 +1,18 @@
+{
+  "name": "Tiefsee M9 Schub",
+  "seed": 4013,
+  "params": {
+    "root_hz": 65.0,
+    "chord_mode": 2.0,
+    "detune": 0.28,
+    "cutoff_hz": 940.0,
+    "reso": 0.38,
+    "env_amt": 0.58,
+    "decay_ms": 280.0,
+    "drive": 0.54,
+    "echo_fb": 0.52,
+    "echo_time": 0.5,
+    "stereo_w": 0.75,
+    "level": 0.76
+  }
+}

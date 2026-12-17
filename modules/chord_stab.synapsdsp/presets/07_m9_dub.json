@@ -1,0 +1,14 @@
+{
+  "name": "07_m9_dub_7",
+  "seed": 8219,
+  "params": {
+    "root_hz": 189.3,
+    "chord_type": 1,
+    "voicing": 2,
+    "delay_ms": 436.0,
+    "feedback": 0.64,
+    "lp_cutoff": 1527.0,
+    "wet_dry": 0.78,
+    "level": 0.72
+  }
+}

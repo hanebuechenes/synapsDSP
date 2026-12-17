@@ -1,0 +1,15 @@
+{
+  "name": "Solar Corona Swell",
+  "engine": "spacedrone",
+  "version": "2.0.0",
+  "params": {
+    "drone": 0.82,
+    "detune": 0.66,
+    "sub": 0.48,
+    "space": 0.78,
+    "sweep": 0.72,
+    "root": 7.0,
+    "stereo": 0.86,
+    "level": 0.74
+  }
+}

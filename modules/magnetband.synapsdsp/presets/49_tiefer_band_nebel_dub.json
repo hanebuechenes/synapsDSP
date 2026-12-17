@@ -1,0 +1,19 @@
+{
+  "name": "Tiefer Band Nebel Dub",
+  "seed": 3433,
+  "params": {
+    "tone_hz": 72.0,
+    "wow_flt": 0.56,
+    "flutter_spd": 0.3,
+    "sat_drive": 0.6,
+    "hiss_lp": 1440.0,
+    "hiss_amt": 0.45,
+    "tape_stage": 3.0,
+    "splice": 0.14,
+    "drift": 0.88,
+    "loop_fb": 0.75,
+    "loop_sp": 0.84,
+    "stereo_w": 0.81,
+    "level": 0.74
+  }
+}

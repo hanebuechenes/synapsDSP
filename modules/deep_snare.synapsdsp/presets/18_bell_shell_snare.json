@@ -1,0 +1,17 @@
+{
+  "name": "Bell Shell Snare",
+  "engine": "deep_snare",
+  "version": "1.0.0",
+  "params": {
+    "note": 60.0,
+    "decay": 0.34,
+    "snap": 0.66,
+    "noise": 0.34,
+    "tone": 0.66,
+    "metal": 0.95,
+    "dub_tail": 0.4,
+    "stereo": 0.5,
+    "drive": 0.3,
+    "level": 0.85
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Dub Space Perc",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 58.0,
+    "decay": 0.3,
+    "fm_amt": 0.54,
+    "reso": 0.6,
+    "freq_hz": 0.46,
+    "noise": 0.36,
+    "dub_tail": 0.78,
+    "stereo": 0.7,
+    "drive": 0.28,
+    "level": 0.42
+  }
+}

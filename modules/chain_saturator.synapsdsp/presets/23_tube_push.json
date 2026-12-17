@@ -1,0 +1,11 @@
+{
+  "name": "23_tube_push_23",
+  "seed": 17491,
+  "params": {
+    "drive": 0.93,
+    "fold": 0.36,
+    "tone_hz": 6361.0,
+    "mix": 0.58,
+    "level": 0.78
+  }
+}

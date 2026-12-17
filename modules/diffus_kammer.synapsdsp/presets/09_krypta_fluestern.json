@@ -1,0 +1,17 @@
+{
+  "name": "Krypta Fluestern",
+  "seed": 1361,
+  "params": {
+    "base_hz": 78.0,
+    "rate": 0.27,
+    "timbre": 0.38,
+    "chamber_mode": 0.0,
+    "diffusion": 0.78,
+    "damp_hz": 1320.0,
+    "feedback": 0.71,
+    "width": 0.68,
+    "impulse": 0.05,
+    "space": 0.52,
+    "level": 0.72
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "12_punch_snap_12",
+  "seed": 18304,
+  "params": {
+    "thresh": 0.48,
+    "ratio": 9.9,
+    "atk_ms": 72.5,
+    "rel_ms": 469.0,
+    "mix": 0.6,
+    "level": 0.82
+  }
+}

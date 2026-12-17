@@ -1,0 +1,17 @@
+{
+  "name": "Roemer Therme Dub",
+  "seed": 1487,
+  "params": {
+    "base_hz": 58.0,
+    "rate": 0.38,
+    "timbre": 0.5,
+    "chamber_mode": 1.0,
+    "diffusion": 0.74,
+    "damp_hz": 2350.0,
+    "feedback": 0.72,
+    "width": 0.82,
+    "impulse": 0.24,
+    "space": 0.74,
+    "level": 0.75
+  }
+}

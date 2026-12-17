@@ -1,0 +1,19 @@
+{
+  "name": "Studio Echo Korridor",
+  "seed": 3049,
+  "params": {
+    "tone_hz": 110.0,
+    "wow_flt": 0.2,
+    "flutter_spd": 0.28,
+    "sat_drive": 0.45,
+    "hiss_lp": 2750.0,
+    "hiss_amt": 0.24,
+    "tape_stage": 0.0,
+    "splice": 0.2,
+    "drift": 0.26,
+    "loop_fb": 0.64,
+    "loop_sp": 0.78,
+    "stereo_w": 0.84,
+    "level": 0.74
+  }
+}

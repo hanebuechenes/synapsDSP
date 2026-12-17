@@ -1,0 +1,12 @@
+{
+  "name": "14_sub_doubler_14",
+  "seed": 20338,
+  "params": {
+    "rate_hz": 1.85,
+    "depth": 0.71,
+    "delay_ms": 19.0,
+    "spread": 0.54,
+    "mix": 0.58,
+    "level": 0.8
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "07_echo_beacon_7",
+  "seed": 2159,
+  "params": {
+    "base_hz": 362.5,
+    "sweep_amt": 0.92,
+    "lfo_rate": 0.75,
+    "lfo_wave": 1,
+    "glide": 0.73,
+    "cutoff_hz": 1873.0,
+    "reso": 0.71,
+    "drive": 0.28,
+    "echo_time": 0.68,
+    "echo_fb": 0.62,
+    "stereo_w": 0.7,
+    "level": 0.72
+  }
+}

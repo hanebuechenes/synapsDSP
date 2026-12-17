@@ -1,0 +1,18 @@
+{
+  "name": "24_acid_drift_24",
+  "seed": 1745,
+  "params": {
+    "root_hz": 197.1,
+    "rate_hz": 5.7,
+    "pattern": 0,
+    "gate": 0.6,
+    "glide": 0.14,
+    "cutoff_hz": 4572.0,
+    "reso": 0.41,
+    "env_amt": 0.57,
+    "detune": 0.77,
+    "echo_fb": 0.27,
+    "stereo_w": 0.85,
+    "level": 0.72
+  }
+}

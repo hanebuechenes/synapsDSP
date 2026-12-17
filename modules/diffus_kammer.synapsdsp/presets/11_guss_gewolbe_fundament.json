@@ -1,0 +1,17 @@
+{
+  "name": "Guss Gewoelbe Fundament",
+  "seed": 1451,
+  "params": {
+    "base_hz": 42.0,
+    "rate": 0.19,
+    "timbre": 0.36,
+    "chamber_mode": 1.0,
+    "diffusion": 0.58,
+    "damp_hz": 1180.0,
+    "feedback": 0.54,
+    "width": 0.68,
+    "impulse": 0.12,
+    "space": 0.62,
+    "level": 0.76
+  }
+}

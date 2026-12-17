@@ -1,0 +1,18 @@
+{
+  "name": "Nachtzug Sus4 Puls",
+  "seed": 4019,
+  "params": {
+    "root_hz": 98.0,
+    "chord_mode": 3.0,
+    "detune": 0.42,
+    "cutoff_hz": 1860.0,
+    "reso": 0.46,
+    "env_amt": 0.78,
+    "decay_ms": 175.0,
+    "drive": 0.5,
+    "echo_fb": 0.44,
+    "echo_time": 0.36,
+    "stereo_w": 0.78,
+    "level": 0.74
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "31_deep_sub_31",
+  "seed": 3627,
+  "params": {
+    "freq_hz": 103.3,
+    "waveform": 1,
+    "drive": 0.62,
+    "decay_ms": 387.0,
+    "sub_octave": 0.82,
+    "lp_hz": 1313.0,
+    "level": 0.75
+  }
+}

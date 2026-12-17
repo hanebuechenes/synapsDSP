@@ -1,0 +1,14 @@
+{
+  "name": "Mantle Convection Cell",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.46,
+    "plate_hz": 28.0,
+    "magma_bl": 0.86,
+    "scree_lp": 240.0,
+    "space": 0.78,
+    "stereo_w": 0.78,
+    "level": 0.89
+  }
+}

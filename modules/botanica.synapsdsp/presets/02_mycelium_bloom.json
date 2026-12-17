@@ -1,0 +1,21 @@
+{
+  "name": "Mycelium Bloom",
+  "engine": "botanica",
+  "version": "2.0.0",
+  "params": {
+    "base_hz": 110.0,
+    "scale_mode": 1,
+    "micro_bio": 0.78,
+    "sap_flow": 0.84,
+    "growth": 0.72,
+    "cavity_res": 0.68,
+    "wood_modal": 0.42,
+    "leaf_canopy": 0.16,
+    "pulse_rate": 0.28,
+    "bio_coupling": 0.86,
+    "warmth": 0.84,
+    "space_3d": 0.86,
+    "stereo_w": 0.88,
+    "level": 0.37
+  }
+}

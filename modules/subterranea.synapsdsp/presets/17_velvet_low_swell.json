@@ -1,0 +1,14 @@
+{
+  "name": "Velvet Low Swell",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 49.0,
+    "fifth": 0.48,
+    "drip_rt": 0.24,
+    "cave_lp": 360.0,
+    "space": 0.8,
+    "stereo_w": 0.62,
+    "level": 0.86
+  }
+}

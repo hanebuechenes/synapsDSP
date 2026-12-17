@@ -1,0 +1,17 @@
+{
+  "name": "Ember Crackle Bed",
+  "engine": "magma",
+  "version": "1.0.0",
+  "params": {
+    "lava_spd": 0.28,
+    "crackle": 0.82,
+    "plasma": 0.2,
+    "heat_lp": 1150.0,
+    "plasma_hz": 920.0,
+    "erupt_dec": 0.35,
+    "echo_fb": 0.34,
+    "space": 0.56,
+    "stereo_w": 0.85,
+    "level": 0.86
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "47_sine_anchor_47",
+  "seed": 3899,
+  "params": {
+    "freq_hz": 97.5,
+    "waveform": 2,
+    "drive": 0.56,
+    "decay_ms": 1139.0,
+    "sub_octave": 0.44,
+    "lp_hz": 1241.0,
+    "level": 0.75
+  }
+}

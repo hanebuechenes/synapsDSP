@@ -1,0 +1,17 @@
+{
+  "name": "Hypnotic Echo Tap",
+  "engine": "deep_perc",
+  "version": "2.0.0",
+  "params": {
+    "note": 63.0,
+    "decay": 0.2,
+    "fm_amt": 0.6,
+    "reso": 0.58,
+    "freq_hz": 0.52,
+    "noise": 0.34,
+    "dub_tail": 0.7,
+    "stereo": 0.5,
+    "drive": 0.32,
+    "level": 0.65
+  }
+}

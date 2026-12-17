@@ -1,0 +1,12 @@
+{
+  "name": "44_pulse_drop_44",
+  "seed": 7848,
+  "params": {
+    "ping_hz": 1416.1,
+    "resonance": 0.72,
+    "decay_ms": 246.0,
+    "pulse_width": 0.84,
+    "drive": 0.44,
+    "level": 0.72
+  }
+}

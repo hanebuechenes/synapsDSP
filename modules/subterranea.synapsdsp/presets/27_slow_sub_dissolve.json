@@ -1,0 +1,14 @@
+{
+  "name": "Slow Sub Dissolve",
+  "engine": "subterranea",
+  "version": "1.0.0",
+  "params": {
+    "sub_hz": 43.7,
+    "fifth": 0.32,
+    "drip_rt": 0.14,
+    "cave_lp": 220.0,
+    "space": 0.92,
+    "stereo_w": 0.7,
+    "level": 0.86
+  }
+}

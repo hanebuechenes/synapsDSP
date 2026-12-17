@@ -1,0 +1,14 @@
+{
+  "name": "Volcanic Conduit Roar",
+  "engine": "tectonic",
+  "version": "2.0.0",
+  "params": {
+    "drift_rt": 0.72,
+    "plate_hz": 32.0,
+    "magma_bl": 0.96,
+    "scree_lp": 680.0,
+    "space": 0.56,
+    "stereo_w": 0.82,
+    "level": 0.65
+  }
+}
