@@ -694,3 +694,30 @@ $(CHAIN_DUCK_SO): src/modules/chain_duck/chain_duck_mod.c include/synaps_dsp.h |
 
 modules/chain_duck.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
+
+modules/air_synth.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+modules/deep_hat.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+modules/deep_kick.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+modules/deep_perc.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+modules/deep_sub.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+modules/plaits_voice.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+modules/planet.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+modules/resonator_bank.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
+
+modules/stereo_delay.synapsdsp/bin/linux_x86_64:
+	mkdir -p $@
