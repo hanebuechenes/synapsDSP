@@ -35,6 +35,7 @@ typedef struct host_opts {
     const char* chain_preset_path;
     uint64_t seed;
     int seed_explicit;
+    int no_preset_bias;
     double duration_sec;
     double sample_rate;
     double tone_hz;
@@ -194,6 +195,15 @@ static char* read_entire_file(const char* path) {
     return buf;
 }
 
+static float clamp_param_value(const synaps_dsp_param_info_t* info, float v) {
+    if (!info) return v;
+    if (info->max_val > info->min_val) {
+        if (v < info->min_val) v = info->min_val;
+        if (v > info->max_val) v = info->max_val;
+    }
+    return v;
+}
+
 static int apply_preset_to_instance(const synaps_dsp_api_t* api, synaps_dsp_instance_t* inst, const char* path, uint64_t* out_seed, int allow_seed) {
     char* raw = read_entire_file(path);
     if (!raw) {
@@ -286,7 +296,7 @@ static int apply_preset_to_instance(const synaps_dsp_api_t* api, synaps_dsp_inst
                         synaps_dsp_param_info_t info;
                         if (api->get_param_info(inst, idx, &info) == SYNAPS_DSP_OK &&
                             strcmp(info.id, pid) == 0) {
-                            api->set_param(inst, idx, (float)dv);
+                            api->set_param(inst, idx, clamp_param_value(&info, (float)dv));
                             break;
                         }
                     }
@@ -347,6 +357,8 @@ static int parse_args(int argc, char** argv, host_opts_t* opts) {
                 return -1;
             }
             opts->block_size = (uint32_t)b;
+        } else if (strcmp(a, "--no-preset-bias") == 0) {
+            opts->no_preset_bias = 1;
         } else if (strcmp(a, "--no-det-check") == 0) {
             opts->check_determinism = 0;
         } else if (strcmp(a, "--param") == 0 && i + 1 < argc) {
@@ -367,7 +379,7 @@ static int parse_args(int argc, char** argv, host_opts_t* opts) {
 
     if (!opts->so_path) {
         fprintf(stderr,
-                "Usage: %s <libmod.so> [out.wav] [--chain <libmod2.so>] [--preset file.json] [--chain-preset file.json] [--seed N] [--duration SEC] [--sr HZ] [--tone HZ] [--block N] [--param id=val] [--no-det-check]\n",
+                "Usage: %s <libmod.so> [out.wav] [--chain <libmod2.so>] [--preset file.json] [--chain-preset file.json] [--seed N] [--duration SEC] [--sr HZ] [--tone HZ] [--block N] [--param id=val] [--no-preset-bias] [--no-det-check]\n",
                 argv[0]);
         return -1;
     }
@@ -461,13 +473,17 @@ static void unload_module(loaded_mod_t* m) {
 }
 
 static void apply_overrides(const loaded_mod_t* m, const host_opts_t* opts) {
+    if (opts->no_preset_bias && opts->preset_path) {
+        fprintf(stderr, "Preset-Schutz aktiv (--no-preset-bias): Overrides bei --preset uebersprungen\n");
+        return;
+    }
     uint32_t count = m->api->get_param_count(m->inst);
     for (uint32_t o = 0; o < opts->num_overrides; ++o) {
         for (uint32_t p = 0; p < count; ++p) {
             synaps_dsp_param_info_t info;
             if (m->api->get_param_info(m->inst, p, &info) == SYNAPS_DSP_OK &&
                 strcmp(info.id, opts->overrides[o].id) == 0) {
-                m->api->set_param(m->inst, p, opts->overrides[o].value);
+                m->api->set_param(m->inst, p, clamp_param_value(&info, opts->overrides[o].value));
                 break;
             }
         }
