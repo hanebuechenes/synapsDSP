@@ -59,6 +59,7 @@ struct synaps_dsp_instance {
 
     void reset_state(uint64_t seed) {
         rng.seed(seed);
+        velocity = 0.85f;
         phase = 0.0;
         amp_env = 0.0f;
         pitch_env = 0.0f;
@@ -73,7 +74,6 @@ struct synaps_dsp_instance {
         dc_y_r = 0.0f;
         pitch_cv = 0.0f;
         gate_high = false;
-        velocity = 0.85f;
     }
 
     void handle_events(const synaps_dsp_process_ctx_t* ctx) {
