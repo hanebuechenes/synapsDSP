@@ -33,6 +33,8 @@ struct synaps_dsp_instance {
     float env = 0.0f;
     float lp1 = 0.0f;
     float lp2 = 0.0f;
+    float dc_x = 0.0f;
+    float dc_y = 0.0f;
 
     void trigger_on(float vel) {
         velocity = std::clamp(vel, 0.05f, 1.0f);
@@ -56,6 +58,8 @@ struct synaps_dsp_instance {
         env = 0.0f;
         lp1 = 0.0f;
         lp2 = 0.0f;
+        dc_x = 0.0f;
+        dc_y = 0.0f;
         pitch_cv = 0.0f;
         gate_high = false;
         current_hz = synaps_deep_drums::midi_to_hz(params[PARAM_NOTE]);
@@ -137,8 +141,10 @@ struct synaps_dsp_instance {
             : (0.04f + std::pow(dec_norm, 1.8f) * 1.20f);
         const float env_coeff = std::exp(-1.0f / (rel_s * eff_sr));
 
+        // synaps_dc_blocker_v1
         const float cut_hz = 60.0f * std::pow(2.0f, cutoff * 5.0f);
         const float lp_alpha = std::clamp(1.0f - std::exp(-kTwoPi * cut_hz / eff_sr), 0.002f, 0.85f);
+        const float dc_r = std::exp(-kTwoPi * 12.0f / eff_sr);
         const float gain = params[PARAM_LEVEL] * velocity * (0.85f + params[PARAM_SUB_BOOST] * 0.35f);
 
         for (uint32_t i = 0; i < ctx->num_frames; ++i) {
@@ -155,7 +161,10 @@ struct synaps_dsp_instance {
             lp2 += lp_alpha * (lp1 - lp2);
 
             const float shaped = soft_sat(lp2 * env, params[PARAM_DRIVE]);
-            write_mono_to_outputs(shaped, gain, out_l, out_r, i);
+            const float dc_out = shaped - dc_x + dc_r * dc_y;
+            dc_x = shaped;
+            dc_y = dc_out;
+            write_mono_to_outputs(dc_out, gain, out_l, out_r, i);
 
             env *= env_coeff;
         }
