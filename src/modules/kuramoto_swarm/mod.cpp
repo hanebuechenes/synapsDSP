@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -30,20 +31,6 @@ static inline float rnd(synaps_dsp_instance* s) {
     return (static_cast<float>(x) / 2147483648.0f) - 1.0f;
 }
 
-static void apply_param_name(synaps_dsp_instance* s, const char* k, float v) {
-    if (!s || !k || !std::isfinite(v)) return;
-    double dv = static_cast<double>(v);
-    if (dv < 0.0) dv = 0.0;
-    if (dv > 1.0) dv = 1.0;
-    if (std::strcmp(k, "coupling") == 0 || std::strcmp(k, "spread") == 0 || std::strcmp(k, "rate") == 0) {
-        s->coupling = 0.05 + 0.95 * dv;
-    } else if (std::strcmp(k, "space") == 0 || std::strcmp(k, "mix") == 0) {
-        s->space = dv;
-    } else if (std::strcmp(k, "freq") == 0 || std::strcmp(k, "pitch") == 0 || std::strcmp(k, "cutoff") == 0) {
-        s->freq = 28.0 + dv * 3800.0;
-    }
-}
-
 extern "C" {
 
 void* synaps_mod_create(double sample_rate) {
@@ -57,7 +44,16 @@ void synaps_mod_destroy(void* p) {
 }
 
 void synaps_mod_set_param(void* p, const char* k, float v) {
-    apply_param_name(static_cast<synaps_dsp_instance*>(p), k, v);
+    auto* s = static_cast<synaps_dsp_instance*>(p);
+    if (!s || !k || !std::isfinite(v)) return;
+    double dv = std::fmax(0.0, std::fmin(1.0, static_cast<double>(v)));
+    if (std::strcmp(k, "coupling") == 0 || std::strcmp(k, "spread") == 0 || std::strcmp(k, "rate") == 0) {
+        s->coupling = 0.05 + 0.95 * dv;
+    } else if (std::strcmp(k, "space") == 0 || std::strcmp(k, "mix") == 0) {
+        s->space = dv;
+    } else if (std::strcmp(k, "freq") == 0 || std::strcmp(k, "pitch") == 0 || std::strcmp(k, "cutoff") == 0) {
+        s->freq = 28.0 + dv * 3800.0;
+    }
 }
 
 void synaps_mod_process_stereo(void* p, float* l, float* r, int n) {
@@ -165,17 +161,14 @@ static synaps_dsp_status_t api_create(double sr, uint32_t max_block, synaps_dsp_
     return SYNAPS_DSP_OK;
 }
 
-static void api_destroy(synaps_dsp_instance_t* s) {
-    delete s;
-}
+static void api_destroy(synaps_dsp_instance_t* s) { delete s; }
 
 static synaps_dsp_status_t api_reset(synaps_dsp_instance_t* s, uint64_t seed) {
     if (!s) return SYNAPS_DSP_ERR_INVALID_ARG;
     s->phase_l = s->phase_r = s->lfo_a = s->lfo_b = s->lp_l = s->lp_r = 0.0;
     std::memset(s->d_l, 0, sizeof(s->d_l));
     std::memset(s->d_r, 0, sizeof(s->d_r));
-    s->idx = 0;
-    s->tick = 0;
+    s->idx = s->tick = 0;
     s->rng = static_cast<uint32_t>(seed ? (seed ^ (seed >> 32)) : 0x9E3779B9u);
     if (s->rng == 0) s->rng = 0x9E3779B9u;
     return SYNAPS_DSP_OK;
@@ -190,35 +183,21 @@ static synaps_dsp_status_t api_set_sr(synaps_dsp_instance_t* s, double sr, uint3
 
 static void api_get_io(const synaps_dsp_instance_t* s, synaps_dsp_io_spec_t* out) {
     if (!out) return;
-    out->audio_inputs = 0;
-    out->audio_outputs = 2;
-    out->mod_inputs = 0;
-    out->mod_outputs = 0;
+    out->audio_inputs = 0; out->audio_outputs = 2; out->mod_inputs = 0; out->mod_outputs = 0;
     out->max_block_size = s ? s->max_block : 4096;
 }
 
-static uint32_t api_param_count(const synaps_dsp_instance_t*) {
-    return 3u;
-}
+static uint32_t api_param_count(const synaps_dsp_instance_t*) { return 3u; }
 
 static synaps_dsp_status_t api_param_info(const synaps_dsp_instance_t*, uint32_t idx, synaps_dsp_param_info_t* info) {
     if (!info || idx >= 3u) return SYNAPS_DSP_ERR_INVALID_ARG;
     std::memset(info, 0, sizeof(*info));
     info->index = idx;
     info->curve = SYNAPS_DSP_CURVE_LINEAR;
-    if (idx == 0u) {
-        std::snprintf(info->id, sizeof(info->id), "freq");
-        std::snprintf(info->name, sizeof(info->name), "Freq");
-        info->min_val = 0.0f; info->max_val = 1.0f; info->default_val = 0.35f; info->step_val = 0.01f;
-    } else if (idx == 1u) {
-        std::snprintf(info->id, sizeof(info->id), "coupling");
-        std::snprintf(info->name, sizeof(info->name), "Coupling");
-        info->min_val = 0.0f; info->max_val = 1.0f; info->default_val = 0.5f; info->step_val = 0.01f;
-    } else {
-        std::snprintf(info->id, sizeof(info->id), "space");
-        std::snprintf(info->name, sizeof(info->name), "Space");
-        info->min_val = 0.0f; info->max_val = 1.0f; info->default_val = 0.4f; info->step_val = 0.01f;
-    }
+    info->min_val = 0.0f; info->max_val = 1.0f; info->step_val = 0.01f;
+    if (idx == 0u) { std::snprintf(info->id, sizeof(info->id), "freq"); std::snprintf(info->name, sizeof(info->name), "Freq"); info->default_val = 0.35f; }
+    else if (idx == 1u) { std::snprintf(info->id, sizeof(info->id), "coupling"); std::snprintf(info->name, sizeof(info->name), "Coupling"); info->default_val = 0.5f; }
+    else { std::snprintf(info->id, sizeof(info->id), "space"); std::snprintf(info->name, sizeof(info->name), "Space"); info->default_val = 0.4f; }
     return SYNAPS_DSP_OK;
 }
 
@@ -235,8 +214,7 @@ static float api_get_param(const synaps_dsp_instance_t* s, uint32_t idx) {
     if (!s) return 0.0f;
     if (idx == 0u) return static_cast<float>((s->freq - 28.0) / 3800.0);
     if (idx == 1u) return static_cast<float>((s->coupling - 0.05) / 0.95);
-    if (idx == 2u) return static_cast<float>(s->space);
-    return 0.0f;
+    return (idx == 2u) ? static_cast<float>(s->space) : 0.0f;
 }
 
 static synaps_dsp_status_t api_process(synaps_dsp_instance_t* s, const synaps_dsp_process_ctx_t* ctx) {
@@ -244,11 +222,10 @@ static synaps_dsp_status_t api_process(synaps_dsp_instance_t* s, const synaps_ds
     if (ctx->sample_rate > 1000.0 && std::isfinite(ctx->sample_rate)) s->sr = ctx->sample_rate;
     for (uint32_t e = 0; e < ctx->num_events; ++e) {
         const auto& ev = ctx->events[e];
-        if (ev.type == SYNAPS_DSP_EVENT_NOTE_ON && ev.data1 > 0 && ev.data1 < 128) {
+        if (ev.type == SYNAPS_DSP_EVENT_NOTE_ON && ev.data1 > 0 && ev.data1 < 128)
             s->freq = 440.0 * std::pow(2.0, (ev.data1 - 69) / 12.0);
-        } else if (ev.type == SYNAPS_DSP_EVENT_CC && ev.data1 >= 0 && ev.data1 < 3) {
+        else if (ev.type == SYNAPS_DSP_EVENT_CC && ev.data1 >= 0 && ev.data1 < 3)
             api_set_param(s, static_cast<uint32_t>(ev.data1), ev.value);
-        }
     }
     float* l = ctx->audio_out[0];
     float* r = (ctx->audio_out[1] != nullptr) ? ctx->audio_out[1] : ctx->audio_out[0];
@@ -259,18 +236,9 @@ static synaps_dsp_status_t api_process(synaps_dsp_instance_t* s, const synaps_ds
 
 SYNAPS_DSP_EXPORT const synaps_dsp_api_t* synaps_dsp_get_api(void) {
     static const synaps_dsp_api_t api = {
-        SYNAPS_DSP_ABI_VERSION_MAJOR,
-        SYNAPS_DSP_ABI_VERSION_MINOR,
-        &api_create,
-        &api_destroy,
-        &api_reset,
-        &api_set_sr,
-        &api_get_io,
-        &api_param_count,
-        &api_param_info,
-        &api_set_param,
-        &api_get_param,
-        &api_process,
+        SYNAPS_DSP_ABI_VERSION_MAJOR, SYNAPS_DSP_ABI_VERSION_MINOR,
+        &api_create, &api_destroy, &api_reset, &api_set_sr, &api_get_io,
+        &api_param_count, &api_param_info, &api_set_param, &api_get_param, &api_process,
     };
     return &api;
 }
