@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "role": "hat",
+  "style": "minimal",
+  "name": "minimal_hat_pin_49_fdd6",
+  "params": {
+    "pitch": 0.64,
+    "decay": 0.312,
+    "drive": 0.19,
+    "mix": 0.22
+  }
+}

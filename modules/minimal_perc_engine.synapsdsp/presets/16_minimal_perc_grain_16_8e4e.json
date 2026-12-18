@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_perc_engine",
+  "role": "perc",
+  "style": "minimal",
+  "name": "minimal_perc_grain_16_8e4e",
+  "params": {
+    "pitch": 0.86,
+    "decay": 0.204,
+    "drive": 0.02,
+    "mix": 0.396
+  }
+}

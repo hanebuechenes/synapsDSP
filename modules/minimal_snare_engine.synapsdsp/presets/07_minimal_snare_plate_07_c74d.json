@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "role": "snare",
+  "style": "minimal",
+  "name": "minimal_snare_plate_07_c74d",
+  "params": {
+    "pitch": 0.57,
+    "decay": 0.268,
+    "drive": 0.186,
+    "mix": 0.094
+  }
+}

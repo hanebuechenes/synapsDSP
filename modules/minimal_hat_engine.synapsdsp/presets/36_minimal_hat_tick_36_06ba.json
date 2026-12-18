@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "role": "hat",
+  "style": "minimal",
+  "name": "minimal_hat_tick_36_06ba",
+  "params": {
+    "pitch": 0.74,
+    "decay": 0.116,
+    "drive": 0.19,
+    "mix": 0.116
+  }
+}

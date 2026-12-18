@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "role": "hat",
+  "style": "minimal",
+  "name": "minimal_hat_micro_40_c8c5",
+  "params": {
+    "pitch": 0.965,
+    "decay": 0.396,
+    "drive": 0.058,
+    "mix": 0.298
+  }
+}

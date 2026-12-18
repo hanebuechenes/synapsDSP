@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_kick_engine",
+  "role": "kick",
+  "style": "minimal",
+  "name": "minimal_kick_sub_17_fb2b",
+  "params": {
+    "pitch": 0.25,
+    "decay": 0.05,
+    "drive": 0.162,
+    "mix": 0.284
+  }
+}

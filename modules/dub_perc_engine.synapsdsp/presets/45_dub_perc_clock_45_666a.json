@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_perc_engine",
+  "role": "perc",
+  "style": "dub",
+  "name": "dub_perc_clock_45_666a",
+  "params": {
+    "pitch": 0.61,
+    "decay": 0.452,
+    "drive": 0.436,
+    "mix": 0.398
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_hat_engine",
+  "role": "hat",
+  "style": "dub",
+  "name": "dub_hat_air_42_0530",
+  "params": {
+    "pitch": 0.68,
+    "decay": 0.34,
+    "drive": 0.262,
+    "mix": 0.524
+  }
+}

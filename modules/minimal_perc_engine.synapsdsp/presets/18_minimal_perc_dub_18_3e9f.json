@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_perc_engine",
+  "role": "perc",
+  "style": "minimal",
+  "name": "minimal_perc_dub_18_3e9f",
+  "params": {
+    "pitch": 0.735,
+    "decay": 0.344,
+    "drive": 0.232,
+    "mix": 0.292
+  }
+}

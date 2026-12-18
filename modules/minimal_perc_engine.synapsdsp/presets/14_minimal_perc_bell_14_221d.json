@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_perc_engine",
+  "role": "perc",
+  "style": "minimal",
+  "name": "minimal_perc_bell_14_221d",
+  "params": {
+    "pitch": 0.51,
+    "decay": 0.064,
+    "drive": 0.078,
+    "mix": 0.11
+  }
+}

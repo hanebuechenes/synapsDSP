@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_kick_engine",
+  "role": "kick",
+  "style": "minimal",
+  "name": "minimal_kick_ghost_21_fc20",
+  "params": {
+    "pitch": 0.475,
+    "decay": 0.306,
+    "drive": 0.03,
+    "mix": 0.076
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "role": "hat",
+  "style": "minimal",
+  "name": "minimal_hat_pin_01_affa",
+  "params": {
+    "pitch": 0.79,
+    "decay": 0.284,
+    "drive": 0.058,
+    "mix": 0.376
+  }
+}

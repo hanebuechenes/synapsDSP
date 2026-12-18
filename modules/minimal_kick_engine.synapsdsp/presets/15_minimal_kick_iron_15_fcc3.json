@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_kick_engine",
+  "role": "kick",
+  "style": "minimal",
+  "name": "minimal_kick_iron_15_fcc3",
+  "params": {
+    "pitch": 0.375,
+    "decay": 0.362,
+    "drive": 0.228,
+    "mix": 0.05
+  }
+}

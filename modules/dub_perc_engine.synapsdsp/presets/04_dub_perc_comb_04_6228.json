@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_perc_engine",
+  "role": "perc",
+  "style": "dub",
+  "name": "dub_perc_comb_04_6228",
+  "params": {
+    "pitch": 0.56,
+    "decay": 0.676,
+    "drive": 0.502,
+    "mix": 0.58
+  }
+}

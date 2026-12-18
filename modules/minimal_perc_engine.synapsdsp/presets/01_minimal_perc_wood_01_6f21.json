@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_perc_engine",
+  "role": "perc",
+  "style": "minimal",
+  "name": "minimal_perc_wood_01_6f21",
+  "params": {
+    "pitch": 0.61,
+    "decay": 0.344,
+    "drive": 0.078,
+    "mix": 0.396
+  }
+}

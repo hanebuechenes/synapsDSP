@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_perc_engine",
+  "role": "perc",
+  "style": "minimal",
+  "name": "minimal_perc_noise_23_c48b",
+  "params": {
+    "pitch": 0.66,
+    "decay": 0.456,
+    "drive": 0.21,
+    "mix": 0.422
+  }
+}

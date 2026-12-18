@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_hat_engine",
+  "role": "hat",
+  "style": "dub",
+  "name": "dub_hat_tick_20_10c8",
+  "params": {
+    "pitch": 0.63,
+    "decay": 0.704,
+    "drive": 0.416,
+    "mix": 0.498
+  }
+}

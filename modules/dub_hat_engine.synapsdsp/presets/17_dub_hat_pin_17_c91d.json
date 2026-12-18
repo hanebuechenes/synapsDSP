@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_hat_engine",
+  "role": "hat",
+  "style": "dub",
+  "name": "dub_hat_pin_17_c91d",
+  "params": {
+    "pitch": 0.58,
+    "decay": 0.256,
+    "drive": 0.372,
+    "mix": 0.654
+  }
+}

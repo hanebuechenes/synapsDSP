@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "role": "hat",
+  "style": "minimal",
+  "name": "minimal_hat_air_18_cd49",
+  "params": {
+    "pitch": 0.915,
+    "decay": 0.284,
+    "drive": 0.212,
+    "mix": 0.272
+  }
+}

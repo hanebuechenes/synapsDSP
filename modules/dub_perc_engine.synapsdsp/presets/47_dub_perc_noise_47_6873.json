@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_perc_engine",
+  "role": "perc",
+  "style": "dub",
+  "name": "dub_perc_noise_47_6873",
+  "params": {
+    "pitch": 0.485,
+    "decay": 0.592,
+    "drive": 0.37,
+    "mix": 0.684
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_perc_engine",
+  "role": "perc",
+  "style": "minimal",
+  "name": "minimal_perc_ping_19_c1fd",
+  "params": {
+    "pitch": 0.435,
+    "decay": 0.176,
+    "drive": 0.056,
+    "mix": 0.24
+  }
+}

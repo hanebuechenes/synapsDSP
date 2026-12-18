@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_kick_engine",
+  "role": "kick",
+  "style": "dub",
+  "name": "dub_kick_room_22_1edf",
+  "params": {
+    "pitch": 0.05,
+    "decay": 0.438,
+    "drive": 0.45,
+    "mix": 0.294
+  }
+}

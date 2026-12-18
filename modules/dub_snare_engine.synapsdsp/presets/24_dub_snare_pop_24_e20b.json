@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_snare_engine",
+  "role": "snare",
+  "style": "dub",
+  "name": "dub_snare_pop_24_e20b",
+  "params": {
+    "pitch": 0.595,
+    "decay": 0.608,
+    "drive": 0.354,
+    "mix": 0.73
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_hat_engine",
+  "role": "hat",
+  "style": "dub",
+  "name": "dub_hat_hp_43_514a",
+  "params": {
+    "pitch": 0.855,
+    "decay": 0.648,
+    "drive": 0.372,
+    "mix": 0.472
+  }
+}

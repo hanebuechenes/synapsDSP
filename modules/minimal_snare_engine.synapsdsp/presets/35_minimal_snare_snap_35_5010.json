@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "role": "snare",
+  "style": "minimal",
+  "name": "minimal_snare_snap_35_5010",
+  "params": {
+    "pitch": 0.72,
+    "decay": 0.324,
+    "drive": 0.12,
+    "mix": 0.198
+  }
+}

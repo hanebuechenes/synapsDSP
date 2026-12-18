@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_perc_engine",
+  "role": "perc",
+  "style": "minimal",
+  "name": "minimal_perc_comb_04_4076",
+  "params": {
+    "pitch": 0.66,
+    "decay": 0.316,
+    "drive": 0.122,
+    "mix": 0.24
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_kick_engine",
+  "role": "kick",
+  "style": "minimal",
+  "name": "minimal_kick_room_14_2449",
+  "params": {
+    "pitch": 0.2,
+    "decay": 0.054,
+    "drive": 0.118,
+    "mix": 0.05
+  }
+}

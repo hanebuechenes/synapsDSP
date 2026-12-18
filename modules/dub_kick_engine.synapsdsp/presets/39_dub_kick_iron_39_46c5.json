@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_kick_engine",
+  "role": "kick",
+  "style": "dub",
+  "name": "dub_kick_iron_39_46c5",
+  "params": {
+    "pitch": 0.17,
+    "decay": 0.438,
+    "drive": 0.318,
+    "mix": 0.58
+  }
+}

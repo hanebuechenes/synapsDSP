@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_snare_engine",
+  "role": "snare",
+  "style": "dub",
+  "name": "dub_snare_plate_39_d204",
+  "params": {
+    "pitch": 0.37,
+    "decay": 0.468,
+    "drive": 0.288,
+    "mix": 0.73
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_kick_engine",
+  "role": "kick",
+  "style": "minimal",
+  "name": "minimal_kick_sub_49_ecd3",
+  "params": {
+    "pitch": 0.15,
+    "decay": 0.362,
+    "drive": 0.25,
+    "mix": 0.18
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "role": "snare",
+  "style": "minimal",
+  "name": "minimal_snare_echo_02_e6cb",
+  "params": {
+    "pitch": 0.645,
+    "decay": 0.156,
+    "drive": 0.208,
+    "mix": 0.354
+  }
+}

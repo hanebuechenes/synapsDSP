@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_kick_engine",
+  "role": "kick",
+  "style": "dub",
+  "name": "dub_kick_deep_48_ad27",
+  "params": {
+    "pitch": 0.32,
+    "decay": 0.354,
+    "drive": 0.45,
+    "mix": 0.502
+  }
+}

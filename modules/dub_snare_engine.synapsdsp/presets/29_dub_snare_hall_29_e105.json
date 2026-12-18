@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_snare_engine",
+  "role": "snare",
+  "style": "dub",
+  "name": "dub_snare_hall_29_e105",
+  "params": {
+    "pitch": 0.52,
+    "decay": 0.72,
+    "drive": 0.332,
+    "mix": 0.47
+  }
+}

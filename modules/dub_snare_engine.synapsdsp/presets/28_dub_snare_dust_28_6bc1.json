@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_snare_engine",
+  "role": "snare",
+  "style": "dub",
+  "name": "dub_snare_dust_28_6bc1",
+  "params": {
+    "pitch": 0.345,
+    "decay": 0.412,
+    "drive": 0.508,
+    "mix": 0.522
+  }
+}

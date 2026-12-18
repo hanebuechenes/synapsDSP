@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "role": "snare",
+  "style": "minimal",
+  "name": "minimal_snare_rim_25_285d",
+  "params": {
+    "pitch": 0.395,
+    "decay": 0.1,
+    "drive": 0.164,
+    "mix": 0.328
+  }
+}

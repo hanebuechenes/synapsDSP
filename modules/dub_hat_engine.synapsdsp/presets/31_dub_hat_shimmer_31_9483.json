@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_hat_engine",
+  "role": "hat",
+  "style": "dub",
+  "name": "dub_hat_shimmer_31_9483",
+  "params": {
+    "pitch": 0.655,
+    "decay": 0.284,
+    "drive": 0.482,
+    "mix": 0.706
+  }
+}

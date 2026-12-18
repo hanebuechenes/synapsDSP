@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_hat_engine",
+  "role": "hat",
+  "style": "dub",
+  "name": "dub_hat_open_05_ebdf",
+  "params": {
+    "pitch": 0.855,
+    "decay": 0.368,
+    "drive": 0.482,
+    "mix": 0.498
+  }
+}

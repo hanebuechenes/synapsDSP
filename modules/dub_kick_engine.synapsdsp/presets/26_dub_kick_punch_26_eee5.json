@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "dub_kick_engine",
+  "role": "kick",
+  "style": "dub",
+  "name": "dub_kick_punch_26_eee5",
+  "params": {
+    "pitch": 0.27,
+    "decay": 0.718,
+    "drive": 0.318,
+    "mix": 0.476
+  }
+}
