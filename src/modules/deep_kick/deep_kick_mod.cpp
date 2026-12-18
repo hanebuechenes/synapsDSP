@@ -73,6 +73,7 @@ struct synaps_dsp_instance {
         dc_y_r = 0.0f;
         pitch_cv = 0.0f;
         gate_high = false;
+        velocity = 0.85f;
     }
 
     void handle_events(const synaps_dsp_process_ctx_t* ctx) {

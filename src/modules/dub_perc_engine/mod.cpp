@@ -94,7 +94,7 @@ struct synaps_dsp_api_v1 {
     void (*process_stereo)(void*, float*, float*, int);
 };
 
-const void* synaps_dsp_get_api(void) {
+const void* legacy_synaps_dsp_get_api(void) {
     static const synaps_dsp_api_v1 api = {
         1u, "dub_perc_engine",
         &synaps_mod_create, &synaps_mod_destroy,
@@ -104,7 +104,107 @@ const void* synaps_dsp_get_api(void) {
 }
 
 void* synaps_dsp_entry(void) {
-    return const_cast<void*>(synaps_dsp_get_api());
+    return const_cast<void*>(legacy_synaps_dsp_get_api());
 }
 
 }
+
+/* W5_ABI_ADAPTER */
+
+#include "/opt/synapsDSP/include/synaps_dsp.h"
+
+struct synaps_dsp_instance {
+    void* handle;
+    double sr;
+    uint32_t max_block;
+    float params[3];
+};
+
+extern "C" {
+
+static synaps_dsp_status_t w5_create(double sr, uint32_t max_block, synaps_dsp_instance_t** out) {
+    if (!out) return SYNAPS_DSP_ERR_INVALID_ARG;
+    auto* inst = new synaps_dsp_instance();
+    inst->sr = (sr > 1000.0) ? sr : 48000.0;
+    inst->max_block = max_block ? max_block : 4096;
+    inst->params[0] = 0.35f; inst->params[1] = 0.50f; inst->params[2] = 0.40f;
+    inst->handle = synaps_mod_create(inst->sr);
+    if (!inst->handle) { delete inst; return SYNAPS_DSP_ERR_ALLOC; }
+    *out = inst;
+    return SYNAPS_DSP_OK;
+}
+
+static void w5_destroy(synaps_dsp_instance_t* inst) {
+    if (!inst) return;
+    if (inst->handle) synaps_mod_destroy(inst->handle);
+    delete inst;
+}
+
+static synaps_dsp_status_t w5_reset(synaps_dsp_instance_t* inst, uint64_t) {
+    if (!inst) return SYNAPS_DSP_ERR_INVALID_ARG;
+    if (inst->handle) synaps_mod_destroy(inst->handle);
+    inst->handle = synaps_mod_create(inst->sr);
+    return inst->handle ? SYNAPS_DSP_OK : SYNAPS_DSP_ERR_ALLOC;
+}
+
+static synaps_dsp_status_t w5_set_sr(synaps_dsp_instance_t* inst, double sr, uint32_t max_block) {
+    if (!inst) return SYNAPS_DSP_ERR_INVALID_ARG;
+    inst->sr = (sr > 1000.0) ? sr : 48000.0;
+    if (max_block) inst->max_block = max_block;
+    return w5_reset(inst, 0);
+}
+
+static void w5_get_io(const synaps_dsp_instance_t* inst, synaps_dsp_io_spec_t* out) {
+    if (!out) return;
+    out->audio_inputs = 0; out->audio_outputs = 2; out->mod_inputs = 0; out->mod_outputs = 0;
+    out->max_block_size = inst ? inst->max_block : 4096;
+}
+
+static uint32_t w5_param_count(const synaps_dsp_instance_t*) { return 3u; }
+
+static synaps_dsp_status_t w5_param_info(const synaps_dsp_instance_t*, uint32_t idx, synaps_dsp_param_info_t* info) {
+    if (!info || idx >= 3u) return SYNAPS_DSP_ERR_INVALID_ARG;
+    static const char* ids[3] = {"freq", "coupling", "space"};
+    static const char* names[3] = {"Freq", "Coupling", "Space"};
+    info->index = idx;
+    info->curve = SYNAPS_DSP_CURVE_LINEAR;
+    info->min_val = 0.0f; info->max_val = 1.0f; info->step_val = 0.01f;
+    info->default_val = (idx == 0u) ? 0.35f : ((idx == 1u) ? 0.5f : 0.4f);
+    info->flags = SYNAPS_DSP_PARAM_NONE;
+    info->id[0] = info->name[0] = info->unit[0] = info->group[0] = '\0';
+    for (int i = 0; ids[idx][i] && i < SYNAPS_DSP_MAX_NAME_LEN - 1; ++i) info->id[i] = ids[idx][i];
+    for (int i = 0; names[idx][i] && i < SYNAPS_DSP_MAX_NAME_LEN - 1; ++i) info->name[i] = names[idx][i];
+    return SYNAPS_DSP_OK;
+}
+
+static synaps_dsp_status_t w5_set_param(synaps_dsp_instance_t* inst, uint32_t idx, float v) {
+    if (!inst || idx >= 3u) return SYNAPS_DSP_ERR_INVALID_ARG;
+    static const char* keys[3] = {"freq", "coupling", "space"};
+    inst->params[idx] = v;
+    if (inst->handle) synaps_mod_set_param(inst->handle, keys[idx], v);
+    return SYNAPS_DSP_OK;
+}
+
+static float w5_get_param(const synaps_dsp_instance_t* inst, uint32_t idx) {
+    return (inst && idx < 3u) ? inst->params[idx] : 0.0f;
+}
+
+static synaps_dsp_status_t w5_process(synaps_dsp_instance_t* inst, const synaps_dsp_process_ctx_t* ctx) {
+    if (!inst || !inst->handle || !ctx || !ctx->audio_out || ctx->num_frames == 0) return SYNAPS_DSP_ERR_INVALID_ARG;
+    float* l = ctx->audio_out[0];
+    float* r = (ctx->audio_out[1] != nullptr) ? ctx->audio_out[1] : ctx->audio_out[0];
+    if (!l) return SYNAPS_DSP_ERR_INVALID_ARG;
+    synaps_mod_process_stereo(inst->handle, l, r, static_cast<int>(ctx->num_frames));
+    return SYNAPS_DSP_OK;
+}
+
+SYNAPS_DSP_EXPORT const synaps_dsp_api_t* synaps_dsp_get_api(void) {
+    static const synaps_dsp_api_t api = {
+        SYNAPS_DSP_ABI_VERSION_MAJOR, SYNAPS_DSP_ABI_VERSION_MINOR,
+        &w5_create, &w5_destroy, &w5_reset, &w5_set_sr, &w5_get_io,
+        &w5_param_count, &w5_param_info, &w5_set_param, &w5_get_param, &w5_process,
+    };
+    return &api;
+}
+
+} // extern "C"
