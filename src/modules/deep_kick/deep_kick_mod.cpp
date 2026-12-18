@@ -37,6 +37,10 @@ struct synaps_dsp_instance {
     float smooth_drive = 0.25f;
     float smooth_gain = 0.85f;
     float lp_state = 0.0f;
+    float dc_x_l = 0.0f;
+    float dc_x_r = 0.0f;
+    float dc_y_l = 0.0f;
+    float dc_y_r = 0.0f;
 
     void retrigger(float vel) {
         velocity = std::clamp(vel, 0.05f, 1.0f);
@@ -63,6 +67,10 @@ struct synaps_dsp_instance {
         smooth_drive = params[PARAM_DRIVE];
         smooth_gain = params[PARAM_LEVEL] * velocity;
         lp_state = 0.0f;
+        dc_x_l = 0.0f;
+        dc_x_r = 0.0f;
+        dc_y_l = 0.0f;
+        dc_y_r = 0.0f;
         pitch_cv = 0.0f;
         gate_high = false;
     }
@@ -163,8 +171,13 @@ struct synaps_dsp_instance {
             declick_env += declick_coeff * (1.0f - declick_env);
             smooth_drive += param_coeff * (params[PARAM_DRIVE] - smooth_drive);
             smooth_gain += param_coeff * (gain - smooth_gain);
-            const float mixed = soft_sat((body + transient) * declick_env, smooth_drive);
-            write_mono_to_outputs(mixed, smooth_gain, out_l, out_r, i);
+            // synaps_dc_blocker_v1
+            const float dc_a = 1.0f - (kTwoPi * 18.0f / eff_sr);
+            const float sat_x = soft_sat((body + transient) * declick_env, smooth_drive);
+            const float dc_y = sat_x - dc_x_l + dc_a * dc_y_l;
+            dc_x_l = sat_x;
+            dc_y_l = dc_y;
+            write_mono_to_outputs(dc_y, smooth_gain, out_l, out_r, i);
 
             amp_env *= amp_decay_coeff;
             pitch_env *= pitch_decay_coeff;

@@ -136,6 +136,15 @@ struct PlaitsDspInstance {
         return SYNAPS_DSP_OK;
     }
 
+    static float seed_offset(uint64_t s, uint64_t salt, float span) {
+        uint64_t z = s ^ (salt * 0x9e3779b97f4a7c15ULL);
+        z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;
+        z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;
+        z ^= (z >> 31);
+        const double norm = static_cast<double>(z >> 11) / static_cast<double>(1ULL << 53); // [0.0, 1.0)
+        return static_cast<float>((norm * 2.0 - 1.0) * static_cast<double>(span));
+    }
+
     static float clamp_param(uint32_t idx, float val) {
         if (!std::isfinite(val)) {
             return 0.0f;
@@ -222,12 +231,16 @@ struct PlaitsDspInstance {
         const float mod_timb = (ctx->mod_in && ctx->mod_in[2]) ? ctx->mod_in[2][0] : 0.0f;
         const float mod_morph = (ctx->mod_in && ctx->mod_in[3]) ? ctx->mod_in[3][0] : 0.0f;
 
+        const float seed_harm = seed_offset(seed, 1ULL, 0.08f);
+        const float seed_timb = seed_offset(seed, 2ULL, 0.10f);
+        const float seed_morph = seed_offset(seed, 3ULL, 0.10f);
+
         plaits::Patch patch;
         std::memset(&patch, 0, sizeof(patch));
         patch.note = std::clamp(params[PARAM_NOTE] + pitch_cv_semitones + mod_pitch, 0.0f, 127.0f);
-        patch.harmonics = std::clamp(params[PARAM_HARMONICS] + mod_harm, 0.0f, 1.0f);
-        patch.timbre = std::clamp(params[PARAM_TIMBRE] + mod_timb, 0.0f, 1.0f);
-        patch.morph = std::clamp(params[PARAM_MORPH] + mod_morph, 0.0f, 1.0f);
+        patch.harmonics = std::clamp(params[PARAM_HARMONICS] + mod_harm + seed_harm, 0.0f, 1.0f);
+        patch.timbre = std::clamp(params[PARAM_TIMBRE] + mod_timb + seed_timb, 0.0f, 1.0f);
+        patch.morph = std::clamp(params[PARAM_MORPH] + mod_morph + seed_morph, 0.0f, 1.0f);
         patch.lpg_colour = params[PARAM_LPG_COLOUR];
         patch.decay = params[PARAM_DECAY];
         patch.engine = static_cast<int>(params[PARAM_ENGINE]);
