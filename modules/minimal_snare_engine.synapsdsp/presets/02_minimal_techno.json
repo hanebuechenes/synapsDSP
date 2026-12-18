@@ -1,0 +1,9 @@
+{
+  "name": "minimal_techno_02",
+  "params": {
+    "pitch": 0.54,
+    "decay": 0.15,
+    "drive": 0.05,
+    "mix": 0.25
+  }
+}

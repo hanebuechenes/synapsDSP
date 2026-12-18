@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.dub_perc_engine",
+  "name": "dub_perc_engine",
+  "version": "0.1.0",
+  "category": "generator",
+  "roles": [
+    "perc"
+  ],
+  "style": "dub_techno",
+  "tags": [
+    "perc",
+    "dub_techno",
+    "welle5",
+    "synapsneuro"
+  ],
+  "parameters": [
+    {
+      "id": "pitch",
+      "default": 0.45
+    },
+    {
+      "id": "decay",
+      "default": 0.5
+    },
+    {
+      "id": "drive",
+      "default": 0.35
+    },
+    {
+      "id": "mix",
+      "default": 0.58
+    }
+  ]
+}

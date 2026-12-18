@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.dub_snare_engine",
+  "name": "dub_snare_engine",
+  "version": "0.1.0",
+  "category": "generator",
+  "roles": [
+    "snare"
+  ],
+  "style": "dub_techno",
+  "tags": [
+    "snare",
+    "dub_techno",
+    "welle5",
+    "synapsneuro"
+  ],
+  "parameters": [
+    {
+      "id": "pitch",
+      "default": 0.45
+    },
+    {
+      "id": "decay",
+      "default": 0.45
+    },
+    {
+      "id": "drive",
+      "default": 0.3
+    },
+    {
+      "id": "mix",
+      "default": 0.6
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "dub_techno_02",
+  "params": {
+    "pitch": 0.54,
+    "decay": 0.4,
+    "drive": 0.25,
+    "mix": 0.55
+  }
+}
