@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.dub_stab_chord",
+  "name": "Dub Stab Chord",
+  "version": "0.2.0",
+  "category": "generator",
+  "tags": [
+    "melody",
+    "dub_chord",
+    "chord",
+    "stab",
+    "deep"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 424242
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": 2,
+    "mod_outputs": 0
+  },
+  "params": [
+    {
+      "id": "cutoff_hz",
+      "name": "Cutoff",
+      "unit": "Hz",
+      "group": "filter",
+      "min": 80.0,
+      "max": 12000.0,
+      "default": 1100.0,
+      "step": 1.0,
+      "curve": 1
+    },
+    {
+      "id": "decay_s",
+      "name": "Decay",
+      "unit": "s",
+      "group": "env",
+      "min": 0.02,
+      "max": 2.5,
+      "default": 0.28,
+      "step": 0.005,
+      "curve": 1
+    },
+    {
+      "id": "drive",
+      "name": "Drive",
+      "unit": "",
+      "group": "filter",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "step": 0.01,
+      "curve": 0
+    },
+    {
+      "id": "mix",
+      "name": "Mix",
+      "unit": "",
+      "group": "out",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.85,
+      "step": 0.01,
+      "curve": 0
+    },
+    {
+      "id": "chord_mode",
+      "name": "Chord Voicing",
+      "unit": "",
+      "group": "osc",
+      "min": 0.0,
+      "max": 3.0,
+      "default": 1.0,
+      "step": 1.0,
+      "curve": 0
+    },
+    {
+      "id": "env_amt",
+      "name": "Filter Env",
+      "unit": "Hz",
+      "group": "filter",
+      "min": 0.0,
+      "max": 6000.0,
+      "default": 2200.0,
+      "step": 10.0,
+      "curve": 0
+    },
+    {
+      "id": "echo_time",
+      "name": "Dub Echo Time",
+      "unit": "s",
+      "group": "delay",
+      "min": 0.05,
+      "max": 1.2,
+      "default": 0.375,
+      "step": 0.005,
+      "curve": 0
+    },
+    {
+      "id": "echo_fb",
+      "name": "Dub Feedback",
+      "unit": "",
+      "group": "delay",
+      "min": 0.0,
+      "max": 0.9,
+      "default": 0.52,
+      "step": 0.01,
+      "curve": 0
+    }
+  ]
+}

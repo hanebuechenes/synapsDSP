@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.formant_pad_lead",
+  "name": "Formant Pad Lead",
+  "version": "0.2.0",
+  "category": "generator",
+  "tags": [
+    "melody",
+    "formant",
+    "pad",
+    "lead",
+    "drone"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 424242
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": 2,
+    "mod_outputs": 0
+  },
+  "params": [
+    {
+      "id": "cutoff_hz",
+      "name": "Cutoff",
+      "unit": "Hz",
+      "group": "filter",
+      "min": 120.0,
+      "max": 9000.0,
+      "default": 1900.0,
+      "step": 1.0,
+      "curve": 1
+    },
+    {
+      "id": "decay_s",
+      "name": "Release/Decay",
+      "unit": "s",
+      "group": "env",
+      "min": 0.05,
+      "max": 4.0,
+      "default": 0.95,
+      "step": 0.01,
+      "curve": 1
+    },
+    {
+      "id": "drive",
+      "name": "Drive",
+      "unit": "",
+      "group": "filter",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.25,
+      "step": 0.01,
+      "curve": 0
+    },
+    {
+      "id": "mix",
+      "name": "Mix",
+      "unit": "",
+      "group": "out",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.85,
+      "step": 0.01,
+      "curve": 0
+    },
+    {
+      "id": "vowel",
+      "name": "Vowel Morph",
+      "unit": "",
+      "group": "formant",
+      "min": 0.0,
+      "max": 4.0,
+      "default": 1.4,
+      "step": 0.05,
+      "curve": 0
+    },
+    {
+      "id": "formant_q",
+      "name": "Formant Q",
+      "unit": "",
+      "group": "formant",
+      "min": 1.5,
+      "max": 10.0,
+      "default": 5.5,
+      "step": 0.1,
+      "curve": 0
+    },
+    {
+      "id": "detune",
+      "name": "Unison Detune",
+      "unit": "ct",
+      "group": "osc",
+      "min": 0.0,
+      "max": 45.0,
+      "default": 14.0,
+      "step": 0.5,
+      "curve": 0
+    },
+    {
+      "id": "lfo_rate",
+      "name": "LFO Rate",
+      "unit": "Hz",
+      "group": "mod",
+      "min": 0.05,
+      "max": 8.0,
+      "default": 0.65,
+      "step": 0.02,
+      "curve": 0
+    }
+  ]
+}

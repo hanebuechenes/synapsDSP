@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.phase_kalimba",
+  "name": "phase_kalimba_16_dub_deep",
+  "tags": [
+    "dub_deep",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 548.0886,
+    "decay_s": 0.088,
+    "drive": 0.2432,
+    "mix": 0.9834,
+    "damping": 0.654,
+    "pick_pos": 0.1839,
+    "body_res": 5.7778,
+    "phase_spread": 2.914
+  }
+}

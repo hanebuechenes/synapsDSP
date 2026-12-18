@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.sub_arp_plucked",
+  "name": "sub_arp_plucked_09_wide_mod",
+  "tags": [
+    "wide_mod",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 1398.2739,
+    "decay_s": 0.5632,
+    "drive": 0.1258,
+    "mix": 0.8676,
+    "sub_mix": 0.8856,
+    "pitch_drop": 13.0818,
+    "click_amt": 0.9864,
+    "res_q": 6.3393
+  }
+}

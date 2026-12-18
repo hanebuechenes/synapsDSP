@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.dub_stab_chord",
+  "name": "dub_stab_chord_02_tight_sub",
+  "tags": [
+    "tight_sub",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 123.6113,
+    "decay_s": 0.1694,
+    "drive": 0.9357,
+    "mix": 0.9855,
+    "chord_mode": 1.0,
+    "env_amt": 4042.9875,
+    "echo_time": 1.1652,
+    "echo_fb": 0.4077
+  }
+}

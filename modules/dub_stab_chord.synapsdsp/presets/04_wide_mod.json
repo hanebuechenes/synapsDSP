@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.dub_stab_chord",
+  "name": "dub_stab_chord_04_wide_mod",
+  "tags": [
+    "wide_mod",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 864.747,
+    "decay_s": 0.2039,
+    "drive": 0.9762,
+    "mix": 0.7317,
+    "chord_mode": 3.0,
+    "env_amt": 3792.0463,
+    "echo_time": 0.0551,
+    "echo_fb": 0.2433
+  }
+}

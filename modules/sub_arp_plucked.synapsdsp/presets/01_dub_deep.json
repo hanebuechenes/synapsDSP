@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.sub_arp_plucked",
+  "name": "sub_arp_plucked_01_dub_deep",
+  "tags": [
+    "dub_deep",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 222.776,
+    "decay_s": 0.7291,
+    "drive": 0.6319,
+    "mix": 0.7701,
+    "sub_mix": 0.1964,
+    "pitch_drop": 20.9448,
+    "click_amt": 0.2175,
+    "res_q": 2.5803
+  }
+}

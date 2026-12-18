@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.phase_kalimba",
+  "name": "phase_kalimba_14_wide_mod",
+  "tags": [
+    "wide_mod",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 425.4287,
+    "decay_s": 0.0613,
+    "drive": 0.8098,
+    "mix": 0.9585,
+    "damping": 0.4993,
+    "pick_pos": 0.5596,
+    "body_res": 0.6299,
+    "phase_spread": 20.2197
+  }
+}

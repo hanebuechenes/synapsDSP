@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.formant_pad_lead",
+  "name": "formant_pad_lead_04_wide_mod",
+  "tags": [
+    "wide_mod",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 435.0912,
+    "decay_s": 2.9521,
+    "drive": 0.3185,
+    "mix": 0.985,
+    "vowel": 3.4924,
+    "formant_q": 3.6365,
+    "detune": 19.6821,
+    "lfo_rate": 2.7361
+  }
+}

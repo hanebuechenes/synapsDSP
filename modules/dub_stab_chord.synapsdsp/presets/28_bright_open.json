@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.dub_stab_chord",
+  "name": "dub_stab_chord_28_bright_open",
+  "tags": [
+    "bright_open",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 5832.3966,
+    "decay_s": 0.1416,
+    "drive": 0.2375,
+    "mix": 0.9251,
+    "chord_mode": 3.0,
+    "env_amt": 103.8333,
+    "echo_time": 1.0289,
+    "echo_fb": 0.7745
+  }
+}

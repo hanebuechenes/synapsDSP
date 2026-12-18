@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.sub_arp_plucked",
+  "name": "sub_arp_plucked_05_edge_exp",
+  "tags": [
+    "edge_exp",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 215.5561,
+    "decay_s": 0.201,
+    "drive": 0.3057,
+    "mix": 0.917,
+    "sub_mix": 0.2716,
+    "pitch_drop": 11.9311,
+    "click_amt": 0.4889,
+    "res_q": 9.517
+  }
+}

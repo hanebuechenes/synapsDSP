@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.phase_kalimba",
+  "name": "phase_kalimba_43_bright_open",
+  "tags": [
+    "bright_open",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 4845.7263,
+    "decay_s": 0.7437,
+    "drive": 0.5068,
+    "mix": 0.845,
+    "damping": 0.8645,
+    "pick_pos": 0.8712,
+    "body_res": 7.943,
+    "phase_spread": 0.9054
+  }
+}

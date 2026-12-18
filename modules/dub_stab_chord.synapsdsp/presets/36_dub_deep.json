@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.dub_stab_chord",
+  "name": "dub_stab_chord_36_dub_deep",
+  "tags": [
+    "dub_deep",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 96.8367,
+    "decay_s": 0.2521,
+    "drive": 0.3605,
+    "mix": 0.9256,
+    "chord_mode": 3.0,
+    "env_amt": 5484.937,
+    "echo_time": 0.6401,
+    "echo_fb": 0.4284
+  }
+}

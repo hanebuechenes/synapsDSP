@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.metallic_fm_bell",
+  "name": "metallic_fm_bell_12_tight_sub",
+  "tags": [
+    "tight_sub",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 4323.0363,
+    "decay_s": 0.0776,
+    "drive": 0.7102,
+    "mix": 0.7331,
+    "fm_index": 10.5013,
+    "mod_ratio": 5.8923,
+    "fm_decay": 0.0237,
+    "inharm": -124.7748
+  }
+}

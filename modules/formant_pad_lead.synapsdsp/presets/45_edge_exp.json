@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.formant_pad_lead",
+  "name": "formant_pad_lead_45_edge_exp",
+  "tags": [
+    "edge_exp",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 5462.314,
+    "decay_s": 0.3476,
+    "drive": 0.9687,
+    "mix": 0.806,
+    "vowel": 3.8845,
+    "formant_q": 3.6032,
+    "detune": 21.0897,
+    "lfo_rate": 7.934
+  }
+}

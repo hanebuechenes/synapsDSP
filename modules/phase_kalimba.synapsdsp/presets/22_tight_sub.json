@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.phase_kalimba",
+  "name": "phase_kalimba_22_tight_sub",
+  "tags": [
+    "tight_sub",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 3917.815,
+    "decay_s": 0.2902,
+    "drive": 0.7181,
+    "mix": 0.8829,
+    "damping": 0.4328,
+    "pick_pos": 0.4212,
+    "body_res": 4.2624,
+    "phase_spread": 18.6025
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.formant_pad_lead",
+  "name": "formant_pad_lead_07_tight_sub",
+  "tags": [
+    "tight_sub",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 2745.7963,
+    "decay_s": 0.3322,
+    "drive": 0.9421,
+    "mix": 0.9224,
+    "vowel": 3.6712,
+    "formant_q": 8.9698,
+    "detune": 29.7647,
+    "lfo_rate": 2.0448
+  }
+}

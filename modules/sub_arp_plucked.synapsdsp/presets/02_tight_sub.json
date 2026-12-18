@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.sub_arp_plucked",
+  "name": "sub_arp_plucked_02_tight_sub",
+  "tags": [
+    "tight_sub",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 171.8607,
+    "decay_s": 0.1276,
+    "drive": 0.4659,
+    "mix": 0.7905,
+    "sub_mix": 0.4425,
+    "pitch_drop": 14.0032,
+    "click_amt": 0.4224,
+    "res_q": 5.815
+  }
+}

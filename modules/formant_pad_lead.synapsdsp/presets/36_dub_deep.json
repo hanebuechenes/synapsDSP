@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.formant_pad_lead",
+  "name": "formant_pad_lead_36_dub_deep",
+  "tags": [
+    "dub_deep",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 329.2129,
+    "decay_s": 0.1718,
+    "drive": 0.4925,
+    "mix": 0.9813,
+    "vowel": 3.9672,
+    "formant_q": 6.2504,
+    "detune": 10.8142,
+    "lfo_rate": 4.169
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.dub_stab_chord",
+  "name": "dub_stab_chord_40_edge_exp",
+  "tags": [
+    "edge_exp",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 3135.4481,
+    "decay_s": 0.1772,
+    "drive": 0.4186,
+    "mix": 0.879,
+    "chord_mode": 3.0,
+    "env_amt": 3119.7867,
+    "echo_time": 0.9257,
+    "echo_fb": 0.5388
+  }
+}

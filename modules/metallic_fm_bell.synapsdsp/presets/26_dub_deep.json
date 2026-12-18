@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.metallic_fm_bell",
+  "name": "metallic_fm_bell_26_dub_deep",
+  "tags": [
+    "dub_deep",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 220.9987,
+    "decay_s": 0.57,
+    "drive": 0.635,
+    "mix": 0.9368,
+    "fm_index": 5.6684,
+    "mod_ratio": 2.7193,
+    "fm_decay": 0.1869,
+    "inharm": 139.0555
+  }
+}

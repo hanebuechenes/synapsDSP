@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.sub_arp_plucked",
+  "name": "sub_arp_plucked_13_bright_open",
+  "tags": [
+    "bright_open",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 4611.2831,
+    "decay_s": 0.0732,
+    "drive": 0.2168,
+    "mix": 0.7884,
+    "sub_mix": 0.2277,
+    "pitch_drop": 1.7148,
+    "click_amt": 0.6428,
+    "res_q": 6.1858
+  }
+}

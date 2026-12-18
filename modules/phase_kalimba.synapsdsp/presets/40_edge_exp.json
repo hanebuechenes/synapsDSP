@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.phase_kalimba",
+  "name": "phase_kalimba_40_edge_exp",
+  "tags": [
+    "edge_exp",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 3332.2481,
+    "decay_s": 2.7775,
+    "drive": 0.6123,
+    "mix": 0.988,
+    "damping": 0.3068,
+    "pick_pos": 0.6849,
+    "body_res": 7.4748,
+    "phase_spread": 11.2964
+  }
+}

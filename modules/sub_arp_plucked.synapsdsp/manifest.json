@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.sub_arp_plucked",
+  "name": "Sub Arp Plucked",
+  "version": "0.2.0",
+  "category": "generator",
+  "tags": [
+    "melody",
+    "bass",
+    "arp",
+    "pluck",
+    "sub"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 424242
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": 2,
+    "mod_outputs": 0
+  },
+  "params": [
+    {
+      "id": "cutoff_hz",
+      "name": "Cutoff",
+      "unit": "Hz",
+      "group": "filter",
+      "min": 60.0,
+      "max": 6000.0,
+      "default": 680.0,
+      "step": 1.0,
+      "curve": 1
+    },
+    {
+      "id": "decay_s",
+      "name": "Decay",
+      "unit": "s",
+      "group": "env",
+      "min": 0.02,
+      "max": 1.2,
+      "default": 0.16,
+      "step": 0.005,
+      "curve": 1
+    },
+    {
+      "id": "drive",
+      "name": "Drive",
+      "unit": "",
+      "group": "filter",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.3,
+      "step": 0.01,
+      "curve": 0
+    },
+    {
+      "id": "mix",
+      "name": "Mix",
+      "unit": "",
+      "group": "out",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.9,
+      "step": 0.01,
+      "curve": 0
+    },
+    {
+      "id": "sub_mix",
+      "name": "Sub Octave",
+      "unit": "",
+      "group": "osc",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.65,
+      "step": 0.01,
+      "curve": 0
+    },
+    {
+      "id": "pitch_drop",
+      "name": "Pitch Drop",
+      "unit": "st",
+      "group": "env",
+      "min": 0.0,
+      "max": 24.0,
+      "default": 7.0,
+      "step": 0.25,
+      "curve": 0
+    },
+    {
+      "id": "click_amt",
+      "name": "Click Transient",
+      "unit": "",
+      "group": "transient",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "step": 0.01,
+      "curve": 0
+    },
+    {
+      "id": "res_q",
+      "name": "Resonance Q",
+      "unit": "",
+      "group": "filter",
+      "min": 0.5,
+      "max": 10.0,
+      "default": 2.4,
+      "step": 0.1,
+      "curve": 0
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.metallic_fm_bell",
+  "name": "metallic_fm_bell_03_bright_open",
+  "tags": [
+    "bright_open",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 8218.508,
+    "decay_s": 2.4243,
+    "drive": 0.8052,
+    "mix": 0.7735,
+    "fm_index": 0.2006,
+    "mod_ratio": 7.3247,
+    "fm_decay": 0.2204,
+    "inharm": 144.8368
+  }
+}

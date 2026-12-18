@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.metallic_fm_bell",
+  "name": "metallic_fm_bell_49_wide_mod",
+  "tags": [
+    "wide_mod",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 3710.5415,
+    "decay_s": 0.3963,
+    "drive": 0.8675,
+    "mix": 0.936,
+    "fm_index": 4.8598,
+    "mod_ratio": 3.0019,
+    "fm_decay": 0.1548,
+    "inharm": -42.2375
+  }
+}

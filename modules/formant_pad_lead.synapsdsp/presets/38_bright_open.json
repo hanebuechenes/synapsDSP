@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.formant_pad_lead",
+  "name": "formant_pad_lead_38_bright_open",
+  "tags": [
+    "bright_open",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 2558.4062,
+    "decay_s": 0.2929,
+    "drive": 0.5799,
+    "mix": 0.9902,
+    "vowel": 2.1386,
+    "formant_q": 5.5963,
+    "detune": 43.8584,
+    "lfo_rate": 2.031
+  }
+}

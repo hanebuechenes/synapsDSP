@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "module_id": "org.synapslabs.dsp.metallic_fm_bell",
+  "name": "metallic_fm_bell_40_edge_exp",
+  "tags": [
+    "edge_exp",
+    "deep_techno"
+  ],
+  "params": {
+    "cutoff_hz": 242.0796,
+    "decay_s": 0.2106,
+    "drive": 0.4816,
+    "mix": 0.745,
+    "fm_index": 3.3448,
+    "mod_ratio": 0.7739,
+    "fm_decay": 0.3209,
+    "inharm": -173.1368
+  }
+}
