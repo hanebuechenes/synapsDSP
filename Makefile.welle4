@@ -1,0 +1,49 @@
+CXX ?= g++
+CXXFLAGS := -O2 -std=c++17 -fPIC -Wall -Wextra -Wno-unused-parameter -Iinclude
+LDFLAGS  := -shared -lm
+
+.PHONY: w4 w4-clean
+w4: modules/kuramoto_swarm.synapsdsp/bin/linux_x86_64/libkuramoto_swarm_mod.so modules/navier_vortex.synapsdsp/bin/linux_x86_64/libnavier_vortex_mod.so modules/fokker_dub.synapsdsp/bin/linux_x86_64/libfokker_dub_mod.so modules/lorenz_sub.synapsdsp/bin/linux_x86_64/liblorenz_sub_mod.so modules/bragg_lattice.synapsdsp/bin/linux_x86_64/libbragg_lattice_mod.so modules/bessel_caustic.synapsdsp/bin/linux_x86_64/libbessel_caustic_mod.so modules/schumann_cavity.synapsdsp/bin/linux_x86_64/libschumann_cavity_mod.so modules/hilbert_shepard.synapsdsp/bin/linux_x86_64/libhilbert_shepard_mod.so modules/rydberg_click.synapsdsp/bin/linux_x86_64/librydberg_click_mod.so modules/boltzmann_wash.synapsdsp/bin/linux_x86_64/libboltzmann_wash_mod.so
+
+modules/kuramoto_swarm.synapsdsp/bin/linux_x86_64/libkuramoto_swarm_mod.so: src/modules/kuramoto_swarm/mod.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $< $(LDFLAGS) -o $@
+
+modules/navier_vortex.synapsdsp/bin/linux_x86_64/libnavier_vortex_mod.so: src/modules/navier_vortex/mod.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $< $(LDFLAGS) -o $@
+
+modules/fokker_dub.synapsdsp/bin/linux_x86_64/libfokker_dub_mod.so: src/modules/fokker_dub/mod.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $< $(LDFLAGS) -o $@
+
+modules/lorenz_sub.synapsdsp/bin/linux_x86_64/liblorenz_sub_mod.so: src/modules/lorenz_sub/mod.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $< $(LDFLAGS) -o $@
+
+modules/bragg_lattice.synapsdsp/bin/linux_x86_64/libbragg_lattice_mod.so: src/modules/bragg_lattice/mod.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $< $(LDFLAGS) -o $@
+
+modules/bessel_caustic.synapsdsp/bin/linux_x86_64/libbessel_caustic_mod.so: src/modules/bessel_caustic/mod.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $< $(LDFLAGS) -o $@
+
+modules/schumann_cavity.synapsdsp/bin/linux_x86_64/libschumann_cavity_mod.so: src/modules/schumann_cavity/mod.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $< $(LDFLAGS) -o $@
+
+modules/hilbert_shepard.synapsdsp/bin/linux_x86_64/libhilbert_shepard_mod.so: src/modules/hilbert_shepard/mod.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $< $(LDFLAGS) -o $@
+
+modules/rydberg_click.synapsdsp/bin/linux_x86_64/librydberg_click_mod.so: src/modules/rydberg_click/mod.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $< $(LDFLAGS) -o $@
+
+modules/boltzmann_wash.synapsdsp/bin/linux_x86_64/libboltzmann_wash_mod.so: src/modules/boltzmann_wash/mod.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) $< $(LDFLAGS) -o $@
+
+w4-clean:
+	rm -f modules/kuramoto_swarm.synapsdsp/bin/linux_x86_64/libkuramoto_swarm_mod.so modules/navier_vortex.synapsdsp/bin/linux_x86_64/libnavier_vortex_mod.so modules/fokker_dub.synapsdsp/bin/linux_x86_64/libfokker_dub_mod.so modules/lorenz_sub.synapsdsp/bin/linux_x86_64/liblorenz_sub_mod.so modules/bragg_lattice.synapsdsp/bin/linux_x86_64/libbragg_lattice_mod.so modules/bessel_caustic.synapsdsp/bin/linux_x86_64/libbessel_caustic_mod.so modules/schumann_cavity.synapsdsp/bin/linux_x86_64/libschumann_cavity_mod.so modules/hilbert_shepard.synapsdsp/bin/linux_x86_64/libhilbert_shepard_mod.so modules/rydberg_click.synapsdsp/bin/linux_x86_64/librydberg_click_mod.so modules/boltzmann_wash.synapsdsp/bin/linux_x86_64/libboltzmann_wash_mod.so

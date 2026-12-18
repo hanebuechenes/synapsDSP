@@ -1,0 +1,11 @@
+{
+  "name": "bragg_lattice",
+  "version": "4.0.0",
+  "roles": [
+    "hat",
+    "perc"
+  ],
+  "stereo": true,
+  "description": "Bragg-Kristallgitter & Haas-Mikro-Stereo",
+  "entry": "bin/linux_x86_64/libbragg_lattice_mod.so"
+}

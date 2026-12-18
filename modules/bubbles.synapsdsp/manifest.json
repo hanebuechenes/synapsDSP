@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.bubbles",
+  "name": "Bubbles",
+  "version": "0.1.0",
+  "category": "generator",
+  "roles": [
+    "fx_texture",
+    "perc"
+  ],
+  "bus": "texture",
+  "tags": [
+    "bubbles",
+    "hydro",
+    "texture",
+    "perc",
+    "deep-techno"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1256665523
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_rate",
+        "name": "Rate Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": []
+  },
+  "dc_blocker_hz": 18.0,
+  "default_preset": "01_stream_cascade",
+  "binaries": {
+    "linux_x86_64": "bin/linux_x86_64/libbubbles_mod.so"
+  }
+}

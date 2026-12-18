@@ -1,0 +1,10 @@
+{
+  "params": {
+    "time_ms": 375.0,
+    "feedback": 0.58,
+    "wow_depth": 0.22,
+    "fb_lp": 2600.0,
+    "drive": 0.35,
+    "mix": 0.55
+  }
+}

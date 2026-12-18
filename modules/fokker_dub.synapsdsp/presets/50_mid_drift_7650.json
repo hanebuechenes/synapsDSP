@@ -1,0 +1,7 @@
+{
+  "module": "fokker_dub",
+  "coupling": 0.518,
+  "space": 0.98,
+  "lfo_hz": 2.43,
+  "freq": 268.12
+}

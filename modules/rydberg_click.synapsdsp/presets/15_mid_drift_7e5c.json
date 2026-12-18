@@ -1,0 +1,7 @@
+{
+  "module": "rydberg_click",
+  "coupling": 0.616,
+  "space": 0.91,
+  "lfo_hz": 0.475,
+  "freq": 370.0
+}

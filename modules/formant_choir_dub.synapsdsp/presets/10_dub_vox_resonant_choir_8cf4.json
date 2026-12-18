@@ -1,0 +1,10 @@
+{
+  "params": {
+    "root_midi": 22.1608,
+    "morph": 0.6416,
+    "voices": 0.3574,
+    "resonator": 0.7097,
+    "decay_s": 2.3229,
+    "level": 0.5385
+  }
+}

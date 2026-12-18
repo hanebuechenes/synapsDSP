@@ -1,0 +1,7 @@
+{
+  "module": "bessel_caustic",
+  "coupling": 0.304,
+  "space": 0.519,
+  "lfo_hz": 0.394,
+  "freq": 350.62
+}

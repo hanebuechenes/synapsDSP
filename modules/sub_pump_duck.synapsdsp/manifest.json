@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.sub_pump_duck",
+  "name": "Sub Pump Duck",
+  "version": "0.1.0",
+  "category": "effect",
+  "roles": [
+    "fx"
+  ],
+  "bus": "master_fx",
+  "tags": [
+    "fx",
+    "duck",
+    "pump"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1256665523
+  },
+  "io": {
+    "audio_inputs": 2,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_side",
+        "name": "Sidechain Mod",
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": []
+  },
+  "dc_blocker_hz": 18.0,
+  "default_preset": "01_four_floor",
+  "binaries": {
+    "linux_x86_64": "bin/linux_x86_64/libsub_pump_duck_mod.so"
+  }
+}

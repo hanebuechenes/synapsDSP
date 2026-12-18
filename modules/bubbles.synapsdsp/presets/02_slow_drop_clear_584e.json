@@ -1,0 +1,10 @@
+{
+  "params": {
+    "rate_hz": 5.7872,
+    "chirp_oct": 1.855,
+    "viscosity": 0.4106,
+    "jitter": 0.4218,
+    "wet": 0.4467,
+    "level": 0.4979
+  }
+}

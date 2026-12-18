@@ -1,0 +1,10 @@
+{
+  "params": {
+    "density": 0.576,
+    "click_mix": 0.2375,
+    "decay_ms": 24.9307,
+    "hp_hz": 9311.5186,
+    "spread": 0.6707,
+    "level": 0.4105
+  }
+}

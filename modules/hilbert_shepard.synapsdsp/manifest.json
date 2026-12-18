@@ -1,0 +1,11 @@
+{
+  "name": "hilbert_shepard",
+  "version": "4.0.0",
+  "roles": [
+    "dub_chord",
+    "melody"
+  ],
+  "stereo": true,
+  "description": "Hilbert-Rotation & Shepard-Quadrature",
+  "entry": "bin/linux_x86_64/libhilbert_shepard_mod.so"
+}

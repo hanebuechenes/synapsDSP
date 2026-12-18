@@ -1,0 +1,11 @@
+{
+  "name": "bessel_caustic",
+  "version": "4.0.0",
+  "roles": [
+    "melody",
+    "dub_chord"
+  ],
+  "stereo": true,
+  "description": "Bessel-Wellenfront-Kaustik & FM-Schwebung",
+  "entry": "bin/linux_x86_64/libbessel_caustic_mod.so"
+}

@@ -1,0 +1,7 @@
+{
+  "module": "lorenz_sub",
+  "coupling": 0.077,
+  "space": 0.412,
+  "lfo_hz": 1.043,
+  "freq": 26.0
+}

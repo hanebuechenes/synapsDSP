@@ -1,0 +1,7 @@
+{
+  "module": "bragg_lattice",
+  "coupling": 0.888,
+  "space": 0.456,
+  "lfo_hz": 0.153,
+  "freq": 460.0
+}

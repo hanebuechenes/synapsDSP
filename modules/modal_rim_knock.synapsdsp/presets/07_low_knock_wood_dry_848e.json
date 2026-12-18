@@ -1,0 +1,10 @@
+{
+  "params": {
+    "pitch_hz": 173.9856,
+    "inharm": 0.5746,
+    "decay_ms": 121.2112,
+    "knock": 0.4616,
+    "spread": 0.6021,
+    "level": 0.3048
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "module": "kuramoto_swarm",
+  "coupling": 0.16,
+  "space": 0.39,
+  "lfo_hz": 2.363,
+  "freq": 116.88
+}

@@ -1,0 +1,11 @@
+{
+  "name": "schumann_cavity",
+  "version": "4.0.0",
+  "roles": [
+    "bass",
+    "melody"
+  ],
+  "stereo": true,
+  "description": "Hohlraum-Eigenmoden & Early-Reflections",
+  "entry": "bin/linux_x86_64/libschumann_cavity_mod.so"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "navier_vortex",
+  "version": "4.0.0",
+  "roles": [
+    "perc",
+    "dub_chord"
+  ],
+  "stereo": true,
+  "description": "2D-Vorticity-Advection & Diffusor-Raum",
+  "entry": "bin/linux_x86_64/libnavier_vortex_mod.so"
+}

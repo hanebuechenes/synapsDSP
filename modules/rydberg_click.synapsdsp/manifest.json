@@ -1,0 +1,11 @@
+{
+  "name": "rydberg_click",
+  "version": "4.0.0",
+  "roles": [
+    "perc",
+    "hat"
+  ],
+  "stereo": true,
+  "description": "Rydberg-Gitter-Impulse & Trigger-LFOs",
+  "entry": "bin/linux_x86_64/librydberg_click_mod.so"
+}

@@ -1,0 +1,10 @@
+{
+  "params": {
+    "base_hz": 48.0,
+    "div_mix": 0.72,
+    "tilt": -0.45,
+    "drift": 0.35,
+    "sat": 0.3,
+    "level": 0.68
+  }
+}

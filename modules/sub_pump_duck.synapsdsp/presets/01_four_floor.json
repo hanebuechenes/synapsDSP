@@ -1,0 +1,9 @@
+{
+  "params": {
+    "depth": 0.75,
+    "attack_ms": 4.0,
+    "release_ms": 220.0,
+    "rate_hz": 2.1667,
+    "drive": 0.2
+  }
+}

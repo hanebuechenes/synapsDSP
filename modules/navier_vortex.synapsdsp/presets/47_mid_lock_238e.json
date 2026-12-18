@@ -1,0 +1,7 @@
+{
+  "module": "navier_vortex",
+  "coupling": 0.72,
+  "space": 0.652,
+  "lfo_hz": 2.231,
+  "freq": 390.0
+}

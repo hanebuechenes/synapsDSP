@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.leafs",
+  "name": "Leafs",
+  "version": "0.1.0",
+  "category": "generator",
+  "roles": [
+    "texture",
+    "drone"
+  ],
+  "bus": "texture",
+  "tags": [
+    "leafs",
+    "texture",
+    "drone",
+    "granular",
+    "deep-techno"
+  ],
+  "entry_symbol": "synaps_dsp_get_api",
+  "determinism": {
+    "supports_seed": true,
+    "default_seed": 1256665523
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": [
+      {
+        "index": 0,
+        "id": "mod_density",
+        "name": "Density Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      },
+      {
+        "index": 1,
+        "id": "mod_tilt",
+        "name": "Wind Tilt Mod",
+        "range": [
+          -1.0,
+          1.0
+        ]
+      }
+    ],
+    "mod_outputs": []
+  },
+  "dc_blocker_hz": 18.0,
+  "default_preset": "01_wind_canopy",
+  "binaries": {
+    "linux_x86_64": "bin/linux_x86_64/libleafs_mod.so"
+  }
+}

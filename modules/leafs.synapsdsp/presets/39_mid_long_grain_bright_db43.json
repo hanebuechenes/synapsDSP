@@ -1,0 +1,10 @@
+{
+  "params": {
+    "density": 0.5423,
+    "grain_ms": 71.5552,
+    "wind_tilt": 0.1641,
+    "resonator": 0.4127,
+    "spread": 0.4328,
+    "level": 0.315
+  }
+}

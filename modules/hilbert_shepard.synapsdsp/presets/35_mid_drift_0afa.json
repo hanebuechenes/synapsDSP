@@ -1,0 +1,7 @@
+{
+  "module": "hilbert_shepard",
+  "coupling": 0.38,
+  "space": 0.44,
+  "lfo_hz": 1.487,
+  "freq": 357.5
+}

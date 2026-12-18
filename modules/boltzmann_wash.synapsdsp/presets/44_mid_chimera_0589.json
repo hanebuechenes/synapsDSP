@@ -1,0 +1,7 @@
+{
+  "module": "boltzmann_wash",
+  "coupling": 0.12,
+  "space": 0.98,
+  "lfo_hz": 2.037,
+  "freq": 227.5
+}
