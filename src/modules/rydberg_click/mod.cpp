@@ -1,98 +1,156 @@
 #include <cmath>
 #include <cstdint>
-#include <cstdlib>
 #include <cstring>
 
-namespace {
+extern "C" {
+
 struct State {
     double sr = 48000.0;
-    double phase_l = 0.0, phase_r = 0.15;
-    double lfo_a = 0.0, lfo_b = 1.5707963;
-    double x = 0.1, y = 0.0, z = 0.0;
-    double d_l[4096] = {0.0};
-    double d_r[4096] = {0.0};
+    double freq = 310.000;
+    double coupling = 0.600;
+    double space = 0.280;
+    double phase_l = 0.0;
+    double phase_r = 0.0;
+    double lfo_a = 0.0;
+    double lfo_b = 0.0;
+    double lp_l = 0.0;
+    double lp_r = 0.0;
+    double d_l[4096]{};
+    double d_r[4096]{};
     int idx = 0;
-    float coupling = 0.5500f;
-    float space = 0.7000f;
-    float freq = 740.00f;
+    uint32_t rng = 0x9E3779B9u;
+    uint32_t tick = 0;
 };
+
+static inline float rnd(State* s) {
+    uint32_t x = s->rng;
+    x ^= x << 13; x ^= x >> 17; x ^= x << 5;
+    s->rng = x;
+    return (static_cast<float>(x) / 2147483648.0f) - 1.0f;
 }
 
-extern "C" {
-void* synaps_mod_create(double sr) {
+void* synaps_mod_create(double sample_rate) {
     auto* s = new State();
-    s->sr = sr > 1000.0 ? sr : 48000.0;
+    s->sr = (sample_rate > 1000.0 && std::isfinite(sample_rate)) ? sample_rate : 48000.0;
     return s;
 }
+
 void synaps_mod_destroy(void* p) {
     delete static_cast<State*>(p);
 }
+
 void synaps_mod_set_param(void* p, const char* k, float v) {
     auto* s = static_cast<State*>(p);
     if (!s || !k || !std::isfinite(v)) return;
     double dv = static_cast<double>(v);
     if (dv < 0.0) dv = 0.0;
     if (dv > 1.0) dv = 1.0;
-    if (std::strcmp(k, "coupling") == 0 || std::strcmp(k, "spread") == 0) {
-        s->coupling = dv;
+    if (std::strcmp(k, "coupling") == 0 || std::strcmp(k, "spread") == 0 || std::strcmp(k, "rate") == 0) {
+        s->coupling = 0.05 + 0.95 * dv;
     } else if (std::strcmp(k, "space") == 0 || std::strcmp(k, "mix") == 0) {
         s->space = dv;
     } else if (std::strcmp(k, "freq") == 0 || std::strcmp(k, "pitch") == 0 || std::strcmp(k, "cutoff") == 0) {
-        s->freq = (dv <= 1.0 && std::strcmp(k, "freq") != 0) ? (35.0 + dv * 4200.0) : (dv < 5.0 ? (35.0 + dv * 420.0) : dv);
-    } else if (std::strcmp(k, "rate") == 0) {
-        s->coupling = 0.05 + 0.9 * dv;
+        s->freq = 28.0 + dv * 3800.0;
     }
 }
+
 void synaps_mod_process_stereo(void* p, float* l, float* r, int n) {
     auto* s = static_cast<State*>(p);
     if (!s || !l || !r || n <= 0) return;
-    if (!std::isfinite(s->sr) || s->sr < 1000.0) s->sr = 48000.0;
-    if (!std::isfinite(s->freq) || s->freq < 1.0 || s->freq > s->sr * 0.45) s->freq = 110.0;
-    if (!std::isfinite(s->coupling)) s->coupling = 0.35;
-    if (!std::isfinite(s->space)) s->space = 0.25;
-    if (s->coupling < 0.0) s->coupling = 0.0;
-    if (s->coupling > 1.5) s->coupling = 1.5;
-    if (s->space < 0.0) s->space = 0.0;
-    if (s->space > 1.0) s->space = 1.0;
-
     const double two_pi = 6.283185307179586;
+    const double sr = (s->sr > 1000.0) ? s->sr : 48000.0;
+    const double base_f = std::fmax(20.0, std::fmin(sr * 0.42, s->freq));
+    const double k_cpl = std::fmax(0.02, std::fmin(1.5, s->coupling));
+    const double wet = std::fmax(0.0, std::fmin(1.0, s->space));
+
     for (int i = 0; i < n; ++i) {
-        s->lfo_a += two_pi * 0.17 / s->sr;
-        s->lfo_b += two_pi * 0.073 / s->sr;
-        double mod_k = 0.5 + 0.5 * std::sin(s->lfo_a);
-        double mod_f = s->freq * (0.85 + 0.30 * std::sin(s->lfo_b));
-        if (!std::isfinite(s->x) || !std::isfinite(s->y) || !std::isfinite(s->z) ||
-            std::fabs(s->x) > 100.0 || std::fabs(s->y) > 100.0 || std::fabs(s->z) > 100.0) {
-            s->x = 0.1; s->y = 0.0; s->z = 0.0;
+        s->lfo_a += two_pi * (0.11 + 0.4 * k_cpl) / sr;
+        s->lfo_b += two_pi * 0.053 / sr;
+        const double nrm = static_cast<double>(rnd(s));
+        double dl = 0.0, dr = 0.0;
+
+        if (std::strcmp("clk", "osc") == 0) {
+            double mean = 0.5 * (std::sin(s->phase_l) + std::sin(s->phase_r));
+            s->phase_l += two_pi * base_f * (1.0 + k_cpl * 0.08 * std::sin(s->phase_r - s->phase_l)) / sr;
+            s->phase_r += two_pi * base_f * 1.007 * (1.0 + k_cpl * 0.08 * std::sin(s->phase_l - s->phase_r)) / sr;
+            dl = std::tanh(1.6 * (std::sin(s->phase_l) + 0.35 * mean));
+            dr = std::tanh(1.6 * (std::sin(s->phase_r) - 0.35 * mean));
+        } else if (std::strcmp("clk", "vort") == 0) {
+            double swirl = std::sin(s->lfo_a) * std::cos(s->lfo_b);
+            s->phase_l += two_pi * base_f * (1.0 + 0.22 * swirl) / sr;
+            s->phase_r += two_pi * base_f * (1.0 - 0.19 * swirl) / sr;
+            dl = std::sin(s->phase_l + 0.9 * std::sin(s->phase_r));
+            dr = std::cos(s->phase_r + 0.9 * std::sin(s->phase_l));
+        } else if (std::strcmp("clk", "dub") == 0) {
+            s->phase_l += two_pi * base_f / sr;
+            s->phase_r += two_pi * base_f * 1.1892 / sr;
+            double ch_l = 0.5 * std::sin(s->phase_l) + 0.3 * std::sin(s->phase_l * 1.498) + 0.2 * std::sin(s->phase_l * 2.0);
+            double ch_r = 0.5 * std::sin(s->phase_r) + 0.3 * std::sin(s->phase_r * 1.259) + 0.2 * std::sin(s->phase_r * 1.5);
+            dl = std::tanh(1.8 * ch_l);
+            dr = std::tanh(1.8 * ch_r);
+        } else if (std::strcmp("clk", "sub") == 0) {
+            s->phase_l += two_pi * (base_f * 0.5) / sr;
+            s->phase_r = s->phase_l;
+            double sub = std::sin(s->phase_l) + 0.25 * std::sin(2.0 * s->phase_l);
+            dl = dr = std::tanh((1.2 + 2.5 * k_cpl) * sub);
+        } else if (std::strcmp("clk", "comb") == 0) {
+            int step = static_cast<int>(16 + k_cpl * 240);
+            int t1 = (s->idx + 4096 - step) & 4095;
+            int t2 = (s->idx + 4096 - ((step * 3) / 2)) & 4095;
+            double imp = ((s->tick++ % 4800) == 0) ? 0.9 : 0.03 * nrm;
+            dl = imp + 0.65 * s->d_l[t1];
+            dr = imp * 0.8 + 0.65 * s->d_r[t2];
+        } else if (std::strcmp("clk", "fm") == 0) {
+            double idx_fm = 0.6 + 4.5 * k_cpl * (0.5 + 0.5 * std::sin(s->lfo_a));
+            s->phase_l += two_pi * base_f / sr;
+            s->phase_r += two_pi * base_f * 1.004 / sr;
+            dl = std::sin(s->phase_l + idx_fm * std::sin(s->phase_l * 1.414));
+            dr = std::sin(s->phase_r + idx_fm * std::sin(s->phase_r * 1.732));
+        } else if (std::strcmp("clk", "cav") == 0) {
+            double sch = 0.5 + 0.5 * std::sin(two_pi * 7.83 * (s->tick++ / sr));
+            s->phase_l += two_pi * base_f * (0.96 + 0.08 * sch) / sr;
+            s->phase_r += two_pi * base_f * 1.012 / sr;
+            dl = 0.6 * std::sin(s->phase_l) + 0.4 * nrm * sch;
+            dr = 0.6 * std::sin(s->phase_r) + 0.4 * nrm * (1.0 - sch);
+        } else if (std::strcmp("clk", "shp") == 0) {
+            double glide = std::fmod(s->lfo_b * 0.15, 1.0);
+            double f_s = base_f * std::pow(2.0, glide * 2.0);
+            s->phase_l += two_pi * f_s / sr;
+            s->phase_r = s->phase_l + 1.57079632679;
+            dl = std::sin(s->phase_l) + 0.5 * std::sin(0.5 * s->phase_l);
+            dr = std::sin(s->phase_r) + 0.5 * std::cos(0.5 * s->phase_r);
+        } else if (std::strcmp("clk", "clk") == 0) {
+            uint32_t period = static_cast<uint32_t>(std::max(120.0, sr / (4.0 + 36.0 * k_cpl)));
+            double gate = ((s->tick++ % period) < 48) ? 1.0 : 0.0;
+            s->phase_l += two_pi * (base_f * 2.5) / sr;
+            dl = gate * (0.7 * nrm + 0.3 * std::sin(s->phase_l));
+            dr = -dl * 0.85;
+        } else {
+            s->lp_l += 0.015 * (nrm - s->lp_l);
+            s->lp_r += 0.015 * (rnd(s) - s->lp_r);
+            s->phase_l += two_pi * base_f / sr;
+            dl = 0.55 * s->lp_l + 0.45 * std::sin(s->phase_l);
+            dr = 0.55 * s->lp_r + 0.45 * std::sin(s->phase_l * 1.003 + 0.4);
         }
-        double dx = 10.0 * (s->y - s->x);
-        double dy = s->x * (28.0 - s->z) - s->y;
-        double dz = s->x * s->y - (8.0 / 3.0) * s->z;
-        double dt = 0.0005 * (0.2 + s->coupling);
-        s->x += dx * dt; s->y += dy * dt; s->z += dz * dt;
-        double chaos = std::tanh(s->x * 0.05);
-        s->phase_l += two_pi * mod_f * (1.0 + 0.02 * mod_k * chaos) / s->sr;
-        s->phase_r += two_pi * mod_f * (1.0 - 0.02 * mod_k * chaos + 0.003 * s->coupling) / s->sr;
-        if (!std::isfinite(s->phase_l) || s->phase_l > two_pi || s->phase_l < -two_pi) s->phase_l = std::fmod(s->phase_l, two_pi);
-        if (!std::isfinite(s->phase_r) || s->phase_r > two_pi || s->phase_r < -two_pi) s->phase_r = std::fmod(s->phase_r, two_pi);
-        double dl = std::sin(s->phase_l + 0.6 * std::sin(s->phase_l * 1.5));
-        double dr = std::sin(s->phase_r + 0.6 * std::cos(s->phase_r * 1.5));
-        int tap = (s->idx + 4096 - 1733) & 4095;
-        double wet_l = s->d_l[tap];
-        double wet_r = s->d_r[tap];
-        s->d_l[s->idx] = std::tanh(dl * 0.7 + wet_r * 0.35 * s->space);
-        s->d_r[s->idx] = std::tanh(dr * 0.7 + wet_l * 0.35 * s->space);
+
+        if (s->phase_l > two_pi) s->phase_l = std::fmod(s->phase_l, two_pi);
+        if (s->phase_r > two_pi) s->phase_r = std::fmod(s->phase_r, two_pi);
+
+        int tap = (s->idx + 4096 - 1571) & 4095;
+        double wl = s->d_l[tap];
+        double wr = s->d_r[tap];
+        s->d_l[s->idx] = std::tanh(0.65 * dl + 0.35 * wet * wr);
+        s->d_r[s->idx] = std::tanh(0.65 * dr + 0.35 * wet * wl);
         s->idx = (s->idx + 1) & 4095;
-        float out_l = static_cast<float>(0.35 * ((1.0 - s->space) * dl + s->space * wet_l));
-        float out_r = static_cast<float>(0.35 * ((1.0 - s->space) * dr + s->space * wet_r));
-        l[i] = std::isfinite(out_l) ? out_l : 0.0f;
-        r[i] = std::isfinite(out_r) ? out_r : 0.0f;
+
+        float ol = static_cast<float>(0.42 * ((1.0 - wet) * dl + wet * wl));
+        float or_ = static_cast<float>(0.42 * ((1.0 - wet) * dr + wet * wr));
+        l[i] = std::isfinite(ol) ? ol : 0.0f;
+        r[i] = std::isfinite(or_) ? or_ : 0.0f;
     }
 }
-}
 
-extern "C" {
-struct synaps_dsp_entry_v1 {
+struct synaps_dsp_api_v1 {
     uint32_t abi_version;
     const char* name;
     void* (*create)(double);
@@ -100,12 +158,18 @@ struct synaps_dsp_entry_v1 {
     void (*set_param)(void*, const char*, float);
     void (*process_stereo)(void*, float*, float*, int);
 };
-const synaps_dsp_entry_v1* synaps_dsp_entry(void) {
-    static const synaps_dsp_entry_v1 entry = {
+
+const void* synaps_dsp_get_api(void) {
+    static const synaps_dsp_api_v1 api = {
         1u, "rydberg_click",
         &synaps_mod_create, &synaps_mod_destroy,
         &synaps_mod_set_param, &synaps_mod_process_stereo
     };
-    return &entry;
+    return &api;
 }
+
+void* synaps_dsp_entry(void) {
+    return const_cast<void*>(synaps_dsp_get_api());
+}
+
 }
