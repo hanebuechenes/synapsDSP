@@ -1,5 +1,6 @@
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 #include "/opt/synapsDSP/include/synaps_dsp.h"
 
