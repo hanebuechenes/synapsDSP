@@ -400,6 +400,96 @@
     "chain_saturator.synapsdsp": {
       "ready": true,
       "style": "none"
+    },
+    "bessel_caustic.synapsdsp": {
+      "ready": true
+    },
+    "boltzmann_wash.synapsdsp": {
+      "ready": true
+    },
+    "bragg_lattice.synapsdsp": {
+      "ready": true
+    },
+    "bubbles.synapsdsp": {
+      "ready": true
+    },
+    "click_hat_engine.synapsdsp": {
+      "ready": true
+    },
+    "cloud_reverb.synapsdsp": {
+      "ready": true
+    },
+    "dub_hat_engine.synapsdsp": {
+      "ready": true
+    },
+    "dub_kick_engine.synapsdsp": {
+      "ready": true
+    },
+    "dub_perc_engine.synapsdsp": {
+      "ready": true
+    },
+    "dub_snare_engine.synapsdsp": {
+      "ready": true
+    },
+    "dub_stab_chord.synapsdsp": {
+      "ready": true
+    },
+    "fokker_dub.synapsdsp": {
+      "ready": true
+    },
+    "formant_choir_dub.synapsdsp": {
+      "ready": true
+    },
+    "formant_pad_lead.synapsdsp": {
+      "ready": true
+    },
+    "hilbert_shepard.synapsdsp": {
+      "ready": true
+    },
+    "kuramoto_swarm.synapsdsp": {
+      "ready": true
+    },
+    "leafs.synapsdsp": {
+      "ready": true
+    },
+    "lorenz_sub.synapsdsp": {
+      "ready": true
+    },
+    "metallic_fm_bell.synapsdsp": {
+      "ready": true
+    },
+    "minimal_hat_engine.synapsdsp": {
+      "ready": true
+    },
+    "minimal_kick_engine.synapsdsp": {
+      "ready": true
+    },
+    "minimal_perc_engine.synapsdsp": {
+      "ready": true
+    },
+    "minimal_snare_engine.synapsdsp": {
+      "ready": true
+    },
+    "modal_rim_knock.synapsdsp": {
+      "ready": true
+    },
+    "navier_vortex.synapsdsp": {
+      "ready": true
+    },
+    "octomolar.synapsdsp": {
+      "ready": true
+    },
+    "phase_kalimba.synapsdsp": {
+      "ready": true
+    },
+    "rydberg_click.synapsdsp": {
+      "ready": true
+    },
+    "schumann_cavity.synapsdsp": {
+      "ready": true
+    },
+    "sub_arp_plucked.synapsdsp": {
+      "ready": true
     }
   }
 }
