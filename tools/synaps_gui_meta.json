@@ -657,7 +657,7 @@
       "ready": true,
       "role": "voice_texture",
       "family": "noise_field",
-      "audit": "rough"
+      "audit": "rt_safe"
     },
     "boltzmann_wash.synapsdsp": {
       "ready": true,
@@ -836,17 +836,20 @@
     "sub_harmonic_drone.synapsdsp": {
       "role": "voice_bass",
       "family": "analog_emulation",
-      "audit": "rt_safe"
+      "audit": "rt_safe",
+      "ready": true
     },
     "sub_pump_duck.synapsdsp": {
       "role": "voice_bass",
       "family": "analog_emulation",
-      "audit": "rt_safe"
+      "audit": "rt_safe",
+      "ready": true
     },
     "tape_dub_echo.synapsdsp": {
       "role": "voice_texture",
       "family": "noise_field",
-      "audit": "rt_safe"
+      "audit": "rt_safe",
+      "ready": true
     }
   }
 }

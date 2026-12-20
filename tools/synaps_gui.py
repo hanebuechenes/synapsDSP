@@ -1954,8 +1954,29 @@ class SynapsGuiApp(tk.Tk):
             bad_samples += fx_bad
             done += n
 
-        return out_l, out_r, peak, bad_samples
 
+        def _apply_dc_and_sanitize(samples_l: list[float], samples_r: list[float]) -> tuple[list[float], list[float], float, int]:
+            blocker = _DcBlocker(r=0.995)
+            clean_l: list[float] = []
+            clean_r: list[float] = []
+            peak_val = 0.0
+            bad_cnt = 0
+            n = min(len(samples_l), len(samples_r))
+            for idx in range(n):
+                yl, yr, b = blocker.process_sample(float(samples_l[idx]), float(samples_r[idx]))
+                clean_l.append(yl)
+                clean_r.append(yr)
+                bad_cnt += b
+                mag = max(abs(yl), abs(yr))
+                if mag > peak_val:
+                    peak_val = mag
+            return clean_l, clean_r, peak_val, bad_cnt
+        out_l, out_r, peak, dc_bad = _apply_dc_and_sanitize(out_l, out_r)
+        bad_samples += dc_bad
+        if '_LAST_RENDER_STATS' in globals():
+            _LAST_RENDER_STATS['bad_samples'] = bad_samples
+            _LAST_RENDER_STATS['peak'] = peak
+        return out_l, out_r, peak, bad_samples
     def render_chain_block_pcm16(self, num_frames: int | None = None) -> tuple[bytes, float, int]:
         if not self.dsp:
             return b"", 0.0, 0

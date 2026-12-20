@@ -50,7 +50,7 @@
     "category": "",
     "suggested_role": "voice_texture",
     "suggested_family": "noise_field",
-    "audit": "rough",
+    "audit": "rt_safe",
     "meta_style": null,
     "meta_ready": true,
     "params": 0,
@@ -58,7 +58,7 @@
     "rms": 0.224353,
     "bad_samples": 0,
     "issues": [
-      "dc_offset:0.098"
+      "dc_offset:0.098(mitigated_by_host_dc_blocker)"
     ]
   },
   {
