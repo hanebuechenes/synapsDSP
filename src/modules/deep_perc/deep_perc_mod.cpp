@@ -5,6 +5,7 @@
 #include <new>
 
 struct synaps_dsp_instance {
+    float perc_hp_state = 0.0f;
     float sr = 48000.0f;
     uint32_t max_block = 4096;
     synaps_deep_drums::Rng rng{};
@@ -108,7 +109,6 @@ struct synaps_dsp_instance {
         using synaps_deep_drums::kTwoPi;
         using synaps_deep_drums::midi_to_hz;
         using synaps_deep_drums::soft_sat;
-        using synaps_deep_drums::write_mono_to_outputs;
 
         if (!ctx || !ctx->audio_out || ctx->num_frames == 0) {
             return SYNAPS_DSP_ERR_INVALID_ARG;
@@ -120,51 +120,67 @@ struct synaps_dsp_instance {
         const float eff_sr = (ctx->sample_rate > 0.0) ? static_cast<float>(ctx->sample_rate) : sr;
         handle_events(ctx);
 
+        constexpr float kPi = 3.14159265358979323846f;
         const float mod_note = (ctx->mod_in && ctx->mod_in[0]) ? ctx->mod_in[0][0] * 12.0f : 0.0f;
-        const float mod_dec = (ctx->mod_in && ctx->mod_in[1]) ? ctx->mod_in[1][0] : 0.0f;
-        const float mod_fm = (ctx->mod_in && ctx->mod_in[2]) ? ctx->mod_in[2][0] : 0.0f;
+        const float mod_dec  = (ctx->mod_in && ctx->mod_in[1]) ? ctx->mod_in[1][0] : 0.0f;
+        const float mod_fm   = (ctx->mod_in && ctx->mod_in[2]) ? ctx->mod_in[2][0] : 0.0f;
         const float mod_reso = (ctx->mod_in && ctx->mod_in[3]) ? ctx->mod_in[3][0] : 0.0f;
 
-        const float base_hz = midi_to_hz(params[PARAM_NOTE] + pitch_cv + mod_note);
-        const float dec_norm = std::clamp(params[PARAM_DECAY] + mod_dec, 0.0f, 1.0f);
-        const float fm_amt = std::clamp(params[PARAM_FM_AMT] + mod_fm, 0.0f, 1.0f);
-        const float reso = std::clamp(params[PARAM_RESO] + mod_reso, 0.0f, 1.0f);
+        const float base_hz   = std::clamp(midi_to_hz(params[PARAM_NOTE] + pitch_cv + mod_note), 90.0f, 2200.0f);
+        const float dec_norm  = std::clamp(params[PARAM_DECAY] + mod_dec, 0.0f, 1.0f);
+        const float fm_amt    = std::clamp(params[PARAM_FM_AMT] + mod_fm, 0.0f, 1.0f);
+        const float reso      = std::clamp(params[PARAM_RESO] + mod_reso, 0.0f, 1.0f);
+        const float freq_norm = std::clamp(params[PARAM_FREQ_HZ], 0.0f, 1.0f);
+        const float noise_mix = std::clamp(params[PARAM_NOISE], 0.0f, 1.0f);
+        const float drive_p   = std::clamp(params[PARAM_DRIVE], 0.0f, 1.0f);
+        const float gain      = std::clamp(params[PARAM_LEVEL], 0.0f, 1.5f) * velocity;
 
-        const float tau_s = 0.010f + std::pow(dec_norm, 2.0f) * 0.55f;
-        const float env_coeff = std::exp(-1.0f / (tau_s * eff_sr));
-        const float declick_coeff = 1.0f - std::exp(-1.0f / (0.002f * eff_sr));
-        const float sweep_coeff = std::exp(-1.0f / (0.015f * eff_sr));
+        const float dec_s   = 0.024f + std::pow(dec_norm, 1.5f) * 0.45f;
+        const float k_env   = std::exp(-1.0f / (dec_s * eff_sr));
+        const float k_sweep = std::exp(-1.0f / (0.015f * eff_sr));
+        const float k_clk   = std::exp(-1.0f / (0.0032f * eff_sr));
+        const float dc_coeff = 1.0f - std::exp(-1.0f / (0.002f * eff_sr));
 
-        const float bp_freq = std::clamp(base_hz * (0.5f + params[PARAM_FREQ_HZ] * 2.5f), 80.0f, eff_sr * 0.35f);
-        const float f_svf = std::clamp(2.0f * std::sin(3.14159265f * bp_freq / eff_sr), 0.005f, 1.2f);
-        const float q_damp = std::clamp(1.0f - reso * 0.88f, 0.08f, 0.95f);
+        const float bp_hz = std::clamp(base_hz * (0.65f + freq_norm * 3.2f), 140.0f, eff_sr * 0.40f);
+        const float g_bp  = std::tan(kPi * bp_hz / eff_sr);
+        const float damp  = 0.72f - reso * 0.52f;
 
-        const float noise_mix = params[PARAM_NOISE];
-        const float gain = params[PARAM_LEVEL] * velocity;
+        double bp_z1 = 0.0, bp_z2 = 0.0;
+        double clk_env = (env > 0.0f) ? 1.0 : 0.0;
 
         for (uint32_t i = 0; i < ctx->num_frames; ++i) {
-            const float f_cur = base_hz * (1.0f + sweep_env * fm_amt * 4.0f);
-            phase += static_cast<double>(f_cur) / static_cast<double>(eff_sr);
+            declick_env += dc_coeff * (1.0f - declick_env);
+
+            const double fm = std::sin(kTwoPi * phase * 1.41421356) * sweep_env * (0.20 + 1.55 * fm_amt);
+            phase += static_cast<double>(base_hz * (1.0 + 0.40 * sweep_env)) / static_cast<double>(eff_sr);
             if (phase >= 1.0) phase -= std::floor(phase);
 
-            const float osc = std::sin(static_cast<float>(phase) * kTwoPi);
-            const float n = rng.next_unit();
-            const float exc = osc * (1.0f - noise_mix * 0.6f) + n * noise_mix;
+            const double body  = std::sin(kTwoPi * phase + fm) * env;
+            const double noise = (static_cast<double>(rng.next_unit()) * 2.0 - 1.0) * (clk_env * 0.55 + env * 0.25 * noise_mix);
+            const double in_sig = body * (1.0 - 0.35 * noise_mix) + noise;
 
-            bp_low += f_svf * bp_band;
-            const float high = exc - bp_low - q_damp * bp_band;
-            bp_band += f_svf * high;
+            const double a1 = 1.0 / (1.0 + g_bp * (g_bp + damp));
+            const double v3 = in_sig - bp_z2;
+            const double v1 = a1 * bp_z1 + g_bp * a1 * v3;
+            const double v2 = bp_z2 + g_bp * v1;
+            bp_z1 = 2.0 * v1 - bp_z1;
+            bp_z2 = 2.0 * v2 - bp_z2;
 
-            const float out_sample = soft_sat((bp_band * 0.7f + osc * 0.3f) * env, params[PARAM_DRIVE]);
-            write_mono_to_outputs(out_sample, gain, out_l, out_r, i);
+            const double mixed = 0.52 * body + 0.68 * v1;
+            const float sat = soft_sat(static_cast<float>(mixed), drive_p);
+            const float sample = std::clamp(sat * gain * declick_env, -1.0f, 1.0f);
 
-            declick_env += declick_coeff * (1.0f - declick_env);
-            out_l[i] *= declick_env;
-            if (out_r) out_r[i] *= declick_env;
-            env *= env_coeff;
-            sweep_env *= sweep_coeff;
+            const float _raw_p = sample;
+            const float _hp_a = std::clamp(1.0f - std::exp(-6.2831853f * 175.0f / eff_sr), 0.01f, 0.5f);
+            perc_hp_state += _hp_a * (_raw_p - perc_hp_state);
+            const float _p_out = _raw_p - perc_hp_state * 0.85f;
+            out_l[i] = _p_out;
+            if (out_r) out_r[i] = _p_out;
+
+            env       *= k_env;
+            sweep_env *= k_sweep;
+            clk_env   *= k_clk;
         }
-
         return SYNAPS_DSP_OK;
     }
 };

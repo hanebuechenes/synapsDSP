@@ -298,6 +298,20 @@ static float mo_get_param(const synaps_dsp_instance_t* instance, uint32_t index)
 
 static synaps_dsp_status_t mo_process(synaps_dsp_instance_t* instance,
                                     const synaps_dsp_process_ctx_t* ctx) {
+    if (ctx && ctx->events && ctx->num_events > 0u) {
+        for (uint32_t _ev_i = 0u; _ev_i < ctx->num_events; ++_ev_i) {
+            const synaps_dsp_event_t* _ev = &ctx->events[_ev_i];
+            if (_ev->type == SYNAPS_DSP_EVENT_NOTE_ON && (_ev->data2 > 0 || _ev->value > 0.0f)) {
+                const float _p = (_ev->data1 > 0 && _ev->data1 < 128) ? ((float)_ev->data1 / 127.0f) : 0.5f;
+                mo_set_param(instance, 0u, _p);
+            } else if (_ev->type == SYNAPS_DSP_EVENT_PITCH_CV) {
+                mo_set_param(instance, 0u, _ev->value);
+            } else if (_ev->type == SYNAPS_DSP_EVENT_CC && _ev->data1 >= 0) {
+                mo_set_param(instance, (uint32_t)_ev->data1, _ev->value);
+            }
+        }
+    }
+
     if (!instance || !ctx || !ctx->audio_out || !ctx->audio_out[0] || !ctx->audio_out[1]) {
         return SYNAPS_DSP_ERR_INVALID_ARG;
     }

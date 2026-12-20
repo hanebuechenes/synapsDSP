@@ -18,11 +18,6 @@ TECTONIC_SO := modules/tectonic.synapsdsp/bin/linux_x86_64/libtectonic.so
 .PHONY: all run clean
 
 PLAITS_VOICE_SO := modules/plaits_voice.synapsdsp/bin/linux_x86_64/libplaits_voice.so
-DEEP_KICK_SO := modules/deep_kick.synapsdsp/bin/linux_x86_64/libdeep_kick.so
-DEEP_SUB_SO  := modules/deep_sub.synapsdsp/bin/linux_x86_64/libdeep_sub.so
-DEEP_HAT_SO  := modules/deep_hat.synapsdsp/bin/linux_x86_64/libdeep_hat.so
-DEEP_PERC_SO := modules/deep_perc.synapsdsp/bin/linux_x86_64/libdeep_perc.so
-DEEP_DRUMS_TARGETS := $(DEEP_KICK_SO) $(DEEP_SUB_SO) $(DEEP_HAT_SO) $(DEEP_PERC_SO)
 
 
 SUBTERRANEA_SO := modules/subterranea.synapsdsp/bin/linux_x86_64/libsubterranea.so
@@ -166,7 +161,7 @@ all:  \
 $(DELAY_SO): src/modules/stereo_delay/stereo_delay_mod.c include/synaps_dsp.h | modules/stereo_delay.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-build/bin/linux_x86_64 modules/air_synth.synapsdsp/bin/linux_x86_64 modules/stereo_delay.synapsdsp/bin/linux_x86_64:
+build/bin/linux_x86_64:
 	mkdir -p $@
 
 run: all
@@ -536,16 +531,23 @@ DEEP_LDFLAGS := -shared -lm
 DEEP_KICK_SO := modules/deep_kick.synapsdsp/bin/linux_x86_64/libdeep_kick.so
 DEEP_SUB_SO  := modules/deep_sub.synapsdsp/bin/linux_x86_64/libdeep_sub.so
 DEEP_HAT_SO  := modules/deep_hat.synapsdsp/bin/linux_x86_64/libdeep_hat.so
-DEEP_PERC_SO := modules/deep_perc.synapsdsp/bin/linux_x86_64/libdeep_perc.so
+DEEP_PERC_SO  := modules/deep_perc.synapsdsp/bin/linux_x86_64/libdeep_perc.so
+DEEP_SNARE_SO := modules/deep_snare.synapsdsp/bin/linux_x86_64/libdeep_snare.so
 
-DEEP_DRUMS_TARGETS := $(DEEP_KICK_SO) $(DEEP_SUB_SO) $(DEEP_HAT_SO) $(DEEP_PERC_SO)
+DEEP_DRUMS_TARGETS := $(DEEP_KICK_SO) $(DEEP_SUB_SO) $(DEEP_HAT_SO) $(DEEP_PERC_SO) $(DEEP_SNARE_SO)
 
-.PHONY: deep_drums deep_kick deep_sub deep_hat deep_perc
+.PHONY: deep_drums deep_kick deep_sub deep_hat deep_perc deep_snare
 deep_drums: $(DEEP_DRUMS_TARGETS)
 deep_kick: $(DEEP_KICK_SO)
 deep_sub:  $(DEEP_SUB_SO)
 deep_hat:  $(DEEP_HAT_SO)
 deep_perc: $(DEEP_PERC_SO)
+deep_snare: $(DEEP_SNARE_SO)
+
+$(DEEP_SNARE_SO): src/modules/deep_snare/deep_snare_mod.c src/modules/deep_drums/deep_drum_common.h include/synaps_dsp.h
+	@mkdir -p $(dir $@)
+	$(CXX) -O2 -std=c++17 -fPIC -Wall -Wextra -Wno-unused-parameter -Wno-unused-function \
+		-Iinclude -Isrc/modules/deep_drums $< -shared -lm -o $@
 
 $(DEEP_KICK_SO): src/modules/deep_kick/deep_kick_mod.cpp src/modules/deep_drums/deep_drum_common.h
 	@mkdir -p $(dir $@)

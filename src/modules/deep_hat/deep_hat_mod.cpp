@@ -105,8 +105,6 @@ struct synaps_dsp_instance {
     synaps_dsp_status_t process(const synaps_dsp_process_ctx_t* ctx) {
         using synaps_deep_drums::kTwoPi;
         using synaps_deep_drums::midi_to_hz;
-        using synaps_deep_drums::soft_sat;
-        using synaps_deep_drums::write_mono_to_outputs;
 
         if (!ctx || !ctx->audio_out || ctx->num_frames == 0) {
             return SYNAPS_DSP_ERR_INVALID_ARG;
@@ -118,57 +116,74 @@ struct synaps_dsp_instance {
         const float eff_sr = (ctx->sample_rate > 0.0) ? static_cast<float>(ctx->sample_rate) : sr;
         handle_events(ctx);
 
-        const float mod_note = (ctx->mod_in && ctx->mod_in[0]) ? ctx->mod_in[0][0] * 12.0f : 0.0f;
-        const float mod_dec = (ctx->mod_in && ctx->mod_in[1]) ? ctx->mod_in[1][0] : 0.0f;
-        const float mod_hpf = (ctx->mod_in && ctx->mod_in[2]) ? ctx->mod_in[2][0] : 0.0f;
+        constexpr float kPi = 3.14159265358979323846f;
+        const float mod_note  = (ctx->mod_in && ctx->mod_in[0]) ? ctx->mod_in[0][0] * 12.0f : 0.0f;
+        const float mod_dec   = (ctx->mod_in && ctx->mod_in[1]) ? ctx->mod_in[1][0] : 0.0f;
+        const float mod_hpf   = (ctx->mod_in && ctx->mod_in[2]) ? ctx->mod_in[2][0] : 0.0f;
         const float mod_metal = (ctx->mod_in && ctx->mod_in[3]) ? ctx->mod_in[3][0] : 0.0f;
 
-        const float base_hz = midi_to_hz(params[PARAM_NOTE] + pitch_cv + mod_note);
-        const float dec_norm = std::clamp(params[PARAM_DECAY] + mod_dec, 0.0f, 1.0f);
-        const float hpf_norm = std::clamp(params[PARAM_HPF] + mod_hpf, 0.0f, 1.0f);
+        const float base_hz   = std::clamp(midi_to_hz(params[PARAM_NOTE] + pitch_cv + mod_note), 320.0f, 4200.0f);
+        const float dec_norm  = std::clamp(params[PARAM_DECAY] + mod_dec, 0.0f, 1.0f);
+        const float hpf_norm  = std::clamp(params[PARAM_HPF] + mod_hpf, 0.0f, 1.0f);
         const float metal_amt = std::clamp(params[PARAM_METAL] + mod_metal, 0.0f, 1.0f);
-        const float noise_amt = params[PARAM_NOISE];
+        const float noise_amt = std::clamp(params[PARAM_NOISE], 0.0f, 1.0f);
+        const float lpf_norm  = std::clamp(params[PARAM_LPF], 0.0f, 1.0f);
+        const float spread    = 1.0f + std::clamp(params[PARAM_INHARM], 0.0f, 1.0f) * 0.25f;
+        const float gain      = std::clamp(params[PARAM_LEVEL], 0.0f, 1.5f) * velocity * 0.52f;
 
-        const float tau_s = 0.012f + std::pow(dec_norm, 2.1f) * 0.75f;
-        const float env_coeff = std::exp(-1.0f / (tau_s * eff_sr));
-        const float declick_coeff = 1.0f - std::exp(-1.0f / (0.002f * eff_sr));
+        const float dec_s  = 0.015f + std::pow(dec_norm, 1.65f) * 0.40f;
+        const float k_env  = std::exp(-1.0f / (dec_s * eff_sr));
+        const float k_snap = std::exp(-1.0f / (0.0020f * eff_sr));
 
-        const float hpf_hz = 1200.0f * std::pow(2.0f, hpf_norm * 3.2f);
-        const float hp_lp_alpha = std::clamp(1.0f - std::exp(-kTwoPi * hpf_hz / eff_sr), 0.02f, 0.95f);
+        const float hp_hz = std::clamp(2400.0f * std::pow(2.0f, hpf_norm * 2.2f), 1800.0f, eff_sr * 0.40f);
+        const float lp_hz = std::clamp(2800.0f * std::pow(2.0f, lpf_norm * 2.3f), 2600.0f, eff_sr * 0.46f);
+        const float g_hp  = std::tan(kPi * hp_hz / eff_sr);
+        const float g_lp  = std::tan(kPi * lp_hz / eff_sr);
 
-        const float lpf_hz = 2500.0f * std::pow(2.0f, params[PARAM_LPF] * 2.5f);
-        const float out_lp_alpha = std::clamp(1.0f - std::exp(-kTwoPi * lpf_hz / eff_sr), 0.05f, 0.98f);
-
-        static constexpr float kRatios[6] = {1.0f, 1.342f, 1.573f, 1.891f, 2.217f, 2.743f};
-        const float spread = 1.0f + params[PARAM_INHARM] * 0.22f;
-        const float gain = params[PARAM_LEVEL] * velocity;
+        static constexpr float kRatios[6] = {1.0f, 1.342f, 1.618f, 1.912f, 2.387f, 2.915f};
+        double hp_z1 = 0.0, hp_z2 = 0.0;
+        double lp_z1 = 0.0, lp_z2 = 0.0;
+        double snap_env = (env > 0.0f) ? 1.0 : 0.0;
 
         for (uint32_t i = 0; i < ctx->num_frames; ++i) {
-            float metal_sum = 0.0f;
-            for (int o = 0; o < 6; ++o) {
-                const float ratio = kRatios[o] * (1.0f + (static_cast<float>(o) - 2.5f) * 0.04f * (spread - 1.0f));
-                const float f = base_hz * ratio;
-                phases[o] += static_cast<double>(f) / static_cast<double>(eff_sr);
-                if (phases[o] >= 1.0) phases[o] -= std::floor(phases[o]);
-                metal_sum += (phases[o] < 0.5) ? 0.25f : -0.25f;
+            double metal = 0.0;
+            for (int m = 0; m < 6; ++m) {
+                const double ratio = static_cast<double>(kRatios[m]) * (1.0 + (m - 2.5) * 0.04 * (spread - 1.0));
+                const double f = static_cast<double>(base_hz) * ratio;
+                phases[m] += f / static_cast<double>(eff_sr);
+                if (phases[m] >= 1.0) phases[m] -= std::floor(phases[m]);
+                const double sq = (std::sin(kTwoPi * phases[m] * (1.0 + 0.07 * m)) >= 0.0) ? 1.0 : -1.0;
+                metal += sq * (0.20 / (1.0 + 0.14 * m));
             }
-            metal_sum *= (1.0f / 6.0f);
+            const double noise = static_cast<double>(rng.next_unit()) * 2.0 - 1.0;
+            const double env_d = static_cast<double>(env);
+            double sig = (metal * (0.20 + 0.80 * metal_amt) + noise * (0.20 + 0.80 * noise_amt)) * env_d;
+            sig += noise * snap_env * 0.28;
 
-            const float w = rng.next_unit();
-            lp_state += 0.35f * (w - lp_state);
-            const float raw = metal_sum * metal_amt + lp_state * noise_amt;
+            const double a1_hp = 1.0 / (1.0 + g_hp * (g_hp + 0.50));
+            const double v3_hp = sig - hp_z2;
+            const double v1_hp = a1_hp * hp_z1 + g_hp * a1_hp * v3_hp;
+            const double v2_hp = hp_z2 + g_hp * v1_hp;
+            hp_z1 = 2.0 * v1_hp - hp_z1;
+            hp_z2 = 2.0 * v2_hp - hp_z2;
+            const double hp = sig - 0.50 * v1_hp - v2_hp;
 
-            hp_lp_state += hp_lp_alpha * (raw - hp_lp_state);
-            const float hp = raw - hp_lp_state;
+            const double a1_lp = 1.0 / (1.0 + g_lp * (g_lp + 0.45));
+            const double v3_lp = hp - lp_z2;
+            const double v1_lp = a1_lp * lp_z1 + g_lp * a1_lp * v3_lp;
+            const double v2_lp = lp_z2 + g_lp * v1_lp;
+            lp_z1 = 2.0 * v1_lp - lp_z1;
+            lp_z2 = 2.0 * v2_lp - lp_z2;
 
-            out_lp_state += out_lp_alpha * (hp - out_lp_state);
-            declick_env += declick_coeff * (1.0f - declick_env);
-            const float s = soft_sat(out_lp_state * env * declick_env, 0.15f);
-            write_mono_to_outputs(s, gain, out_l, out_r, i);
+            const double sat = std::tanh(v2_lp * 1.45) / std::tanh(1.45);
+            const float sample = synaps_deep_drums::soft_sat(static_cast<float>(sat * gain), 0.12f) * 0.88f;
 
-            env *= env_coeff;
+            out_l[i] = sample;
+            if (out_r) out_r[i] = sample;
+
+            env = static_cast<float>(env_d * k_env);
+            snap_env *= k_snap;
         }
-
         return SYNAPS_DSP_OK;
     }
 };

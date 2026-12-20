@@ -101,6 +101,22 @@ static float cph_gparam(const synaps_dsp_instance_t* instance, uint32_t idx) {
     return ((const cph_inst_t*)instance)->params[idx];
 }
 static synaps_dsp_status_t cph_process(synaps_dsp_instance_t* instance, const synaps_dsp_process_ctx_t* ctx) {
+    cph_inst_t* _s = (cph_inst_t*)instance;
+    if (_s && ctx && ctx->events && ctx->num_events > 0u) {
+        for (uint32_t _ev_i = 0u; _ev_i < ctx->num_events; ++_ev_i) {
+            const synaps_dsp_event_t* _ev = &ctx->events[_ev_i];
+            if (_ev->type == SYNAPS_DSP_EVENT_CC && _ev->data1 >= 0 && (uint32_t)_ev->data1 < P_COUNT) {
+                uint32_t _idx = (uint32_t)_ev->data1;
+                float _norm = _ev->value;
+                if (_norm > 1.0f) _norm = _norm / 127.0f;
+                if (_norm < 0.0f) _norm = 0.0f;
+                if (_norm > 1.0f) _norm = 1.0f;
+                float _lo = g_params[_idx].min_val, _hi = g_params[_idx].max_val;
+                _s->params[_idx] = _lo + _norm * (_hi - _lo);
+            }
+        }
+    }
+
     if (!instance || !ctx || !ctx->audio_out || !ctx->audio_out[0] || !ctx->audio_out[1])
         return SYNAPS_DSP_ERR_INVALID_ARG;
     cph_inst_t* inst = (cph_inst_t*)instance;

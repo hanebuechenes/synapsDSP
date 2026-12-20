@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
-#include "/opt/synapsDSP/include/synaps_dsp.h"
+#include "synaps_dsp.h"
 
 struct synaps_dsp_instance {
     double sr = 48000.0;
