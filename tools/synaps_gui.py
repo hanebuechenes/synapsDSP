@@ -310,6 +310,55 @@ DEFAULT_PROJECT = "SamplePack1"
 META_FILE = Path(__file__).resolve().parent / "synaps_gui_meta.json"
 
 
+
+def _enable_ftz_daz() -> None:
+    """Aktiviert Flush-to-Zero und Denormals-Are-Zero auf x86_64 (best-effort)."""
+    try:
+        import ctypes, platform
+        if platform.machine().lower() not in ("x86_64", "amd64"):
+            return
+        libc = ctypes.CDLL(None)
+        for sym in ("_mm_getcsr",):
+            if hasattr(libc, sym):
+                fn = getattr(libc, sym)
+                fn.restype = ctypes.c_uint
+                csr = fn()
+                csr |= (1 << 15) | (1 << 6)  # FTZ | DAZ
+                set_fn = getattr(libc, "_mm_setcsr", None)
+                if set_fn:
+                    set_fn.argtypes = [ctypes.c_uint]
+                    set_fn(csr)
+    except Exception:
+        pass
+
+
+class _DcBlocker:
+    """Leichter First-Order-DC-Blocker fuer Mehrkanal-/Summenpfade."""
+    def __init__(self, r: float = 0.995) -> None:
+        self.r = float(r)
+        self.x1_l = 0.0
+        self.y1_l = 0.0
+        self.x1_r = 0.0
+        self.y1_r = 0.0
+
+    def reset(self) -> None:
+        self.x1_l = self.y1_l = 0.0
+        self.x1_r = self.y1_r = 0.0
+
+    def process_sample(self, lv: float, rv: float) -> tuple[float, float, int]:
+        bad = 0
+        if not (lv == lv and abs(lv) < 1e30):
+            lv = 0.0
+            bad += 1
+        if not (rv == rv and abs(rv) < 1e30):
+            rv = 0.0
+            bad += 1
+        yl = lv - self.x1_l + self.r * self.y1_l
+        yr = rv - self.x1_r + self.r * self.y1_r
+        self.x1_l, self.y1_l = lv, yl
+        self.x1_r, self.y1_r = rv, yr
+        return yl, yr, bad
+
 def load_gui_meta() -> dict:
     if META_FILE.exists():
         try:
@@ -1869,6 +1918,7 @@ class SynapsGuiApp(tk.Tk):
         return cur_l, cur_r, peak, bad
 
     def render_chain_stereo(self, duration_sec: float, seed: int) -> tuple[list[float], list[float], float, int]:
+        _enable_ftz_daz()
         if not self.dsp:
             raise RuntimeError("Kein Basis-Modul geladen.")
         self.dsp.reset(seed)

@@ -6,490 +6,847 @@
     "aether.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "air.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "atomic.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "biolumineszenz.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "biorhythm.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "bird.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "botanica.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "cantor_gitter.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "chaos_lab.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "chrono_drift.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "cymatics.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "deep_hat.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "deep_kick.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "deep_perc.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "deep_snare.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "deep_sub.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_bass",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "diffus_kammer.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "electronic.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "elektro_statik.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "ferrofluid.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "glacier.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_pad",
+      "family": "wavetable_granular",
+      "audit": "rt_safe"
     },
     "glitch.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "hydro_akustik.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "jungle.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "kaskaden_impuls.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "koch_kante.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "kryo_glas.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "lorenz_rauschen.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "magma.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "magnetband.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_pad",
+      "family": "wavetable_granular",
+      "audit": "rt_safe"
     },
     "mandel_orbit.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "mechanica.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "membran_feld.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "mycelium.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "phasor_field.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "plaits_voice.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_lead",
+      "family": "fm_pm",
+      "audit": "rt_safe"
     },
     "planet.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "planetensynth.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "pulsar.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "quantum_radio.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "resonator.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "resonator_bank.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "schumann.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "solaris.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "spacedrone.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_pad",
+      "family": "wavetable_granular",
+      "audit": "rt_safe"
     },
     "spark.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "spektral_streuung.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "stereo_delay.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "fx_time",
+      "family": "dub_space",
+      "audit": "rt_safe"
     },
     "stochastik_regen.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "subterranea.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_bass",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "techno_drum.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "tectonic.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": true
+      "ready": true,
+      "role": "voice_pad",
+      "family": "wavetable_granular",
+      "audit": "rt_safe"
     },
     "tibetan_bowls.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "water.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "water_bach.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "water_core.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "water_dschungel.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "water_meer.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "water_regen.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "water_tropfen.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "water_wasserfall.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "zeta.synapsdsp": {
       "style": "deep_techno",
       "project": "SamplePack1",
-      "ready": false
+      "ready": false,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "dub_chord.synapsdsp": {
       "ready": true,
-      "style": "deep_techno"
+      "style": "deep_techno",
+      "role": "voice_lead",
+      "family": "fm_pm",
+      "audit": "rt_safe"
     },
     "hypnotic_arp.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "voice_lead",
+      "family": "fm_pm",
+      "audit": "rt_safe"
     },
     "dark_pad_drone.synapsdsp": {
       "ready": true,
-      "style": "deep_techno"
+      "style": "deep_techno",
+      "role": "voice_pad",
+      "family": "wavetable_granular",
+      "audit": "rt_safe"
     },
     "dub_siren.synapsdsp": {
       "ready": true,
-      "style": "deep_techno"
+      "style": "deep_techno",
+      "role": "voice_lead",
+      "family": "fm_pm",
+      "audit": "rt_safe"
     },
     "fm_blip.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "noise_texture.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "reso_bleep.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "sub_voice.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "voice_bass",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "chord_stab.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "fx_utility",
+      "family": "dub_space",
+      "audit": "rt_safe"
     },
     "granular_cloud.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "metal_perc.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "pulse_seq.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "voice_lead",
+      "family": "fm_pm",
+      "audit": "rt_safe"
     },
     "tape_echo.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "fx_time",
+      "family": "dub_space",
+      "audit": "rt_safe"
     },
     "chain_bitcrusher.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "fx_dynamics",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "chain_chorus.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "fx_spectral",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "chain_comp.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "fx_dynamics",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "chain_delay.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "fx_time",
+      "family": "dub_space",
+      "audit": "rt_safe"
     },
     "chain_duck.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "fx_dynamics",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "chain_filter.synapsdsp": {
       "ready": true,
-      "style": "filter"
+      "style": "filter",
+      "role": "fx_spectral",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "chain_phaser.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "fx_spectral",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "chain_reverb.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "fx_time",
+      "family": "dub_space",
+      "audit": "rt_safe"
     },
     "chain_saturator.synapsdsp": {
       "ready": true,
-      "style": "none"
+      "style": "none",
+      "role": "fx_dynamics",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "bessel_caustic.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rough"
     },
     "boltzmann_wash.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "bragg_lattice.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "bubbles.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "click_hat_engine.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "cloud_reverb.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "dub_hat_engine.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "dub_kick_engine.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "dub_perc_engine.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "dub_snare_engine.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "dub_stab_chord.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_lead",
+      "family": "fm_pm",
+      "audit": "rt_safe"
     },
     "fokker_dub.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "formant_choir_dub.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "formant_pad_lead.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_pad",
+      "family": "wavetable_granular",
+      "audit": "rt_safe"
     },
     "hilbert_shepard.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "kuramoto_swarm.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "leafs.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "lorenz_sub.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_bass",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "metallic_fm_bell.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "minimal_hat_engine.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "minimal_kick_engine.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "minimal_perc_engine.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "minimal_snare_engine.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_drum",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
     },
     "modal_rim_knock.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "navier_vortex.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "octomolar.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "phase_kalimba.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "rydberg_click.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "schumann_cavity.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     },
     "sub_arp_plucked.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "role": "voice_bass",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
+    },
+    "sub_harmonic_drone.synapsdsp": {
+      "role": "voice_bass",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
+    },
+    "sub_pump_duck.synapsdsp": {
+      "role": "voice_bass",
+      "family": "analog_emulation",
+      "audit": "rt_safe"
+    },
+    "tape_dub_echo.synapsdsp": {
+      "role": "voice_texture",
+      "family": "noise_field",
+      "audit": "rt_safe"
     }
   }
 }
