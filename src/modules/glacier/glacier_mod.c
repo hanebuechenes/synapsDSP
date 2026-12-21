@@ -103,6 +103,7 @@ typedef struct gl_inst {
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
+    float dc2_xl; float dc2_yl; float dc2_xr; float dc2_yr;
     float rm_dc_xl; float rm_dc_yl; float rm_dc_xr; float rm_dc_yr;
 
     int last_trig_high;
@@ -319,6 +320,7 @@ static void gl_reset_state(gl_inst_t* inst, uint64_t seed) {
     inst->dc_x_r = 0.0f;
     inst->dc_y_l = 0.0f;
     inst->dc_y_r = 0.0f;
+    inst->dc2_xl = 0.0f; inst->dc2_yl = 0.0f; inst->dc2_xr = 0.0f; inst->dc2_yr = 0.0f;
     inst->rm_dc_xl = 0.0f; inst->rm_dc_yl = 0.0f; inst->rm_dc_xr = 0.0f; inst->rm_dc_yr = 0.0f;
 
     inst->last_trig_high = 0;
@@ -685,8 +687,13 @@ static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
         float dc_r_val = pre_r - inst->dc_x_r + dc_r * inst->dc_y_r;
         inst->dc_x_r = pre_r;
         inst->dc_y_r = dc_r_val;
-        out_l[i] = soft_clip(dc_l * 0.68f, 0.80f);
-        out_r[i] = soft_clip(dc_r_val * 0.68f, 0.80f);
+        {
+            float _ol = soft_clip(dc_l * 0.68f, 0.80f);
+            float _or = soft_clip(dc_r_val * 0.68f, 0.80f);
+            float _cl = _ol - inst->dc2_xl + dc_r * inst->dc2_yl; inst->dc2_xl = _ol; inst->dc2_yl = _cl;
+            float _cr = _or - inst->dc2_xr + dc_r * inst->dc2_yr; inst->dc2_xr = _or; inst->dc2_yr = _cr;
+            out_l[i] = _cl; out_r[i] = _cr;
+        }
     }
 
     inst->room_idx = room_idx;
