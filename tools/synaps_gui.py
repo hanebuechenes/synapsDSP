@@ -119,7 +119,12 @@ class SynapsDspModule:
                     break
 
         if entry_rel:
-            self.so_path = (self.module_dir / entry_rel).resolve()
+            cand = (self.module_dir / entry_rel).resolve()
+            if not cand.exists():
+                bin_cand = (self.module_dir / "bin" / "linux_x86_64" / Path(entry_rel).name).resolve()
+                if bin_cand.exists():
+                    cand = bin_cand
+            self.so_path = cand
         else:
             candidates = sorted(self.module_dir.glob("bin/**/lib*.so")) + sorted(self.module_dir.glob("*.so"))
             if not candidates:
