@@ -79,6 +79,7 @@ typedef struct synaps_dsp_instance {
     float dc_y_l;
     float dc_y_r;
     float fb_dc_xl; float fb_dc_yl; float fb_dc_xr; float fb_dc_yr;
+    float dc2_xl; float dc2_yl; float dc2_xr; float dc2_yr;
 
     uint8_t last_gate_high;
 } synaps_dsp_instance_t;
@@ -540,8 +541,14 @@ static synaps_dsp_status_t mag_process(synaps_dsp_instance_t* instance,
         instance->dc_x_r = pre_r;
         instance->dc_y_r = dc_r_val;
 
-        out_l[i] = soft_clip(dc_l, 0.95f);
-        out_r[i] = soft_clip(dc_r_val, 0.95f);
+        {
+            float cl = dc_l - instance->dc2_xl + dc_pole * instance->dc2_yl;
+            float cr = dc_r_val - instance->dc2_xr + dc_pole * instance->dc2_yr;
+            instance->dc2_xl = dc_l; instance->dc2_yl = cl;
+            instance->dc2_xr = dc_r_val; instance->dc2_yr = cr;
+            out_l[i] = soft_clip(cl, 0.95f);
+            out_r[i] = soft_clip(cr, 0.95f);
+        }
     }
 
     return SYNAPS_DSP_OK;
