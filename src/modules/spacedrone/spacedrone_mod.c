@@ -77,6 +77,7 @@ typedef struct sd_inst {
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
+    float dc2_xl; float dc2_yl; float dc2_xr; float dc2_yr;
 } sd_inst_t;
 
 static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
@@ -221,6 +222,7 @@ static void sd_reset_state(sd_inst_t* inst, uint64_t seed) {
     inst->dc_x_r = 0.0f;
     inst->dc_y_l = 0.0f;
     inst->dc_y_r = 0.0f;
+    inst->dc2_xl = 0.0f; inst->dc2_yl = 0.0f; inst->dc2_xr = 0.0f; inst->dc2_yr = 0.0f;
 
     if (inst->del_l && inst->del_len > 0u) {
         memset(inst->del_l, 0, (size_t)inst->del_len * sizeof(float));
@@ -544,13 +546,11 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
         out_r[i] = soft_limit(dc_r_val, 0.88f);
         /* synaps_post_dc2 (per-frame highpass 40Hz) */
         {
+            float _sl = soft_limit(out_l[i], 0.88f);
+            float _sr = soft_limit(out_r[i], 0.88f);
             float dc2_r = expf(-SD_TWO_PI * 40.0f * inv_sr);
-            float d2l = out_l[i] - inst->dc_x_l + dc2_r * inst->dc_y_l;
-            inst->dc_x_l = out_l[i]; inst->dc_y_l = d2l;
-            float d2r = out_r[i] - inst->dc_x_r + dc2_r * inst->dc_y_r;
-            inst->dc_x_r = out_r[i]; inst->dc_y_r = d2r;
-            out_l[i] = soft_limit(d2l, 0.88f);
-            out_r[i] = soft_limit(d2r, 0.88f);
+            out_l[i] = _sl - inst->dc2_xl + dc2_r * inst->dc2_yl; inst->dc2_xl = _sl; inst->dc2_yl = out_l[i];
+            out_r[i] = _sr - inst->dc2_xr + dc2_r * inst->dc2_yr; inst->dc2_xr = _sr; inst->dc2_yr = out_r[i];
         }
     }
 

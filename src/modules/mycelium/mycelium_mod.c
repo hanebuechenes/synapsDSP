@@ -151,6 +151,7 @@ typedef struct my_inst {
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
+    float dc2_xl; float dc2_yl; float dc2_xr; float dc2_yr;
 } my_inst_t;
 
 static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
@@ -328,6 +329,7 @@ static void my_reset_state(my_inst_t* inst, uint64_t seed) {
     inst->micro_lp = 0.0f;
     inst->dc_x_l = 0.0f; inst->dc_x_r = 0.0f;
     inst->dc_y_l = 0.0f; inst->dc_y_r = 0.0f;
+    inst->dc2_xl = 0.0f; inst->dc2_yl = 0.0f; inst->dc2_xr = 0.0f; inst->dc2_yr = 0.0f;
 
     if (inst->echo_l && inst->echo_len > 0u) memset(inst->echo_l, 0, (size_t)inst->echo_len * sizeof(float));
     if (inst->echo_r && inst->echo_len > 0u) memset(inst->echo_r, 0, (size_t)inst->echo_len * sizeof(float));
@@ -922,13 +924,11 @@ static synaps_dsp_status_t my_process(synaps_dsp_instance_t* instance,
         out_r[i] = organic_sat(dc_r_val * out_gain, 1.35f) * 0.88f;
         /* synaps_post_dc2 (per-frame highpass 40Hz) */
         {
+            float _sl = organic_sat(out_l[i], 1.15f) * 0.88f;
+            float _sr = organic_sat(out_r[i], 1.15f) * 0.88f;
             float dc2_r = expf(-MY_TWO_PI * 40.0f * inv_sr);
-            float d2l = out_l[i] - inst->dc_x_l + dc2_r * inst->dc_y_l;
-            inst->dc_x_l = out_l[i]; inst->dc_y_l = d2l;
-            float d2r = out_r[i] - inst->dc_x_r + dc2_r * inst->dc_y_r;
-            inst->dc_x_r = out_r[i]; inst->dc_y_r = d2r;
-            out_l[i] = organic_sat(d2l, 1.15f) * 0.88f;
-            out_r[i] = organic_sat(d2r, 1.15f) * 0.88f;
+            out_l[i] = _sl - inst->dc2_xl + dc2_r * inst->dc2_yl; inst->dc2_xl = _sl; inst->dc2_yl = out_l[i];
+            out_r[i] = _sr - inst->dc2_xr + dc2_r * inst->dc2_yr; inst->dc2_xr = _sr; inst->dc2_yr = out_r[i];
         }
     }
 
