@@ -53,7 +53,10 @@ static synaps_dsp_status_t cdk_create(double sr, uint32_t mb, synaps_dsp_instanc
     cdk_reset_state(inst, CDK_DEFAULT_SEED);
     *out = (synaps_dsp_instance_t*)inst; return SYNAPS_DSP_OK;
 }
-static void cdk_destroy(synaps_dsp_instance_t* i) { free(i); }
+extern "C" void synaps_erase_cdk_destroy(const synaps_dsp_instance_t* inst);
+static void cdk_destroy(synaps_dsp_instance_t* i) {
+    synaps_erase_cdk_destroy(i);
+    free(i); }
 static synaps_dsp_status_t cdk_reset(synaps_dsp_instance_t* i, uint64_t seed) {
     if (!i) return SYNAPS_DSP_ERR_INVALID_ARG;
     cdk_reset_state((cdk_inst_t*)i, seed); return SYNAPS_DSP_OK;

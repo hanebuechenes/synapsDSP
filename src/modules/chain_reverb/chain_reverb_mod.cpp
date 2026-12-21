@@ -108,10 +108,13 @@ static synaps_dsp_status_t cr_create(double sr, uint32_t mb, synaps_dsp_instance
     cr_reset_state(inst, CR_DEFAULT_SEED);
     *out = (synaps_dsp_instance_t*)inst; return SYNAPS_DSP_OK;
 }
+extern "C" void synaps_erase_cr_destroy(const synaps_dsp_instance_t* inst);
 static void cr_destroy(synaps_dsp_instance_t* instance) {
     cr_inst_t* inst = (cr_inst_t*)instance;
     if (!inst) return;
-    cr_free_bufs(inst); free(inst);
+    cr_free_bufs(inst);
+    synaps_erase_cr_destroy(instance);
+    free(inst);
 }
 static synaps_dsp_status_t cr_reset(synaps_dsp_instance_t* instance, uint64_t seed) {
     if (!instance) return SYNAPS_DSP_ERR_INVALID_ARG;

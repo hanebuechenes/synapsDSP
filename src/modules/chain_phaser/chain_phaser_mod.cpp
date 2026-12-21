@@ -71,7 +71,10 @@ static synaps_dsp_status_t cph_create(double sr, uint32_t mb, synaps_dsp_instanc
     cph_reset_state(inst, CPH_DEFAULT_SEED);
     *out = (synaps_dsp_instance_t*)inst; return SYNAPS_DSP_OK;
 }
-static void cph_destroy(synaps_dsp_instance_t* i) { free(i); }
+extern "C" void synaps_erase_cph_destroy(const synaps_dsp_instance_t* inst);
+static void cph_destroy(synaps_dsp_instance_t* i) {
+    synaps_erase_cph_destroy(i);
+    free(i); }
 static synaps_dsp_status_t cph_reset(synaps_dsp_instance_t* i, uint64_t seed) {
     if (!i) return SYNAPS_DSP_ERR_INVALID_ARG;
     cph_reset_state((cph_inst_t*)i, seed); return SYNAPS_DSP_OK;

@@ -71,9 +71,11 @@ static synaps_dsp_status_t cd_create(double sr, uint32_t mb, synaps_dsp_instance
     cd_reset_state(inst, CD_DEFAULT_SEED);
     *out = (synaps_dsp_instance_t*)inst; return SYNAPS_DSP_OK;
 }
+extern "C" void synaps_erase_cd_destroy(const synaps_dsp_instance_t* inst);
 static void cd_destroy(synaps_dsp_instance_t* instance) {
     cd_inst_t* inst = (cd_inst_t*)instance;
     if (!inst) return;
+    synaps_erase_cd_destroy(instance);
     free(inst->dl); free(inst->dr); free(inst);
 }
 static synaps_dsp_status_t cd_reset(synaps_dsp_instance_t* instance, uint64_t seed) {

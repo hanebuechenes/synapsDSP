@@ -61,7 +61,10 @@ static synaps_dsp_status_t csat_create(double sr, uint32_t mb, synaps_dsp_instan
     csat_reset_state(inst, CSAT_DEFAULT_SEED);
     *out = (synaps_dsp_instance_t*)inst; return SYNAPS_DSP_OK;
 }
-static void csat_destroy(synaps_dsp_instance_t* i) { free(i); }
+extern "C" void synaps_erase_csat_destroy(const synaps_dsp_instance_t* inst);
+static void csat_destroy(synaps_dsp_instance_t* i) {
+    synaps_erase_csat_destroy(i);
+    free(i); }
 static synaps_dsp_status_t csat_reset(synaps_dsp_instance_t* i, uint64_t seed) {
     if (!i) return SYNAPS_DSP_ERR_INVALID_ARG;
     csat_reset_state((csat_inst_t*)i, seed); return SYNAPS_DSP_OK;
