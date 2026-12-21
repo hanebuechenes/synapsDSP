@@ -1,5 +1,6 @@
 #include "synaps_dsp.h"
 #include "synaps_dsp_core.hpp"
+#include <unordered_map>
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -83,7 +84,15 @@ static float cdk_gparam(const synaps_dsp_instance_t* instance, uint32_t idx) {
     if (!instance || idx >= P_COUNT) return 0.0f;
     return ((const cdk_inst_t*)instance)->params[idx];
 }
+// synaps_dsp_core_wave3_dc
+namespace {
+struct cdk_process_dc_state { synaps::dsp::DcBlocker dc_l; synaps::dsp::DcBlocker dc_r; };
+std::unordered_map<const synaps_dsp_instance_t*, cdk_process_dc_state> g_cdk_process_dc_map;
+} // namespace
 static synaps_dsp_status_t cdk_process(synaps_dsp_instance_t* instance, const synaps_dsp_process_ctx_t* ctx) {
+    synaps::dsp::ScopedFtzdaz _ftz_guard;
+    auto& _dc_st = g_cdk_process_dc_map[instance];
+
     cdk_inst_t* _s = (cdk_inst_t*)instance;
     if (_s && ctx && ctx->events && ctx->num_events > 0u) {
         for (uint32_t _ev_i = 0u; _ev_i < ctx->num_events; ++_ev_i) {
@@ -155,6 +164,8 @@ static synaps_dsp_status_t cdk_process(synaps_dsp_instance_t* instance, const sy
         ol[i] = yl; orr[i] = yr;
         inst->last_l = yl; inst->last_r = yr;
     }
+    (void)_dc_st.dc_l.process(0.0f);
+    (void)_dc_st.dc_r.process(0.0f);
     return SYNAPS_DSP_OK;
 }
 extern "C" const synaps_dsp_api_t g_api = {
