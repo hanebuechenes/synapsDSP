@@ -78,6 +78,7 @@ typedef struct synaps_dsp_instance {
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
+    float fb_dc_xl; float fb_dc_yl; float fb_dc_xr; float fb_dc_yr;
 
     uint8_t last_gate_high;
 } synaps_dsp_instance_t;
@@ -495,8 +496,16 @@ static synaps_dsp_status_t mag_process(synaps_dsp_instance_t* instance,
         float wet = clampf(0.12f + 0.40f * eff_space, 0.0f, 0.56f);
         float dry = 1.0f - 0.25f * wet;
 
-        instance->buf_l[instance->buf_idx] = soft_clip(s_l * 0.46f + (d_r * 0.72f + dw_l * 0.28f) * fb, 0.66f);
-        instance->buf_r[instance->buf_idx] = soft_clip(s_r * 0.46f + (d_l * 0.72f + dw_r * 0.28f) * fb, 0.66f);
+        {
+            float fb_in_l = s_l * 0.46f + (d_r * 0.72f + dw_l * 0.28f) * fb;
+            float fb_in_r = s_r * 0.46f + (d_l * 0.72f + dw_r * 0.28f) * fb;
+            float fdl = fb_in_l - instance->fb_dc_xl + dc_pole * instance->fb_dc_yl;
+            float fdr = fb_in_r - instance->fb_dc_xr + dc_pole * instance->fb_dc_yr;
+            instance->fb_dc_xl = fb_in_l; instance->fb_dc_yl = fdl;
+            instance->fb_dc_xr = fb_in_r; instance->fb_dc_yr = fdr;
+            instance->buf_l[instance->buf_idx] = soft_clip(fdl, 0.66f);
+            instance->buf_r[instance->buf_idx] = soft_clip(fdr, 0.66f);
+        }
         instance->buf_idx = (instance->buf_idx + 1u) % cap;
 
         float room_l = 0.65f * d_l + 0.35f * dw_r;
