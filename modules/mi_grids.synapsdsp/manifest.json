@@ -1,0 +1,98 @@
+{
+  "abi_version": "1.0",
+  "id": "mi_grids",
+  "name": "MI Grids",
+  "library": "bin/linux_x86_64/libmi_grids.synapsdsp.so",
+  "role": "util",
+  "family": "trig",
+  "capabilities": {
+    "events": true,
+    "note_on_off": true,
+    "presets": true
+  },
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "sample_rate": 48000,
+    "block_size": 256
+  },
+  "parameters": [
+    {
+      "index": 0,
+      "name": "gain",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 1,
+      "name": "bpm",
+      "min": 40.0,
+      "max": 220.0,
+      "default": 126.0
+    },
+    {
+      "index": 2,
+      "name": "x",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 3,
+      "name": "y",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 4,
+      "name": "chaos",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 5,
+      "name": "bd_fill",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 6,
+      "name": "sd_fill",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 7,
+      "name": "hh_fill",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 8,
+      "name": "gate",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    {
+      "index": 9,
+      "name": "trig",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    {
+      "index": 10,
+      "name": "accent",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    }
+  ]
+}

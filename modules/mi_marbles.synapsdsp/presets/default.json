@@ -1,0 +1,17 @@
+{
+  "id": "mi_marbles",
+  "name": "default",
+  "parameters": {
+    "gain": 0.5,
+    "rate": 0.5,
+    "spread": 0.5,
+    "bias": 0.5,
+    "steps": 0.5,
+    "deja_vu": 0.5,
+    "length": 0.5,
+    "note_midi": 60.0,
+    "gate": 0.0,
+    "trig": 0.0,
+    "accent": 0.5
+  }
+}

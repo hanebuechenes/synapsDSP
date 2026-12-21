@@ -1,0 +1,17 @@
+{
+  "id": "mi_plaits",
+  "name": "default",
+  "parameters": {
+    "gain": 0.5,
+    "pitch": 0.5,
+    "timbre": 0.5,
+    "morph": 0.5,
+    "engine": 0.5,
+    "harmonics": 0.5,
+    "decay": 0.5,
+    "note_midi": 60.0,
+    "gate": 0.0,
+    "trig": 0.0,
+    "accent": 0.5
+  }
+}

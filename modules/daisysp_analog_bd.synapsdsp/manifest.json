@@ -1,0 +1,44 @@
+{
+  "abi_version": "1.0",
+  "id": "daisysp_analog_bd",
+  "name": "Daisysp Analog Bd",
+  "library": "bin/linux_x86_64/libdaisysp_analog_bd.synapsdsp.so",
+  "role": "drum",
+  "family": "percussion",
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "sample_rate": 48000,
+    "block_size": 256
+  },
+  "parameters": [
+    {
+      "index": 0,
+      "name": "gain",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 1,
+      "name": "param_1",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    {
+      "index": 2,
+      "name": "param_2",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    {
+      "index": 3,
+      "name": "param_3",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    }
+  ]
+}

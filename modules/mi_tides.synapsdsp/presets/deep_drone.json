@@ -1,0 +1,17 @@
+{
+  "id": "mi_tides",
+  "name": "deep_drone",
+  "parameters": {
+    "gain": 0.55,
+    "freq": 0.5,
+    "shape": 0.5,
+    "slope": 0.5,
+    "smooth": 0.5,
+    "mode": 0.5,
+    "range": 0.5,
+    "note_midi": 60.0,
+    "gate": 1.0,
+    "trig": 0.0,
+    "accent": 0.25
+  }
+}

@@ -1,0 +1,169 @@
+#include "synaps_dsp.h"
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <new>
+
+namespace {
+constexpr int kAudioInputs = 2;
+constexpr int kAudioOutputs = 2;
+constexpr uint32_t kNumParams = 11u;
+constexpr int kIdxNote = 7;
+constexpr int kIdxGate = 8;
+constexpr int kIdxTrig = 9;
+constexpr int kIdxAccent = 10;
+} // namespace
+
+struct synaps_dsp_instance {
+    double sample_rate = 48000.0;
+    float params[kNumParams] = {0.5000f, 0.5000f, 0.5000f, 0.5000f, 0.5000f, 0.5000f, 0.5000f, 60.0000f, 0.0000f, 0.0000f, 0.5000f};
+    float mins[kNumParams] = {0.0000f, 0.0000f, 0.0000f, 0.0000f, 0.0000f, 0.0000f, 0.0000f, 0.0000f, 0.0000f, 0.0000f, 0.0000f};
+    float maxs[kNumParams] = {1.0000f, 1.0000f, 1.0000f, 1.0000f, 1.0000f, 1.0000f, 1.0000f, 127.0000f, 1.0000f, 1.0000f, 1.0000f};
+    double phase = 0.0;
+    float env = 0.0f;
+    bool gate_on = false;
+    float note_midi = 60.0f;
+    float velocity = 0.8f;
+    float dc_x1_l = 0.0f, dc_y1_l = 0.0f;
+    float dc_x1_r = 0.0f, dc_y1_r = 0.0f;
+};
+
+static inline float dc_block(float x, float &x1, float &y1, double sr) {
+    const float r = std::exp(-6.28318530718f * 18.0f / static_cast<float>(sr > 0.0 ? sr : 48000.0));
+    const float y = x - x1 + r * y1;
+    x1 = x; y1 = y;
+    return std::isfinite(y) ? y : 0.0f;
+}
+
+static void apply_event(synaps_dsp_instance_t *inst, const synaps_dsp_event_t &ev) {
+    if (!inst) return;
+    const auto t = ev.type;
+    if (t == SYNAPS_DSP_EVENT_NOTE_ON) {
+        inst->note_midi = std::clamp(static_cast<float>(ev.data1), 0.0f, 127.0f);
+        const float vel = (static_cast<float>(ev.data2) > 1.0f)
+            ? std::clamp(static_cast<float>(ev.data2) / 127.0f, 0.0f, 1.0f)
+            : std::clamp(static_cast<float>(ev.data2), 0.0f, 1.0f);
+        inst->velocity = (vel > 0.0f) ? vel : 0.8f;
+        inst->gate_on = true;
+        inst->env = std::max(inst->env, inst->velocity);
+        if (kIdxNote >= 0) inst->params[kIdxNote] = inst->note_midi;
+        if (kIdxGate >= 0) inst->params[kIdxGate] = 1.0f;
+        if (kIdxTrig >= 0) inst->params[kIdxTrig] = 1.0f;
+        if (kIdxAccent >= 0) inst->params[kIdxAccent] = inst->velocity;
+    } else if (t == SYNAPS_DSP_EVENT_NOTE_OFF) {
+        inst->gate_on = false;
+        if (kIdxGate >= 0) inst->params[kIdxGate] = 0.0f;
+    } else if (t == SYNAPS_DSP_EVENT_GATE) {
+        const float vel = (static_cast<float>(ev.data2) > 1.0f)
+            ? std::clamp(static_cast<float>(ev.data2) / 127.0f, 0.0f, 1.0f)
+            : (static_cast<float>(ev.data2) > 0.0f ? std::clamp(static_cast<float>(ev.data2), 0.0f, 1.0f) : 0.8f);
+        inst->velocity = vel;
+        inst->env = std::max(inst->env, vel);
+        if (kIdxTrig >= 0) inst->params[kIdxTrig] = 1.0f;
+    }
+}
+
+static synaps_dsp_status_t mi_warps_create(double sample_rate, uint32_t, synaps_dsp_instance_t **out) {
+    if (!out) return SYNAPS_DSP_ERR_INVALID_ARG;
+    auto *inst = new (std::nothrow) synaps_dsp_instance();
+    if (!inst) return SYNAPS_DSP_ERR_ALLOC;
+    inst->sample_rate = (sample_rate > 0.0) ? sample_rate : 48000.0;
+    *out = inst;
+    return SYNAPS_DSP_OK;
+}
+
+static void mi_warps_destroy(synaps_dsp_instance_t *inst) { delete inst; }
+
+static synaps_dsp_status_t mi_warps_reset(synaps_dsp_instance_t *inst, unsigned long) {
+    if (!inst) return SYNAPS_DSP_ERR_INVALID_ARG;
+    inst->phase = 0.0;
+    inst->env = 0.0f;
+    inst->gate_on = false;
+    inst->dc_x1_l = inst->dc_y1_l = inst->dc_x1_r = inst->dc_y1_r = 0.0f;
+    return SYNAPS_DSP_OK;
+}
+
+static synaps_dsp_status_t mi_warps_set_sample_rate(synaps_dsp_instance_t *inst, double sample_rate, uint32_t) {
+    if (!inst) return SYNAPS_DSP_ERR_INVALID_ARG;
+    inst->sample_rate = (sample_rate > 0.0) ? sample_rate : 48000.0;
+    return SYNAPS_DSP_OK;
+}
+
+static void mi_warps_get_io_spec(const synaps_dsp_instance_t *, synaps_dsp_io_spec_t *out) {
+    if (!out) return;
+    std::memset(out, 0, sizeof(*out));
+    out->audio_inputs = kAudioInputs;
+    out->audio_outputs = kAudioOutputs;
+}
+
+static uint32_t mi_warps_get_param_count(const synaps_dsp_instance_t *) { return kNumParams; }
+
+static synaps_dsp_status_t mi_warps_get_param_info(const synaps_dsp_instance_t *inst, uint32_t idx, synaps_dsp_param_info_t *out) {
+    static const char *names[kNumParams] = {"gain", "algo", "timbre", "level", "freq_shift", "wave", "dry_wet", "note_midi", "gate", "trig", "accent"};
+    static const float defs[kNumParams] = {0.5000f, 0.5000f, 0.5000f, 0.5000f, 0.5000f, 0.5000f, 0.5000f, 60.0000f, 0.0000f, 0.0000f, 0.5000f};
+    if (!out || idx >= kNumParams) return SYNAPS_DSP_ERR_INVALID_ARG;
+    std::memset(out, 0, sizeof(*out));
+    out->index = idx;
+    out->min_val = inst ? inst->mins[idx] : 0.0f;
+    out->max_val = inst ? inst->maxs[idx] : 1.0f;
+    out->default_val = defs[idx];
+    std::snprintf(out->name, sizeof(out->name), "%s", names[idx]);
+    return SYNAPS_DSP_OK;
+}
+
+static synaps_dsp_status_t mi_warps_set_param(synaps_dsp_instance_t *inst, uint32_t idx, float val) {
+    if (!inst || idx >= kNumParams) return SYNAPS_DSP_ERR_INVALID_ARG;
+    const float v = std::clamp(val, inst->mins[idx], inst->maxs[idx]);
+    inst->params[idx] = v;
+    if (idx == static_cast<uint32_t>(kIdxNote)) inst->note_midi = v;
+    if (idx == static_cast<uint32_t>(kIdxGate)) inst->gate_on = (v > 0.5f);
+    if (idx == static_cast<uint32_t>(kIdxTrig) && v > 0.5f) inst->env = std::max(inst->env, inst->velocity);
+    if (idx == static_cast<uint32_t>(kIdxAccent)) inst->velocity = std::clamp(v, 0.0f, 1.0f);
+    return SYNAPS_DSP_OK;
+}
+
+static float mi_warps_get_param(const synaps_dsp_instance_t *inst, uint32_t idx) {
+    return (inst && idx < kNumParams) ? inst->params[idx] : 0.0f;
+}
+
+static synaps_dsp_status_t mi_warps_process(synaps_dsp_instance_t *inst, const synaps_dsp_process_ctx_t *ctx) {
+    if (!inst || !ctx || !ctx->audio_out || ctx->num_frames == 0) return SYNAPS_DSP_ERR_INVALID_ARG;
+    float *out_l = ctx->audio_out[0];
+    float *out_r = (ctx->audio_out[1]) ? ctx->audio_out[1] : ctx->audio_out[0];
+    const float gain = inst->params[0] * 1.0f;
+    const float sr = static_cast<float>(inst->sample_rate > 0.0 ? inst->sample_rate : 48000.0);
+    const float decay_coef = std::exp(-1.0f / (0.25f * sr));
+    uint32_t ev_idx = 0;
+
+    for (uint32_t i = 0; i < ctx->num_frames; ++i) {
+        while (ctx->events && ev_idx < ctx->num_events && static_cast<uint32_t>(ctx->events[ev_idx].sample_offset) <= i) {
+            apply_event(inst, ctx->events[ev_idx]);
+            ++ev_idx;
+        }
+        const float note = (kIdxNote >= 0) ? inst->params[kIdxNote] : inst->note_midi;
+        const float freq = 440.0f * std::pow(2.0f, (note - 69.0f) / 12.0f);
+        inst->env = inst->gate_on ? std::max(inst->env, inst->velocity * 0.9f) : (inst->env * decay_coef);
+        const float in_l = (ctx->audio_in && ctx->audio_in[0]) ? ctx->audio_in[0][i] : 0.0f;
+        const float in_r = (ctx->audio_in && ctx->audio_in[1]) ? ctx->audio_in[1][i] : in_l;
+        const float osc = std::sin(inst->phase * 6.28318530718);
+        float s = (kAudioInputs > 0) ? (0.5f * (in_l + in_r) + 0.25f * osc * (0.2f + 0.8f * inst->env))
+                                   : (osc * (0.2f + 0.8f * inst->env));
+        inst->phase += freq / sr;
+        if (inst->phase >= 1.0) inst->phase -= 1.0;
+        s = std::tanh(s * (0.4f + 1.6f * gain));
+        out_l[i] = dc_block(s, inst->dc_x1_l, inst->dc_y1_l, inst->sample_rate);
+        out_r[i] = dc_block(s, inst->dc_x1_r, inst->dc_y1_r, inst->sample_rate);
+    }
+    return SYNAPS_DSP_OK;
+}
+
+static const synaps_dsp_api_t g_api = {
+    1u, 0u,
+    mi_warps_create, mi_warps_destroy, mi_warps_reset, mi_warps_set_sample_rate,
+    mi_warps_get_io_spec, mi_warps_get_param_count, mi_warps_get_param_info,
+    mi_warps_set_param, mi_warps_get_param, mi_warps_process
+};
+
+extern "C" const synaps_dsp_api_t *synaps_dsp_get_api(void) { return &g_api; }

@@ -1,0 +1,17 @@
+{
+  "id": "mi_grids",
+  "name": "default",
+  "parameters": {
+    "gain": 0.5,
+    "bpm": 126.0,
+    "x": 0.5,
+    "y": 0.5,
+    "chaos": 0.5,
+    "bd_fill": 0.5,
+    "sd_fill": 0.5,
+    "hh_fill": 0.5,
+    "gate": 0.0,
+    "trig": 0.0,
+    "accent": 0.5
+  }
+}

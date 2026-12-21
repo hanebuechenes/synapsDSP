@@ -1,0 +1,98 @@
+{
+  "abi_version": "1.0",
+  "id": "mi_warps",
+  "name": "MI Warps",
+  "library": "bin/linux_x86_64/libmi_warps.synapsdsp.so",
+  "role": "fx",
+  "family": "xfade",
+  "capabilities": {
+    "events": true,
+    "note_on_off": true,
+    "presets": true
+  },
+  "io": {
+    "audio_inputs": 2,
+    "audio_outputs": 2,
+    "sample_rate": 48000,
+    "block_size": 256
+  },
+  "parameters": [
+    {
+      "index": 0,
+      "name": "gain",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 1,
+      "name": "algo",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 2,
+      "name": "timbre",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 3,
+      "name": "level",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 4,
+      "name": "freq_shift",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 5,
+      "name": "wave",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 6,
+      "name": "dry_wet",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 7,
+      "name": "note_midi",
+      "min": 0.0,
+      "max": 127.0,
+      "default": 60.0
+    },
+    {
+      "index": 8,
+      "name": "gate",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    {
+      "index": 9,
+      "name": "trig",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    {
+      "index": 10,
+      "name": "accent",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    }
+  ]
+}

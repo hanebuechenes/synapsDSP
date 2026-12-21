@@ -1,0 +1,91 @@
+{
+  "abi_version": "1.0",
+  "id": "mi_clouds",
+  "name": "MI Clouds",
+  "library": "bin/linux_x86_64/libmi_clouds.synapsdsp.so",
+  "role": "fx",
+  "family": "gran",
+  "capabilities": {
+    "events": true,
+    "note_on_off": true,
+    "presets": true
+  },
+  "io": {
+    "audio_inputs": 2,
+    "audio_outputs": 2,
+    "sample_rate": 48000,
+    "block_size": 256
+  },
+  "parameters": [
+    {
+      "index": 0,
+      "name": "gain",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 1,
+      "name": "position",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 2,
+      "name": "size",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 3,
+      "name": "density",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 4,
+      "name": "texture",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 5,
+      "name": "feedback",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 6,
+      "name": "reverb",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 7,
+      "name": "dry_wet",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    {
+      "index": 8,
+      "name": "freeze",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    {
+      "index": 9,
+      "name": "trig",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "peaks_fm_drum",
+  "name": "Peaks FM Drum",
+  "category": "percussion",
+  "abi_major": 1,
+  "abi_minor": 0,
+  "audio_inputs": 0,
+  "audio_outputs": 2,
+  "params": [
+    {"index": 0, "name": "gain", "min": 0.0, "max": 1.0, "default": 0.85},
+    {"index": 1, "name": "frequency", "min": 0.0, "max": 1.0, "default": 0.35},
+    {"index": 2, "name": "noise", "min": 0.0, "max": 1.0, "default": 0.50},
+    {"index": 3, "name": "decay", "min": 0.0, "max": 1.0, "default": 0.45},
+    {"index": 4, "name": "fm_amount", "min": 0.0, "max": 1.0, "default": 0.55}
+  ]
+}

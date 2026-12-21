@@ -1,0 +1,17 @@
+{
+  "id": "mi_rings",
+  "name": "deep_drone",
+  "parameters": {
+    "gain": 0.55,
+    "pitch": 0.5,
+    "structure": 0.5,
+    "brightness": 0.5,
+    "damping": 0.5,
+    "position": 0.5,
+    "polyphony": 0.5,
+    "note_midi": 60.0,
+    "gate": 1.0,
+    "trig": 0.0,
+    "accent": 0.25
+  }
+}

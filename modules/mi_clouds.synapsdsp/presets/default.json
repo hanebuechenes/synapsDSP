@@ -1,0 +1,16 @@
+{
+  "id": "mi_clouds",
+  "name": "default",
+  "parameters": {
+    "gain": 0.5,
+    "position": 0.5,
+    "size": 0.5,
+    "density": 0.5,
+    "texture": 0.5,
+    "feedback": 0.5,
+    "reverb": 0.5,
+    "dry_wet": 0.5,
+    "freeze": 0.0,
+    "trig": 0.0
+  }
+}

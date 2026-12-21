@@ -1,0 +1,17 @@
+{
+  "id": "mi_warps",
+  "name": "dub_pulse",
+  "parameters": {
+    "gain": 0.65,
+    "algo": 0.5,
+    "timbre": 0.5,
+    "level": 0.5,
+    "freq_shift": 0.5,
+    "wave": 0.5,
+    "dry_wet": 0.5,
+    "note_midi": 60.0,
+    "gate": 1.0,
+    "trig": 0.0,
+    "accent": 0.75
+  }
+}

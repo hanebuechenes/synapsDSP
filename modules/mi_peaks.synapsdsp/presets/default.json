@@ -1,0 +1,17 @@
+{
+  "id": "mi_peaks",
+  "name": "default",
+  "parameters": {
+    "gain": 0.5,
+    "pitch": 0.5,
+    "decay": 0.5,
+    "tone": 0.5,
+    "punch": 0.5,
+    "mode": 0.5,
+    "snap": 0.5,
+    "note_midi": 60.0,
+    "gate": 0.0,
+    "trig": 0.0,
+    "accent": 0.5
+  }
+}
