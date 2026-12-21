@@ -213,7 +213,7 @@ static synaps_dsp_status_t water_regen_process(synaps_dsp_instance_t* instance, 
     float inv_sr = (float)(1.0 / sr);
     float smooth_coeff = 1.0f - expf(-inv_sr / 0.02f);
 
-    float patter_lp_a = 1.0f - expf(-WATER_REGEN_TWO_PI * 7600.0f * inv_sr);
+    float patter_lp_a = 1.0f - expf(-WATER_REGEN_TWO_PI * 5000.0f * inv_sr);
     float patter_hp_a = 1.0f - expf(-WATER_REGEN_TWO_PI * 2600.0f * inv_sr);
 
     float* out_l = ctx->audio_out[0];
@@ -301,8 +301,8 @@ static synaps_dsp_status_t water_regen_process(synaps_dsp_instance_t* instance, 
         float w_l = 0.70710678f * (1.0f - pan);
         float w_r = 0.70710678f * (1.0f + pan);
 
-        float sig_l = rain_veil * (0.85f + 0.12f * gust) + pitter_sig * w_l + patter_sig * 0.80f;
-        float sig_r = rain_veil * (0.85f - 0.12f * gust) + pitter_sig * w_r + patter_sig * 1.20f;
+        float sig_l = rain_veil * (0.85f + 0.12f * gust) + pitter_sig * w_l + patter_sig * 0.38f;
+        float sig_r = rain_veil * (0.85f - 0.12f * gust) + pitter_sig * w_r + patter_sig * 0.52f;
 
         float mid = 0.5f * (sig_l + sig_r);
         float side = 0.5f * (sig_l - sig_r) * (0.45f + 1.15f * space_n);

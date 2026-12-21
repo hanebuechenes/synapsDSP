@@ -215,7 +215,7 @@ static synaps_dsp_status_t water_bach_process(synaps_dsp_instance_t* instance, c
     float inv_sr = (float)(1.0 / sr);
     float smooth_coeff = 1.0f - expf(-inv_sr / 0.02f);
 
-    float glint_lp_a = 1.0f - expf(-WATER_BACH_TWO_PI * 6400.0f * inv_sr);
+    float glint_lp_a = 1.0f - expf(-WATER_BACH_TWO_PI * 4600.0f * inv_sr);
     float glint_hp_a = 1.0f - expf(-WATER_BACH_TWO_PI * 2100.0f * inv_sr);
 
     float* out_l = ctx->audio_out[0];
@@ -306,8 +306,8 @@ static synaps_dsp_status_t water_bach_process(synaps_dsp_instance_t* instance, c
         float w_l = 0.70710678f * (1.0f - pan);
         float w_r = 0.70710678f * (1.0f + pan);
 
-        float sig_l = brook_bed * (0.86f + 0.10f * stream_lfo) + bub_sig * w_l + glint_sig * 0.85f;
-        float sig_r = brook_bed * (0.86f - 0.10f * stream_lfo) + bub_sig * w_r + glint_sig * 1.15f;
+        float sig_l = brook_bed * (0.86f + 0.10f * stream_lfo) + bub_sig * w_l + glint_sig * 0.42f;
+        float sig_r = brook_bed * (0.86f - 0.10f * stream_lfo) + bub_sig * w_r + glint_sig * 0.55f;
 
         float mid = 0.5f * (sig_l + sig_r);
         float side = 0.5f * (sig_l - sig_r) * (0.45f + 1.15f * space_n);

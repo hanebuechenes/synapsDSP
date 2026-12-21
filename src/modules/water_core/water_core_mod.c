@@ -213,7 +213,7 @@ static synaps_dsp_status_t water_core_process(synaps_dsp_instance_t* instance, c
     float inv_sr = (float)(1.0 / sr);
     float smooth_coeff = 1.0f - expf(-inv_sr / 0.02f);
 
-    float spray_lp_a = 1.0f - expf(-WATER_CORE_TWO_PI * 5200.0f * inv_sr);
+    float spray_lp_a = 1.0f - expf(-WATER_CORE_TWO_PI * 4000.0f * inv_sr);
     float spray_hp_a = 1.0f - expf(-WATER_CORE_TWO_PI * 1400.0f * inv_sr);
 
     float* out_l = ctx->audio_out[0];
@@ -300,10 +300,10 @@ static synaps_dsp_status_t water_core_process(synaps_dsp_instance_t* instance, c
 
         float sig_l = current_sig * (0.85f + 0.12f * flow_lfo)
                     + bub_sig * (0.75f + 0.25f * pan)
-                    + spray_sig * (0.75f + 0.25f * pan);
+                    + spray_sig * (0.38f + 0.12f * pan);
         float sig_r = current_sig * (0.85f - 0.12f * flow_lfo)
                     + bub_sig * (0.75f - 0.25f * pan)
-                    + spray_sig * (0.75f - 0.25f * pan);
+                    + spray_sig * (0.38f - 0.12f * pan);
 
         float mid = 0.5f * (sig_l + sig_r);
         float side = 0.5f * (sig_l - sig_r) * (0.45f + 1.15f * space_n);
