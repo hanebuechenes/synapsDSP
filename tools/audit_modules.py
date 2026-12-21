@@ -213,6 +213,46 @@ def main() -> int:
             "issues": issues,
         })
 
+    
+# synaps_wave3_metrics
+def _compute_acoustic_metrics(row):
+    peak = float(row.get("peak") or 0.0)
+    rms = float(row.get("rms") or 0.0)
+    if rms <= 1e-12:
+        return None, None, None
+    import math
+    crest_db = round(20.0 * math.log10(max(peak, 1e-12) / rms), 2)
+    samples = row.get("samples_l") or []
+    samples_r = row.get("samples_r") or []
+    if len(samples) < 2:
+        return crest_db, None, None
+    diff_e = 0.0
+    tot_e = samples[0] * samples[0]
+    prev = samples[0]
+    for v in samples[1:]:
+        tot_e += v * v
+        d = v - prev
+        diff_e += d * d
+        prev = v
+    hf_ratio = round(min(1.0, (diff_e / max(tot_e, 1e-12)) * 0.25), 4)
+    lr_corr = None
+    if len(samples_r) == len(samples):
+        n = len(samples)
+        ml = sum(samples) / n
+        mr = sum(samples_r) / n
+        num = dl = dr = 0.0
+        for a, b in zip(samples, samples_r):
+            da, db = a - ml, b - mr
+            num += da * db; dl += da * da; dr += db * db
+        den = math.sqrt(dl * dr)
+        if den > 1e-12:
+            lr_corr = round(max(-1.0, min(1.0, num / den)), 4)
+    return crest_db, lr_corr, hf_ratio
+    for _r in report:
+        _c, _l, _h = _compute_acoustic_metrics(_r)
+        _r["crest_db"] = _c
+        _r["lr_corr"] = _l
+        _r["high_band_ratio"] = _h
     out_path = ROOT / "audit_report.json"
     out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Geprueft: {len(report)} | rt_safe={counts['rt_safe']} | rough={counts['rough']} | stub={counts['stub']}")
