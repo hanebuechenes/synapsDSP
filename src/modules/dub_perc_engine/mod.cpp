@@ -5,7 +5,7 @@
 
 #include <algorithm>
 #include <cmath>
-#include "/home/cyrano/data/cloud.local.lan/3CODE/apps/synapsDSP/src/modules/deep_drums/deep_drum_common.h"
+#include "../deep_drums/deep_drum_common.h"
 
 extern "C" {
 
@@ -95,8 +95,14 @@ void synaps_mod_process_stereo(void* handle, float* left, float* right, int num_
 
         const float out = static_cast<float>(sig);
         const float out_s = static_cast<float>(sig);
-        left[i] = std::isfinite(out_s) ? out_s : 0.0f;
-        right[i] = std::isfinite(out) ? (out * 0.96f) : 0.0f;
+        // SYNAPS_DRUM_LP_GUARD
+        double _raw_l = static_cast<double>(std::isfinite(out_s) ? out_s : 0.0f);
+        double _raw_r = static_cast<double>(std::isfinite(out) ? (out * 0.96f) : 0.0f);
+        s->lp += 0.34 * (0.5 * (_raw_l + _raw_r) - s->lp);
+        double _mix_l = 0.60 * _raw_l + 0.40 * s->lp;
+        double _mix_r = 0.60 * _raw_r + 0.40 * s->lp;
+        left[i] = static_cast<float>(std::isfinite(_mix_l) ? std::clamp(_mix_l, -0.98, 0.98) : 0.0);
+        right[i] = static_cast<float>(std::isfinite(_mix_r) ? std::clamp(_mix_r, -0.98, 0.98) : 0.0);
     }
 }
 
