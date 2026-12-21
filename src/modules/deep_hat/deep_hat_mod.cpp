@@ -35,6 +35,9 @@ struct synaps_dsp_instance {
     float lp_state = 0.0f;
     float hp_lp_state = 0.0f;
     float out_lp_state = 0.0f;
+    double hp_z1 = 0.0, hp_z2 = 0.0;
+    double lp_z1 = 0.0, lp_z2 = 0.0;
+    double bp_z1 = 0.0, bp_z2 = 0.0;
 
     void retrigger(float vel) {
         velocity = std::clamp(vel, 0.05f, 1.0f);
@@ -53,9 +56,11 @@ struct synaps_dsp_instance {
         rng.seed(seed);
         phases.fill(0.0);
         env = 0.0f;
+        declick_env = 1.0f;
         lp_state = 0.0f;
         hp_lp_state = 0.0f;
         out_lp_state = 0.0f;
+        hp_z1 = hp_z2 = lp_z1 = lp_z2 = bp_z1 = bp_z2 = 0.0;
         pitch_cv = 0.0f;
         gate_high = false;
     }
@@ -129,7 +134,7 @@ struct synaps_dsp_instance {
         const float noise_amt = std::clamp(params[PARAM_NOISE], 0.0f, 1.0f);
         const float lpf_norm  = std::clamp(params[PARAM_LPF], 0.0f, 1.0f);
         const float spread    = 1.0f + std::clamp(params[PARAM_INHARM], 0.0f, 1.0f) * 0.25f;
-        const float gain      = std::clamp(params[PARAM_LEVEL], 0.0f, 1.5f) * velocity * 0.52f;
+        const float gain      = std::clamp(params[PARAM_LEVEL], 0.0f, 1.5f) * velocity * 1.15f;
 
         const float dec_s  = 0.015f + std::pow(dec_norm, 1.65f) * 0.40f;
         const float k_env  = std::exp(-1.0f / (dec_s * eff_sr));
@@ -141,9 +146,7 @@ struct synaps_dsp_instance {
         const float g_lp  = std::tan(kPi * lp_hz / eff_sr);
 
         static constexpr float kRatios[6] = {1.0f, 1.342f, 1.618f, 1.912f, 2.387f, 2.915f};
-        double hp_z1 = 0.0, hp_z2 = 0.0;
-        double lp_z1 = 0.0, lp_z2 = 0.0;
-        double snap_env = (env > 0.0f) ? 1.0 : 0.0;
+        const double k_declick = 1.0 - std::exp(-1.0 / (0.0025 * eff_sr));
 
         for (uint32_t i = 0; i < ctx->num_frames; ++i) {
             double metal = 0.0;
@@ -152,13 +155,16 @@ struct synaps_dsp_instance {
                 const double f = static_cast<double>(base_hz) * ratio;
                 phases[m] += f / static_cast<double>(eff_sr);
                 if (phases[m] >= 1.0) phases[m] -= std::floor(phases[m]);
-                const double sq = (std::sin(kTwoPi * phases[m] * (1.0 + 0.07 * m)) >= 0.0) ? 1.0 : -1.0;
+                const double ph_m = kTwoPi * phases[m] * (1.0 + 0.05 * m);
+                const double sq = 0.72 * std::sin(ph_m) + 0.28 * std::sin(2.0 * ph_m + 0.4 * m);
                 metal += sq * (0.20 / (1.0 + 0.14 * m));
             }
             const double noise = static_cast<double>(rng.next_unit()) * 2.0 - 1.0;
-            const double env_d = static_cast<double>(env);
+            declick_env += (1.0f - declick_env) * static_cast<float>(k_declick);
+            const double env_d = static_cast<double>(env) * static_cast<double>(declick_env);
+            double snap_d = (env > 0.0f) ? std::pow(static_cast<double>(env), 14.0) : 0.0;
             double sig = (metal * (0.20 + 0.80 * metal_amt) + noise * (0.20 + 0.80 * noise_amt)) * env_d;
-            sig += noise * snap_env * 0.28;
+            sig += noise * snap_d * 0.06;
 
             const double a1_hp = 1.0 / (1.0 + g_hp * (g_hp + 0.50));
             const double v3_hp = sig - hp_z2;
@@ -178,11 +184,12 @@ struct synaps_dsp_instance {
             const double sat = std::tanh(v2_lp * 1.45) / std::tanh(1.45);
             const float sample = synaps_deep_drums::soft_sat(static_cast<float>(sat * gain), 0.12f) * 0.88f;
 
-            out_l[i] = sample;
-            if (out_r) out_r[i] = sample;
+            const float side = static_cast<float>((lp_z1 - lp_z2) * 0.14 * 0.35f);
+            out_l[i] = std::clamp(sample + side, -1.0f, 1.0f);
+            if (out_r) out_r[i] = std::clamp(sample - side, -1.0f, 1.0f);
 
             env = static_cast<float>(env_d * k_env);
-            snap_env *= k_snap;
+            snap_d *= k_snap;
         }
         return SYNAPS_DSP_OK;
     }

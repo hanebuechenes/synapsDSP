@@ -523,8 +523,8 @@
     "rms": 0.0,
     "bad_samples": 0,
     "issues": [
-      "triggered_by_ev_type=1(rms=0.0471)",
-      "triggered_only(rms=0.0471)"
+      "triggered_by_ev_type=1(rms=0.0056)",
+      "triggered_only(rms=0.0056)"
     ]
   },
   {

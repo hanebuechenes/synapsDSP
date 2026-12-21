@@ -1,5 +1,7 @@
 CC ?= gcc
 CFLAGS := -O2 -Wall -Wextra -std=c11 -Iinclude
+CXX ?= g++
+CXXFLAGS := -O2 -Wall -Wextra -std=c++17 -Iinclude
 LDFLAGS_HOST := -ldl -lm
 LDFLAGS_MOD := -fPIC -shared -lm
 
@@ -643,56 +645,56 @@ $(TAPE_ECHO_SO): src/modules/tape_echo/tape_echo_mod.c include/synaps_dsp.h | mo
 modules/tape_echo.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(CHAIN_FILTER_SO): src/modules/chain_filter/chain_filter_mod.c include/synaps_dsp.h | modules/chain_filter.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+$(CHAIN_FILTER_SO): src/modules/chain_filter/chain_filter_mod.cpp include/synaps_dsp.h include/synaps_dsp_core.hpp | modules/chain_filter.synapsdsp/bin/linux_x86_64
+	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/chain_filter.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(CHAIN_REVERB_SO): src/modules/chain_reverb/chain_reverb_mod.c include/synaps_dsp.h | modules/chain_reverb.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+$(CHAIN_REVERB_SO): src/modules/chain_reverb/chain_reverb_mod.cpp include/synaps_dsp.h include/synaps_dsp_core.hpp | modules/chain_reverb.synapsdsp/bin/linux_x86_64
+	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/chain_reverb.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(CHAIN_DELAY_SO): src/modules/chain_delay/chain_delay_mod.c include/synaps_dsp.h | modules/chain_delay.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+$(CHAIN_DELAY_SO): src/modules/chain_delay/chain_delay_mod.cpp include/synaps_dsp.h include/synaps_dsp_core.hpp | modules/chain_delay.synapsdsp/bin/linux_x86_64
+	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/chain_delay.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(CHAIN_SATURATOR_SO): src/modules/chain_saturator/chain_saturator_mod.c include/synaps_dsp.h | modules/chain_saturator.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+$(CHAIN_SATURATOR_SO): src/modules/chain_saturator/chain_saturator_mod.cpp include/synaps_dsp.h include/synaps_dsp_core.hpp | modules/chain_saturator.synapsdsp/bin/linux_x86_64
+	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/chain_saturator.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(CHAIN_COMP_SO): src/modules/chain_comp/chain_comp_mod.c include/synaps_dsp.h | modules/chain_comp.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+$(CHAIN_COMP_SO): src/modules/chain_comp/chain_comp_mod.cpp include/synaps_dsp.h include/synaps_dsp_core.hpp | modules/chain_comp.synapsdsp/bin/linux_x86_64
+	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/chain_comp.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(CHAIN_PHASER_SO): src/modules/chain_phaser/chain_phaser_mod.c include/synaps_dsp.h | modules/chain_phaser.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+$(CHAIN_PHASER_SO): src/modules/chain_phaser/chain_phaser_mod.cpp include/synaps_dsp.h include/synaps_dsp_core.hpp | modules/chain_phaser.synapsdsp/bin/linux_x86_64
+	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/chain_phaser.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(CHAIN_CHORUS_SO): src/modules/chain_chorus/chain_chorus_mod.c include/synaps_dsp.h | modules/chain_chorus.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+$(CHAIN_CHORUS_SO): src/modules/chain_chorus/chain_chorus_mod.cpp include/synaps_dsp.h include/synaps_dsp_core.hpp | modules/chain_chorus.synapsdsp/bin/linux_x86_64
+	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/chain_chorus.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(CHAIN_BITCRUSHER_SO): src/modules/chain_bitcrusher/chain_bitcrusher_mod.c include/synaps_dsp.h | modules/chain_bitcrusher.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+$(CHAIN_BITCRUSHER_SO): src/modules/chain_bitcrusher/chain_bitcrusher_mod.cpp include/synaps_dsp.h include/synaps_dsp_core.hpp | modules/chain_bitcrusher.synapsdsp/bin/linux_x86_64
+	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/chain_bitcrusher.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(CHAIN_DUCK_SO): src/modules/chain_duck/chain_duck_mod.c include/synaps_dsp.h | modules/chain_duck.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+$(CHAIN_DUCK_SO): src/modules/chain_duck/chain_duck_mod.cpp include/synaps_dsp.h include/synaps_dsp_core.hpp | modules/chain_duck.synapsdsp/bin/linux_x86_64
+	$(CXX) $(CXXFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/chain_duck.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
