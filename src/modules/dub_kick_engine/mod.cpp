@@ -5,7 +5,7 @@
 
 #include <algorithm>
 #include <cmath>
-#include "/home/cyrano/data/cloud.local.lan/3CODE/apps/synapsDSP/src/modules/deep_drums/deep_drum_common.h"
+#include "modules/deep_drums/deep_drum_common.h"
 
 extern "C" {
 
