@@ -98,7 +98,7 @@ void synaps_mod_process_stereo(void* handle, float* left, float* right, int num_
         const double lp_body = s->svf_a.process(body + sub + click).lp;
         const double drv = std::clamp(0.18 + 0.52 * static_cast<double>(s->drive), 0.0, 1.0);
         double sig = synaps_deep_drums::soft_sat(static_cast<float>(lp_body * 1.12), static_cast<float>(drv));
-        sig = s->dc.process(sig, sr_safe, 16.0) * 0.56;
+        sig = s->dc.process(sig, sr_safe, 40.0) * 0.56;
 
         const float out = static_cast<float>(sig);
         const float out_s = static_cast<float>(sig);
