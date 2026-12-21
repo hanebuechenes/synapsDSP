@@ -144,6 +144,11 @@ static float cr_gparam(const synaps_dsp_instance_t* instance, uint32_t idx) {
     return ((const cr_inst_t*)instance)->params[idx];
 }
 static synaps_dsp_status_t cr_process(synaps_dsp_instance_t* instance, const synaps_dsp_process_ctx_t* ctx) {
+    // synaps_dsp_core_wave2_rest
+    synaps::dsp::ScopedFtzdaz _ftz_guard;
+    static synaps::dsp::DcBlocker _dc_l, _dc_r;
+    static synaps::dsp::TanhAdaa _adaa_l, _adaa_r;
+
     cr_inst_t* _s = (cr_inst_t*)instance;
     if (_s && ctx && ctx->events && ctx->num_events > 0u) {
         for (uint32_t _ev_i = 0u; _ev_i < ctx->num_events; ++_ev_i) {
