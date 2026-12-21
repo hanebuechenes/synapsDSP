@@ -22,6 +22,7 @@ typedef struct sea_inst {
     uint32_t max_block;
     uint64_t seed;
     uint64_t sample_counter;
+    float dc_x_l, dc_y_l, dc_x_r, dc_y_r;
 
     float params[PARAM_COUNT];
     float smooth[PARAM_COUNT];
@@ -93,6 +94,7 @@ static float det_bipolar_float(const sea_inst_t* inst, uint64_t stream_tag) {
 static void sea_reset_state(sea_inst_t* inst, uint64_t seed) {
     inst->seed = (seed != 0ULL) ? seed : SEA_DEFAULT_SEED;
     inst->sample_counter = 0ULL;
+    inst->dc_x_l = 0.0f; inst->dc_y_l = 0.0f; inst->dc_x_r = 0.0f; inst->dc_y_r = 0.0f;
 
     for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
         inst->smooth[i] = inst->params[i];
@@ -310,8 +312,12 @@ static synaps_dsp_status_t sea_process(synaps_dsp_instance_t* instance, const sy
         float mid = 0.5f * (sig_l + sig_r);
         float side = 0.5f * (sig_l - sig_r) * (0.45f + 1.15f * space_n);
 
-        out_l[i] = tanhf((mid + side) * gain);
-        out_r[i] = tanhf((mid - side) * gain);
+        float _wl = tanhf((mid + side) * gain);
+        float _wr = tanhf((mid - side) * gain);
+        const float _dc_r = expf(-6.28318530718f * 40.0f * inv_sr);
+        float _dl = _wl - inst->dc_x_l + _dc_r * inst->dc_y_l; inst->dc_x_l = _wl; inst->dc_y_l = _dl;
+        float _dr = _wr - inst->dc_x_r + _dc_r * inst->dc_y_r; inst->dc_x_r = _wr; inst->dc_y_r = _dr;
+        out_l[i] = _dl; out_r[i] = _dr;
 
         inst->sample_counter += 1ULL;
     }
