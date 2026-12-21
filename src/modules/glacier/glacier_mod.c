@@ -103,6 +103,7 @@ typedef struct gl_inst {
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
+    float rm_dc_xl; float rm_dc_yl; float rm_dc_xr; float rm_dc_yr;
 
     int last_trig_high;
     synaps_adda_state_t adda_l;
@@ -318,6 +319,7 @@ static void gl_reset_state(gl_inst_t* inst, uint64_t seed) {
     inst->dc_x_r = 0.0f;
     inst->dc_y_l = 0.0f;
     inst->dc_y_r = 0.0f;
+    inst->rm_dc_xl = 0.0f; inst->rm_dc_yl = 0.0f; inst->rm_dc_xr = 0.0f; inst->rm_dc_yr = 0.0f;
 
     inst->last_trig_high = 0;
 
@@ -646,8 +648,16 @@ static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
         float wet = clampf(0.26f + space * 0.54f, 0.0f, 0.74f);
         float dry = 1.0f - 0.14f * wet;
 
-        inst->room_l[room_idx] = soft_clip(sum_l * 0.58f + inst->diff_lp_r * fb * 0.65f + inst->diff_lp_l * fb * 0.35f, 0.90f);
-        inst->room_r[room_idx] = soft_clip(sum_r * 0.58f + inst->diff_lp_l * fb * 0.65f + inst->diff_lp_r * fb * 0.35f, 0.90f);
+        {
+            float rl_in = sum_l * 0.58f + inst->diff_lp_r * fb * 0.65f + inst->diff_lp_l * fb * 0.35f;
+            float rr_in = sum_r * 0.58f + inst->diff_lp_l * fb * 0.65f + inst->diff_lp_r * fb * 0.35f;
+            float rdl = rl_in - inst->rm_dc_xl + dc_r * inst->rm_dc_yl;
+            float rdr = rr_in - inst->rm_dc_xr + dc_r * inst->rm_dc_yr;
+            inst->rm_dc_xl = rl_in; inst->rm_dc_yl = rdl;
+            inst->rm_dc_xr = rr_in; inst->rm_dc_yr = rdr;
+            inst->room_l[room_idx] = soft_clip(rdl, 0.90f);
+            inst->room_r[room_idx] = soft_clip(rdr, 0.90f);
+        }
         room_idx = (room_idx + 1u) % room_len;
 
         float mix_l = sum_l * dry + inst->diff_lp_l * wet;
