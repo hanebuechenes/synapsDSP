@@ -3,3 +3,5 @@ build/
 *.so
 *.wav
 stress_report.json
+__pycache__/
+*.py[cod]
