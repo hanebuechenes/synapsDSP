@@ -15,6 +15,9 @@ struct synaps_dsp_instance {
     float params[4] = {0.85f, 0.35f, 0.45f, 0.55f};
     bool pending_trig = false;
     float pending_vel = 0.85f;
+    float dc_x = 0.0f;
+    float dc_y = 0.0f;
+    float sr = 48000.0f;
 };
 
 namespace {
@@ -82,6 +85,9 @@ synaps_dsp_status_t drum_set_sample_rate(
 ) {
     if (!instance || sample_rate <= 0.0) return SYNAPS_DSP_ERR_INVALID_ARG;
     instance->sample_rate = sample_rate;
+    instance->sr = static_cast<float>(sample_rate);
+    instance->dc_x = 0.0f;
+    instance->dc_y = 0.0f;
     if (max_block_size > 0) instance->max_block = max_block_size;
     instance->engine.Init(static_cast<float>(sample_rate));
     apply_params(instance);
@@ -164,6 +170,12 @@ synaps_dsp_status_t drum_process(synaps_dsp_instance_t *instance, const synaps_d
 
         float s = instance->engine.Process(false);
         s = sanitize(std::tanh(s * gain * 1.10f));
+        const float dc_sr = (instance->sr > 1000.0f) ? instance->sr : 48000.0f;
+        const float dc_pole = std::exp(-6.28318530718f * 40.0f / dc_sr);
+        const float dc_out = s - instance->dc_x + dc_pole * instance->dc_y;
+        instance->dc_x = s;
+        instance->dc_y = dc_out;
+        s = sanitize(dc_out);
         out_l[i] = s;
         out_r[i] = s;
     }
