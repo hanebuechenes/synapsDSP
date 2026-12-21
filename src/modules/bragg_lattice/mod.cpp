@@ -145,8 +145,12 @@ void synaps_mod_process_stereo(void* p, float* l, float* r, int n) {
         s->d_r[s->idx] = std::tanh(0.65 * dr + 0.35 * wet * wl);
         s->idx = (s->idx + 1) & 4095;
 
-        float ol = static_cast<float>(0.850 * ((1.0 - wet) * dl + wet * wl));
-        float or_ = static_cast<float>(0.850 * ((1.0 - wet) * dr + wet * wr));
+        s->lp_l = 0.72 * s->lp_l + 0.28 * ((1.0 - wet) * dl + wet * wl);
+        s->lp_r = 0.72 * s->lp_r + 0.28 * ((1.0 - wet) * dr + wet * wr);
+        float ol = static_cast<float>(0.850 * s->lp_l);
+        float or_ = static_cast<float>(0.850 * s->lp_r);
+        if (ol > 0.98f || ol < -0.98f) ol = 0.98f * std::tanh(ol);
+        if (or_ > 0.98f || or_ < -0.98f) or_ = 0.98f * std::tanh(or_);
         l[i] = std::isfinite(ol) ? ol : 0.0f;
         r[i] = std::isfinite(or_) ? or_ : 0.0f;
     }
