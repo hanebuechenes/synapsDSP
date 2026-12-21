@@ -158,7 +158,8 @@ all:  \
 	$(DEEP_KICK_SO) \
 	$(DEEP_SUB_SO) \
 	$(DEEP_HAT_SO) \
-	$(DEEP_PERC_SO)
+	$(DEEP_PERC_SO) \
+	$(DEEP_SNARE_SO)
 
 $(DELAY_SO): src/modules/stereo_delay/stereo_delay_mod.c include/synaps_dsp.h | modules/stereo_delay.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
