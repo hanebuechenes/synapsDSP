@@ -35,8 +35,8 @@ synaps_dsp_status_t cpp_create(double sample_rate, uint32_t max_block_frames, sy
     if (!inst) return SYNAPS_DSP_ERR_ALLOC;
     inst->api = c_api;
     inst->sr = sample_rate;
-    inst->dc_l.set_cutoff_hz(20.0f, sample_rate);
-    inst->dc_r.set_cutoff_hz(20.0f, sample_rate);
+    inst->dc_l.set_cutoff_hz(35.0f, sample_rate);
+    inst->dc_r.set_cutoff_hz(35.0f, sample_rate);
     synaps_dsp_status_t st = c_api->create(sample_rate, max_block_frames, &inst->inner);
     if (st != SYNAPS_DSP_OK || !inst->inner) {
         delete inst;
@@ -68,8 +68,8 @@ synaps_dsp_status_t cpp_set_sample_rate(synaps_dsp_instance_t* instance, double 
     if (!instance || !(sample_rate > 0.0) || max_block_frames == 0u) return SYNAPS_DSP_ERR_INVALID_ARG;
     auto* inst = reinterpret_cast<CppCoreInstance*>(instance);
     inst->sr = sample_rate;
-    inst->dc_l.set_cutoff_hz(20.0f, sample_rate);
-    inst->dc_r.set_cutoff_hz(20.0f, sample_rate);
+    inst->dc_l.set_cutoff_hz(35.0f, sample_rate);
+    inst->dc_r.set_cutoff_hz(35.0f, sample_rate);
     inst->dc_l.reset();
     inst->dc_r.reset();
     if (inst->api && inst->api->set_sample_rate && inst->inner) {
@@ -117,9 +117,18 @@ synaps_dsp_status_t cpp_process(synaps_dsp_instance_t* instance, const synaps_ds
     if (st == SYNAPS_DSP_OK && ctx->audio_out && ctx->num_frames > 0u) {
         float* l = ctx->audio_out[0];
         float* r = ctx->audio_out[1] ? ctx->audio_out[1] : nullptr;
+// --- SAFETY_HEADROOM_LIMIT ---
         for (uint32_t i = 0; i < ctx->num_frames; ++i) {
-            if (l) l[i] = inst->dc_l.process(l[i]);
-            if (r) r[i] = inst->dc_r.process(r[i]);
+            if (l) {
+                float v = inst->dc_l.process(l[i]);
+                if (v > 0.98f || v < -0.98f) v = 0.98f * std::tanh(v);
+                l[i] = v;
+            }
+            if (r) {
+                float v = inst->dc_r.process(r[i]);
+                if (v > 0.98f || v < -0.98f) v = 0.98f * std::tanh(v);
+                r[i] = v;
+            }
         }
     }
     return st;
