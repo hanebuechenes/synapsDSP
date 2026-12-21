@@ -336,7 +336,7 @@ static synaps_dsp_status_t mag_process(synaps_dsp_instance_t* instance,
     float* out_l = ctx->audio_out[0];
     float* out_r = ctx->audio_out[1];
     float smooth_a = clampf(1.0f - expf(-inv_sr / 0.015f), 0.0005f, 0.25f);
-    float dc_pole = expf(-MAG_TWO_PI * 16.0f * inv_sr);
+    float dc_pole = expf(-MAG_TWO_PI * 40.0f * inv_sr);
 
     for (uint32_t e = 0u; e < ctx->num_events; ++e) {
         const synaps_dsp_event_t* ev = &ctx->events[e];
@@ -519,17 +519,20 @@ static synaps_dsp_status_t mag_process(synaps_dsp_instance_t* instance,
         instance->lp_l += lp_alpha * (res_mix_l - instance->lp_l);
         instance->lp_r += lp_alpha * (res_mix_r - instance->lp_r);
 
-        float dc_l = instance->lp_l - instance->dc_x_l + dc_pole * instance->dc_y_l;
-        instance->dc_x_l = instance->lp_l;
+        float gain = (level_n <= 0.01f) ? 0.0f : (powf(level_n, 0.72f) * 1.65f);
+        float pre_l = soft_clip(instance->lp_l * gain, 0.90f);
+        float pre_r = soft_clip(instance->lp_r * gain, 0.90f);
+
+        float dc_l = pre_l - instance->dc_x_l + dc_pole * instance->dc_y_l;
+        instance->dc_x_l = pre_l;
         instance->dc_y_l = dc_l;
 
-        float dc_r_val = instance->lp_r - instance->dc_x_r + dc_pole * instance->dc_y_r;
-        instance->dc_x_r = instance->lp_r;
+        float dc_r_val = pre_r - instance->dc_x_r + dc_pole * instance->dc_y_r;
+        instance->dc_x_r = pre_r;
         instance->dc_y_r = dc_r_val;
 
-        float gain = (level_n <= 0.01f) ? 0.0f : (powf(level_n, 0.72f) * 1.65f);
-        out_l[i] = soft_clip(dc_l * gain, 0.90f);
-        out_r[i] = soft_clip(dc_r_val * gain, 0.90f);
+        out_l[i] = soft_clip(dc_l, 0.95f);
+        out_r[i] = soft_clip(dc_r_val, 0.95f);
     }
 
     return SYNAPS_DSP_OK;

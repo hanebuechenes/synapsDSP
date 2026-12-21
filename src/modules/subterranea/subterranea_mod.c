@@ -322,7 +322,7 @@ static synaps_dsp_status_t sub_process(synaps_dsp_instance_t* instance,
     float* out_r = ctx->audio_out[1];
     float smooth_a = clampf(1.0f - expf(-inv_sr / 0.015f), 0.0005f, 0.25f);
     float drip_decay = expf(-1.0f / (0.048f * (float)sr));
-    float dc_pole = expf(-SUB_TWO_PI * 16.0f * inv_sr);
+    float dc_pole = expf(-SUB_TWO_PI * 40.0f * inv_sr);
 
     for (uint32_t e = 0u; e < ctx->num_events; ++e) {
         const synaps_dsp_event_t* ev = &ctx->events[e];
