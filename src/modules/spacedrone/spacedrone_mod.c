@@ -533,16 +533,15 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
             harm_res_r * 0.25f
         ) * env_scale;
 
-        float dc_l = mix_l - inst->dc_x_l + dc_r * inst->dc_y_l;
-        inst->dc_x_l = mix_l;
-        inst->dc_y_l = dc_l;
-        float dc_r_val = mix_r - inst->dc_x_r + dc_r * inst->dc_y_r;
-        inst->dc_x_r = mix_r;
-        inst->dc_y_r = dc_r_val;
-
         float out_gain = (level_norm <= 0.01f) ? 0.0f : (powf(level_norm, 0.72f) * 1.95f);
-        out_l[i] = soft_limit(dc_l * out_gain, 0.88f);
-        out_r[i] = soft_limit(dc_r_val * out_gain, 0.88f);
+        float pre_l = soft_limit(mix_l * out_gain, 0.88f);
+        float pre_r = soft_limit(mix_r * out_gain, 0.88f);
+        float dc_l = pre_l - inst->dc_x_l + dc_r * inst->dc_y_l;
+        inst->dc_x_l = pre_l; inst->dc_y_l = dc_l;
+        float dc_r_val = pre_r - inst->dc_x_r + dc_r * inst->dc_y_r;
+        inst->dc_x_r = pre_r; inst->dc_y_r = dc_r_val;
+        out_l[i] = soft_limit(dc_l, 0.88f);
+        out_r[i] = soft_limit(dc_r_val, 0.88f);
     }
 
     return SYNAPS_DSP_OK;

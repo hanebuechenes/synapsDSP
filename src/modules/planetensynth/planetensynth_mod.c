@@ -337,18 +337,16 @@ static synaps_dsp_status_t planet_process(synaps_dsp_instance_t* instance, const
         float raw_r = mid - side;
 
         float dc_r = expf(-PLANET_TWO_PI * 40.0f * inv_sr);
-        float dc_l = raw_l - inst->dc_x_l + dc_r * inst->dc_y_l;
-        inst->dc_x_l = raw_l;
-        inst->dc_y_l = dc_l;
-
-        float dc_r_val = raw_r - inst->dc_x_r + dc_r * inst->dc_y_r;
-        inst->dc_x_r = raw_r;
-        inst->dc_y_r = dc_r_val;
-
         float lvl = clampf(inst->smooth[PARAM_LEVEL], 0.0f, 1.0f);
         float out_gain = (lvl <= 0.01f) ? 0.0f : (powf(lvl, 0.72f) * 1.20f);
-        out_l[i] = soft_clip(dc_l * out_gain, 0.72f);
-        out_r[i] = soft_clip(dc_r_val * out_gain, 0.72f);
+        float pre_l = soft_clip(raw_l * out_gain, 0.72f);
+        float pre_r = soft_clip(raw_r * out_gain, 0.72f);
+        float dc_l = pre_l - inst->dc_x_l + dc_r * inst->dc_y_l;
+        inst->dc_x_l = pre_l; inst->dc_y_l = dc_l;
+        float dc_r_val = pre_r - inst->dc_x_r + dc_r * inst->dc_y_r;
+        inst->dc_x_r = pre_r; inst->dc_y_r = dc_r_val;
+        out_l[i] = soft_clip(dc_l, 0.72f);
+        out_r[i] = soft_clip(dc_r_val, 0.72f);
 
         inst->sample_counter += 1ULL;
     }
