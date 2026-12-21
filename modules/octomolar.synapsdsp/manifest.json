@@ -41,5 +41,153 @@
   "default_preset": "01_hypnotic_cluster",
   "binaries": {
     "linux_x86_64": "bin/linux_x86_64/liboctomolar_mod.so"
-  }
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "chord_semis",
+      "name": "Chord MIDI",
+      "group": "pitch",
+      "unit": "midi",
+      "curve": "linear",
+      "min": 24.0,
+      "max": 84.0,
+      "default": 48.0,
+      "step": 1.0
+    },
+    {
+      "index": 1,
+      "id": "detune",
+      "name": "Detune",
+      "group": "osc",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.22,
+      "step": 0.01
+    },
+    {
+      "index": 2,
+      "id": "sub_mix",
+      "name": "Sub Mix",
+      "group": "sub",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "step": 0.01
+    },
+    {
+      "index": 3,
+      "id": "cutoff",
+      "name": "Cutoff",
+      "group": "filter",
+      "unit": "norm",
+      "curve": "exp",
+      "min": 0.05,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01
+    },
+    {
+      "index": 4,
+      "id": "decay",
+      "name": "Decay",
+      "group": "env",
+      "unit": "s",
+      "curve": "exp",
+      "min": 0.1,
+      "max": 8.0,
+      "default": 1.4,
+      "step": 0.05
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "group": "out",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.65,
+      "step": 0.01
+    }
+  ],
+  "param_specs": [
+    {
+      "index": 0,
+      "id": "chord_semis",
+      "name": "Chord MIDI",
+      "group": "pitch",
+      "unit": "midi",
+      "curve": "linear",
+      "min": 24.0,
+      "max": 84.0,
+      "default": 48.0,
+      "step": 1.0
+    },
+    {
+      "index": 1,
+      "id": "detune",
+      "name": "Detune",
+      "group": "osc",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.22,
+      "step": 0.01
+    },
+    {
+      "index": 2,
+      "id": "sub_mix",
+      "name": "Sub Mix",
+      "group": "sub",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "step": 0.01
+    },
+    {
+      "index": 3,
+      "id": "cutoff",
+      "name": "Cutoff",
+      "group": "filter",
+      "unit": "norm",
+      "curve": "exp",
+      "min": 0.05,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01
+    },
+    {
+      "index": 4,
+      "id": "decay",
+      "name": "Decay",
+      "group": "env",
+      "unit": "s",
+      "curve": "exp",
+      "min": 0.1,
+      "max": 8.0,
+      "default": 1.4,
+      "step": 0.05
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "group": "out",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.65,
+      "step": 0.01
+    }
+  ]
 }

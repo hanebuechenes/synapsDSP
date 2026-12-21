@@ -874,7 +874,8 @@
     "peaks_drum.synapsdsp": {
       "role": "drum",
       "family": "percussion",
-      "audit": "pending"
+      "audit": "pending",
+      "ready": true
     },
     "braids.synapsdsp": {
       "role": "synth",
@@ -894,32 +895,71 @@
     "daisysp_ladder_bass.synapsdsp": {
       "role": "bass",
       "family": "filter",
-      "audit": "rt_safe"
+      "audit": "rt_safe",
+      "ready": true
     },
     "daisysp_analog_bd.synapsdsp": {
       "role": "drum",
       "family": "percussion",
-      "audit": "rt_safe"
+      "audit": "rt_safe",
+      "ready": true
     },
     "daisysp_analog_sd.synapsdsp": {
       "role": "drum",
       "family": "percussion",
-      "audit": "rt_safe"
+      "audit": "rt_safe",
+      "ready": true
     },
     "daisysp_synth_bd.synapsdsp": {
       "role": "drum",
       "family": "percussion",
-      "audit": "rt_safe"
+      "audit": "rt_safe",
+      "ready": true
     },
     "daisysp_synth_sd.synapsdsp": {
       "role": "drum",
       "family": "percussion",
-      "audit": "rt_safe"
+      "audit": "rt_safe",
+      "ready": true
     },
     "daisysp_hihat.synapsdsp": {
       "role": "drum",
       "family": "percussion",
-      "audit": "rt_safe"
+      "audit": "rt_safe",
+      "ready": true
+    },
+    "mi_braids.synapsdsp": {
+      "ready": true
+    },
+    "mi_clouds.synapsdsp": {
+      "ready": true
+    },
+    "mi_elements.synapsdsp": {
+      "ready": true
+    },
+    "mi_grids.synapsdsp": {
+      "ready": true
+    },
+    "mi_marbles.synapsdsp": {
+      "ready": true
+    },
+    "mi_peaks.synapsdsp": {
+      "ready": true
+    },
+    "mi_plaits.synapsdsp": {
+      "ready": true
+    },
+    "mi_rings.synapsdsp": {
+      "ready": true
+    },
+    "mi_tides.synapsdsp": {
+      "ready": true
+    },
+    "mi_warps.synapsdsp": {
+      "ready": true
+    },
+    "peaks_fm_drum.synapsdsp": {
+      "ready": true
     }
   }
 }

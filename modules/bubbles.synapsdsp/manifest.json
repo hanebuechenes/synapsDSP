@@ -41,5 +41,153 @@
   "default_preset": "01_stream_cascade",
   "binaries": {
     "linux_x86_64": "bin/linux_x86_64/libbubbles_mod.so"
-  }
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "rate_hz",
+      "name": "Rate Hz",
+      "group": "hydro",
+      "unit": "hz",
+      "curve": "log",
+      "min": 0.5,
+      "max": 36.0,
+      "default": 6.0,
+      "step": 0.1
+    },
+    {
+      "index": 1,
+      "id": "chirp_oct",
+      "name": "Chirp Oct",
+      "group": "hydro",
+      "unit": "oct",
+      "curve": "linear",
+      "min": 0.25,
+      "max": 4.0,
+      "default": 1.6,
+      "step": 0.05
+    },
+    {
+      "index": 2,
+      "id": "viscosity",
+      "name": "Viscosity",
+      "group": "hydro",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01
+    },
+    {
+      "index": 3,
+      "id": "jitter",
+      "name": "Jitter",
+      "group": "hydro",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.4,
+      "step": 0.01
+    },
+    {
+      "index": 4,
+      "id": "wet",
+      "name": "Wet",
+      "group": "mix",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.85,
+      "step": 0.01
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "group": "out",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.65,
+      "step": 0.01
+    }
+  ],
+  "param_specs": [
+    {
+      "index": 0,
+      "id": "rate_hz",
+      "name": "Rate Hz",
+      "group": "hydro",
+      "unit": "hz",
+      "curve": "log",
+      "min": 0.5,
+      "max": 36.0,
+      "default": 6.0,
+      "step": 0.1
+    },
+    {
+      "index": 1,
+      "id": "chirp_oct",
+      "name": "Chirp Oct",
+      "group": "hydro",
+      "unit": "oct",
+      "curve": "linear",
+      "min": 0.25,
+      "max": 4.0,
+      "default": 1.6,
+      "step": 0.05
+    },
+    {
+      "index": 2,
+      "id": "viscosity",
+      "name": "Viscosity",
+      "group": "hydro",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01
+    },
+    {
+      "index": 3,
+      "id": "jitter",
+      "name": "Jitter",
+      "group": "hydro",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.4,
+      "step": 0.01
+    },
+    {
+      "index": 4,
+      "id": "wet",
+      "name": "Wet",
+      "group": "mix",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.85,
+      "step": 0.01
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "group": "out",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.65,
+      "step": 0.01
+    }
+  ]
 }

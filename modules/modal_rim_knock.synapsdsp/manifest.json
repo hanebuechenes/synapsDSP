@@ -40,5 +40,153 @@
   "default_preset": "01_wood_knock",
   "binaries": {
     "linux_x86_64": "bin/linux_x86_64/libmodal_rim_knock_mod.so"
-  }
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "pitch_hz",
+      "name": "Pitch Hz",
+      "group": "modal",
+      "unit": "hz",
+      "curve": "log",
+      "min": 90.0,
+      "max": 900.0,
+      "default": 265.0,
+      "step": 1.0
+    },
+    {
+      "index": 1,
+      "id": "inharm",
+      "name": "Inharm",
+      "group": "modal",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.38,
+      "step": 0.01
+    },
+    {
+      "index": 2,
+      "id": "decay_ms",
+      "name": "Decay MS",
+      "group": "env",
+      "unit": "ms",
+      "curve": "log",
+      "min": 12.0,
+      "max": 650.0,
+      "default": 95.0,
+      "step": 2.0
+    },
+    {
+      "index": 3,
+      "id": "knock",
+      "name": "Knock",
+      "group": "exc",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.55,
+      "step": 0.01
+    },
+    {
+      "index": 4,
+      "id": "spread",
+      "name": "Spread",
+      "group": "space",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.6,
+      "step": 0.01
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "group": "out",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.65,
+      "step": 0.01
+    }
+  ],
+  "param_specs": [
+    {
+      "index": 0,
+      "id": "pitch_hz",
+      "name": "Pitch Hz",
+      "group": "modal",
+      "unit": "hz",
+      "curve": "log",
+      "min": 90.0,
+      "max": 900.0,
+      "default": 265.0,
+      "step": 1.0
+    },
+    {
+      "index": 1,
+      "id": "inharm",
+      "name": "Inharm",
+      "group": "modal",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.38,
+      "step": 0.01
+    },
+    {
+      "index": 2,
+      "id": "decay_ms",
+      "name": "Decay MS",
+      "group": "env",
+      "unit": "ms",
+      "curve": "log",
+      "min": 12.0,
+      "max": 650.0,
+      "default": 95.0,
+      "step": 2.0
+    },
+    {
+      "index": 3,
+      "id": "knock",
+      "name": "Knock",
+      "group": "exc",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.55,
+      "step": 0.01
+    },
+    {
+      "index": 4,
+      "id": "spread",
+      "name": "Spread",
+      "group": "space",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.6,
+      "step": 0.01
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "group": "out",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.65,
+      "step": 0.01
+    }
+  ]
 }

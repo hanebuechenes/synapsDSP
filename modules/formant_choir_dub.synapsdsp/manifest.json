@@ -40,5 +40,153 @@
   "default_preset": "01_dub_vox",
   "binaries": {
     "linux_x86_64": "bin/linux_x86_64/libformant_choir_dub_mod.so"
-  }
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "root_midi",
+      "name": "Root MIDI",
+      "group": "pitch",
+      "unit": "midi",
+      "curve": "linear",
+      "min": 24.0,
+      "max": 72.0,
+      "default": 48.0,
+      "step": 1.0
+    },
+    {
+      "index": 1,
+      "id": "morph",
+      "name": "Morph",
+      "group": "formant",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01
+    },
+    {
+      "index": 2,
+      "id": "voices",
+      "name": "Voices",
+      "group": "osc",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.75,
+      "step": 0.01
+    },
+    {
+      "index": 3,
+      "id": "resonator",
+      "name": "Resonator",
+      "group": "formant",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.1,
+      "max": 1.0,
+      "default": 0.62,
+      "step": 0.01
+    },
+    {
+      "index": 4,
+      "id": "decay_s",
+      "name": "Decay S",
+      "group": "env",
+      "unit": "s",
+      "curve": "exp",
+      "min": 0.2,
+      "max": 10.0,
+      "default": 3.2,
+      "step": 0.1
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "group": "out",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.62,
+      "step": 0.01
+    }
+  ],
+  "param_specs": [
+    {
+      "index": 0,
+      "id": "root_midi",
+      "name": "Root MIDI",
+      "group": "pitch",
+      "unit": "midi",
+      "curve": "linear",
+      "min": 24.0,
+      "max": 72.0,
+      "default": 48.0,
+      "step": 1.0
+    },
+    {
+      "index": 1,
+      "id": "morph",
+      "name": "Morph",
+      "group": "formant",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01
+    },
+    {
+      "index": 2,
+      "id": "voices",
+      "name": "Voices",
+      "group": "osc",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.75,
+      "step": 0.01
+    },
+    {
+      "index": 3,
+      "id": "resonator",
+      "name": "Resonator",
+      "group": "formant",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.1,
+      "max": 1.0,
+      "default": 0.62,
+      "step": 0.01
+    },
+    {
+      "index": 4,
+      "id": "decay_s",
+      "name": "Decay S",
+      "group": "env",
+      "unit": "s",
+      "curve": "exp",
+      "min": 0.2,
+      "max": 10.0,
+      "default": 3.2,
+      "step": 0.1
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "group": "out",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.62,
+      "step": 0.01
+    }
+  ]
 }

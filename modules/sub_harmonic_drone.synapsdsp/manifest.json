@@ -40,5 +40,153 @@
   "default_preset": "01_abyss_sub",
   "binaries": {
     "linux_x86_64": "bin/linux_x86_64/libsub_harmonic_drone_mod.so"
-  }
+  },
+  "params": [
+    {
+      "index": 0,
+      "id": "base_hz",
+      "name": "Base Hz",
+      "group": "sub",
+      "unit": "hz",
+      "curve": "log",
+      "min": 28.0,
+      "max": 140.0,
+      "default": 48.0,
+      "step": 0.5
+    },
+    {
+      "index": 1,
+      "id": "div_mix",
+      "name": "Sub Mix",
+      "group": "sub",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01
+    },
+    {
+      "index": 2,
+      "id": "tilt",
+      "name": "Tilt",
+      "group": "tone",
+      "unit": "norm",
+      "curve": "linear",
+      "min": -1.0,
+      "max": 1.0,
+      "default": -0.45,
+      "step": 0.01
+    },
+    {
+      "index": 3,
+      "id": "drift",
+      "name": "Drift",
+      "group": "lfo",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "step": 0.01
+    },
+    {
+      "index": 4,
+      "id": "sat",
+      "name": "Sat",
+      "group": "drive",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.3,
+      "step": 0.01
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "group": "out",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.68,
+      "step": 0.01
+    }
+  ],
+  "param_specs": [
+    {
+      "index": 0,
+      "id": "base_hz",
+      "name": "Base Hz",
+      "group": "sub",
+      "unit": "hz",
+      "curve": "log",
+      "min": 28.0,
+      "max": 140.0,
+      "default": 48.0,
+      "step": 0.5
+    },
+    {
+      "index": 1,
+      "id": "div_mix",
+      "name": "Sub Mix",
+      "group": "sub",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "step": 0.01
+    },
+    {
+      "index": 2,
+      "id": "tilt",
+      "name": "Tilt",
+      "group": "tone",
+      "unit": "norm",
+      "curve": "linear",
+      "min": -1.0,
+      "max": 1.0,
+      "default": -0.45,
+      "step": 0.01
+    },
+    {
+      "index": 3,
+      "id": "drift",
+      "name": "Drift",
+      "group": "lfo",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "step": 0.01
+    },
+    {
+      "index": 4,
+      "id": "sat",
+      "name": "Sat",
+      "group": "drive",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.3,
+      "step": 0.01
+    },
+    {
+      "index": 5,
+      "id": "level",
+      "name": "Level",
+      "group": "out",
+      "unit": "norm",
+      "curve": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.68,
+      "step": 0.01
+    }
+  ]
 }
