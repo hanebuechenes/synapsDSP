@@ -13,6 +13,16 @@ def main() -> int:
 
     SR, MAX_BLOCK, FRAMES = 48000.0, 512, 4096
 
+    class Event(ctypes.Structure):
+        _fields_ = [
+            ("sample_offset", ctypes.c_uint32),
+            ("type", ctypes.c_uint32),
+            ("channel", ctypes.c_int32),
+            ("data1", ctypes.c_int32),
+            ("data2", ctypes.c_int32),
+            ("value", ctypes.c_float),
+        ]
+
     class ProcessCtx(ctypes.Structure):
         _fields_ = [
             ("audio_in", ctypes.POINTER(ctypes.POINTER(ctypes.c_float))),
@@ -67,10 +77,24 @@ def main() -> int:
             api.reset(inst, 42)
         ctypes.memset(ol, 0, FRAMES * 4)
         ctypes.memset(orr, 0, FRAMES * 4)
-        if api.process(inst, ctypes.byref(ctx)) != 0:
+        rc_proc = api.process(inst, ctypes.byref(ctx))
+        if rc_proc != 0:
             api.destroy(inst)
             print(f"{os.path.basename(so):22s} PROC_FAIL")
             continue
+        # SYNAPS_EVENT_FALLBACK
+        if max(max(abs(v) for v in ol), max(abs(v) for v in orr)) < 1e-6:
+            ev_arr = (Event * 2)(
+                Event(0, 1, 0, 48, 120, 1.0),
+                Event(0, 3, 0, 48, 127, 1.0),
+            )
+            orig_ev, orig_n = ctx.events, ctx.num_events
+            ctx.events = ctypes.cast(ev_arr, ctypes.c_void_p)
+            ctx.num_events = 2
+            ctypes.memset(ol, 0, FRAMES * 4)
+            ctypes.memset(orr, 0, FRAMES * 4)
+            api.process(inst, ctypes.byref(ctx))
+            ctx.events, ctx.num_events = orig_ev, orig_n
 
         l_vals = [v if math.isfinite(v) else 0.0 for v in ol]
         r_vals = [v if math.isfinite(v) else 0.0 for v in orr]
