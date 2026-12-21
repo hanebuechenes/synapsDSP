@@ -24,6 +24,8 @@ struct CppCoreInstance {
     double sr = 48000.0;
     synaps::dsp::DcBlocker dc_l;
     synaps::dsp::DcBlocker dc_r;
+    float out_lp_l = 0.0f;
+    float out_lp_r = 0.0f;
 };
 
 synaps_dsp_status_t cpp_create(double sample_rate, uint32_t max_block_frames, synaps_dsp_instance_t** out_instance) {
@@ -117,9 +119,20 @@ synaps_dsp_status_t cpp_process(synaps_dsp_instance_t* instance, const synaps_ds
     if (st == SYNAPS_DSP_OK && ctx->audio_out && ctx->num_frames > 0u) {
         float* l = ctx->audio_out[0];
         float* r = ctx->audio_out[1] ? ctx->audio_out[1] : nullptr;
+        const double sr = (ctx->sample_rate > 0.0) ? ctx->sample_rate : 48000.0;
+        const float lp_a = std::clamp(static_cast<float>(2.0 * 3.14159265358979323846 * 9500.0 / sr), 0.05f, 0.95f);
+        static thread_local float lp_l = 0.0f, lp_r = 0.0f;
         for (uint32_t i = 0; i < ctx->num_frames; ++i) {
-            if (l) l[i] = inst->dc_l.process(l[i]);
-            if (r) r[i] = inst->dc_r.process(r[i]);
+            float vl = l ? inst->dc_l.process(l[i]) : 0.0f;
+            float vr = r ? inst->dc_r.process(r[i]) : vl;
+            lp_l += lp_a * (vl - lp_l);
+            lp_r += lp_a * (vr - lp_r);
+            vl = lp_l;
+            vr = lp_r;
+            if (vl > 0.98f || vl < -0.98f) vl = 0.98f * std::tanh(vl);
+            if (vr > 0.98f || vr < -0.98f) vr = 0.98f * std::tanh(vr);
+            if (l) l[i] = vl;
+            if (r) r[i] = vr;
         }
     }
     return st;
