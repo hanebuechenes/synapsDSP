@@ -713,8 +713,8 @@ static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
             float mean_l = (float)(sum_l / (double)ctx->num_frames);
             float mean_r = (float)(sum_r / (double)ctx->num_frames);
             for (uint32_t i = 0; i < ctx->num_frames; ++i) {
-                out_l[i] -= mean_l * 0.5f;
-                out_r[i] -= mean_r * 0.5f;
+                out_l[i] -= mean_l;
+                out_r[i] -= mean_r;
             }
         }
     }

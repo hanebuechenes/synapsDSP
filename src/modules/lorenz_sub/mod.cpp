@@ -45,12 +45,8 @@ void* synaps_mod_create(double sample_rate) {
     s->dc_r.set_cutoff_hz(40.0f, s->sr);
     s->dc_l.reset();
     s->dc_r.reset();
-    s->dc2_l.set_cutoff_hz(40.0f, s->sr);
-    s->dc2_r.set_cutoff_hz(40.0f, s->sr);
-    s->dc2_l.reset();
-    s->dc2_r.reset();
-    s->dc2_l.set_cutoff_hz(40.0f, s->sr);
-    s->dc2_r.set_cutoff_hz(40.0f, s->sr);
+    s->dc2_l.set_cutoff_hz(60.0f, s->sr);
+    s->dc2_r.set_cutoff_hz(60.0f, s->sr);
     s->dc2_l.reset();
     s->dc2_r.reset();
     return s;
