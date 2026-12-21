@@ -34,6 +34,14 @@ THEME = {
 }
 
 
+# === SYNAPS_ATMO_SHIM_HOOK ===
+try:
+    from tools.host_shim_snippet import HostAtmoShimController as _HostAtmoShimController
+except Exception:
+    _HostAtmoShimController = None
+_ATMO_SHIM_CTRL = _HostAtmoShimController() if _HostAtmoShimController else None
+
+
 class SynapsDspEvent(ctypes.Structure):
     _fields_ = [
         ("sample_offset", ctypes.c_uint32),
@@ -128,6 +136,8 @@ class SynapsDspModule:
         self.api = self.lib.synaps_dsp_get_api().contents
 
         self.instance = ctypes.c_void_p()
+        if _ATMO_SHIM_CTRL is not None and self.instance:
+            _ATMO_SHIM_CTRL.register(id(self), getattr(getattr(self, 'module_dir', None), 'name', '').removesuffix('.synapsdsp'), self.api, self.instance)
         rc = self.api.create(self.sample_rate, self.block_size, ctypes.byref(self.instance))
         if rc != 0 or not self.instance:
             raise RuntimeError(f"synaps_dsp create fehlgeschlagen (rc={rc})")
@@ -161,6 +171,8 @@ class SynapsDspModule:
         for pid, val in values.items():
             if pid in self.id_to_index:
                 self.set_param(self.id_to_index[pid], float(val))
+        if _ATMO_SHIM_CTRL is not None and getattr(self, 'instance', None):
+            _ATMO_SHIM_CTRL.on_preset_loaded(id(self), self.api, self.instance)
         return data
 
     def render_stereo(self, duration_sec: float, seed: int) -> tuple[list[float], list[float], float, int]:
@@ -181,6 +193,8 @@ class SynapsDspModule:
             n = min(self.block_size, total_frames - done)
             ctx = SynapsDspProcessCtx(None, buf_ptrs, None, None, None, 0, n, self.sample_rate)
             with self._lock:
+                if _ATMO_SHIM_CTRL is not None and getattr(self, 'instance', None):
+                    _ATMO_SHIM_CTRL.before_process(id(self), self.api, self.instance, int(getattr(ctx, 'num_frames', 256)), float(getattr(self, 'sample_rate', 48000.0)))
                 rc = self.api.process(self.instance, ctypes.byref(ctx))
             if rc != 0:
                 raise RuntimeError(f"synaps_dsp process fehlgeschlagen (rc={rc})")

@@ -22,6 +22,8 @@ struct synaps_dsp_instance {
     int idx = 0;
     uint32_t rng = 0x9E3779B9u;
     uint32_t tick = 0;
+
+    float dc_x1_l = 0.0f, dc_y1_l = 0.0f, dc_x1_r = 0.0f, dc_y1_r = 0.0f;
 };
 
 static inline float rnd(synaps_dsp_instance* s) {
@@ -150,6 +152,14 @@ void synaps_mod_process_stereo(void* p, float* l, float* r, int n) {
         l[i] = std::isfinite(ol) ? ol : 0.0f;
         r[i] = std::isfinite(or_) ? or_ : 0.0f;
     }
+    if (s) {
+        const float dc_r = 0.995f;
+        for (int i = 0; i < n; ++i) {
+            float xl = l[i]; float yl = xl - s->dc_x1_l + dc_r * s->dc_y1_l; s->dc_x1_l = xl; s->dc_y1_l = yl; l[i] = yl;
+            float xr = r[i]; float yr = xr - s->dc_x1_r + dc_r * s->dc_y1_r; s->dc_x1_r = xr; s->dc_y1_r = yr; r[i] = yr;
+        }
+    }
+
 }
 
 static synaps_dsp_status_t api_create(double sr, uint32_t max_block, synaps_dsp_instance_t** out) {

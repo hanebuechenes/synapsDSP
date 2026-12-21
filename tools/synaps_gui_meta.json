@@ -850,6 +850,76 @@
       "family": "noise_field",
       "audit": "rt_safe",
       "ready": true
+    },
+    "minimal_hat.synapsdsp": {
+      "role": "drum",
+      "family": "percussion",
+      "audit": "pending"
+    },
+    "minimal_kick.synapsdsp": {
+      "role": "drum",
+      "family": "percussion",
+      "audit": "pending"
+    },
+    "minimal_perc.synapsdsp": {
+      "role": "drum",
+      "family": "percussion",
+      "audit": "pending"
+    },
+    "minimal_snare.synapsdsp": {
+      "role": "drum",
+      "family": "percussion",
+      "audit": "pending"
+    },
+    "peaks_drum.synapsdsp": {
+      "role": "drum",
+      "family": "percussion",
+      "audit": "pending"
+    },
+    "braids.synapsdsp": {
+      "role": "synth",
+      "family": "modal",
+      "audit": "rt_safe"
+    },
+    "rings.synapsdsp": {
+      "role": "synth",
+      "family": "modal",
+      "audit": "rt_safe"
+    },
+    "elements.synapsdsp": {
+      "role": "synth",
+      "family": "modal",
+      "audit": "rt_safe"
+    },
+    "daisysp_ladder_bass.synapsdsp": {
+      "role": "bass",
+      "family": "filter",
+      "audit": "rt_safe"
+    },
+    "daisysp_analog_bd.synapsdsp": {
+      "role": "drum",
+      "family": "percussion",
+      "audit": "rt_safe"
+    },
+    "daisysp_analog_sd.synapsdsp": {
+      "role": "drum",
+      "family": "percussion",
+      "audit": "rt_safe"
+    },
+    "daisysp_synth_bd.synapsdsp": {
+      "role": "drum",
+      "family": "percussion",
+      "audit": "rt_safe"
+    },
+    "daisysp_synth_sd.synapsdsp": {
+      "role": "drum",
+      "family": "percussion",
+      "audit": "rt_safe"
+    },
+    "daisysp_hihat.synapsdsp": {
+      "role": "drum",
+      "family": "percussion",
+      "audit": "rt_safe"
     }
   }
 }

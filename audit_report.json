@@ -54,12 +54,10 @@
     "meta_style": null,
     "meta_ready": true,
     "params": 0,
-    "peak": 0.366055,
-    "rms": 0.224353,
+    "peak": 0.502804,
+    "rms": 0.194933,
     "bad_samples": 0,
-    "issues": [
-      "dc_offset:0.098(mitigated_by_host_dc_blocker)"
-    ]
+    "issues": []
   },
   {
     "module": "biolumineszenz.synapsdsp",
@@ -148,6 +146,21 @@
     "params": 0,
     "peak": 0.465729,
     "rms": 0.042316,
+    "bad_samples": 0,
+    "issues": []
+  },
+  {
+    "module": "braids.synapsdsp",
+    "type": "unknown",
+    "category": "",
+    "suggested_role": "voice_texture",
+    "suggested_family": "noise_field",
+    "audit": "rt_safe",
+    "meta_style": null,
+    "meta_ready": false,
+    "params": 4,
+    "peak": 0.662495,
+    "rms": 0.314921,
     "bad_samples": 0,
     "issues": []
   },
@@ -407,6 +420,96 @@
     "issues": []
   },
   {
+    "module": "daisysp_analog_bd.synapsdsp",
+    "type": "unknown",
+    "category": "",
+    "suggested_role": "voice_texture",
+    "suggested_family": "noise_field",
+    "audit": "rt_safe",
+    "meta_style": null,
+    "meta_ready": false,
+    "params": 4,
+    "peak": 0.0,
+    "rms": 0.0,
+    "bad_samples": 0,
+    "issues": []
+  },
+  {
+    "module": "daisysp_analog_sd.synapsdsp",
+    "type": "unknown",
+    "category": "",
+    "suggested_role": "voice_texture",
+    "suggested_family": "noise_field",
+    "audit": "rt_safe",
+    "meta_style": null,
+    "meta_ready": false,
+    "params": 4,
+    "peak": 0.0,
+    "rms": 0.0,
+    "bad_samples": 0,
+    "issues": []
+  },
+  {
+    "module": "daisysp_hihat.synapsdsp",
+    "type": "unknown",
+    "category": "",
+    "suggested_role": "voice_drum",
+    "suggested_family": "analog_emulation",
+    "audit": "rt_safe",
+    "meta_style": null,
+    "meta_ready": false,
+    "params": 4,
+    "peak": 0.0,
+    "rms": 0.0,
+    "bad_samples": 0,
+    "issues": []
+  },
+  {
+    "module": "daisysp_ladder_bass.synapsdsp",
+    "type": "unknown",
+    "category": "",
+    "suggested_role": "voice_bass",
+    "suggested_family": "analog_emulation",
+    "audit": "rt_safe",
+    "meta_style": null,
+    "meta_ready": false,
+    "params": 4,
+    "peak": 0.382132,
+    "rms": 0.098837,
+    "bad_samples": 0,
+    "issues": []
+  },
+  {
+    "module": "daisysp_synth_bd.synapsdsp",
+    "type": "unknown",
+    "category": "",
+    "suggested_role": "voice_texture",
+    "suggested_family": "noise_field",
+    "audit": "rt_safe",
+    "meta_style": null,
+    "meta_ready": false,
+    "params": 4,
+    "peak": 0.0,
+    "rms": 0.0,
+    "bad_samples": 0,
+    "issues": []
+  },
+  {
+    "module": "daisysp_synth_sd.synapsdsp",
+    "type": "unknown",
+    "category": "",
+    "suggested_role": "voice_texture",
+    "suggested_family": "noise_field",
+    "audit": "rt_safe",
+    "meta_style": null,
+    "meta_ready": false,
+    "params": 4,
+    "peak": 0.0,
+    "rms": 0.0,
+    "bad_samples": 0,
+    "issues": []
+  },
+  {
     "module": "dark_pad_drone.synapsdsp",
     "type": "synthesizer",
     "category": "Texture Synth",
@@ -427,15 +530,15 @@
     "category": "drum",
     "suggested_role": "voice_drum",
     "suggested_family": "analog_emulation",
-    "audit": "rt_safe",
+    "audit": "rough",
     "meta_style": "deep_techno",
     "meta_ready": true,
     "params": 10,
     "peak": 0.0,
-    "rms": 0.274297,
+    "rms": 0.0,
     "bad_samples": 0,
     "issues": [
-      "triggered_note_on(rms=0.2743)"
+      "silent_synth"
     ]
   },
   {
@@ -444,15 +547,15 @@
     "category": "drum",
     "suggested_role": "voice_drum",
     "suggested_family": "analog_emulation",
-    "audit": "rt_safe",
+    "audit": "rough",
     "meta_style": "deep_techno",
     "meta_ready": true,
     "params": 10,
     "peak": 0.0,
-    "rms": 0.427978,
+    "rms": 0.0,
     "bad_samples": 0,
     "issues": [
-      "triggered_note_on(rms=0.4280)"
+      "silent_synth"
     ]
   },
   {
@@ -461,15 +564,15 @@
     "category": "drum",
     "suggested_role": "voice_drum",
     "suggested_family": "analog_emulation",
-    "audit": "rt_safe",
+    "audit": "rough",
     "meta_style": "deep_techno",
     "meta_ready": true,
     "params": 10,
     "peak": 0.0,
-    "rms": 0.253969,
+    "rms": 0.0,
     "bad_samples": 0,
     "issues": [
-      "triggered_note_on(rms=0.2540)"
+      "silent_synth"
     ]
   },
   {
@@ -483,11 +586,9 @@
     "meta_ready": true,
     "params": 10,
     "peak": 0.657588,
-    "rms": 0.28071,
+    "rms": 0.239631,
     "bad_samples": 0,
-    "issues": [
-      "triggered_note_on(rms=0.2807)"
-    ]
+    "issues": []
   },
   {
     "module": "deep_sub.synapsdsp",
@@ -495,15 +596,15 @@
     "category": "bass",
     "suggested_role": "voice_bass",
     "suggested_family": "analog_emulation",
-    "audit": "rt_safe",
+    "audit": "rough",
     "meta_style": "deep_techno",
     "meta_ready": true,
     "params": 11,
     "peak": 0.0,
-    "rms": 0.655306,
+    "rms": 0.0,
     "bad_samples": 0,
     "issues": [
-      "triggered_note_on(rms=0.6553)"
+      "silent_synth"
     ]
   },
   {
@@ -653,6 +754,21 @@
     "params": 5,
     "peak": 0.328141,
     "rms": 0.099326,
+    "bad_samples": 0,
+    "issues": []
+  },
+  {
+    "module": "elements.synapsdsp",
+    "type": "unknown",
+    "category": "",
+    "suggested_role": "voice_texture",
+    "suggested_family": "noise_field",
+    "audit": "rt_safe",
+    "meta_style": null,
+    "meta_ready": false,
+    "params": 4,
+    "peak": 1.073101,
+    "rms": 0.353088,
     "bad_samples": 0,
     "issues": []
   },
@@ -1182,6 +1298,36 @@
     "issues": []
   },
   {
+    "module": "peaks_drum.synapsdsp",
+    "type": "unknown",
+    "category": "",
+    "suggested_role": "voice_drum",
+    "suggested_family": "analog_emulation",
+    "audit": "rt_safe",
+    "meta_style": null,
+    "meta_ready": false,
+    "params": 4,
+    "peak": 0.0,
+    "rms": 0.0,
+    "bad_samples": 0,
+    "issues": []
+  },
+  {
+    "module": "peaks_fm_drum.synapsdsp",
+    "type": "unknown",
+    "category": "percussion",
+    "suggested_role": "voice_drum",
+    "suggested_family": "analog_emulation",
+    "audit": "rt_safe",
+    "meta_style": null,
+    "meta_ready": false,
+    "params": 5,
+    "peak": 0.0,
+    "rms": 0.0,
+    "bad_samples": 0,
+    "issues": []
+  },
+  {
     "module": "phase_kalimba.synapsdsp",
     "type": "unknown",
     "category": "generator",
@@ -1347,6 +1493,21 @@
     "issues": []
   },
   {
+    "module": "rings.synapsdsp",
+    "type": "unknown",
+    "category": "",
+    "suggested_role": "voice_texture",
+    "suggested_family": "noise_field",
+    "audit": "rt_safe",
+    "meta_style": null,
+    "meta_ready": false,
+    "params": 4,
+    "peak": 0.0,
+    "rms": 0.0,
+    "bad_samples": 0,
+    "issues": []
+  },
+  {
     "module": "rydberg_click.synapsdsp",
     "type": "unknown",
     "category": "",
@@ -1504,7 +1665,7 @@
     "suggested_family": "analog_emulation",
     "audit": "rt_safe",
     "meta_style": null,
-    "meta_ready": false,
+    "meta_ready": true,
     "params": 0,
     "peak": 0.444045,
     "rms": 0.210973,
@@ -1519,7 +1680,7 @@
     "suggested_family": "analog_emulation",
     "audit": "rt_safe",
     "meta_style": null,
-    "meta_ready": false,
+    "meta_ready": true,
     "params": 0,
     "peak": 0.0,
     "rms": 0.0,
@@ -1564,7 +1725,7 @@
     "suggested_family": "noise_field",
     "audit": "rt_safe",
     "meta_style": null,
-    "meta_ready": false,
+    "meta_ready": true,
     "params": 0,
     "peak": 0.0,
     "rms": 0.0,

@@ -31,6 +31,22 @@ def _percentile(values: list[float], pct: float) -> float:
     return s[idx]
 
 
+def _parse_block_sizes(raw: str | None) -> list[int] | None:
+    if not raw:
+        return None
+    sizes: list[int] = []
+    for part in raw.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        val = int(part)
+        if val <= 0:
+            raise ValueError(f"Ungueltige Blockgroesse: {val}")
+        if val not in sizes:
+            sizes.append(val)
+    return sizes or None
+
+
 def run_single_worker(
     worker_id: int,
     manifest_path: Path,
@@ -38,6 +54,8 @@ def run_single_worker(
     seed: int,
     trigger_note: bool,
     clip_limit: float,
+    warmup_blocks: int = 8,
+    block_sizes: list[int] | None = None,
 ) -> dict:
     gui_mod._enable_ftz_daz()
     mod_name = manifest_path.parent.name
@@ -55,11 +73,9 @@ def run_single_worker(
     try:
         dsp.reset(seed + worker_id)
         sr = float(dsp.sample_rate or 48000.0)
-        bs = max(1, int(dsp.block_size or 256))
+        default_bs = max(1, int(dsp.block_size or 256))
+        sizes = block_sizes or [default_bs]
         out_ch = max(2, int(getattr(dsp.io_spec, "audio_outputs", 2) or 2))
-
-        bufs = [(ctypes.c_float * bs)() for _ in range(out_ch)]
-        buf_ptrs = (ctypes.POINTER(ctypes.c_float) * out_ch)(*bufs)
 
         ev_arr = None
         if trigger_note and hasattr(gui_mod, "SynapsDspEvent"):
@@ -72,51 +88,75 @@ def run_single_worker(
             ev_arr[0].value = 1.0
 
         total_frames = max(1, int(round(duration_sec * sr)))
-        done = 0
-        block_idx = 0
+        per_bs_stats: list[dict] = []
+        note_sent = False
 
-        while done < total_frames:
-            n = min(bs, total_frames - done)
-            ev_ptr = ev_arr if (ev_arr is not None and block_idx == 0) else None
-            ev_cnt = 1 if ev_ptr is not None else 0
+        for bs in sizes:
+            bufs = [(ctypes.c_float * bs)() for _ in range(out_ch)]
+            buf_ptrs = (ctypes.POINTER(ctypes.c_float) * out_ch)(*bufs)
+            bs_lats: list[float] = []
+            done = 0
+            block_idx = 0
 
-            ctx = gui_mod.SynapsDspProcessCtx(
-                None, buf_ptrs, None, None, ev_ptr, ev_cnt, n, sr
-            )
+            while done < total_frames:
+                n = min(bs, total_frames - done)
+                send_ev = ev_arr is not None and not note_sent
+                ev_ptr = ev_arr if send_ev else None
+                ev_cnt = 1 if ev_ptr is not None else 0
 
-            t0 = time.perf_counter_ns()
-            with dsp._lock:
-                rc = dsp.api.process(dsp.instance, ctypes.byref(ctx))
-            dt_us = (time.perf_counter_ns() - t0) / 1000.0
-            block_latencies_us.append(dt_us)
+                ctx = gui_mod.SynapsDspProcessCtx(
+                    None, buf_ptrs, None, None, ev_ptr, ev_cnt, n, sr
+                )
 
-            if rc != 0:
-                error_msg = f"process rc={rc} at frame {done}"
+                t0 = time.perf_counter_ns()
+                with dsp._lock:
+                    rc = dsp.api.process(dsp.instance, ctypes.byref(ctx))
+                dt_us = (time.perf_counter_ns() - t0) / 1000.0
+                if send_ev:
+                    note_sent = True
+
+                if rc != 0:
+                    error_msg = f"process rc={rc} at bs={bs} frame={done}"
+                    break
+
+                if block_idx >= max(0, warmup_blocks):
+                    block_latencies_us.append(dt_us)
+                    bs_lats.append(dt_us)
+
+                left_arr = bufs[0]
+                right_arr = bufs[1] if out_ch > 1 else bufs[0]
+
+                for i in range(n):
+                    lv = float(left_arr[i])
+                    rv = float(right_arr[i])
+                    total_samples += 2
+
+                    for v in (lv, rv):
+                        if not math.isfinite(v):
+                            nan_inf_count += 1
+                            continue
+                        av = abs(v)
+                        if 0.0 < av < DENORMAL_THRESHOLD:
+                            denormal_count += 1
+                        if av > clip_limit:
+                            clip_count += 1
+                        if av > peak:
+                            peak = av
+                        rms_acc += v * v
+
+                done += n
+                block_idx += 1
+
+            budget_us = (bs / sr) * 1e6
+            bs_p50 = _percentile(bs_lats, 50.0)
+            per_bs_stats.append({
+                "block_size": bs,
+                "budget_us": round(budget_us, 2),
+                "p50_us": round(bs_p50, 2),
+                "rt_budget_pct": round((bs_p50 / budget_us) * 100.0, 2) if budget_us > 0 else 0.0,
+            })
+            if error_msg:
                 break
-
-            left_arr = bufs[0]
-            right_arr = bufs[1] if out_ch > 1 else bufs[0]
-
-            for i in range(n):
-                lv = float(left_arr[i])
-                rv = float(right_arr[i])
-                total_samples += 2
-
-                for v in (lv, rv):
-                    if not math.isfinite(v):
-                        nan_inf_count += 1
-                        continue
-                    av = abs(v)
-                    if 0.0 < av < DENORMAL_THRESHOLD:
-                        denormal_count += 1
-                    if av > clip_limit:
-                        clip_count += 1
-                    if av > peak:
-                        peak = av
-                    rms_acc += v * v
-
-            done += n
-            block_idx += 1
 
     except Exception as exc:  # noqa: BLE001
         error_msg = f"{type(exc).__name__}: {exc}"
@@ -133,6 +173,7 @@ def run_single_worker(
     elif clip_count > 0 or denormal_count > 0:
         status = "warn"
 
+    max_rt_pct = max((entry["rt_budget_pct"] for entry in per_bs_stats), default=0.0)
     return {
         "worker_id": worker_id,
         "module": mod_name,
@@ -145,6 +186,8 @@ def run_single_worker(
         "nan_inf": nan_inf_count,
         "denormals": denormal_count,
         "clipping": clip_count,
+        "rt_budget_pct": max_rt_pct,
+        "by_block_size": per_bs_stats,
         "latency_us": {
             "mean": round(statistics.fmean(block_latencies_us), 2) if block_latencies_us else 0.0,
             "p50": round(_percentile(block_latencies_us, 50.0), 2),
@@ -159,6 +202,13 @@ def main() -> int:
     parser.add_argument("--instances", type=int, default=32, help="Anzahl paralleler Instanzen.")
     parser.add_argument("--threads", type=int, default=8, help="ThreadPool-Groesse.")
     parser.add_argument("--duration", type=float, default=1.0, help="Dauer pro Instanz in Sekunden.")
+    parser.add_argument("--warmup", type=int, default=8, help="Anzahl Warmup-Bloecke vor Latenzmessung.")
+    parser.add_argument(
+        "--block-sizes",
+        type=str,
+        default=None,
+        help="Kommagetrennte Blockgroessen, z. B. 64,128,256,512.",
+    )
     parser.add_argument("--seed", type=int, default=42, help="Basis-Seed.")
     parser.add_argument("--clip-limit", type=float, default=CLIP_THRESHOLD, help="Clipping-Schwelle.")
     parser.add_argument("--trigger-note", action="store_true", help="NOTE_ON am Anfang senden.")
@@ -177,8 +227,18 @@ def main() -> int:
         print("Keine gueltigen manifest.json gefunden.", file=sys.stderr)
         return 2
 
+    block_sizes = _parse_block_sizes(args.block_sizes)
     tasks = [
-        (i, manifests[i % len(manifests)], args.duration, args.seed, args.trigger_note, args.clip_limit)
+        (
+            i,
+            manifests[i % len(manifests)],
+            args.duration,
+            args.seed,
+            args.trigger_note,
+            args.clip_limit,
+            args.warmup,
+            block_sizes,
+        )
         for i in range(args.instances)
     ]
 
@@ -203,6 +263,9 @@ def main() -> int:
         "total_nan_inf": sum(r["nan_inf"] for r in results),
         "total_denormals": sum(r["denormals"] for r in results),
         "total_clipping": sum(r["clipping"] for r in results),
+        "warmup_blocks": args.warmup,
+        "block_sizes": block_sizes,
+        "max_rt_budget_pct": max((r["rt_budget_pct"] for r in results), default=0.0),
         "max_p95_us": max((r["latency_us"]["p95"] for r in results), default=0.0),
         "max_lat_us": max((r["latency_us"]["max"] for r in results), default=0.0),
     }
@@ -214,7 +277,8 @@ def main() -> int:
         f"Stress fertig in {wall_sec:.2f}s | inst={summary['instances']} "
         f"ok={summary['ok']} warn={summary['warn']} fail={summary['fail']} | "
         f"nan_inf={summary['total_nan_inf']} denorm={summary['total_denormals']} "
-        f"clip={summary['total_clipping']} | max_p95={summary['max_p95_us']}us max={summary['max_lat_us']}us"
+        f"clip={summary['total_clipping']} | max_rt={summary['max_rt_budget_pct']:.1f}% "
+        f"max_p95={summary['max_p95_us']}us max={summary['max_lat_us']}us"
     )
     for r in results:
         if r["status"] != "ok":
