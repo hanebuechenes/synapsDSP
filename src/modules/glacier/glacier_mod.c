@@ -685,8 +685,8 @@ static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
         float dc_r_val = pre_r - inst->dc_x_r + dc_r * inst->dc_y_r;
         inst->dc_x_r = pre_r;
         inst->dc_y_r = dc_r_val;
-        out_l[i] = soft_clip(dc_l * 0.82f, 0.88f);
-        out_r[i] = soft_clip(dc_r_val * 0.82f, 0.88f);
+        out_l[i] = soft_clip(dc_l * 0.68f, 0.80f);
+        out_r[i] = soft_clip(dc_r_val * 0.68f, 0.80f);
     }
 
     inst->room_idx = room_idx;
