@@ -144,7 +144,7 @@ struct synaps_dsp_instance {
         // synaps_dc_blocker_v1
         const float cut_hz = 60.0f * std::pow(2.0f, cutoff * 5.0f);
         const float lp_alpha = std::clamp(1.0f - std::exp(-kTwoPi * cut_hz / eff_sr), 0.002f, 0.85f);
-        const float dc_r = std::exp(-kTwoPi * 12.0f / eff_sr);
+        const float dc_r = std::exp(-kTwoPi * 40.0f / eff_sr);
         const float gain = params[PARAM_LEVEL] * velocity * (0.85f + params[PARAM_SUB_BOOST] * 0.35f);
 
         for (uint32_t i = 0; i < ctx->num_frames; ++i) {

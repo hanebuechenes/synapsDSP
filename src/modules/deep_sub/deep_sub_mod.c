@@ -327,7 +327,7 @@ static synaps_dsp_status_t ds_process(synaps_dsp_instance_t* instance,
     float inv_sr = (float)(1.0 / sr);
 
     float smooth_coeff = clampf(DS_TWO_PI * 24.0f * inv_sr, 0.001f, 0.20f);
-    float dc_r = expf(-DS_TWO_PI * 12.0f * inv_sr);
+    float dc_r = expf(-DS_TWO_PI * 40.0f * inv_sr);
 
     for (uint32_t i = 0u; i < ctx->num_frames; ++i) {
         for (uint32_t p = 0u; p < PARAM_COUNT; ++p) {
