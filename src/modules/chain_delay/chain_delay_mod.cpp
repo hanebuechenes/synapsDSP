@@ -1,5 +1,6 @@
 #include "synaps_dsp.h"
 #include "synaps_dsp_core.hpp"
+#include <unordered_map>
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -106,11 +107,22 @@ static float cd_gparam(const synaps_dsp_instance_t* instance, uint32_t idx) {
     if (!instance || idx >= P_COUNT) return 0.0f;
     return ((const cd_inst_t*)instance)->params[idx];
 }
+// synaps_dsp_core_per_instance
+
+namespace {
+struct cd_process_core_state {
+    synaps::dsp::DcBlocker dc_l;
+    synaps::dsp::DcBlocker dc_r;
+    synaps::dsp::TanhAdaa adaa_l;
+    synaps::dsp::TanhAdaa adaa_r;
+};
+std::unordered_map<const synaps_dsp_instance_t*, cd_process_core_state> g_cd_process_core_map;
+} // namespace
+
 static synaps_dsp_status_t cd_process(synaps_dsp_instance_t* instance, const synaps_dsp_process_ctx_t* ctx) {
     // synaps_dsp_core_wave2
     synaps::dsp::ScopedFtzdaz _ftz_guard;
-    static synaps::dsp::DcBlocker _dc_l, _dc_r;
-    static synaps::dsp::TanhAdaa _adaa_l, _adaa_r;
+    auto& _core_st = g_cd_process_core_map[instance];
 
     cd_inst_t* _s = (cd_inst_t*)instance;
     if (_s && ctx && ctx->events && ctx->num_events > 0u) {
@@ -188,6 +200,10 @@ static synaps_dsp_status_t cd_process(synaps_dsp_instance_t* instance, const syn
         float pr = i > 0u ? orr[i - 1u] : inst->last_r;
         yl = clampf(yl, pl - max_step, pl + max_step);
         yr = clampf(yr, pr - max_step, pr + max_step);
+        yl = _core_st.adaa_l.process(yl, 1.05f);
+        yr = _core_st.adaa_r.process(yr, 1.05f);
+        yl = _core_st.dc_l.process(yl);
+        yr = _core_st.dc_r.process(yr);
         ol[i] = yl; orr[i] = yr;
         inst->last_l = yl; inst->last_r = yr;
     }
