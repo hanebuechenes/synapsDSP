@@ -5,3 +5,4 @@ build/
 stress_report.json
 __pycache__/
 *.py[cod]
+modules/02_processed/
