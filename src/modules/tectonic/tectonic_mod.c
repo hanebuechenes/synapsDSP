@@ -382,7 +382,7 @@ static synaps_dsp_status_t tec_process(synaps_dsp_instance_t* instance,
 
     uint32_t echo_len = inst->echo_len;
     float smooth_coeff = clampf(TEC_TWO_PI * 10.0f * inv_sr, 0.0003f, 0.08f);
-    float dc_r = expf(-TEC_TWO_PI * 12.0f * inv_sr);
+    float dc_r = expf(-TEC_TWO_PI * 40.0f * inv_sr);
 
     /* Längere Abklingzeiten für große tektonische Massen und Räume */
     float quake_decay = expf(-inv_sr / 3.80f);

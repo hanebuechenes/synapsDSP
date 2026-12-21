@@ -725,7 +725,7 @@ static synaps_dsp_status_t my_process(synaps_dsp_instance_t* instance,
     uint32_t echo_len = inst->echo_len;
     float max_tap = (float)(echo_len - 8u);
     float smooth_coeff = clampf(MY_TWO_PI * 24.0f * inv_sr, 0.0008f, 0.16f);
-    float dc_r = expf(-MY_TWO_PI * 18.0f * inv_sr);
+    float dc_r = expf(-MY_TWO_PI * 40.0f * inv_sr);
 
     for (uint32_t i = 0u; i < frames; ++i) {
         for (uint32_t p = 0u; p < PARAM_COUNT; ++p) {

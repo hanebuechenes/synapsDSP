@@ -336,7 +336,7 @@ static synaps_dsp_status_t planet_process(synaps_dsp_instance_t* instance, const
         float raw_l = mid + side;
         float raw_r = mid - side;
 
-        float dc_r = expf(-PLANET_TWO_PI * 20.0f * inv_sr);
+        float dc_r = expf(-PLANET_TWO_PI * 40.0f * inv_sr);
         float dc_l = raw_l - inst->dc_x_l + dc_r * inst->dc_y_l;
         inst->dc_x_l = raw_l;
         inst->dc_y_l = dc_l;
