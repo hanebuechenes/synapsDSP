@@ -79,6 +79,7 @@ typedef struct synaps_dsp_instance {
     float dc_y_l;
     float dc_y_r;
     float dc2_xl; float dc2_yl; float dc2_xr; float dc2_yr;
+    float fb_dc_xl; float fb_dc_yl; float fb_dc_xr; float fb_dc_yr;
 } synaps_dsp_instance_t;
 
 static const synaps_dsp_param_info_t g_dk_params[PARAM_COUNT] = {
@@ -176,6 +177,7 @@ static synaps_dsp_status_t dk_reset_internal(synaps_dsp_instance_t* inst, uint64
     inst->dc_y_l = 0.0f;
     inst->dc_y_r = 0.0f;
     inst->dc2_xl = 0.0f; inst->dc2_yl = 0.0f; inst->dc2_xr = 0.0f; inst->dc2_yr = 0.0f;
+    inst->fb_dc_xl = 0.0f; inst->fb_dc_yl = 0.0f; inst->fb_dc_xr = 0.0f; inst->fb_dc_yr = 0.0f;
 
     if (inst->dly_l && inst->dly_cap > 0u) memset(inst->dly_l, 0, (size_t)inst->dly_cap * sizeof(float));
     if (inst->dly_r && inst->dly_cap > 0u) memset(inst->dly_r, 0, (size_t)inst->dly_cap * sizeof(float));
@@ -438,8 +440,12 @@ static synaps_dsp_status_t dk_process(synaps_dsp_instance_t* instance,
         instance->echo_lp_r += echo_a * (tap_r - instance->echo_lp_r);
 
         float fb = clampf((0.08f + 0.66f * feedback + 0.12f * space) * mode_fb_mul, 0.0f, 0.82f);
-        instance->dly_l[instance->dly_idx] = soft_clip(dry_l + instance->echo_lp_r * fb, 0.92f);
-        instance->dly_r[instance->dly_idx] = soft_clip(dry_r + instance->echo_lp_l * fb, 0.92f);
+        float _fbl = dry_l + instance->echo_lp_r * fb;
+        float _fbr = dry_r + instance->echo_lp_l * fb;
+        float _fbl_hp = _fbl - instance->fb_dc_xl + 0.995f * instance->fb_dc_yl; instance->fb_dc_xl = _fbl; instance->fb_dc_yl = _fbl_hp;
+        float _fbr_hp = _fbr - instance->fb_dc_xr + 0.995f * instance->fb_dc_yr; instance->fb_dc_xr = _fbr; instance->fb_dc_yr = _fbr_hp;
+        instance->dly_l[instance->dly_idx] = soft_clip(_fbl_hp, 0.92f);
+        instance->dly_r[instance->dly_idx] = soft_clip(_fbr_hp, 0.92f);
         instance->dly_idx = (instance->dly_idx + 1u) % cap;
 
         float wet = clampf(0.14f + 0.54f * space, 0.05f, 0.68f);
