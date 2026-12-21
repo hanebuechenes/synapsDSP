@@ -546,7 +546,7 @@ deep_hat:  $(DEEP_HAT_SO)
 deep_perc: $(DEEP_PERC_SO)
 deep_snare: $(DEEP_SNARE_SO)
 
-$(DEEP_SNARE_SO): src/modules/deep_snare/deep_snare_mod.c src/modules/deep_drums/deep_drum_common.h include/synaps_dsp.h
+$(DEEP_SNARE_SO): src/modules/deep_snare/deep_snare_mod.cpp src/modules/deep_drums/deep_drum_common.h include/synaps_dsp.h
 	@mkdir -p $(dir $@)
 	$(CXX) -O2 -std=c++17 -fPIC -Wall -Wextra -Wno-unused-parameter -Wno-unused-function \
 		-Iinclude -Isrc/modules/deep_drums $< -shared -lm -o $@
