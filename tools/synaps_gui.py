@@ -46,7 +46,7 @@ class SynapsDspEvent(ctypes.Structure):
     _fields_ = [
         ("sample_offset", ctypes.c_uint32),
         ("type", ctypes.c_uint32),
-        ("channel", ctypes.c_uint16),
+        ("channel", ctypes.c_int32),
         ("data1", ctypes.c_int32),
         ("data2", ctypes.c_int32),
         ("value", ctypes.c_float),

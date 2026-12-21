@@ -104,12 +104,6 @@ def main() -> int:
                 done += cur_n
         except Exception as e:
             issues.append(f"dsp_err:{e}")
-        finally:
-            if dsp is not None:
-                try:
-                    dsp.close()
-                except Exception:
-                    pass
 
         rms = math.sqrt(rms_acc / max(1, samples))
         dc = abs(dc_sum / max(1, samples))
@@ -186,6 +180,11 @@ def main() -> int:
                 issues.append(f"triggered_only(rms={trig_rms:.4f})")
         if dc > 0.05:
             issues.append(f"dc_offset:{dc:.3f}")
+        if dsp is not None:
+            try:
+                dsp.close()
+            except Exception:
+                pass
 
         if any(x.startswith(("manifest_err", "dsp_err", "non_finite")) for x in issues):
             audit_status = "stub"
