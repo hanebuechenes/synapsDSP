@@ -456,7 +456,7 @@ static synaps_dsp_status_t dk_process(synaps_dsp_instance_t* instance,
         float pre_l = mix_l - instance->hp_l;
         float pre_r = mix_r - instance->hp_r;
 
-        float dc_r = expf(-DK_TWO_PI * 20.0f * inv_sr);
+        float dc_r = expf(-DK_TWO_PI * 40.0f * inv_sr);
         float dc_l = pre_l - instance->dc_x_l + dc_r * instance->dc_y_l;
         instance->dc_x_l = pre_l;
         instance->dc_y_l = dc_l;
