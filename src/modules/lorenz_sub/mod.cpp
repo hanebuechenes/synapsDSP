@@ -173,6 +173,11 @@ void synaps_mod_process_stereo(void* p, float* l, float* r, int n) {
             l[i] = s->dc2_l.process(l[i]);
             r[i] = s->dc2_r.process(r[i]);
         }
+        double sum_l = 0.0, sum_r = 0.0;
+        for (int i = 0; i < n; ++i) { sum_l += l[i]; sum_r += r[i]; }
+        float mean_l = static_cast<float>(sum_l / static_cast<double>(n));
+        float mean_r = static_cast<float>(sum_r / static_cast<double>(n));
+        for (int i = 0; i < n; ++i) { l[i] -= mean_l; r[i] -= mean_r; }
     }
 
 }
