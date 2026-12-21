@@ -920,6 +920,15 @@ static synaps_dsp_status_t my_process(synaps_dsp_instance_t* instance,
         float out_gain = (level_norm <= 0.01f) ? 0.0f : (powf(level_norm, 0.72f) * 2.55f);
         out_l[i] = organic_sat(dc_l * out_gain, 1.35f) * 0.88f;
         out_r[i] = organic_sat(dc_r_val * out_gain, 1.35f) * 0.88f;
+        /* synaps_post_dc2 */
+        {
+            float dc2_r = expf(-MY_TWO_PI * 40.0f * inv_sr);
+            float d2l = out_l[i] - inst->dc_x_l + dc2_r * inst->dc_y_l;
+            inst->dc_x_l = out_l[i]; inst->dc_y_l = d2l;
+            float d2r = out_r[i] - inst->dc_x_r + dc2_r * inst->dc_y_r;
+            inst->dc_x_r = out_r[i]; inst->dc_y_r = d2r;
+            out_l[i] = d2l; out_r[i] = d2r;
+        }
     }
 
     return SYNAPS_DSP_OK;

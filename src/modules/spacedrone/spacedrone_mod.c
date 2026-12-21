@@ -542,6 +542,15 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
         inst->dc_x_r = pre_r; inst->dc_y_r = dc_r_val;
         out_l[i] = soft_limit(dc_l, 0.88f);
         out_r[i] = soft_limit(dc_r_val, 0.88f);
+        /* synaps_post_dc2 */
+        {
+            float dc2_r = expf(-SD_TWO_PI * 40.0f * inv_sr);
+            float d2l = out_l[i] - inst->dc_x_l + dc2_r * inst->dc_y_l;
+            inst->dc_x_l = out_l[i]; inst->dc_y_l = d2l;
+            float d2r = out_r[i] - inst->dc_x_r + dc2_r * inst->dc_y_r;
+            inst->dc_x_r = out_r[i]; inst->dc_y_r = d2r;
+            out_l[i] = d2l; out_r[i] = d2r;
+        }
     }
 
     return SYNAPS_DSP_OK;
