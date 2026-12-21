@@ -523,7 +523,8 @@
     "rms": 0.0,
     "bad_samples": 0,
     "issues": [
-      "silent_synth"
+      "triggered_by_ev_type=1(rms=0.0471)",
+      "triggered_only(rms=0.0471)"
     ]
   },
   {
@@ -540,7 +541,8 @@
     "rms": 0.0,
     "bad_samples": 0,
     "issues": [
-      "silent_synth"
+      "triggered_by_ev_type=1(rms=0.7311)",
+      "triggered_only(rms=0.7311)"
     ]
   },
   {
@@ -557,7 +559,8 @@
     "rms": 0.0,
     "bad_samples": 0,
     "issues": [
-      "silent_synth"
+      "triggered_by_ev_type=1(rms=0.5793)",
+      "triggered_only(rms=0.5793)"
     ]
   },
   {
@@ -589,7 +592,8 @@
     "rms": 0.0,
     "bad_samples": 0,
     "issues": [
-      "silent_synth"
+      "triggered_by_ev_type=1(rms=0.8209)",
+      "triggered_only(rms=0.8209)"
     ]
   },
   {
@@ -632,8 +636,8 @@
     "meta_style": null,
     "meta_ready": true,
     "params": 4,
-    "peak": 0.509824,
-    "rms": 0.117277,
+    "peak": 0.849603,
+    "rms": 0.282011,
     "bad_samples": 0,
     "issues": []
   },
@@ -647,8 +651,8 @@
     "meta_style": null,
     "meta_ready": true,
     "params": 4,
-    "peak": 0.70723,
-    "rms": 0.276077,
+    "peak": 0.839588,
+    "rms": 0.295617,
     "bad_samples": 0,
     "issues": []
   },
@@ -662,8 +666,8 @@
     "meta_style": null,
     "meta_ready": true,
     "params": 4,
-    "peak": 0.493902,
-    "rms": 0.171385,
+    "peak": 0.903692,
+    "rms": 0.349011,
     "bad_samples": 0,
     "issues": []
   },
@@ -692,8 +696,8 @@
     "meta_style": null,
     "meta_ready": true,
     "params": 4,
-    "peak": 0.519148,
-    "rms": 0.142212,
+    "peak": 0.906349,
+    "rms": 0.318739,
     "bad_samples": 0,
     "issues": []
   },
@@ -1292,8 +1296,8 @@
     "meta_style": null,
     "meta_ready": true,
     "params": 4,
-    "peak": 0.615069,
-    "rms": 0.056477,
+    "peak": 0.72768,
+    "rms": 0.130908,
     "bad_samples": 0,
     "issues": []
   },
@@ -1307,8 +1311,8 @@
     "meta_style": null,
     "meta_ready": true,
     "params": 4,
-    "peak": 0.684689,
-    "rms": 0.177215,
+    "peak": 0.771467,
+    "rms": 0.17694,
     "bad_samples": 0,
     "issues": []
   },
@@ -1322,8 +1326,8 @@
     "meta_style": null,
     "meta_ready": true,
     "params": 4,
-    "peak": 0.708982,
-    "rms": 0.157555,
+    "peak": 0.78233,
+    "rms": 0.152206,
     "bad_samples": 0,
     "issues": []
   },
@@ -1337,8 +1341,8 @@
     "meta_style": null,
     "meta_ready": true,
     "params": 4,
-    "peak": 0.71177,
-    "rms": 0.162555,
+    "peak": 0.769856,
+    "rms": 0.153169,
     "bad_samples": 0,
     "issues": []
   },
