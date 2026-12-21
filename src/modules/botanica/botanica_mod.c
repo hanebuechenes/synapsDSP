@@ -1,4 +1,5 @@
 #include "synaps_dsp.h"
+#include "synaps_adda.h"
 
 static const synaps_dsp_param_info_t g_params[] = {
     { 0u, "pitch_hz", "Pitch Hz", "Hz", "Osc", 32.0f, 4000.0f, 220.0f, 1.0f, SYNAPS_DSP_CURVE_LOG, SYNAPS_DSP_PARAM_NONE },
@@ -134,6 +135,8 @@ typedef struct synaps_dsp_instance {
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
+    synaps_adda_state_t adda_l;
+    synaps_adda_state_t adda_r;
 } synaps_dsp_instance_t;
 
 static const synaps_dsp_param_info_t g_bot_params[PARAM_COUNT] = {
@@ -344,6 +347,9 @@ static void spawn_micro_grain(synaps_dsp_instance_t* inst,
 }
 
 static synaps_dsp_status_t bot_reset_internal(synaps_dsp_instance_t* inst, uint64_t seed) {
+    double sr = (inst && inst->sample_rate > 1.0) ? inst->sample_rate : 48000.0;
+    synaps_adda_reset(&inst->adda_l, sr);
+    synaps_adda_reset(&inst->adda_r, sr);
     inst->seed = (seed != 0ULL) ? seed : 424242ULL;
     inst->rng_state = inst->seed;
     inst->macro_accum_sec = 0.0;
@@ -827,6 +833,17 @@ static synaps_dsp_status_t bot_process(synaps_dsp_instance_t* instance,
         out_r[i] = organic_sat(dc_r_val * gain, 1.15f) * 0.72f;
     }
 
+        {
+        synaps_dsp_instance_t* inst = (synaps_dsp_instance_t*)instance;
+        synaps_adda_cfg_t cfg = { 1.0f, 20.0f, 0.0f, 1.0f };
+        double sr = (ctx->sample_rate > 1.0) ? ctx->sample_rate : ((inst->sample_rate > 1.0) ? inst->sample_rate : 48000.0);
+        if (inst->adda_l.sr <= 1.0) synaps_adda_reset(&inst->adda_l, sr);
+        if (inst->adda_r.sr <= 1.0) synaps_adda_reset(&inst->adda_r, sr);
+        for (uint32_t i = 0; i < ctx->num_frames; ++i) {
+            out_l[i] = synaps_adda_process_sample(&inst->adda_l, &cfg, out_l[i], 1.0f);
+            out_r[i] = synaps_adda_process_sample(&inst->adda_r, &cfg, out_r[i], 1.0f);
+        }
+    }
     return SYNAPS_DSP_OK;
 }
 

@@ -1,5 +1,6 @@
 #include "synaps_dsp.h"
 
+#include "synaps_adda.h"
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -46,6 +47,8 @@ typedef struct jungle_inst {
     float jg_lp;
     float jg_hp;
     float space_lfo_phase;
+    synaps_adda_state_t adda_l;
+    synaps_adda_state_t adda_r;
 } jungle_inst_t;
 
 static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
@@ -91,6 +94,9 @@ static float det_bipolar_float(const jungle_inst_t* inst, uint64_t stream_tag) {
 }
 
 static void jungle_reset_state(jungle_inst_t* inst, uint64_t seed) {
+    double sr = (inst && inst->sr > 1.0) ? inst->sr : 48000.0;
+    synaps_adda_reset(&inst->adda_l, sr);
+    synaps_adda_reset(&inst->adda_r, sr);
     inst->seed = (seed != 0ULL) ? seed : JUNGLE_DEFAULT_SEED;
     inst->sample_counter = 0ULL;
 
@@ -320,6 +326,17 @@ static synaps_dsp_status_t jungle_process(synaps_dsp_instance_t* instance, const
         inst->sample_counter += 1ULL;
     }
 
+        {
+        jungle_inst_t* inst = (jungle_inst_t*)instance;
+        synaps_adda_cfg_t cfg = { 1.0f, 20.0f, 0.0f, 1.0f };
+        double sr = (ctx->sample_rate > 1.0) ? ctx->sample_rate : ((inst->sr > 1.0) ? inst->sr : 48000.0);
+        if (inst->adda_l.sr <= 1.0) synaps_adda_reset(&inst->adda_l, sr);
+        if (inst->adda_r.sr <= 1.0) synaps_adda_reset(&inst->adda_r, sr);
+        for (uint32_t i = 0; i < ctx->num_frames; ++i) {
+            out_l[i] = synaps_adda_process_sample(&inst->adda_l, &cfg, out_l[i], 1.0f);
+            out_r[i] = synaps_adda_process_sample(&inst->adda_r, &cfg, out_r[i], 1.0f);
+        }
+    }
     return SYNAPS_DSP_OK;
 }
 

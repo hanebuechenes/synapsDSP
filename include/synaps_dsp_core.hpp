@@ -1,4 +1,5 @@
-#pragma once
+#ifndef SYNAPS_DSP_CORE_HPP
+#define SYNAPS_DSP_CORE_HPP
 
 #include <algorithm>
 #include <array>
@@ -26,7 +27,7 @@ struct ScopedFtzdaz {
     unsigned int prev_mxcsr = 0;
     ScopedFtzdaz() noexcept {
         prev_mxcsr = _mm_getcsr();
-        _mm_setcsr(prev_mxcsr | 0x8040u);
+        _mm_setcsr(prev_mxcsr | 0x8040u); /* DAZ (bit 6) + FTZ (bit 15) */
     }
     ~ScopedFtzdaz() noexcept {
         _mm_setcsr(prev_mxcsr);
@@ -50,6 +51,7 @@ struct OnePoleSmoother {
     void snap(float v) noexcept { current = flush_denormal(v); }
 
     float step(float target) noexcept {
+        target = flush_denormal(target);
         current = flush_denormal(target + coeff * (current - target));
         return current;
     }
@@ -115,14 +117,20 @@ struct StereoDrift {
         target_r = rng.next_signed();
     }
 
+    void reset() noexcept {
+        counter = 0;
+        l_smooth.snap(0.0f);
+        r_smooth.snap(0.0f);
+    }
+
     void step(float& out_l, float& out_r) noexcept {
         if (++counter >= hold_samples) {
             counter = 0;
             target_l = rng.next_signed();
             target_r = rng.next_signed();
         }
-        out_l = l_smooth.step(target_l) * depth;
-        out_r = r_smooth.step(target_r) * depth;
+        out_l = flush_denormal(l_smooth.step(target_l) * depth);
+        out_r = flush_denormal(r_smooth.step(target_r) * depth);
     }
 };
 
@@ -141,12 +149,13 @@ struct TanhAdaa {
     void reset() noexcept { x1 = 0.0f; primed = false; }
 
     float process(float x, float drive = 1.0f) noexcept {
+        x = flush_denormal(x);
         const float d = std::max(0.05f, drive);
         const float u = d * x;
         if (!primed) {
             primed = true;
             x1 = u;
-            return std::tanh(u);
+            return flush_denormal(std::tanh(u));
         }
         float y = 0.0f;
         if (std::fabs(u - x1) < 1.0e-4f) {
@@ -160,26 +169,26 @@ struct TanhAdaa {
 };
 
 struct Oversampler2x {
-    float up_hist = 0.0f;
-    float dn_hist = 0.0f;
+    std::array<float, 4> up_hist{};
+    std::array<float, 4> dn_hist{};
 
     void reset() noexcept {
-        up_hist = 0.0f;
-        dn_hist = 0.0f;
+        up_hist.fill(0.0f);
+        dn_hist.fill(0.0f);
     }
 
     template <typename StageFn>
     float process(float x, StageFn&& stage) noexcept {
         x = flush_denormal(x);
-        const float s0 = 0.5f * (x + up_hist);
+        const float s0 = 0.5f * (x + up_hist[0]);
         const float s1 = x;
-        up_hist = x;
+        up_hist[0] = x;
 
-        const float y0 = stage(s0);
-        const float y1 = stage(s1);
+        const float y0 = flush_denormal(stage(s0));
+        const float y1 = flush_denormal(stage(s1));
 
         const float out = 0.5f * (y0 + y1);
-        dn_hist = y1;
+        dn_hist[0] = y1;
         return flush_denormal(out);
     }
 };
@@ -211,7 +220,7 @@ struct EnvFollower {
     void reset() noexcept { env = 0.0f; }
 
     float process(float x) noexcept {
-        const float rect = std::fabs(x);
+        const float rect = std::fabs(flush_denormal(x));
         const float c = (rect > env) ? atk_coeff : rel_coeff;
         env = flush_denormal(rect + c * (env - rect));
         return env;
@@ -248,19 +257,26 @@ struct FeedbackFilter {
     }
 };
 
-} // namespace synaps::dsp
+struct Crossover2Way {
+    float lp_state = 0.0f;
+    float alpha = 0.05f;
 
-extern "C" {
-typedef struct synaps_dsp_core_bridge {
-    void* ftz_guard;
-} synaps_dsp_core_bridge_t;
+    void set_crossover_hz(float hz, double sr) noexcept {
+        const double safe_sr = (sr > 1000.0) ? sr : 48000.0;
+        const double w = 6.283185307179586 * std::clamp(static_cast<double>(hz), 30.0, safe_sr * 0.25);
+        alpha = static_cast<float>(1.0 - std::exp(-w / safe_sr));
+    }
 
-static inline float synaps_core_flush_denormal(float x) {
-    return synaps::dsp::flush_denormal(x);
-}
+    void reset() noexcept { lp_state = 0.0f; }
 
-static inline float synaps_core_tanh_adaa(float x, float drive) {
-    synaps::dsp::TanhAdaa sat;
-    return sat.process(x, drive);
-}
-}
+    void split(float x, float& low, float& high) noexcept {
+        x = flush_denormal(x);
+        lp_state = flush_denormal(lp_state + alpha * (x - lp_state));
+        low = lp_state;
+        high = flush_denormal(x - lp_state);
+    }
+};
+
+} /* namespace synaps::dsp */
+
+#endif /* SYNAPS_DSP_CORE_HPP */

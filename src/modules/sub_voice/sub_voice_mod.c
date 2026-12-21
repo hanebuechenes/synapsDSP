@@ -1,4 +1,5 @@
 #include "synaps_dsp.h"
+#include "synaps_adda.h"
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -38,6 +39,8 @@ typedef struct sv_inst {
     float lp;
     float dc_x, dc_y;
     float last_l, last_r;
+    synaps_adda_state_t adda_l;
+    synaps_adda_state_t adda_r;
 } sv_inst_t;
 
 static const synaps_dsp_param_info_t g_params[P_COUNT] = {
@@ -78,6 +81,9 @@ static inline float rnd01(sv_inst_t* inst) {
     return (float)((sm64(&inst->rng) >> 40) & 0x00ffffffULL) / 16777216.0f;
 }
 static void sv_reset_state(sv_inst_t* inst, uint64_t seed) {
+    double sr = (inst && inst->sr > 1.0) ? inst->sr : 48000.0;
+    synaps_adda_reset(&inst->adda_l, sr);
+    synaps_adda_reset(&inst->adda_r, sr);
     inst->seed = seed ? seed : SV_DEFAULT_SEED;
     inst->rng = inst->seed;
     for (uint32_t i = 0u; i < P_COUNT; ++i) inst->smooth[i] = inst->params[i];
@@ -221,6 +227,17 @@ static synaps_dsp_status_t sv_process(synaps_dsp_instance_t* instance, const syn
         orr[i] = clampf(y, pr - max_step, pr + max_step);
         inst->last_l = ol[i];
         inst->last_r = orr[i];
+    }
+        {
+        sv_inst_t* inst = (sv_inst_t*)instance;
+        synaps_adda_cfg_t cfg = { 1.0f, 20.0f, 0.0f, 1.0f };
+        double sr = (ctx->sample_rate > 1.0) ? ctx->sample_rate : ((inst->sr > 1.0) ? inst->sr : 48000.0);
+        if (inst->adda_l.sr <= 1.0) synaps_adda_reset(&inst->adda_l, sr);
+        if (inst->adda_r.sr <= 1.0) synaps_adda_reset(&inst->adda_r, sr);
+        for (uint32_t i = 0; i < ctx->num_frames; ++i) {
+            ol[i] = synaps_adda_process_sample(&inst->adda_l, &cfg, ol[i], 1.0f);
+            orr[i] = synaps_adda_process_sample(&inst->adda_r, &cfg, orr[i], 1.0f);
+        }
     }
     return SYNAPS_DSP_OK;
 }

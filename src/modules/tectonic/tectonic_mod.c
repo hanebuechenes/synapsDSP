@@ -1,5 +1,6 @@
 #include "synaps_dsp.h"
 
+#include "synaps_adda.h"
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -87,6 +88,8 @@ typedef struct tec_inst {
     float dc_y_r;
 
     int last_trig_high;
+    synaps_adda_state_t adda_l;
+    synaps_adda_state_t adda_r;
 } tec_inst_t;
 
 static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
@@ -196,6 +199,9 @@ static synaps_dsp_status_t tec_realloc_buffers(tec_inst_t* inst, double sr) {
 }
 
 static void tec_reset_state(tec_inst_t* inst, uint64_t seed) {
+    double sr = (inst && inst->sr > 1.0) ? inst->sr : 48000.0;
+    synaps_adda_reset(&inst->adda_l, sr);
+    synaps_adda_reset(&inst->adda_r, sr);
     inst->seed = (seed != 0ULL) ? seed : TEC_DEFAULT_SEED;
     inst->rng_state = inst->seed;
 
@@ -552,6 +558,17 @@ static synaps_dsp_status_t tec_process(synaps_dsp_instance_t* instance,
         out_r[i] = soft_clip(dc_r_val * out_gain, 0.86f);
     }
 
+        {
+        tec_inst_t* inst = (tec_inst_t*)instance;
+        synaps_adda_cfg_t cfg = { 1.0f, 20.0f, 0.0f, 1.0f };
+        double sr = (ctx->sample_rate > 1.0) ? ctx->sample_rate : ((inst->sr > 1.0) ? inst->sr : 48000.0);
+        if (inst->adda_l.sr <= 1.0) synaps_adda_reset(&inst->adda_l, sr);
+        if (inst->adda_r.sr <= 1.0) synaps_adda_reset(&inst->adda_r, sr);
+        for (uint32_t i = 0; i < ctx->num_frames; ++i) {
+            out_l[i] = synaps_adda_process_sample(&inst->adda_l, &cfg, out_l[i], 1.0f);
+            out_r[i] = synaps_adda_process_sample(&inst->adda_r, &cfg, out_r[i], 1.0f);
+        }
+    }
     return SYNAPS_DSP_OK;
 }
 

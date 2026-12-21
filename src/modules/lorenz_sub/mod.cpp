@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <cstring>
 #include "synaps_dsp.h"
+#include "synaps_dsp_core.hpp"
 
 struct synaps_dsp_instance {
     double sr = 48000.0;
@@ -22,6 +23,8 @@ struct synaps_dsp_instance {
     int idx = 0;
     uint32_t rng = 0x9E3779B9u;
     uint32_t tick = 0;
+    synaps::dsp::DcBlocker dc_l;
+    synaps::dsp::DcBlocker dc_r;
 };
 
 static inline float rnd(synaps_dsp_instance* s) {
@@ -36,6 +39,10 @@ extern "C" {
 void* synaps_mod_create(double sample_rate) {
     auto* s = new synaps_dsp_instance();
     s->sr = (sample_rate > 1000.0 && std::isfinite(sample_rate)) ? sample_rate : 48000.0;
+    s->dc_l.set_cutoff_hz(20.0f, s->sr);
+    s->dc_r.set_cutoff_hz(20.0f, s->sr);
+    s->dc_l.reset();
+    s->dc_r.reset();
     return s;
 }
 
@@ -57,6 +64,7 @@ void synaps_mod_set_param(void* p, const char* k, float v) {
 }
 
 void synaps_mod_process_stereo(void* p, float* l, float* r, int n) {
+    synaps::dsp::ScopedFtzdaz ftzdaz_guard;
     auto* s = static_cast<synaps_dsp_instance*>(p);
     if (!s || !l || !r || n <= 0) return;
     const double two_pi = 6.283185307179586;
@@ -150,6 +158,13 @@ void synaps_mod_process_stereo(void* p, float* l, float* r, int n) {
         l[i] = std::isfinite(ol) ? ol : 0.0f;
         r[i] = std::isfinite(or_) ? or_ : 0.0f;
     }
+    if (s && l && r && n > 0) {
+        for (int i = 0; i < n; ++i) {
+            l[i] = s->dc_l.process(l[i]);
+            r[i] = s->dc_r.process(r[i]);
+        }
+    }
+
 }
 
 static synaps_dsp_status_t api_create(double sr, uint32_t max_block, synaps_dsp_instance_t** out) {

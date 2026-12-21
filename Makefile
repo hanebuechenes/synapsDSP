@@ -179,7 +179,7 @@ $(AETHER_SO): src/modules/aether/aether_mod.c include/synaps_dsp.h | modules/aet
 modules/aether.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(BOTANICA_SO): src/modules/botanica/botanica_mod.c include/synaps_dsp.h | modules/botanica.synapsdsp/bin/linux_x86_64
+$(BOTANICA_SO): src/modules/botanica/botanica_mod.c include/synaps_dsp.h include/synaps_adda.h | modules/botanica.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/botanica.synapsdsp/bin/linux_x86_64:

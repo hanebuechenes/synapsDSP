@@ -1,5 +1,6 @@
 #include "synaps_dsp.h"
 
+#include "synaps_dsp_core.hpp"
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -76,6 +77,8 @@ typedef struct ds_inst {
     float out_lp_r;
     float last_out_l;
     float last_out_r;
+    synaps::dsp::DcBlocker dc_l;
+    synaps::dsp::DcBlocker dc_r;
 } ds_inst_t;
 
 static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
@@ -164,6 +167,10 @@ static void ds_retrigger(ds_inst_t* inst, float vel) {
 }
 
 static void ds_reset_state(ds_inst_t* inst, uint64_t seed) {
+    inst->dc_l.set_cutoff_hz(20.0f, inst->sr > 0.0 ? inst->sr : 48000.0);
+    inst->dc_r.set_cutoff_hz(20.0f, inst->sr > 0.0 ? inst->sr : 48000.0);
+    inst->dc_l.reset();
+    inst->dc_r.reset();
     inst->seed = (seed != 0ULL) ? seed : DS_DEFAULT_SEED;
     inst->rng_state = inst->seed;
 
@@ -336,6 +343,7 @@ static float ds_get_param(const synaps_dsp_instance_t* instance, uint32_t index)
 
 static synaps_dsp_status_t ds_process(synaps_dsp_instance_t* instance,
                                     const synaps_dsp_process_ctx_t* ctx) {
+    synaps::dsp::ScopedFtzdaz ftzdaz_guard;
     if (!instance || !ctx || !ctx->audio_out || !ctx->audio_out[0] || ctx->num_frames == 0u) {
         return SYNAPS_DSP_ERR_INVALID_ARG;
     }
@@ -528,6 +536,16 @@ static synaps_dsp_status_t ds_process(synaps_dsp_instance_t* instance,
         inst->snap_env  *= snap_coeff;
     }
 
+        if (ctx->audio_out[0]) {
+        for (uint32_t n = 0; n < ctx->num_frames; ++n) {
+            ctx->audio_out[0][n] = inst->dc_l.process(ctx->audio_out[0][n]);
+        }
+    }
+    if (ctx->audio_out[1]) {
+        for (uint32_t n = 0; n < ctx->num_frames; ++n) {
+            ctx->audio_out[1][n] = inst->dc_r.process(ctx->audio_out[1][n]);
+        }
+    }
     return SYNAPS_DSP_OK;
 }
 
