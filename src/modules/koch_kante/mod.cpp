@@ -35,8 +35,8 @@ synaps_dsp_status_t cpp_create(double sample_rate, uint32_t max_block_frames, sy
     if (!inst) return SYNAPS_DSP_ERR_ALLOC;
     inst->api = c_api;
     inst->sr = sample_rate;
-    inst->dc_l.set_cutoff_hz(20.0f, sample_rate);
-    inst->dc_r.set_cutoff_hz(20.0f, sample_rate);
+    inst->dc_l.set_cutoff_hz(40.0f, sample_rate);
+    inst->dc_r.set_cutoff_hz(40.0f, sample_rate);
     synaps_dsp_status_t st = c_api->create(sample_rate, max_block_frames, &inst->inner);
     if (st != SYNAPS_DSP_OK || !inst->inner) {
         delete inst;
@@ -68,8 +68,8 @@ synaps_dsp_status_t cpp_set_sample_rate(synaps_dsp_instance_t* instance, double 
     if (!instance || !(sample_rate > 0.0) || max_block_frames == 0u) return SYNAPS_DSP_ERR_INVALID_ARG;
     auto* inst = reinterpret_cast<CppCoreInstance*>(instance);
     inst->sr = sample_rate;
-    inst->dc_l.set_cutoff_hz(20.0f, sample_rate);
-    inst->dc_r.set_cutoff_hz(20.0f, sample_rate);
+    inst->dc_l.set_cutoff_hz(40.0f, sample_rate);
+    inst->dc_r.set_cutoff_hz(40.0f, sample_rate);
     inst->dc_l.reset();
     inst->dc_r.reset();
     if (inst->api && inst->api->set_sample_rate && inst->inner) {

@@ -39,8 +39,8 @@ extern "C" {
 void* synaps_mod_create(double sample_rate) {
     auto* s = new synaps_dsp_instance();
     s->sr = (sample_rate > 1000.0 && std::isfinite(sample_rate)) ? sample_rate : 48000.0;
-    s->dc_l.set_cutoff_hz(20.0f, s->sr);
-    s->dc_r.set_cutoff_hz(20.0f, s->sr);
+    s->dc_l.set_cutoff_hz(40.0f, s->sr);
+    s->dc_r.set_cutoff_hz(40.0f, s->sr);
     s->dc_l.reset();
     s->dc_r.reset();
     return s;

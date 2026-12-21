@@ -87,8 +87,8 @@ synaps_dsp_status_t native_create(double sr, uint32_t max_frames, synaps_dsp_ins
     const size_t dlen = static_cast<size_t>(sr * 2.0) + 16u;
     inst->buf_l.assign(dlen, 0.0f);
     inst->buf_r.assign(dlen, 0.0f);
-    inst->dc_l.set_cutoff_hz(20.0f, sr);
-    inst->dc_r.set_cutoff_hz(20.0f, sr);
+    inst->dc_l.set_cutoff_hz(40.0f, sr);
+    inst->dc_r.set_cutoff_hz(40.0f, sr);
     inst->reset_state(0xA5A5A5A5ULL);
     *out = reinterpret_cast<synaps_dsp_instance_t*>(inst);
     return SYNAPS_DSP_OK;
@@ -110,8 +110,8 @@ synaps_dsp_status_t native_set_sr(synaps_dsp_instance_t* instance, double sr, ui
     if (!instance || !(sr > 0.0)) return SYNAPS_DSP_ERR_INVALID_ARG;
     auto* inst = reinterpret_cast<NativeInst*>(instance);
     inst->sr = sr;
-    inst->dc_l.set_cutoff_hz(20.0f, sr);
-    inst->dc_r.set_cutoff_hz(20.0f, sr);
+    inst->dc_l.set_cutoff_hz(40.0f, sr);
+    inst->dc_r.set_cutoff_hz(40.0f, sr);
     inst->reset_state(inst->rng);
     return SYNAPS_DSP_OK;
 }

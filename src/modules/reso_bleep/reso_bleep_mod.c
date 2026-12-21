@@ -131,7 +131,7 @@ static synaps_dsp_status_t rb_process(synaps_dsp_instance_t* instance, const syn
 
     float sc = clampf(RB_TWO_PI * 25.0f * inv_sr, 0.001f, 0.25f);
     float dc_c = 1.0f - expf(-RB_TWO_PI * 160.0f * inv_sr);
-    float dc_r = expf(-RB_TWO_PI * 20.0f * inv_sr);
+    float dc_r = expf(-RB_TWO_PI * 40.0f * inv_sr);
 
     for (uint32_t i = 0u; i < n; ++i) {
         for (uint32_t p = 0u; p < P_COUNT; ++p) inst->smooth[p] += (inst->params[p] - inst->smooth[p]) * sc;
