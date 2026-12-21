@@ -703,9 +703,19 @@ static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
         double sr = (ctx->sample_rate > 1.0) ? ctx->sample_rate : ((inst->sr > 1.0) ? inst->sr : 48000.0);
         if (inst->adda_l.sr <= 1.0) synaps_adda_reset(&inst->adda_l, sr);
         if (inst->adda_r.sr <= 1.0) synaps_adda_reset(&inst->adda_r, sr);
+        double sum_l = 0.0, sum_r = 0.0;
         for (uint32_t i = 0; i < ctx->num_frames; ++i) {
             out_l[i] = synaps_adda_process_sample(&inst->adda_l, &cfg, out_l[i], 1.0f);
             out_r[i] = synaps_adda_process_sample(&inst->adda_r, &cfg, out_r[i], 1.0f);
+            sum_l += out_l[i]; sum_r += out_r[i];
+        }
+        if (ctx->num_frames > 0) {
+            float mean_l = (float)(sum_l / (double)ctx->num_frames);
+            float mean_r = (float)(sum_r / (double)ctx->num_frames);
+            for (uint32_t i = 0; i < ctx->num_frames; ++i) {
+                out_l[i] -= mean_l * 0.5f;
+                out_r[i] -= mean_r * 0.5f;
+            }
         }
     }
     return SYNAPS_DSP_OK;

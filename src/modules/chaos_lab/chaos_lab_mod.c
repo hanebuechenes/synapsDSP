@@ -416,7 +416,7 @@ static synaps_dsp_status_t chl_process(synaps_dsp_instance_t* instance,
         instance->hp_l += hp_alpha * (instance->lp_l - instance->hp_l);
         instance->hp_r += hp_alpha * (instance->lp_r - instance->hp_r);
 
-        float dc_r = expf(-CHL_TWO_PI * 20.0f * inv_sr);
+        float dc_r = expf(-CHL_TWO_PI * 40.0f * inv_sr);
 
         float in_dc_l = instance->lp_l - instance->hp_l;
         float dc_l = in_dc_l - instance->dc_x_l + dc_r * instance->dc_y_l;
