@@ -201,3 +201,5 @@ extern "C" const synaps_dsp_api_t g_api = {
     cph_pcount, cph_pinfo, cph_sparam, cph_gparam, cph_process
 };
 const synaps_dsp_api_t* synaps_dsp_get_api(void) { return &g_api; }
+
+extern "C" __attribute__((visibility("default"))) void synaps_erase_cph_destroy(const synaps_dsp_instance_t* inst) { if (!inst) return; g_cph_process_dc_map.erase(inst); }

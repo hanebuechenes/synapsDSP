@@ -192,3 +192,5 @@ extern "C" const synaps_dsp_api_t g_api = {
     csat_pcount, csat_pinfo, csat_sparam, csat_gparam, csat_process
 };
 const synaps_dsp_api_t* synaps_dsp_get_api(void) { return &g_api; }
+
+extern "C" __attribute__((visibility("default"))) void synaps_erase_csat_destroy(const synaps_dsp_instance_t* inst) { if (!inst) return; g_csat_process_core_map.erase(inst); }

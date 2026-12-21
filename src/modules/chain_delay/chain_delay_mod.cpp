@@ -217,3 +217,5 @@ extern "C" const synaps_dsp_api_t g_api = {
     cd_pcount, cd_pinfo, cd_sparam, cd_gparam, cd_process
 };
 const synaps_dsp_api_t* synaps_dsp_get_api(void) { return &g_api; }
+
+extern "C" __attribute__((visibility("default"))) void synaps_erase_cd_destroy(const synaps_dsp_instance_t* inst) { if (!inst) return; g_cd_process_core_map.erase(inst); }
