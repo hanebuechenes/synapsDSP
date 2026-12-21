@@ -78,6 +78,7 @@ typedef struct synaps_dsp_instance {
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
+    float dc2_xl; float dc2_yl; float dc2_xr; float dc2_yr;
 } synaps_dsp_instance_t;
 
 static const synaps_dsp_param_info_t g_dk_params[PARAM_COUNT] = {
@@ -174,6 +175,7 @@ static synaps_dsp_status_t dk_reset_internal(synaps_dsp_instance_t* inst, uint64
     inst->dc_x_r = 0.0f;
     inst->dc_y_l = 0.0f;
     inst->dc_y_r = 0.0f;
+    inst->dc2_xl = 0.0f; inst->dc2_yl = 0.0f; inst->dc2_xr = 0.0f; inst->dc2_yr = 0.0f;
 
     if (inst->dly_l && inst->dly_cap > 0u) memset(inst->dly_l, 0, (size_t)inst->dly_cap * sizeof(float));
     if (inst->dly_r && inst->dly_cap > 0u) memset(inst->dly_r, 0, (size_t)inst->dly_cap * sizeof(float));
@@ -466,8 +468,13 @@ static synaps_dsp_status_t dk_process(synaps_dsp_instance_t* instance,
         instance->dc_y_r = dc_r_val;
 
         float gain = (level <= 0.005f) ? 0.0f : clampf(powf(level, 0.82f) * 0.90f, 0.0f, 0.95f);
-        out_l[i] = soft_clip(dc_l * gain, 0.65f);
-        out_r[i] = soft_clip(dc_r_val * gain, 0.65f);
+        {
+            float _ol = soft_clip(dc_l * gain, 0.65f);
+            float _or = soft_clip(dc_r_val * gain, 0.65f);
+            float _cl = _ol - instance->dc2_xl + dc_r * instance->dc2_yl; instance->dc2_xl = _ol; instance->dc2_yl = _cl;
+            float _cr = _or - instance->dc2_xr + dc_r * instance->dc2_yr; instance->dc2_xr = _or; instance->dc2_yr = _cr;
+            out_l[i] = _cl; out_r[i] = _cr;
+        }
     }
 
     return SYNAPS_DSP_OK;
