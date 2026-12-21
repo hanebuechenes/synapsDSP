@@ -362,7 +362,7 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
     uint32_t max_delay = (del_len > 40u) ? (del_len - 8u) : 32u;
 
     float smooth_coeff = clampf(SD_TWO_PI * 16.0f * inv_sr, 0.0005f, 0.14f);
-    float dc_r = expf(-SD_TWO_PI * 40.0f * inv_sr);
+    float dc_r = expf(-SD_TWO_PI * 60.0f * inv_sr);
     float swell_decay = 1.0f - (inv_sr / 2.2f);
     float gate_decay = powf(0.997f, 48000.0f * inv_sr);
 
@@ -548,7 +548,7 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
         {
             float _sl = soft_limit(out_l[i], 0.88f);
             float _sr = soft_limit(out_r[i], 0.88f);
-            float dc2_r = expf(-SD_TWO_PI * 40.0f * inv_sr);
+            float dc2_r = expf(-SD_TWO_PI * 60.0f * inv_sr);
             out_l[i] = _sl - inst->dc2_xl + dc2_r * inst->dc2_yl; inst->dc2_xl = _sl; inst->dc2_yl = out_l[i];
             out_r[i] = _sr - inst->dc2_xr + dc2_r * inst->dc2_yr; inst->dc2_xr = _sr; inst->dc2_yr = out_r[i];
         }
