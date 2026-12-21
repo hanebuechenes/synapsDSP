@@ -25,6 +25,8 @@ struct synaps_dsp_instance {
     uint32_t tick = 0;
     synaps::dsp::DcBlocker dc_l;
     synaps::dsp::DcBlocker dc_r;
+    synaps::dsp::DcBlocker dc2_l;
+    synaps::dsp::DcBlocker dc2_r;
 };
 
 static inline float rnd(synaps_dsp_instance* s) {
@@ -43,6 +45,14 @@ void* synaps_mod_create(double sample_rate) {
     s->dc_r.set_cutoff_hz(40.0f, s->sr);
     s->dc_l.reset();
     s->dc_r.reset();
+    s->dc2_l.set_cutoff_hz(40.0f, s->sr);
+    s->dc2_r.set_cutoff_hz(40.0f, s->sr);
+    s->dc2_l.reset();
+    s->dc2_r.reset();
+    s->dc2_l.set_cutoff_hz(40.0f, s->sr);
+    s->dc2_r.set_cutoff_hz(40.0f, s->sr);
+    s->dc2_l.reset();
+    s->dc2_r.reset();
     return s;
 }
 
@@ -162,6 +172,8 @@ void synaps_mod_process_stereo(void* p, float* l, float* r, int n) {
         for (int i = 0; i < n; ++i) {
             l[i] = s->dc_l.process(l[i]);
             r[i] = s->dc_r.process(r[i]);
+            l[i] = s->dc2_l.process(l[i]);
+            r[i] = s->dc2_r.process(r[i]);
         }
     }
 
