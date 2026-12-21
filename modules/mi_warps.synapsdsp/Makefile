@@ -1,5 +1,5 @@
 CXX ?= g++
-ROOT := /home/cyrano/data/cloud.local.lan/3CODE/apps/synapsDSP
+ROOT ?= /opt/synapsDSP
 MI_ROOT := $(ROOT)/third_party/mutable_instruments
 TARGET := bin/linux_x86_64/libmi_warps.synapsdsp.so
 

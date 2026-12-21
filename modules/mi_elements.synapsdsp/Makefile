@@ -2,7 +2,7 @@ CXX ?= g++
 CXXFLAGS ?= -O2 -fPIC -std=c++17 -Wall -Wextra -fno-exceptions -Wno-unused-parameter -DTEST -include $(ROOT)/modules/mi_elements.synapsdsp/compat/stmlib_x86_shim.h
 LDFLAGS ?= -shared
 
-ROOT := /home/cyrano/data/cloud.local.lan/3CODE/apps/synapsDSP
+ROOT ?= /opt/synapsDSP
 MI := $(ROOT)/third_party/mutable_instruments
 INCLUDES := -I$(ROOT)/modules/mi_elements.synapsdsp/compat -I$(ROOT)/include -I$(MI) -I$(MI)/stmlib -I$(MI)/elements
 
