@@ -567,7 +567,7 @@ static synaps_dsp_status_t bot_process(synaps_dsp_instance_t* instance,
     float* out_r = ctx->audio_out[1];
 
     float param_alpha = clampf(BOT_TWO_PI * 16.0f * inv_sr, 0.0004f, 0.12f);
-    float dc_r = expf(-BOT_TWO_PI * 18.0f * inv_sr);
+    float dc_r = expf(-BOT_TWO_PI * 40.0f * inv_sr);
 
     for (uint32_t i = 0u; i < frames; ++i) {
         for (uint32_t p = 0u; p < PARAM_COUNT; ++p) {
@@ -829,8 +829,8 @@ static synaps_dsp_status_t bot_process(synaps_dsp_instance_t* instance,
         instance->dc_y_r = dc_r_val;
 
         float gain = (level_n <= 0.005f) ? 0.0f : (powf(level_n, 0.72f) * 1.25f);
-        out_l[i] = organic_sat(dc_l * gain, 1.15f) * 0.72f;
-        out_r[i] = organic_sat(dc_r_val * gain, 1.15f) * 0.72f;
+        out_l[i] = organic_sat(dc_l * gain, 1.15f) * 0.60f;
+        out_r[i] = organic_sat(dc_r_val * gain, 1.15f) * 0.60f;
     }
 
         {

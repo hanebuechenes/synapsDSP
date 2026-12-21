@@ -457,7 +457,7 @@ static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
     uint32_t room_len = inst->room_len;
     uint32_t room_idx = inst->room_idx;
     float smooth_coeff = clampf(GL_TWO_PI * 16.0f * inv_sr, 0.0005f, 0.14f);
-    float dc_r = expf(-GL_TWO_PI * 14.0f * inv_sr);
+    float dc_r = expf(-GL_TWO_PI * 40.0f * inv_sr);
     float calving_decay = expf(-inv_sr / 1.85f);
     float crack_decay = expf(-inv_sr / 0.14f);
 
@@ -666,16 +666,17 @@ static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
         float shaped_l = inst->out_lp_l - inst->out_hp_l * 0.35f;
         float shaped_r = inst->out_lp_r - inst->out_hp_r * 0.35f;
 
-        float dc_l = shaped_l - inst->dc_x_l + dc_r * inst->dc_y_l;
-        inst->dc_x_l = shaped_l;
-        inst->dc_y_l = dc_l;
-        float dc_r_val = shaped_r - inst->dc_x_r + dc_r * inst->dc_y_r;
-        inst->dc_x_r = shaped_r;
-        inst->dc_y_r = dc_r_val;
-
         float out_gain = (level <= 0.01f) ? 0.0f : (powf(level, 0.72f) * 2.10f);
-        out_l[i] = soft_clip(dc_l * out_gain, 0.88f);
-        out_r[i] = soft_clip(dc_r_val * out_gain, 0.88f);
+        float pre_l = soft_clip(shaped_l * out_gain, 0.80f);
+        float pre_r = soft_clip(shaped_r * out_gain, 0.80f);
+        float dc_l = pre_l - inst->dc_x_l + dc_r * inst->dc_y_l;
+        inst->dc_x_l = pre_l;
+        inst->dc_y_l = dc_l;
+        float dc_r_val = pre_r - inst->dc_x_r + dc_r * inst->dc_y_r;
+        inst->dc_x_r = pre_r;
+        inst->dc_y_r = dc_r_val;
+        out_l[i] = soft_clip(dc_l * 0.82f, 0.88f);
+        out_r[i] = soft_clip(dc_r_val * 0.82f, 0.88f);
     }
 
     inst->room_idx = room_idx;
