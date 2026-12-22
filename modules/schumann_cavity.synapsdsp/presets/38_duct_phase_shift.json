@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.8235,
-  "space": 0.8235,
-  "lfo_hz": 0.8235,
-  "freq": 0.8235,
+  "coupling": 0.5483,
+  "space": 0.4669,
+  "lfo_hz": 0.241,
+  "freq": 0.3426,
   "id": "sc_38_duct_phase_shift",
   "name": "Duct Phase Shift",
   "role": "bass",

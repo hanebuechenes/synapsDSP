@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.548,
-  "space": 0.548,
-  "lfo_hz": 0.548,
-  "freq": 0.548,
+  "coupling": 0.4682,
+  "space": 0.321,
+  "lfo_hz": 0.1256,
+  "freq": 0.2139,
   "id": "sc_02_cavity_node_783",
   "name": "Cavity Node 783",
   "role": "bass",

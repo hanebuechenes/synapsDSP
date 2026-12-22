@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.4255,
-  "space": 0.4255,
-  "lfo_hz": 0.4255,
-  "freq": 0.4255,
+  "coupling": 0.3452,
+  "space": 0.74,
+  "lfo_hz": 0.3997,
+  "freq": 0.6589,
   "id": "sc_36_polar_cavity_thin",
   "name": "Polar Cavity Thin",
   "role": "melody",

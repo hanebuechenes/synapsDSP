@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.6398,
-  "space": 0.6398,
-  "lfo_hz": 0.6398,
-  "freq": 0.6398,
+  "coupling": 0.5361,
+  "space": 0.3144,
+  "lfo_hz": 0.1578,
+  "freq": 0.2423,
   "id": "sc_14_helmholtz_thump",
   "name": "Helmholtz Thump",
   "role": "bass",

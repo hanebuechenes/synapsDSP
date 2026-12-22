@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.1653,
-  "space": 0.1653,
-  "lfo_hz": 0.1653,
-  "freq": 0.1653,
+  "coupling": 0.2914,
+  "space": 0.7303,
+  "lfo_hz": 0.3447,
+  "freq": 0.66,
   "id": "sc_27_cavity_notch_pair",
   "name": "Cavity Notch Pair",
   "role": "melody",

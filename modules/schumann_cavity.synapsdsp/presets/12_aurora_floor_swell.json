@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.2418,
-  "space": 0.2418,
-  "lfo_hz": 0.2418,
-  "freq": 0.2418,
+  "coupling": 0.3335,
+  "space": 0.6461,
+  "lfo_hz": 0.283,
+  "freq": 0.6409,
   "id": "sc_12_aurora_floor_swell",
   "name": "Aurora Floor Swell",
   "role": "melody",

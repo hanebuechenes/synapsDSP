@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.6704,
-  "space": 0.6704,
-  "lfo_hz": 0.6704,
-  "freq": 0.6704,
+  "coupling": 0.2818,
+  "space": 0.6703,
+  "lfo_hz": 0.3256,
+  "freq": 0.6029,
   "id": "sc_18_phase_cavity_tilt",
   "name": "Phase Cavity Tilt",
   "role": "melody",

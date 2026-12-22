@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.7929,
-  "space": 0.7929,
-  "lfo_hz": 0.7929,
-  "freq": 0.7929,
+  "coupling": 0.6276,
+  "space": 0.4144,
+  "lfo_hz": 0.1566,
+  "freq": 0.2711,
   "id": "sc_34_slapback_grid_c",
   "name": "Slapback Grid C",
   "role": "bass",

@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.7316,
-  "space": 0.7316,
-  "lfo_hz": 0.7316,
-  "freq": 0.7316,
+  "coupling": 0.5906,
+  "space": 0.3505,
+  "lfo_hz": 0.1712,
+  "freq": 0.2367,
   "id": "sc_26_crust_vibrato_slow",
   "name": "Crust Vibrato Slow",
   "role": "bass",

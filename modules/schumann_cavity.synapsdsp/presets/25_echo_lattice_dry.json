@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.5327,
-  "space": 0.5327,
-  "lfo_hz": 0.5327,
-  "freq": 0.5327,
+  "coupling": 0.5848,
+  "space": 0.3569,
+  "lfo_hz": 0.1525,
+  "freq": 0.2389,
   "id": "sc_25_echo_lattice_dry",
   "name": "Echo Lattice Dry",
   "role": "bass",

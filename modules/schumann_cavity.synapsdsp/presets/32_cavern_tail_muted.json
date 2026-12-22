@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.3949,
-  "space": 0.3949,
-  "lfo_hz": 0.3949,
-  "freq": 0.3949,
+  "coupling": 0.582,
+  "space": 0.3964,
+  "lfo_hz": 0.2133,
+  "freq": 0.301,
   "id": "sc_32_cavern_tail_muted",
   "name": "Cavern Tail Muted",
   "role": "bass",

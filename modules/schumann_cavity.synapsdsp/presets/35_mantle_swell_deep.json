@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.2265,
-  "space": 0.2265,
-  "lfo_hz": 0.2265,
-  "freq": 0.2265,
+  "coupling": 0.6189,
+  "space": 0.3709,
+  "lfo_hz": 0.2328,
+  "freq": 0.274,
   "id": "sc_35_mantle_swell_deep",
   "name": "Mantle Swell Deep",
   "role": "bass",

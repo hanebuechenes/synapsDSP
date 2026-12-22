@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.3337,
-  "space": 0.3337,
-  "lfo_hz": 0.3337,
-  "freq": 0.3337,
+  "coupling": 0.3952,
+  "space": 0.6746,
+  "lfo_hz": 0.4252,
+  "freq": 0.6442,
   "id": "sc_24_basal_pulse_lock",
   "name": "Basal Pulse Lock",
   "role": "melody",

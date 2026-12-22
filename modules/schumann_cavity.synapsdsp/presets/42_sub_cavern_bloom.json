@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.8541,
-  "space": 0.8541,
-  "lfo_hz": 0.8541,
-  "freq": 0.8541,
+  "coupling": 0.4149,
+  "space": 0.7261,
+  "lfo_hz": 0.5215,
+  "freq": 0.7003,
   "id": "sc_42_sub_cavern_bloom",
   "name": "Sub Cavern Bloom",
   "role": "melody",

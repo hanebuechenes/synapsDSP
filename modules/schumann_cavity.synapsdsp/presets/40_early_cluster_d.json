@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.4561,
-  "space": 0.4561,
-  "lfo_hz": 0.4561,
-  "freq": 0.4561,
+  "coupling": 0.5654,
+  "space": 0.4643,
+  "lfo_hz": 0.1788,
+  "freq": 0.3293,
   "id": "sc_40_early_cluster_d",
   "name": "Early Cluster D",
   "role": "bass",

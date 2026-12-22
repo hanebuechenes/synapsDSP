@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.1959,
-  "space": 0.1959,
-  "lfo_hz": 0.1959,
-  "freq": 0.1959,
+  "coupling": 0.5232,
+  "space": 0.3765,
+  "lfo_hz": 0.2239,
+  "freq": 0.293,
   "id": "sc_31_geomagnetic_loom",
   "name": "Geomagnetic Loom",
   "role": "bass",

@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.4714,
-  "space": 0.4714,
-  "lfo_hz": 0.4714,
-  "freq": 0.4714,
+  "coupling": 0.5143,
+  "space": 0.3119,
+  "lfo_hz": 0.1775,
+  "freq": 0.2678,
   "id": "sc_17_modal_ring_27hz",
   "name": "Modal Ring 27Hz",
   "role": "bass",

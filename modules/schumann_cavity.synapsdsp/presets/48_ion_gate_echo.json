@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.5173,
-  "space": 0.5173,
-  "lfo_hz": 0.5173,
-  "freq": 0.5173,
+  "coupling": 0.4921,
+  "space": 0.83,
+  "lfo_hz": 0.5116,
+  "freq": 0.7432,
   "id": "sc_48_ion_gate_echo",
   "name": "Ion Gate Echo",
   "role": "melody",

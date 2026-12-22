@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.701,
-  "space": 0.701,
-  "lfo_hz": 0.701,
-  "freq": 0.701,
+  "coupling": 0.4637,
+  "space": 0.3706,
+  "lfo_hz": 0.178,
+  "freq": 0.2924,
   "id": "sc_22_eigenmode_sweep_1",
   "name": "Eigenmode Sweep 1",
   "role": "bass",

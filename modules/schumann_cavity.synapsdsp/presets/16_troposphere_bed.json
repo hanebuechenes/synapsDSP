@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.2724,
-  "space": 0.2724,
-  "lfo_hz": 0.2724,
-  "freq": 0.2724,
+  "coupling": 0.5188,
+  "space": 0.3412,
+  "lfo_hz": 0.1441,
+  "freq": 0.2146,
   "id": "sc_16_troposphere_bed",
   "name": "Troposphere Bed",
   "role": "bass",

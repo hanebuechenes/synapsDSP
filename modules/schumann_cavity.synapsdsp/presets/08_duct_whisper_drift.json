@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.2112,
-  "space": 0.2112,
-  "lfo_hz": 0.2112,
-  "freq": 0.2112,
+  "coupling": 0.5102,
+  "space": 0.2602,
+  "lfo_hz": 0.1262,
+  "freq": 0.192,
   "id": "sc_08_duct_whisper_drift",
   "name": "Duct Whisper Drift",
   "role": "bass",

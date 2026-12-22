@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.4867,
-  "space": 0.4867,
-  "lfo_hz": 0.4867,
-  "freq": 0.4867,
+  "coupling": 0.6936,
+  "space": 0.4534,
+  "lfo_hz": 0.2103,
+  "freq": 0.3667,
   "id": "sc_44_thermal_duct_hum",
   "name": "Thermal Duct Hum",
   "role": "bass",

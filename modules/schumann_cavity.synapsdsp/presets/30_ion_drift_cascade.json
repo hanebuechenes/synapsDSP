@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.7622,
-  "space": 0.7622,
-  "lfo_hz": 0.7622,
-  "freq": 0.7622,
+  "coupling": 0.4398,
+  "space": 0.7065,
+  "lfo_hz": 0.3704,
+  "freq": 0.732,
   "id": "sc_30_ion_drift_cascade",
   "name": "Ion Drift Cascade",
   "role": "melody",

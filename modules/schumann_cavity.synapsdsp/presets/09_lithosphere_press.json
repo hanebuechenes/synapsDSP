@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.4102,
-  "space": 0.4102,
-  "lfo_hz": 0.4102,
-  "freq": 0.4102,
+  "coupling": 0.2187,
+  "space": 0.511,
+  "lfo_hz": 0.27,
+  "freq": 0.6051,
   "id": "sc_09_lithosphere_press",
   "name": "Lithosphere Press",
   "role": "melody",

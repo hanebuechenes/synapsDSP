@@ -1,9 +1,9 @@
 {
   "module": "schumann_cavity",
-  "coupling": 0.6092,
-  "space": 0.6092,
-  "lfo_hz": 0.6092,
-  "freq": 0.6092,
+  "coupling": 0.4798,
+  "space": 0.2876,
+  "lfo_hz": 0.1603,
+  "freq": 0.2142,
   "id": "sc_10_ion_sheath_bass",
   "name": "Ion Sheath Bass",
   "role": "bass",
