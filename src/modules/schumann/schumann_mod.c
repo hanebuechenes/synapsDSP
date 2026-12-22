@@ -438,7 +438,7 @@ static synaps_dsp_status_t sc_process(synaps_dsp_instance_t* instance,
         float pre_l = mix_l + inst->echo_lp_l * echo_wet;
         float pre_r = mix_r + inst->echo_lp_r * echo_wet;
 
-        float dc_r = expf(-SC_TWO_PI * 20.0f * inv_sr);
+        const float dc_r = expf(-SC_TWO_PI * 20.0f * inv_sr);
         float dc_l = pre_l - inst->dc_x_l + dc_r * inst->dc_y_l;
         inst->dc_x_l = pre_l;
         inst->dc_y_l = dc_l;
@@ -447,7 +447,7 @@ static synaps_dsp_status_t sc_process(synaps_dsp_instance_t* instance,
         inst->dc_x_r = pre_r;
         inst->dc_y_r = dc_r_val;
 
-        float out_gain = (level_norm <= 0.01f) ? 0.0f : powf(clampf(level_norm, 0.0f, 1.0f), 0.72f) * 1.20f;
+        float out_gain = (level_norm <= 0.01f) ? 0.0f : powf(clampf(level_norm, 0.0f, 1.0f), 0.72f) * 1.00f;
         out_l[i] = level_soft_limit(dc_l * out_gain, 0.72f);
         out_r[i] = level_soft_limit(dc_r_val * out_gain, 0.72f);
     }
