@@ -51,6 +51,10 @@ typedef struct planet_inst {
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
+    float dc2_x_l;
+    float dc2_x_r;
+    float dc2_y_l;
+    float dc2_y_r;
 } planet_inst_t;
 
 static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
@@ -137,6 +141,10 @@ static void planet_reset_state(planet_inst_t* inst, uint64_t seed) {
     inst->dc_x_r = 0.0f;
     inst->dc_y_l = 0.0f;
     inst->dc_y_r = 0.0f;
+    inst->dc2_x_l = 0.0f;
+    inst->dc2_x_r = 0.0f;
+    inst->dc2_y_l = 0.0f;
+    inst->dc2_y_r = 0.0f;
 }
 
 static synaps_dsp_status_t planet_create(double sample_rate, uint32_t max_block_size, synaps_dsp_instance_t** out_instance) {
@@ -343,8 +351,14 @@ static synaps_dsp_status_t planet_process(synaps_dsp_instance_t* instance, const
         inst->dc_x_l = raw_l; inst->dc_y_l = dc_l;
         float dc_r_val = raw_r - inst->dc_x_r + dc_r * inst->dc_y_r;
         inst->dc_x_r = raw_r; inst->dc_y_r = dc_r_val;
-        out_l[i] = soft_clip(dc_l * out_gain, 0.72f);
-        out_r[i] = soft_clip(dc_r_val * out_gain, 0.72f);
+        float sc_l = soft_clip(dc_l * out_gain, 0.72f);
+        float sc_r = soft_clip(dc_r_val * out_gain, 0.72f);
+        float p2_l = sc_l - inst->dc2_x_l + dc_r * inst->dc2_y_l;
+        inst->dc2_x_l = sc_l; inst->dc2_y_l = p2_l;
+        float p2_r = sc_r - inst->dc2_x_r + dc_r * inst->dc2_y_r;
+        inst->dc2_x_r = sc_r; inst->dc2_y_r = p2_r;
+        out_l[i] = p2_l;
+        out_r[i] = p2_r;
 
         inst->sample_counter += 1ULL;
     }
