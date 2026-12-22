@@ -254,6 +254,7 @@ static synaps_dsp_status_t planet_process(synaps_dsp_instance_t* instance, const
     const float* m2 = (ctx->mod_in && ctx->mod_in[2]) ? ctx->mod_in[2] : NULL;
     const float* m3 = (ctx->mod_in && ctx->mod_in[3]) ? ctx->mod_in[3] : NULL;
 
+    const float dc_r = expf(-PLANET_TWO_PI * 20.0f * inv_sr);
     for (uint32_t i = 0u; i < ctx->num_frames; ++i) {
         for (uint32_t p = 0u; p < PARAM_COUNT; ++p) {
             inst->smooth[p] += (inst->params[p] - inst->smooth[p]) * smooth_coeff;
@@ -291,11 +292,15 @@ static synaps_dsp_status_t planet_process(synaps_dsp_instance_t* instance, const
         float s_oct = sinf(inst->p_oct * PLANET_TWO_PI + 0.6f * timb_n * s_fifth);
         float s_upper = sinf(inst->p_upper * PLANET_TWO_PI);
 
-        float chord_mix = s_root * 0.45f
-                        + s_fifth * (0.16f + 0.24f * timb_n)
-                        + s_oct * (0.14f + 0.22f * timb_n)
-                        + s_upper * (0.04f + 0.22f * timb_n);
-        float planet_core = tanhf(chord_mix * (1.0f + 1.4f * timb_n)) * 0.56f;
+        float s_sub = sinf(inst->p_root * PLANET_TWO_PI * 0.5f - 0.25f * timb_n * s_root);
+        float chord_mix = s_sub * 0.24f
+                        + s_root * 0.40f
+                        + s_fifth * (0.16f + 0.22f * timb_n)
+                        + s_oct * (0.14f + 0.20f * timb_n)
+                        + s_upper * (0.04f + 0.20f * timb_n);
+        float fold_drive = 1.0f + 1.25f * timb_n;
+        float folded = sinf(chord_mix * fold_drive * 1.5707963f) * 0.30f + tanhf(chord_mix * fold_drive) * 0.70f;
+        float planet_core = folded * 0.54f;
 
         /* Stufe 2: Deterministische Konjunktions-Impulse */
         if (inst->conj_cooldown > 0u) {
@@ -344,9 +349,8 @@ static synaps_dsp_status_t planet_process(synaps_dsp_instance_t* instance, const
         float raw_l = mid + side;
         float raw_r = mid - side;
 
-        const float dc_r = expf(-PLANET_TWO_PI * 20.0f * inv_sr);
         float lvl = clampf(inst->smooth[PARAM_LEVEL], 0.0f, 1.0f);
-        float out_gain = (lvl <= 0.01f) ? 0.0f : (powf(lvl, 0.72f) * 1.05f);
+        float out_gain = (lvl <= 0.01f) ? 0.0f : (powf(lvl, 0.72f) * 0.95f);
         float dc_l = raw_l - inst->dc_x_l + dc_r * inst->dc_y_l;
         inst->dc_x_l = raw_l; inst->dc_y_l = dc_l;
         float dc_r_val = raw_r - inst->dc_x_r + dc_r * inst->dc_y_r;
