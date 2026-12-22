@@ -165,7 +165,8 @@ static synaps_dsp_status_t fb_process(synaps_dsp_instance_t* instance, const syn
         float dcs = inst->declick * inst->declick;
 
         inst->ph_m = wrap2pi(inst->ph_m + FB_TWO_PI * (fc * ratio) * inv_sr);
-        float mod_sig = sinf(inst->ph_m) * midx * inst->idx_env;
+        float m0 = sinf(inst->ph_m);
+        float mod_sig = (0.82f * m0 + 0.18f * sinf(inst->ph_m * 0.5f + 0.35f * m0)) * midx * inst->idx_env;
         inst->ph_c = wrap2pi(inst->ph_c + FB_TWO_PI * fc * inv_sr);
         float car = sinf(inst->ph_c + mod_sig) * inst->amp_env * (0.35f + 0.65f * dcs);
 
@@ -182,7 +183,7 @@ static synaps_dsp_status_t fb_process(synaps_dsp_instance_t* instance, const syn
         float pr = i > 0u ? orr[i - 1u] : inst->last_r;
         y = clampf(y, pl - max_step, pl + max_step);
         ol[i] = y;
-        orr[i] = clampf(y * 0.96f, pr - max_step, pr + max_step);
+        orr[i] = clampf(y * (0.92f + 0.08f * sinf(inst->ph_m)), pr - max_step, pr + max_step);
         inst->last_l = ol[i]; inst->last_r = orr[i];
     }
     return SYNAPS_DSP_OK;

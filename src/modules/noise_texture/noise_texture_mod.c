@@ -157,9 +157,10 @@ static synaps_dsp_status_t nt_process(synaps_dsp_instance_t* instance, const syn
 
         float fa = clampf(NT_TWO_PI * bp_hz * inv_sr, 0.004f, 0.65f);
         float damp = clampf(1.0f / q, 0.18f, 1.6f);
-        inst->bp_l += fa * ((w1 - damp * inst->band_l) - inst->bp_l);
+        float cross = 0.08f * clampf(1.0f / (1.0f + damp), 0.1f, 0.9f);
+        inst->bp_l += fa * ((w1 + cross * inst->band_r - damp * inst->band_l) - inst->bp_l);
         inst->band_l += fa * (inst->bp_l - inst->band_l);
-        inst->bp_r += fa * ((w2 - damp * inst->band_r) - inst->bp_r);
+        inst->bp_r += fa * ((w2 + cross * inst->band_l - damp * inst->band_r) - inst->bp_r);
         inst->band_r += fa * (inst->bp_r - inst->band_r);
 
         float amp = (0.12f + 0.88f * inst->env) * (0.35f + 0.65f * dcs);

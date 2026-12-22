@@ -157,14 +157,14 @@ static synaps_dsp_status_t ps_process(synaps_dsp_instance_t* instance, const syn
 
         float f = clampf(phz * steps[inst->step_i], 32.0f, 2400.0f);
         inst->osc_ph = wrap2pi(inst->osc_ph + PS_TWO_PI * f * inv_sr);
-        float w = sinf(inst->osc_ph) + 0.45f * sinf(inst->osc_ph * 2.0f);
+        float w = 0.28f * sinf(inst->osc_ph * 0.5f) + 0.85f * sinf(inst->osc_ph) + 0.42f * sinf(inst->osc_ph * 2.0f);
 
         float fa = clampf(PS_TWO_PI * cut * (0.5f + 0.9f * inst->env) * inv_sr, 0.004f, 0.70f);
         inst->lp += fa * (w * g_on * inst->env * (0.35f + 0.65f * dcs) - inst->lp);
 
         float dc = inst->lp - inst->dc_x + dc_r * inst->dc_y;
         inst->dc_x = inst->lp; inst->dc_y = dc;
-        float g = lvl <= 0.005f ? 0.0f : clampf(powf(lvl, 0.82f) * 0.90f, 0.0f, 0.94f);
+        float g = lvl <= 0.005f ? 0.0f : clampf(powf(lvl, 0.82f) * 0.80f, 0.0f, 0.88f);
         float y = softclip(dc * g, 0.65f);
         float max_step = 0.075f;
         float pl = i > 0u ? ol[i - 1u] : inst->last_l;
