@@ -4,273 +4,342 @@
 #include <cstdio>
 #include <cstring>
 #include "synaps_dsp.h"
-#include "synaps_dsp_core.hpp"
 
-struct synaps_dsp_instance {
+namespace {
+
+constexpr uint32_t LORENZ_PARAM_COUNT = 7u;
+
+static inline double clampd(double x, double lo, double hi) {
+    return (x < lo) ? lo : ((x > hi) ? hi : x);
+}
+
+static inline float clampf(float x, float lo, float hi) {
+    return (x < lo) ? lo : ((x > hi) ? hi : x);
+}
+
+static inline double midi_note_to_hz(int32_t note) {
+    const double n = clampd(static_cast<double>(note), 12.0, 84.0);
+    return 440.0 * std::pow(2.0, (n - 69.0) / 12.0);
+}
+
+struct LorenzState {
     double sr = 48000.0;
-    uint32_t max_block = 4096;
-    double freq = 55.000;
-    double coupling = 0.300;
-    double space = 0.180;
-    double phase_l = 0.0;
-    double phase_r = 0.0;
-    double lfo_a = 0.0;
-    double lfo_b = 0.0;
-    double lp_l = 0.0;
-    double lp_r = 0.0;
-    double d_l[4096]{};
-    double d_r[4096]{};
-    int idx = 0;
-    uint32_t rng = 0x9E3779B9u;
-    uint32_t tick = 0;
-    synaps::dsp::DcBlocker dc_l;
-    synaps::dsp::DcBlocker dc_r;
-    synaps::dsp::DcBlocker dc2_l;
-    synaps::dsp::DcBlocker dc2_r;
+
+    // Lorenz-Attraktor
+    double lx = 0.1;
+    double ly = 0.0;
+    double lz = 0.0;
+
+    // Oszillatoren & Hüllkurven
+    double phase_sub = 0.0;
+    double phase_harm = 0.0;
+    double env_amp = 0.0;
+    double env_flt = 0.0;
+    double gate_level = 0.0;
+    double trig_vel = 0.0;
+    double base_hz = 48.0;
+    int gate_active = 0;
+
+    // Filter & DC
+    double lp1 = 0.0;
+    double lp2 = 0.0;
+    double lp_dc_l = 0.0;
+    double lp_dc_r = 0.0;
+
+    // Parameter [0..1]
+    float p_pitch = 0.25f;   // 28..140 Hz
+    float p_chaos = 0.45f;   // Lorenz-Kopplung / Drift
+    float p_decay = 0.52f;   // Decay-Zeit
+    float p_drive = 0.40f;   // Asymmetrischer Fold/Drive
+    float p_cutoff = 0.48f;  // Filter-Cutoff
+    float p_sub = 0.72f;     // Sub-Anteil
+    float p_width = 0.28f;   // Stereo-Attraktor-Breite
 };
 
-static inline float rnd(synaps_dsp_instance* s) {
-    uint32_t x = s->rng;
-    x ^= x << 13; x ^= x >> 17; x ^= x << 5;
-    s->rng = x;
-    return (static_cast<float>(x) / 2147483648.0f) - 1.0f;
+static inline void lorenz_trigger(LorenzState* s, double vel, double hz, bool from_gate) {
+    const double v = clampd(vel, 0.05, 1.0);
+    s->trig_vel = v;
+    if (hz > 15.0) s->base_hz = clampd(hz, 24.0, 240.0);
+    s->env_amp = std::max(s->env_amp * 0.25, v);
+    s->env_flt = 0.65 + 0.35 * v;
+    s->gate_active = from_gate ? 1 : s->gate_active;
+    s->gate_level = from_gate ? 1.0 : std::max(s->gate_level, v);
+    s->phase_sub = 0.0;
+    s->phase_harm = 0.0;
+    // Sanfter Impuls in den Attraktor, damit der Orbit lebendig bleibt ohne zu explodieren
+    s->lx += 0.35 * v;
+    s->ly -= 0.20 * v;
 }
+
+static inline void lorenz_reset(LorenzState* s, uint64_t seed) {
+    if (!s) return;
+    const uint64_t z = (seed != 0u) ? seed : 0x9E3779B97F4A7C15ULL;
+    const double jitter = static_cast<double>((z & 0xFFFFu)) / 65535.0;
+    s->lx = 0.10 + 0.05 * jitter;
+    s->ly = 0.05 - 0.03 * jitter;
+    s->lz = 12.0 + 4.0 * jitter;
+    s->phase_sub = 0.0;
+    s->phase_harm = 0.0;
+    s->env_amp = 0.0;
+    s->env_flt = 0.0;
+    s->gate_level = 0.0;
+    s->trig_vel = 0.0;
+    s->gate_active = 0;
+    s->lp1 = 0.0;
+    s->lp2 = 0.0;
+    s->lp_dc_l = 0.0;
+    s->lp_dc_r = 0.0;
+}
+
+static inline void lorenz_set_param_key(LorenzState* s, const char* k, float v) {
+    if (!s || !k || !std::isfinite(v)) return;
+    const float cv = clampf(v, 0.0f, 1.0f);
+    if (std::strcmp(k, "pitch") == 0 || std::strcmp(k, "freq") == 0 || std::strcmp(k, "tune") == 0) {
+        s->p_pitch = cv;
+        s->base_hz = 28.0 * std::pow(5.0, static_cast<double>(cv));
+    } else if (std::strcmp(k, "chaos") == 0 || std::strcmp(k, "coupling") == 0) {
+        s->p_chaos = cv;
+    } else if (std::strcmp(k, "decay") == 0 || std::strcmp(k, "rate") == 0) {
+        s->p_decay = cv;
+    } else if (std::strcmp(k, "drive") == 0) {
+        s->p_drive = cv;
+    } else if (std::strcmp(k, "cutoff") == 0 || std::strcmp(k, "tone") == 0) {
+        s->p_cutoff = cv;
+    } else if (std::strcmp(k, "sub") == 0) {
+        s->p_sub = cv;
+    } else if (std::strcmp(k, "width") == 0 || std::strcmp(k, "space") == 0) {
+        s->p_width = cv;
+    }
+}
+
+static void lorenz_render_range(LorenzState* s, float* l, float* r, int start, int count) {
+    if (!s || !l || !r || count <= 0) return;
+    const double sr = (s->sr > 1000.0) ? s->sr : 48000.0;
+    const double two_pi = 6.283185307179586;
+
+    const double decay_s = 0.08 + std::pow(static_cast<double>(s->p_decay), 1.6) * 1.45;
+    const double amp_coeff = std::exp(-1.0 / (decay_s * sr));
+    const double flt_coeff = std::exp(-1.0 / (0.045 * sr));
+
+    const double chaos = static_cast<double>(s->p_chaos);
+    const double dt = (0.0012 + 0.0045 * chaos) * (48000.0 / sr);
+    const double sigma = 10.0;
+    const double rho = 24.0 + 10.0 * chaos;
+    const double beta = 8.0 / 3.0;
+
+    const double drv = static_cast<double>(s->p_drive);
+    const double sub_mix = static_cast<double>(s->p_sub);
+    const double width = static_cast<double>(s->p_width);
+    const double base_cut = 75.0 + std::pow(static_cast<double>(s->p_cutoff), 1.7) * 2600.0;
+
+    const double gate_target = s->gate_active ? 1.0 : 0.0;
+    const double gate_a = 1.0 - std::exp(-two_pi * (s->gate_active ? 320.0 : 35.0) / sr);
+    const double dc_a = 1.0 - std::exp(-two_pi * 20.0 / sr);
+
+    for (int i = 0; i < count; ++i) {
+        const int idx = start + i;
+        s->gate_level += gate_a * (gate_target - s->gate_level);
+        const double sustain = s->gate_active ? (0.30 * s->gate_level * s->trig_vel) : 0.0;
+        const double env = std::max(s->env_amp, sustain);
+
+        const bool active = (env > 1e-6) || (s->gate_active != 0);
+        if (!active) {
+            s->lp1 *= 0.995;
+            s->lp2 *= 0.995;
+            s->lp_dc_l *= 0.995;
+            s->lp_dc_r *= 0.995;
+            l[idx] = 0.0f;
+            r[idx] = 0.0f;
+            continue;
+        }
+
+        // RK2-ähnlicher Lorenz-Schritt mit Bounds-Schutz
+        const double dx = sigma * (s->ly - s->lx);
+        const double dy = s->lx * (rho - s->lz) - s->ly;
+        const double dz = s->lx * s->ly - beta * s->lz;
+        s->lx = clampd(s->lx + dx * dt, -35.0, 35.0);
+        s->ly = clampd(s->ly + dy * dt, -35.0, 35.0);
+        s->lz = clampd(s->lz + dz * dt, -10.0, 60.0);
+
+        const double lx_n = clampd(s->lx * 0.055, -1.0, 1.0);
+        const double ly_n = clampd(s->ly * 0.055, -1.0, 1.0);
+        const double lz_n = clampd((s->lz - 25.0) * 0.04, -0.5, 0.5);
+
+        const double f_hz = clampd(s->base_hz * (1.0 + 0.04 * chaos * lx_n), 22.0, sr * 0.35);
+        s->phase_sub += f_hz / sr;
+        if (s->phase_sub >= 1.0) s->phase_sub -= std::floor(s->phase_sub);
+
+        s->phase_harm += (f_hz * (1.0 + 0.008 * chaos * ly_n)) / sr;
+        if (s->phase_harm >= 1.0) s->phase_harm -= std::floor(s->phase_harm);
+
+        const double sub_osc = std::sin(two_pi * s->phase_sub);
+        const double harm_osc = std::tanh(2.2 * std::sin(two_pi * s->phase_harm) + 0.45 * std::sin(4.0 * two_pi * s->phase_harm));
+
+        double raw = (sub_mix * sub_osc + (1.0 - sub_mix * 0.5) * harm_osc) * env;
+        const double fold = 0.22 * drv * std::sin(raw * 4.5 + lx_n * 1.4);
+        raw = std::tanh((raw + fold) * (1.0 + 3.2 * drv));
+
+        const double cut = clampd(base_cut * (0.45 + 1.8 * s->env_flt * s->env_flt + 0.35 * lz_n), 45.0, sr * 0.40);
+        const double a = 1.0 - std::exp(-two_pi * cut / sr);
+        s->lp1 += a * (raw - s->lp1);
+        s->lp2 += a * (s->lp1 - s->lp2);
+
+        // Bass bleibt im Sub-Kern mono-stabil, Lorenz-Orbit öffnet nur obere Harmonische
+        const double core = s->lp2 * 0.72;
+        const double orbit_diff = (raw - s->lp2) * (0.25 * width * (0.5 + 0.5 * ly_n));
+
+        double out_l = core + orbit_diff;
+        double out_r = core - orbit_diff;
+
+        s->lp_dc_l += dc_a * (out_l - s->lp_dc_l);
+        s->lp_dc_r += dc_a * (out_r - s->lp_dc_r);
+        out_l -= s->lp_dc_l;
+        out_r -= s->lp_dc_r;
+
+        l[idx] = static_cast<float>(std::isfinite(out_l) ? clampd(out_l * 0.75, -1.0, 1.0) : 0.0);
+        r[idx] = static_cast<float>(std::isfinite(out_r) ? clampd(out_r * 0.75, -1.0, 1.0) : 0.0);
+
+        s->env_amp *= amp_coeff;
+        s->env_flt *= flt_coeff;
+    }
+}
+
+} // namespace
+
+struct synaps_dsp_instance {
+    LorenzState st;
+    double sr = 48000.0;
+    uint32_t max_block = 4096;
+    float params[LORENZ_PARAM_COUNT] = {0.25f, 0.45f, 0.52f, 0.40f, 0.48f, 0.72f, 0.28f};
+};
+
+namespace {
+struct ParamSpec { const char* id; const char* name; float def; };
+constexpr ParamSpec kParams[LORENZ_PARAM_COUNT] = {
+    {"pitch",  "Pitch",        0.25f},
+    {"chaos",  "Lorenz Chaos", 0.45f},
+    {"decay",  "Decay",        0.52f},
+    {"drive",  "Drive / Fold", 0.40f},
+    {"cutoff", "Filter Cut",   0.48f},
+    {"sub",    "Sub Mix",      0.72f},
+    {"width",  "Orbit Width",  0.28f},
+};
+static void apply_all(synaps_dsp_instance* inst) {
+    for (uint32_t i = 0; i < LORENZ_PARAM_COUNT; ++i) lorenz_set_param_key(&inst->st, kParams[i].id, inst->params[i]);
+}
+} // namespace
 
 extern "C" {
 
-void* synaps_mod_create(double sample_rate) {
-    auto* s = new synaps_dsp_instance();
-    s->sr = (sample_rate > 1000.0 && std::isfinite(sample_rate)) ? sample_rate : 48000.0;
-    s->dc_l.set_cutoff_hz(40.0f, s->sr);
-    s->dc_r.set_cutoff_hz(40.0f, s->sr);
-    s->dc_l.reset();
-    s->dc_r.reset();
-    s->dc2_l.set_cutoff_hz(60.0f, s->sr);
-    s->dc2_r.set_cutoff_hz(60.0f, s->sr);
-    s->dc2_l.reset();
-    s->dc2_r.reset();
+void* synaps_mod_create(double sr) {
+    auto* s = new LorenzState();
+    s->sr = (sr > 1000.0 && std::isfinite(sr)) ? sr : 48000.0;
+    lorenz_reset(s, 1337u);
     return s;
 }
+void synaps_mod_destroy(void* p) { delete static_cast<LorenzState*>(p); }
+void synaps_mod_set_param(void* p, const char* k, float v) { lorenz_set_param_key(static_cast<LorenzState*>(p), k, v); }
+void synaps_mod_process_stereo(void* p, float* l, float* r, int n) { lorenz_render_range(static_cast<LorenzState*>(p), l, r, 0, n); }
 
-void synaps_mod_destroy(void* p) {
-    delete static_cast<synaps_dsp_instance*>(p);
-}
-
-void synaps_mod_set_param(void* p, const char* k, float v) {
-    auto* s = static_cast<synaps_dsp_instance*>(p);
-    if (!s || !k || !std::isfinite(v)) return;
-    double dv = std::fmax(0.0, std::fmin(1.0, static_cast<double>(v)));
-    if (std::strcmp(k, "coupling") == 0 || std::strcmp(k, "spread") == 0 || std::strcmp(k, "rate") == 0) {
-        s->coupling = 0.05 + 0.95 * dv;
-    } else if (std::strcmp(k, "space") == 0 || std::strcmp(k, "mix") == 0) {
-        s->space = dv;
-    } else if (std::strcmp(k, "freq") == 0 || std::strcmp(k, "pitch") == 0 || std::strcmp(k, "cutoff") == 0) {
-        s->freq = 28.0 + dv * 3800.0;
-    }
-}
-
-void synaps_mod_process_stereo(void* p, float* l, float* r, int n) {
-    synaps::dsp::ScopedFtzdaz ftzdaz_guard;
-    auto* s = static_cast<synaps_dsp_instance*>(p);
-    if (!s || !l || !r || n <= 0) return;
-    const double two_pi = 6.283185307179586;
-    const double sr = (s->sr > 1000.0) ? s->sr : 48000.0;
-    const double base_f = std::fmax(20.0, std::fmin(sr * 0.42, s->freq));
-    const double k_cpl = std::fmax(0.02, std::fmin(1.5, s->coupling));
-    const double wet = std::fmax(0.0, std::fmin(1.0, s->space));
-
-    for (int i = 0; i < n; ++i) {
-        s->lfo_a += two_pi * (0.11 + 0.4 * k_cpl) / sr;
-        s->lfo_b += two_pi * 0.053 / sr;
-        const double nrm = static_cast<double>(rnd(s));
-        double dl = 0.0, dr = 0.0;
-
-        if (std::strcmp("sub", "osc") == 0) {
-            double mean = 0.5 * (std::sin(s->phase_l) + std::sin(s->phase_r));
-            s->phase_l += two_pi * base_f * (1.0 + k_cpl * 0.08 * std::sin(s->phase_r - s->phase_l)) / sr;
-            s->phase_r += two_pi * base_f * 1.007 * (1.0 + k_cpl * 0.08 * std::sin(s->phase_l - s->phase_r)) / sr;
-            dl = std::tanh(1.6 * (std::sin(s->phase_l) + 0.35 * mean));
-            dr = std::tanh(1.6 * (std::sin(s->phase_r) - 0.35 * mean));
-        } else if (std::strcmp("sub", "vort") == 0) {
-            double swirl = std::sin(s->lfo_a) * std::cos(s->lfo_b);
-            s->phase_l += two_pi * base_f * (1.0 + 0.22 * swirl) / sr;
-            s->phase_r += two_pi * base_f * (1.0 - 0.19 * swirl) / sr;
-            dl = std::sin(s->phase_l + 0.9 * std::sin(s->phase_r));
-            dr = std::cos(s->phase_r + 0.9 * std::sin(s->phase_l));
-        } else if (std::strcmp("sub", "dub") == 0) {
-            s->phase_l += two_pi * base_f / sr;
-            s->phase_r += two_pi * base_f * 1.1892 / sr;
-            double ch_l = 0.5 * std::sin(s->phase_l) + 0.3 * std::sin(s->phase_l * 1.498) + 0.2 * std::sin(s->phase_l * 2.0);
-            double ch_r = 0.5 * std::sin(s->phase_r) + 0.3 * std::sin(s->phase_r * 1.259) + 0.2 * std::sin(s->phase_r * 1.5);
-            dl = std::tanh(1.8 * ch_l);
-            dr = std::tanh(1.8 * ch_r);
-        } else if (std::strcmp("sub", "sub") == 0) {
-            s->phase_l += two_pi * (base_f * 0.5) / sr;
-            s->phase_r = s->phase_l;
-            double sub = std::sin(s->phase_l) + 0.25 * std::sin(2.0 * s->phase_l);
-            dl = dr = std::tanh((1.2 + 2.5 * k_cpl) * sub);
-        } else if (std::strcmp("sub", "comb") == 0) {
-            int step = static_cast<int>(16 + k_cpl * 240);
-            int t1 = (s->idx + 4096 - step) & 4095;
-            int t2 = (s->idx + 4096 - ((step * 3) / 2)) & 4095;
-            double imp = ((s->tick++ % 2400) == 0) ? 1.4 : 0.12 * nrm;
-            dl = std::tanh(imp + 0.78 * s->d_l[t1]);
-            dr = std::tanh(imp * 0.85 + 0.78 * s->d_r[t2]);
-        } else if (std::strcmp("sub", "fm") == 0) {
-            double idx_fm = 0.6 + 4.5 * k_cpl * (0.5 + 0.5 * std::sin(s->lfo_a));
-            s->phase_l += two_pi * base_f / sr;
-            s->phase_r += two_pi * base_f * 1.004 / sr;
-            dl = std::sin(s->phase_l + idx_fm * std::sin(s->phase_l * 1.414));
-            dr = std::sin(s->phase_r + idx_fm * std::sin(s->phase_r * 1.732));
-        } else if (std::strcmp("sub", "cav") == 0) {
-            double sch = 0.5 + 0.5 * std::sin(two_pi * 7.83 * (s->tick++ / sr));
-            s->phase_l += two_pi * base_f * (0.96 + 0.08 * sch) / sr;
-            s->phase_r += two_pi * base_f * 1.012 / sr;
-            dl = 0.6 * std::sin(s->phase_l) + 0.4 * nrm * sch;
-            dr = 0.6 * std::sin(s->phase_r) + 0.4 * nrm * (1.0 - sch);
-        } else if (std::strcmp("sub", "shp") == 0) {
-            double glide = std::fmod(s->lfo_b * 0.15, 1.0);
-            double f_s = base_f * std::pow(2.0, glide * 2.0);
-            s->phase_l += two_pi * f_s / sr;
-            s->phase_r = s->phase_l + 1.57079632679;
-            dl = std::sin(s->phase_l) + 0.5 * std::sin(0.5 * s->phase_l);
-            dr = std::sin(s->phase_r) + 0.5 * std::cos(0.5 * s->phase_r);
-        } else if (std::strcmp("sub", "clk") == 0) {
-            uint32_t period = static_cast<uint32_t>(std::max(120.0, sr / (4.0 + 36.0 * k_cpl)));
-            double gate = ((s->tick++ % period) < 160) ? 1.0 : 0.0;
-            s->phase_l += two_pi * (base_f * 2.5) / sr;
-            dl = gate * (0.7 * nrm + 0.3 * std::sin(s->phase_l));
-            dr = -dl * 0.85;
-        } else {
-            s->lp_l += 0.015 * (nrm - s->lp_l);
-            s->lp_r += 0.015 * (rnd(s) - s->lp_r);
-            s->phase_l += two_pi * base_f / sr;
-            dl = 0.55 * s->lp_l + 0.45 * std::sin(s->phase_l);
-            dr = 0.55 * s->lp_r + 0.45 * std::sin(s->phase_l * 1.003 + 0.4);
-        }
-
-        if (s->phase_l > two_pi) s->phase_l = std::fmod(s->phase_l, two_pi);
-        if (s->phase_r > two_pi) s->phase_r = std::fmod(s->phase_r, two_pi);
-
-        int tap = (s->idx + 4096 - 1571) & 4095;
-        double wl = s->d_l[tap];
-        double wr = s->d_r[tap];
-        double _rl = 0.65 * dl + 0.35 * wet * wr;
-        double _rr = 0.65 * dr + 0.35 * wet * wl;
-        s->d_l[s->idx] = std::tanh(_rl) - 0.5 * std::tanh(0.65 * (dl - s->d_l[tap]));
-        s->d_r[s->idx] = std::tanh(_rr) - 0.5 * std::tanh(0.65 * (dr - s->d_r[tap]));
-        s->idx = (s->idx + 1) & 4095;
-
-        float ol = static_cast<float>(0.450 * ((1.0 - wet) * dl + wet * wl));
-        float or_ = static_cast<float>(0.450 * ((1.0 - wet) * dr + wet * wr));
-        l[i] = std::isfinite(ol) ? ol : 0.0f;
-        r[i] = std::isfinite(or_) ? or_ : 0.0f;
-    }
-    if (s && l && r && n > 0) {
-        for (int i = 0; i < n; ++i) {
-            l[i] = s->dc_l.process(l[i]);
-            r[i] = s->dc_r.process(r[i]);
-            l[i] = s->dc2_l.process(l[i]);
-            r[i] = s->dc2_r.process(r[i]);
-        }
-        double sum_l = 0.0, sum_r = 0.0;
-        for (int i = 0; i < n; ++i) { sum_l += l[i]; sum_r += r[i]; }
-        float mean_l = static_cast<float>(sum_l / static_cast<double>(n));
-        float mean_r = static_cast<float>(sum_r / static_cast<double>(n));
-        for (int i = 0; i < n; ++i) { l[i] -= mean_l; r[i] -= mean_r; }
-    }
-
-}
-
-static synaps_dsp_status_t api_create(double sr, uint32_t max_block, synaps_dsp_instance_t** out) {
+static synaps_dsp_status_t w5_create(double sr, uint32_t max_block, synaps_dsp_instance** out) {
     if (!out) return SYNAPS_DSP_ERR_INVALID_ARG;
-    auto* s = new synaps_dsp_instance();
-    s->sr = (sr > 1000.0 && std::isfinite(sr)) ? sr : 48000.0;
-    s->max_block = max_block ? max_block : 4096;
-    *out = s;
+    auto* inst = new synaps_dsp_instance();
+    inst->sr = (sr > 1000.0 && std::isfinite(sr)) ? sr : 48000.0;
+    inst->max_block = max_block ? max_block : 4096;
+    inst->st.sr = inst->sr;
+    lorenz_reset(&inst->st, 1337u);
+    apply_all(inst);
+    *out = inst;
     return SYNAPS_DSP_OK;
 }
-
-static void api_destroy(synaps_dsp_instance_t* s) { delete s; }
-
-static synaps_dsp_status_t api_reset(synaps_dsp_instance_t* s, uint64_t seed) {
-    if (!s) return SYNAPS_DSP_ERR_INVALID_ARG;
-    s->phase_l = s->phase_r = s->lfo_a = s->lfo_b = s->lp_l = s->lp_r = 0.0;
-    std::memset(s->d_l, 0, sizeof(s->d_l));
-    std::memset(s->d_r, 0, sizeof(s->d_r));
-    s->idx = s->tick = 0;
-    s->rng = static_cast<uint32_t>(seed ? (seed ^ (seed >> 32)) : 0x9E3779B9u);
-    if (s->rng == 0) s->rng = 0x9E3779B9u;
+static void w5_destroy(synaps_dsp_instance* inst) { delete inst; }
+static synaps_dsp_status_t w5_reset(synaps_dsp_instance* inst, uint64_t seed) {
+    if (!inst) return SYNAPS_DSP_ERR_INVALID_ARG;
+    inst->st.sr = inst->sr;
+    lorenz_reset(&inst->st, seed);
+    apply_all(inst);
     return SYNAPS_DSP_OK;
 }
-
-static synaps_dsp_status_t api_set_sr(synaps_dsp_instance_t* s, double sr, uint32_t max_block) {
-    if (!s) return SYNAPS_DSP_ERR_INVALID_ARG;
-    s->sr = (sr > 1000.0 && std::isfinite(sr)) ? sr : 48000.0;
-    if (max_block) s->max_block = max_block;
-    return SYNAPS_DSP_OK;
+static synaps_dsp_status_t w5_set_sr(synaps_dsp_instance* inst, double sr, uint32_t max_block) {
+    if (!inst) return SYNAPS_DSP_ERR_INVALID_ARG;
+    inst->sr = (sr > 1000.0 && std::isfinite(sr)) ? sr : 48000.0;
+    if (max_block) inst->max_block = max_block;
+    return w5_reset(inst, 0);
 }
-
-static void api_get_io(const synaps_dsp_instance_t* s, synaps_dsp_io_spec_t* out) {
+static void w5_get_io(const synaps_dsp_instance* inst, synaps_dsp_io_spec_t* out) {
     if (!out) return;
     out->audio_inputs = 0; out->audio_outputs = 2; out->mod_inputs = 0; out->mod_outputs = 0;
-    out->max_block_size = s ? s->max_block : 4096;
+    out->max_block_size = inst ? inst->max_block : 4096;
 }
-
-static uint32_t api_param_count(const synaps_dsp_instance_t*) { return 3u; }
-
-static synaps_dsp_status_t api_param_info(const synaps_dsp_instance_t*, uint32_t idx, synaps_dsp_param_info_t* info) {
-    if (!info || idx >= 3u) return SYNAPS_DSP_ERR_INVALID_ARG;
-    std::memset(info, 0, sizeof(*info));
-    info->index = idx;
-    info->curve = SYNAPS_DSP_CURVE_LINEAR;
-    info->min_val = 0.0f; info->max_val = 1.0f; info->step_val = 0.01f;
-    if (idx == 0u) { std::snprintf(info->id, sizeof(info->id), "freq"); std::snprintf(info->name, sizeof(info->name), "Freq"); info->default_val = 0.35f; }
-    else if (idx == 1u) { std::snprintf(info->id, sizeof(info->id), "coupling"); std::snprintf(info->name, sizeof(info->name), "Coupling"); info->default_val = 0.5f; }
-    else { std::snprintf(info->id, sizeof(info->id), "space"); std::snprintf(info->name, sizeof(info->name), "Space"); info->default_val = 0.4f; }
+static uint32_t w5_pcount(const synaps_dsp_instance*) { return LORENZ_PARAM_COUNT; }
+static synaps_dsp_status_t w5_pinfo(const synaps_dsp_instance*, uint32_t idx, synaps_dsp_param_info_t* out) {
+    if (!out || idx >= LORENZ_PARAM_COUNT) return SYNAPS_DSP_ERR_INVALID_ARG;
+    std::memset(out, 0, sizeof(*out));
+    out->index = idx;
+    std::snprintf(out->id, sizeof(out->id), "%s", kParams[idx].id);
+    std::snprintf(out->name, sizeof(out->name), "%s", kParams[idx].name);
+    std::snprintf(out->group, sizeof(out->group), "LorenzBass");
+    out->min_val = 0.0f; out->max_val = 1.0f; out->default_val = kParams[idx].def; out->step_val = 0.01f;
+    out->curve = SYNAPS_DSP_CURVE_LINEAR;
     return SYNAPS_DSP_OK;
 }
-
-static synaps_dsp_status_t api_set_param(synaps_dsp_instance_t* s, uint32_t idx, float v) {
-    if (!s || !std::isfinite(v) || idx >= 3u) return SYNAPS_DSP_ERR_INVALID_ARG;
-    double dv = std::fmax(0.0, std::fmin(1.0, static_cast<double>(v)));
-    if (idx == 0u) s->freq = 28.0 + dv * 3800.0;
-    else if (idx == 1u) s->coupling = 0.05 + 0.95 * dv;
-    else s->space = dv;
+static synaps_dsp_status_t w5_set_param(synaps_dsp_instance* inst, uint32_t idx, float v) {
+    if (!inst || idx >= LORENZ_PARAM_COUNT || !std::isfinite(v)) return SYNAPS_DSP_ERR_INVALID_ARG;
+    inst->params[idx] = clampf(v, 0.0f, 1.0f);
+    lorenz_set_param_key(&inst->st, kParams[idx].id, inst->params[idx]);
     return SYNAPS_DSP_OK;
 }
-
-static float api_get_param(const synaps_dsp_instance_t* s, uint32_t idx) {
-    if (!s) return 0.0f;
-    if (idx == 0u) return static_cast<float>((s->freq - 28.0) / 3800.0);
-    if (idx == 1u) return static_cast<float>((s->coupling - 0.05) / 0.95);
-    return (idx == 2u) ? static_cast<float>(s->space) : 0.0f;
+static float w5_get_param(const synaps_dsp_instance* inst, uint32_t idx) {
+    return (inst && idx < LORENZ_PARAM_COUNT) ? inst->params[idx] : 0.0f;
 }
-
-static synaps_dsp_status_t api_process(synaps_dsp_instance_t* s, const synaps_dsp_process_ctx_t* ctx) {
-    if (!s || !ctx || !ctx->audio_out || ctx->num_frames == 0) return SYNAPS_DSP_ERR_INVALID_ARG;
-    if (ctx->sample_rate > 1000.0 && std::isfinite(ctx->sample_rate)) s->sr = ctx->sample_rate;
-    for (uint32_t e = 0; e < ctx->num_events; ++e) {
-        const auto& ev = ctx->events[e];
-        if (ev.type == SYNAPS_DSP_EVENT_NOTE_ON && ev.data1 > 0 && ev.data1 < 128)
-            s->freq = 440.0 * std::pow(2.0, (ev.data1 - 69) / 12.0);
-        else if (ev.type == SYNAPS_DSP_EVENT_CC && ev.data1 >= 0 && ev.data1 < 3)
-            api_set_param(s, static_cast<uint32_t>(ev.data1), ev.value);
-    }
+static synaps_dsp_status_t w5_process(synaps_dsp_instance* inst, const synaps_dsp_process_ctx_t* ctx) {
+    if (!inst || !ctx || !ctx->audio_out || ctx->num_frames == 0) return SYNAPS_DSP_ERR_INVALID_ARG;
     float* l = ctx->audio_out[0];
     float* r = (ctx->audio_out[1] != nullptr) ? ctx->audio_out[1] : ctx->audio_out[0];
     if (!l) return SYNAPS_DSP_ERR_INVALID_ARG;
-    synaps_mod_process_stereo(s, l, r, static_cast<int>(ctx->num_frames));
+    const int n = static_cast<int>(ctx->num_frames);
+    std::memset(l, 0, sizeof(float) * static_cast<size_t>(n));
+    if (r != l) std::memset(r, 0, sizeof(float) * static_cast<size_t>(n));
+    if (!ctx->events || ctx->num_events == 0) {
+        lorenz_render_range(&inst->st, l, r, 0, n);
+        return SYNAPS_DSP_OK;
+    }
+    struct Ev { uint32_t off, ord; synaps_dsp_event_t e; };
+    const uint32_t cnt = std::min<uint32_t>(ctx->num_events, 256u);
+    Ev arr[256];
+    for (uint32_t i = 0; i < cnt; ++i) arr[i] = { std::min(ctx->events[i].sample_offset, ctx->num_frames), i, ctx->events[i] };
+    std::sort(arr, arr + cnt, [](const Ev& a, const Ev& b){ return a.off != b.off ? a.off < b.off : a.ord < b.ord; });
+    uint32_t cur = 0;
+    for (uint32_t i = 0; i < cnt; ++i) {
+        if (arr[i].off > cur) { lorenz_render_range(&inst->st, l, r, static_cast<int>(cur), static_cast<int>(arr[i].off - cur)); cur = arr[i].off; }
+        const auto& ev = arr[i].e;
+        if (ev.type == SYNAPS_DSP_EVENT_NOTE_ON) {
+            float vel = ev.value > 0.0f ? ev.value : (ev.data2 > 0 ? ev.data2 / 127.0f : 0.85f);
+            lorenz_trigger(&inst->st, vel, ev.data1 > 0 ? midi_note_to_hz(ev.data1) : inst->st.base_hz, false);
+        } else if (ev.type == SYNAPS_DSP_EVENT_NOTE_OFF) {
+            inst->st.gate_active = 0;
+        } else if (ev.type == SYNAPS_DSP_EVENT_GATE) {
+            float g = ev.value != 0.0f ? ev.value : static_cast<float>(ev.data2);
+            if (g > 0.05f) lorenz_trigger(&inst->st, g, ev.data1 > 0 ? midi_note_to_hz(ev.data1) : inst->st.base_hz, true);
+            else inst->st.gate_active = 0;
+        } else if (ev.type == SYNAPS_DSP_EVENT_PITCH_CV) {
+            inst->params[0] = clampf(ev.value, 0.0f, 1.0f);
+            lorenz_set_param_key(&inst->st, "pitch", inst->params[0]);
+        } else if (ev.type == SYNAPS_DSP_EVENT_CC && ev.data1 >= 0 && static_cast<uint32_t>(ev.data1) < LORENZ_PARAM_COUNT) {
+            const uint32_t s = static_cast<uint32_t>(ev.data1);
+            inst->params[s] = clampf(ev.value, 0.0f, 1.0f);
+            lorenz_set_param_key(&inst->st, kParams[s].id, inst->params[s]);
+        }
+    }
+    if (cur < ctx->num_frames) lorenz_render_range(&inst->st, l, r, static_cast<int>(cur), static_cast<int>(ctx->num_frames - cur));
     return SYNAPS_DSP_OK;
 }
-
 SYNAPS_DSP_EXPORT const synaps_dsp_api_t* synaps_dsp_get_api(void) {
     static const synaps_dsp_api_t api = {
         SYNAPS_DSP_ABI_VERSION_MAJOR, SYNAPS_DSP_ABI_VERSION_MINOR,
-        &api_create, &api_destroy, &api_reset, &api_set_sr, &api_get_io,
-        &api_param_count, &api_param_info, &api_set_param, &api_get_param, &api_process,
+        &w5_create, &w5_destroy, &w5_reset, &w5_set_sr, &w5_get_io,
+        &w5_pcount, &w5_pinfo, &w5_set_param, &w5_get_param, &w5_process,
     };
     return &api;
 }
-
-}
+} // extern "C"
