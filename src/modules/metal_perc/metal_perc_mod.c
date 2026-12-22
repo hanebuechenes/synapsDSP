@@ -20,7 +20,7 @@ typedef struct mp_inst {
     double sr; uint32_t max_block; uint64_t seed, rng;
     float params[P_COUNT], smooth[P_COUNT];
     float ph[MP_MODES], env, declick, trig_acc, lp;
-    float dc_x, dc_y, last_l, last_r;
+    float dc_x, dc_y, last_l, last_r, sub_ph;
 } mp_inst_t;
 
 static const synaps_dsp_param_info_t g_params[P_COUNT] = {
@@ -61,7 +61,7 @@ static void mp_reset_state(mp_inst_t* inst, uint64_t seed) {
     for (uint32_t i = 0u; i < P_COUNT; ++i) inst->smooth[i] = inst->params[i];
     for (uint32_t m = 0u; m < MP_MODES; ++m) inst->ph[m] = wrap2pi(rnd01(inst) * MP_TWO_PI);
     inst->env = 0.6f; inst->declick = 1.0f; inst->trig_acc = 0.0f; inst->lp = 0.0f;
-    inst->dc_x = inst->dc_y = inst->last_l = inst->last_r = 0.0f;
+    inst->dc_x = inst->dc_y = inst->last_l = inst->last_r = inst->sub_ph = 0.0f;
 }
 static void mp_trig(mp_inst_t* inst, float vel) {
     inst->env = 0.35f * inst->env + 0.65f * clampf(0.55f + 0.45f * vel, 0.25f, 1.0f);
@@ -163,8 +163,20 @@ static synaps_dsp_status_t mp_process(synaps_dsp_instance_t* instance, const syn
         float pl = i > 0u ? ol[i - 1u] : inst->last_l;
         float pr = i > 0u ? orr[i - 1u] : inst->last_r;
         y = clampf(y, pl - max_step, pl + max_step);
-        ol[i] = y;
-        orr[i] = clampf(y * 0.96f, pr - max_step, pr + max_step);
+        float mp_base_l = (y);
+        float mp_base_r = (clampf(y * 0.96f, pr - max_step, pr + max_step));
+        inst->sub_ph += (55.0f * (1.0f + 0.35f * fabsf(mp_base_l))) * inv_sr;
+        if (inst->sub_ph >= 1.0f) inst->sub_ph -= floorf(inst->sub_ph);
+        float mp_sub = sinf(inst->sub_ph * MP_TWO_PI) * 0.16f;
+        const float mp_fold_drive = 1.35f;
+        float mp_xl = (mp_base_l + mp_sub) * mp_fold_drive;
+        float mp_xr = (mp_base_r - mp_sub * 0.75f) * mp_fold_drive;
+        float mp_wl = 0.72f * tanhf(mp_xl) + 0.28f * sinf(mp_xl * 1.5707963f);
+        float mp_wr = 0.72f * tanhf(mp_xr) + 0.28f * sinf(mp_xr * 1.5707963f);
+        float mp_dl = mp_wl - inst->dc_x + dc_r * inst->dc_y;
+        inst->dc_x = mp_wl; inst->dc_y = mp_dl;
+        ol[i] = mp_dl * 0.85f;
+        orr[i] = mp_wr * 0.85f;
         inst->last_l = ol[i]; inst->last_r = orr[i];
     }
     return SYNAPS_DSP_OK;
