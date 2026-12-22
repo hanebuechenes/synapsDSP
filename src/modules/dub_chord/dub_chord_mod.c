@@ -392,7 +392,7 @@ static synaps_dsp_status_t dc_process(synaps_dsp_instance_t* instance,
         float ech_l = dly_read(inst->dly_l, cap, inst->dly_idx, d_l);
         float ech_r = dly_read(inst->dly_r, cap, inst->dly_idx, d_r);
 
-        float fb = clampf(echo_fb * 0.78f, 0.0f, 0.74f);
+        float fb = clampf(echo_fb * 0.72f, 0.0f, 0.68f);
         inst->dly_l[inst->dly_idx] = soft_clip(filt_l * 0.55f + ech_r * fb, 0.82f);
         inst->dly_r[inst->dly_idx] = soft_clip(filt_r * 0.55f + ech_l * fb, 0.82f);
         inst->dly_idx = (inst->dly_idx + 1u) % cap;
@@ -411,8 +411,8 @@ static synaps_dsp_status_t dc_process(synaps_dsp_instance_t* instance,
         inst->dc_x_r = mix_r; inst->dc_y_r = dcr;
 
         float gain = (level <= 0.005f) ? 0.0f : clampf(powf(level, 0.72f) * 1.95f, 0.0f, 2.20f);
-        float yl = soft_clip(dcl * gain, 0.92f);
-        float yr = soft_clip(dcr * gain, 0.92f);
+        float yl = soft_clip(dcl * gain, 0.78f);
+        float yr = soft_clip(dcr * gain, 0.78f);
         float max_step = 0.28f;
         float prev_l = (i > 0u) ? out_l[i - 1u] : inst->last_out_l;
         float prev_r = (i > 0u) ? out_r[i - 1u] : inst->last_out_r;
