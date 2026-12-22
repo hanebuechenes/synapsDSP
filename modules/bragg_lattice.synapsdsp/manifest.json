@@ -7,5 +7,6 @@
   ],
   "stereo": true,
   "description": "Bragg-Kristallgitter & Haas-Mikro-Stereo",
-  "entry": "bin/linux_x86_64/libbragg_lattice_mod.so"
+  "entry": "bin/linux_x86_64/libbragg_lattice_mod.so",
+  "category": "generator"
 }

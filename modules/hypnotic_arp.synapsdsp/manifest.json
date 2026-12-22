@@ -2,7 +2,7 @@
   "id": "hypnotic_arp",
   "name": "Hypnotic Arp",
   "version": "0.1.0",
-  "category": "Synth Voice",
+  "category": "synth",
   "library": "libhypnotic_arp.so",
   "audio_inputs": 0,
   "audio_outputs": 2,

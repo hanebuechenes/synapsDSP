@@ -2,7 +2,7 @@
   "id": "dark_pad_drone",
   "name": "Dark Pad Drone",
   "version": "0.1.0",
-  "category": "Texture Synth",
+  "category": "texture",
   "library": "libdark_pad_drone.so",
   "audio_inputs": 0,
   "audio_outputs": 2,

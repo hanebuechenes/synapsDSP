@@ -7,5 +7,6 @@
   ],
   "stereo": true,
   "description": "Boltzmann-Filterdichte & Raum-Granular",
-  "entry": "bin/linux_x86_64/libboltzmann_wash_mod.so"
+  "entry": "bin/linux_x86_64/libboltzmann_wash_mod.so",
+  "category": "generator"
 }

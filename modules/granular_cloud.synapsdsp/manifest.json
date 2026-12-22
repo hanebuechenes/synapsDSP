@@ -2,7 +2,7 @@
   "id": "granular_cloud",
   "name": "Granular Cloud",
   "version": "0.1.0",
-  "category": "Texture Synth",
+  "category": "texture",
   "library": "libgranular_cloud.so",
   "audio_inputs": 0,
   "audio_outputs": 2,

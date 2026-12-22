@@ -40,5 +40,6 @@
       "max": 1.0,
       "default": 0.0
     }
-  ]
+  ],
+  "category": "drum"
 }

@@ -2,7 +2,7 @@
   "id": "fm_blip",
   "name": "FM Blip",
   "version": "0.1.0",
-  "category": "Percussion Synth",
+  "category": "percussion",
   "library": "libfm_blip.so",
   "audio_inputs": 0,
   "audio_outputs": 2,

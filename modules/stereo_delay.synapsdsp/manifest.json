@@ -3,7 +3,7 @@
   "id": "org.synapslabs.dsp.stereo_delay",
   "name": "Stereo Delay",
   "version": "0.1.0",
-  "category": "effekt",
+  "category": "effect",
   "tags": [
     "delay",
     "echo",

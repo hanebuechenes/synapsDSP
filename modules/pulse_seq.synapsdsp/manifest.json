@@ -2,7 +2,7 @@
   "id": "pulse_seq",
   "name": "Pulse Seq",
   "version": "0.1.0",
-  "category": "Sequencer Synth",
+  "category": "sequencer",
   "library": "libpulse_seq.so",
   "audio_inputs": 0,
   "audio_outputs": 2,

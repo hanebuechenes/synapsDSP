@@ -2,7 +2,7 @@
   "id": "noise_texture",
   "name": "Noise Texture",
   "version": "0.1.0",
-  "category": "Texture Synth",
+  "category": "texture",
   "library": "libnoise_texture.so",
   "audio_inputs": 0,
   "audio_outputs": 2,

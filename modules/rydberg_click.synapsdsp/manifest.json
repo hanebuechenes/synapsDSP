@@ -7,5 +7,6 @@
   ],
   "stereo": true,
   "description": "Rydberg-Gitter-Impulse & Trigger-LFOs",
-  "entry": "bin/linux_x86_64/librydberg_click_mod.so"
+  "entry": "bin/linux_x86_64/librydberg_click_mod.so",
+  "category": "generator"
 }

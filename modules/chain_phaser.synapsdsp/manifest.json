@@ -3,7 +3,7 @@
   "name": "Chain Phaser",
   "version": "0.1.0",
   "type": "effect",
-  "category": "Chain FX",
+  "category": "fx",
   "style": "none",
   "library": "libchain_phaser.so",
   "audio_inputs": 2,

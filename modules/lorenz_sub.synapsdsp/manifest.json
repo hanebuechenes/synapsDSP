@@ -5,6 +5,7 @@
     "bass"
   ],
   "stereo": true,
-  "description": "Lorenz-Attraktor Sub & M/S-S\u00e4ttigung",
-  "entry": "bin/linux_x86_64/liblorenz_sub_mod.so"
+  "description": "Lorenz-Attraktor Sub & M/S-Sättigung",
+  "entry": "bin/linux_x86_64/liblorenz_sub_mod.so",
+  "category": "bass"
 }

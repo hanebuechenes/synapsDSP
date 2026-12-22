@@ -7,5 +7,6 @@
   ],
   "stereo": true,
   "description": "Hilbert-Rotation & Shepard-Quadrature",
-  "entry": "bin/linux_x86_64/libhilbert_shepard_mod.so"
+  "entry": "bin/linux_x86_64/libhilbert_shepard_mod.so",
+  "category": "generator"
 }

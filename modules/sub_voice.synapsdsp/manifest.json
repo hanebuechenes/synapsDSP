@@ -2,7 +2,7 @@
   "id": "sub_voice",
   "name": "Sub Voice",
   "version": "0.1.0",
-  "category": "Synth Voice",
+  "category": "synth",
   "library": "libsub_voice.so",
   "audio_inputs": 0,
   "audio_outputs": 2,

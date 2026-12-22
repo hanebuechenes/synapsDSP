@@ -3,7 +3,7 @@
   "name": "Dub Siren",
   "version": "0.1.0",
   "type": "synthesizer",
-  "category": "Dub & Siren",
+  "category": "dub",
   "library": "libdub_siren.so",
   "audio_inputs": 0,
   "audio_outputs": 2,

@@ -3,7 +3,7 @@
   "name": "Chain Bitcrusher",
   "version": "0.1.0",
   "type": "effect",
-  "category": "Chain FX",
+  "category": "fx",
   "style": "none",
   "library": "libchain_bitcrusher.so",
   "audio_inputs": 2,

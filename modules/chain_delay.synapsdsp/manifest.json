@@ -3,7 +3,7 @@
   "name": "Chain Delay",
   "version": "0.1.0",
   "type": "effect",
-  "category": "Chain FX",
+  "category": "fx",
   "library": "libchain_delay.so",
   "audio_inputs": 2,
   "audio_outputs": 2,

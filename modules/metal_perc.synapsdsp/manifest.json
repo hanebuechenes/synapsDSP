@@ -2,7 +2,7 @@
   "id": "metal_perc",
   "name": "Metal Perc",
   "version": "0.1.0",
-  "category": "Percussion Synth",
+  "category": "percussion",
   "library": "libmetal_perc.so",
   "audio_inputs": 0,
   "audio_outputs": 2,

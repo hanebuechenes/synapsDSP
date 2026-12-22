@@ -6,5 +6,6 @@
   ],
   "stereo": true,
   "description": "Fokker-Planck-Formantdrift & Ping-Pong",
-  "entry": "bin/linux_x86_64/libfokker_dub_mod.so"
+  "entry": "bin/linux_x86_64/libfokker_dub_mod.so",
+  "category": "generator"
 }

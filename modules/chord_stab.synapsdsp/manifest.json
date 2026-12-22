@@ -2,7 +2,7 @@
   "id": "chord_stab",
   "name": "Chord Stab",
   "version": "0.1.0",
-  "category": "Chord & Echo",
+  "category": "chord",
   "library": "libchord_stab.so",
   "audio_inputs": 0,
   "audio_outputs": 2,

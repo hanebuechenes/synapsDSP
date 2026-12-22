@@ -7,5 +7,6 @@
   ],
   "stereo": true,
   "description": "Kuramoto-Phasenkopplung & Chimera-Stereo",
-  "entry": "bin/linux_x86_64/libkuramoto_swarm_mod.so"
+  "entry": "bin/linux_x86_64/libkuramoto_swarm_mod.so",
+  "category": "generator"
 }

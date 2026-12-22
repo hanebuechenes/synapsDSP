@@ -3,7 +3,7 @@
   "name": "Chain Comp",
   "version": "0.1.0",
   "type": "effect",
-  "category": "Chain FX",
+  "category": "fx",
   "library": "libchain_comp.so",
   "audio_inputs": 2,
   "audio_outputs": 2,

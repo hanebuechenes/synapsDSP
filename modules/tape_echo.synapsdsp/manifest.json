@@ -2,7 +2,7 @@
   "id": "tape_echo",
   "name": "Tape Echo",
   "version": "0.1.0",
-  "category": "Delay & Echo",
+  "category": "delay",
   "library": "libtape_echo.so",
   "audio_inputs": 0,
   "audio_outputs": 2,

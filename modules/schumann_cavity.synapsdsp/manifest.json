@@ -7,5 +7,6 @@
   ],
   "stereo": true,
   "description": "Hohlraum-Eigenmoden & Early-Reflections",
-  "entry": "bin/linux_x86_64/libschumann_cavity_mod.so"
+  "entry": "bin/linux_x86_64/libschumann_cavity_mod.so",
+  "category": "generator"
 }
