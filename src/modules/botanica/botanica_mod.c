@@ -834,8 +834,9 @@ static synaps_dsp_status_t bot_process(synaps_dsp_instance_t* instance,
         {
             float _ol = organic_sat(dc_l * gain * 0.72f, 1.05f) * 0.50f;
             float _or = organic_sat(dc_r_val * gain * 0.72f, 1.05f) * 0.50f;
-            float _cl = _ol - instance->dc2_xl + dc_r * instance->dc2_yl; instance->dc2_xl = _ol; instance->dc2_yl = _cl;
-            float _cr = _or - instance->dc2_xr + dc_r * instance->dc2_yr; instance->dc2_xr = _or; instance->dc2_yr = _cr;
+            float _dc2r = dc_r * 0.992f;
+            float _cl = _ol - instance->dc2_xl + _dc2r * instance->dc2_yl; instance->dc2_xl = _ol; instance->dc2_yl = _cl;
+            float _cr = _or - instance->dc2_xr + _dc2r * instance->dc2_yr; instance->dc2_xr = _or; instance->dc2_yr = _cr;
             out_l[i] = _cl; out_r[i] = _cr;
         }
     }
