@@ -206,7 +206,7 @@ static synaps_dsp_status_t sv_process(synaps_dsp_instance_t* instance, const syn
         else if (wave == 2) main_sig = sinf(main_sig * (1.2f + 2.6f * drv));
 
         float sub_q = sinf(inst->ph_sub * 0.5f + 0.12f * sinf(inst->ph_sub));
-        float sub_sig = (0.86f * sinf(inst->ph_sub) + 0.14f * sub_q) * sub_oct * 0.62f;
+        float sub_sig = (0.88f * sinf(inst->ph_sub) + 0.12f * sub_q) * sub_oct * 0.50f;
         float raw = softclip((main_sig * 0.72f + sub_sig) * (1.0f + drv * 1.8f), 0.78f);
 
         float fa = clampf(SV_TWO_PI * lp_hz * inv_sr, 0.003f, 0.65f);
@@ -239,8 +239,11 @@ static synaps_dsp_status_t sv_process(synaps_dsp_instance_t* instance, const syn
             float sp = 0.04f * sinf(inst->ph_sub);
             float xl = ol[i] + sp * orr[i];
             float xr = orr[i] - sp * ol[i];
-            ol[i] = synaps_adda_process_sample(&inst->adda_l, &cfg, xl, 1.0f);
-            orr[i] = synaps_adda_process_sample(&inst->adda_r, &cfg, xr, 1.0f);
+            float al = synaps_adda_process_sample(&inst->adda_l, &cfg, xl, 1.0f);
+            float ar = synaps_adda_process_sample(&inst->adda_r, &cfg, xr, 1.0f);
+            float dl = al - inst->dc_x + dc_r * inst->dc_y; inst->dc_x = al; inst->dc_y = dl;
+            ol[i] = softclip(dl, 0.72f);
+            orr[i] = softclip(ar - 0.15f * (al - dl), 0.72f);
         }
     }
     return SYNAPS_DSP_OK;

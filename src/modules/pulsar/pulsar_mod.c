@@ -379,8 +379,8 @@ static synaps_dsp_status_t psr_process(synaps_dsp_instance_t* instance,
         inst->dc_y_r = dc_r_val;
 
         float out_gain = (level_norm <= 0.01f) ? 0.0f : powf(clampf(level_norm, 0.0f, 1.0f), 0.72f) * 1.20f;
-        float sc_l = soft_clip(dc_l * out_gain, 0.72f);
-        float sc_r = soft_clip(dc_r_val * out_gain, 0.72f);
+        float sc_l = soft_clip(dc_l * out_gain * 0.84f, 0.64f);
+        float sc_r = soft_clip(dc_r_val * out_gain * 0.84f, 0.64f);
 
         float post_l = sc_l - inst->dc2_x_l + dc_r_coeff * inst->dc2_y_l;
         float post_r = sc_r - inst->dc2_x_r + dc_r_coeff * inst->dc2_y_r;
