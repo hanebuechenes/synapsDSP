@@ -52,6 +52,10 @@ typedef struct psr_inst {
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
+    float dc2_x_l;
+    float dc2_x_r;
+    float dc2_y_l;
+    float dc2_y_r;
 } psr_inst_t;
 
 static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
@@ -149,6 +153,10 @@ static void psr_reset_state(psr_inst_t* inst, uint64_t seed) {
     inst->dc_x_r = 0.0f;
     inst->dc_y_l = 0.0f;
     inst->dc_y_r = 0.0f;
+    inst->dc2_x_l = 0.0f;
+    inst->dc2_x_r = 0.0f;
+    inst->dc2_y_l = 0.0f;
+    inst->dc2_y_r = 0.0f;
 
     inst->echo_idx = 0u;
     if (inst->echo_len > 0u) {
@@ -361,18 +369,28 @@ static synaps_dsp_status_t psr_process(synaps_dsp_instance_t* instance,
         inst->lp_l += lp_alpha * ((s_l * dry + d_l * wet) - inst->lp_l);
         inst->lp_r += lp_alpha * ((s_r * dry + d_r * wet) - inst->lp_r);
 
-        float dc_r = expf(-PSR_TWO_PI * 20.0f * inv_sr);
-        float dc_l = inst->lp_l - inst->dc_x_l + dc_r * inst->dc_y_l;
+        const float dc_r_coeff = expf(-PSR_TWO_PI * 20.0f * inv_sr);
+        float dc_l = inst->lp_l - inst->dc_x_l + dc_r_coeff * inst->dc_y_l;
         inst->dc_x_l = inst->lp_l;
         inst->dc_y_l = dc_l;
 
-        float dc_r_val = inst->lp_r - inst->dc_x_r + dc_r * inst->dc_y_r;
+        float dc_r_val = inst->lp_r - inst->dc_x_r + dc_r_coeff * inst->dc_y_r;
         inst->dc_x_r = inst->lp_r;
         inst->dc_y_r = dc_r_val;
 
         float out_gain = (level_norm <= 0.01f) ? 0.0f : powf(clampf(level_norm, 0.0f, 1.0f), 0.72f) * 1.20f;
-        out_l[i] = soft_clip(dc_l * out_gain, 0.72f);
-        out_r[i] = soft_clip(dc_r_val * out_gain, 0.72f);
+        float sc_l = soft_clip(dc_l * out_gain, 0.72f);
+        float sc_r = soft_clip(dc_r_val * out_gain, 0.72f);
+
+        float post_l = sc_l - inst->dc2_x_l + dc_r_coeff * inst->dc2_y_l;
+        float post_r = sc_r - inst->dc2_x_r + dc_r_coeff * inst->dc2_y_r;
+        inst->dc2_x_l = sc_l;
+        inst->dc2_x_r = sc_r;
+        inst->dc2_y_l = post_l;
+        inst->dc2_y_r = post_r;
+
+        out_l[i] = post_l;
+        out_r[i] = post_r;
     }
 
     return SYNAPS_DSP_OK;
