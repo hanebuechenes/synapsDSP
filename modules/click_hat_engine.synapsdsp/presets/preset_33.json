@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 33,
+  "name": "Glitch Tick Metallic 33",
+  "params": {
+    "pitch": 0.731,
+    "decay": 0.313,
+    "click": 0.672,
+    "metal": 0.673,
+    "spread": 0.559,
+    "drive": 0.241,
+    "choke": 0.156,
+    "level": 0.576
+  }
+}

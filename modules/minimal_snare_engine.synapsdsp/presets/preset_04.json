@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 4,
+  "name": "Tape Clap Tight 04",
+  "params": {
+    "pitch": 0.44,
+    "decay": 0.088,
+    "wire": 0.282,
+    "fm": 0.088,
+    "tone": 0.485,
+    "drive": 0.421,
+    "width": 0.49,
+    "level": 0.757
+  }
+}

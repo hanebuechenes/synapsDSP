@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 16,
+  "name": "Phase Chip Dub 16",
+  "params": {
+    "pitch": 0.492,
+    "decay": 0.283,
+    "click": 0.543,
+    "metal": 0.567,
+    "spread": 0.33,
+    "drive": 0.125,
+    "choke": 0.492,
+    "level": 0.586
+  }
+}

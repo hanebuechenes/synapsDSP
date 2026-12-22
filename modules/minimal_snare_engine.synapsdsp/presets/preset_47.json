@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 47,
+  "name": "Wood Shot Dark 47",
+  "params": {
+    "pitch": 0.398,
+    "decay": 0.229,
+    "wire": 0.675,
+    "fm": 0.394,
+    "tone": 0.409,
+    "drive": 0.414,
+    "width": 0.57,
+    "level": 0.698
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 12,
+  "name": "Comb Hat Dub 12",
+  "params": {
+    "pitch": 0.68,
+    "decay": 0.088,
+    "click": 0.901,
+    "metal": 0.552,
+    "spread": 0.405,
+    "drive": 0.232,
+    "choke": 0.112,
+    "level": 0.743
+  }
+}

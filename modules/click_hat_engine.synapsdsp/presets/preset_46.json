@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 46,
+  "name": "Phase Chip Tape 46",
+  "params": {
+    "pitch": 0.384,
+    "decay": 0.507,
+    "click": 0.839,
+    "metal": 0.567,
+    "spread": 0.591,
+    "drive": 0.556,
+    "choke": 0.302,
+    "level": 0.631
+  }
+}

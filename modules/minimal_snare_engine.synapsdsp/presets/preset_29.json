@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 29,
+  "name": "Micro Roll Analog 29",
+  "params": {
+    "pitch": 0.372,
+    "decay": 0.359,
+    "wire": 0.76,
+    "fm": 0.619,
+    "tone": 0.764,
+    "drive": 0.425,
+    "width": 0.339,
+    "level": 0.654
+  }
+}

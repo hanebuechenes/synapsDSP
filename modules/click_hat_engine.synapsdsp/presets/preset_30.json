@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 30,
+  "name": "Clock Bite Crisp 30",
+  "params": {
+    "pitch": 0.588,
+    "decay": 0.434,
+    "click": 0.832,
+    "metal": 0.74,
+    "spread": 0.552,
+    "drive": 0.295,
+    "choke": 0.253,
+    "level": 0.501
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 17,
+  "name": "Wood Shot Dub 17",
+  "params": {
+    "pitch": 0.3,
+    "decay": 0.475,
+    "wire": 0.651,
+    "fm": 0.236,
+    "tone": 0.607,
+    "drive": 0.028,
+    "width": 0.189,
+    "level": 0.753
+  }
+}

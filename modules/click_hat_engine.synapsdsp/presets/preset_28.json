@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 28,
+  "name": "Nano Ring Crisp 28",
+  "params": {
+    "pitch": 0.495,
+    "decay": 0.34,
+    "click": 0.769,
+    "metal": 0.63,
+    "spread": 0.423,
+    "drive": 0.218,
+    "choke": 0.306,
+    "level": 0.71
+  }
+}

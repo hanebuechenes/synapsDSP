@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 2,
+  "name": "Dry Wire Tight 02",
+  "params": {
+    "pitch": 0.438,
+    "decay": 0.374,
+    "wire": 0.733,
+    "fm": 0.445,
+    "tone": 0.538,
+    "drive": 0.132,
+    "width": 0.027,
+    "level": 0.376
+  }
+}

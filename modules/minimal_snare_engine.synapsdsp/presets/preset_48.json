@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 48,
+  "name": "Dub Crack Dark 48",
+  "params": {
+    "pitch": 0.581,
+    "decay": 0.262,
+    "wire": 0.606,
+    "fm": 0.508,
+    "tone": 0.47,
+    "drive": 0.114,
+    "width": 0.364,
+    "level": 0.981
+  }
+}

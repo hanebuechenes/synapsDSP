@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 17,
+  "name": "Pulse Snap Dub 17",
+  "params": {
+    "pitch": 0.42,
+    "decay": 0.247,
+    "click": 0.791,
+    "metal": 0.476,
+    "spread": 0.537,
+    "drive": 0.048,
+    "choke": 0.259,
+    "level": 0.753
+  }
+}

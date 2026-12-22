@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 7,
+  "name": "Pulse Snap Dry 07",
+  "params": {
+    "pitch": 0.301,
+    "decay": 0.123,
+    "click": 0.937,
+    "metal": 0.627,
+    "spread": 0.28,
+    "drive": 0.198,
+    "choke": 0.375,
+    "level": 0.539
+  }
+}

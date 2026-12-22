@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 9,
+  "name": "Micro Roll Tight 09",
+  "params": {
+    "pitch": 0.267,
+    "decay": 0.304,
+    "wire": 0.373,
+    "fm": 0.195,
+    "tone": 0.696,
+    "drive": 0.248,
+    "width": 0.244,
+    "level": 0.827
+  }
+}

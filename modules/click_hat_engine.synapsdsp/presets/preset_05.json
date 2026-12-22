@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 5,
+  "name": "Steel Tack Dry 05",
+  "params": {
+    "pitch": 0.558,
+    "decay": 0.028,
+    "click": 0.526,
+    "metal": 0.494,
+    "spread": 0.48,
+    "drive": 0.277,
+    "choke": 0.252,
+    "level": 0.582
+  }
+}

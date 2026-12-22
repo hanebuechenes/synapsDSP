@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 21,
+  "name": "Rim Snap Analog 21",
+  "params": {
+    "pitch": 0.649,
+    "decay": 0.246,
+    "wire": 0.36,
+    "fm": 0.266,
+    "tone": 0.589,
+    "drive": 0.252,
+    "width": 0.175,
+    "level": 0.717
+  }
+}

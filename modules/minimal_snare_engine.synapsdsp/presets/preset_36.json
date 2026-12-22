@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 36,
+  "name": "Sub Tack Crisp 36",
+  "params": {
+    "pitch": 0.292,
+    "decay": 0.292,
+    "wire": 0.63,
+    "fm": 0.211,
+    "tone": 0.571,
+    "drive": 0.52,
+    "width": 0.277,
+    "level": 0.689
+  }
+}

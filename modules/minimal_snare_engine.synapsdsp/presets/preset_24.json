@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 24,
+  "name": "Tape Clap Analog 24",
+  "params": {
+    "pitch": 0.354,
+    "decay": 0.362,
+    "wire": 0.759,
+    "fm": 0.548,
+    "tone": 0.611,
+    "drive": 0.194,
+    "width": 0.089,
+    "level": 0.47
+  }
+}

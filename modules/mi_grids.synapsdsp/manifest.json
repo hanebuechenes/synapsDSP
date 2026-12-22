@@ -12,9 +12,10 @@
   },
   "io": {
     "audio_inputs": 0,
-    "audio_outputs": 2,
+    "audio_outputs": 0,
     "sample_rate": 48000,
-    "block_size": 256
+    "block_size": 256,
+    "mod_outputs": 3
   },
   "parameters": [
     {
@@ -94,5 +95,15 @@
       "max": 1.0,
       "default": 0.5
     }
+  ],
+  "category": "pattern",
+  "roles": [
+    "pattern",
+    "trigger_sequencer"
+  ],
+  "tags": [
+    "pattern",
+    "sequencer",
+    "non_audio"
   ]
 }

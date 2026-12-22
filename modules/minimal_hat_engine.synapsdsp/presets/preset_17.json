@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "preset_index": 17,
+  "name": "Berlin Tick Dubby 17",
+  "params": {
+    "pitch": 0.34,
+    "decay": 0.395,
+    "open": 0.371,
+    "cutoff": 0.496,
+    "reso": 0.427,
+    "drive": 0.0,
+    "pan": 0.409,
+    "level": 0.733
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 6,
+  "name": "Sub Tack Tight 06",
+  "params": {
+    "pitch": 0.332,
+    "decay": 0.193,
+    "wire": 0.664,
+    "fm": 0.436,
+    "tone": 0.403,
+    "drive": 0.0,
+    "width": 0.119,
+    "level": 0.789
+  }
+}

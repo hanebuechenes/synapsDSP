@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 49,
+  "name": "Static Dot Tape 49",
+  "params": {
+    "pitch": 0.785,
+    "decay": 0.597,
+    "click": 0.703,
+    "metal": 0.731,
+    "spread": 0.583,
+    "drive": 0.266,
+    "choke": 0.194,
+    "level": 0.626
+  }
+}

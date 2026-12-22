@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "preset_index": 31,
+  "name": "Closed 909 Gritty 31",
+  "params": {
+    "pitch": 0.669,
+    "decay": 0.313,
+    "open": 0.235,
+    "cutoff": 0.46,
+    "reso": 0.183,
+    "drive": 0.168,
+    "pan": 0.627,
+    "level": 0.874
+  }
+}

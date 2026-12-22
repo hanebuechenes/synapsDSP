@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 38,
+  "name": "Nano Ring Metallic 38",
+  "params": {
+    "pitch": 0.628,
+    "decay": 0.479,
+    "click": 0.633,
+    "metal": 0.709,
+    "spread": 0.389,
+    "drive": 0.108,
+    "choke": 0.495,
+    "level": 0.606
+  }
+}

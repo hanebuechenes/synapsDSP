@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 46,
+  "name": "Sub Tack Dark 46",
+  "params": {
+    "pitch": 0.264,
+    "decay": 0.339,
+    "wire": 0.699,
+    "fm": 0.327,
+    "tone": 0.661,
+    "drive": 0.536,
+    "width": 0.232,
+    "level": 0.631
+  }
+}

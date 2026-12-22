@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 6,
+  "name": "Phase Chip Dry 06",
+  "params": {
+    "pitch": 0.452,
+    "decay": 0.052,
+    "click": 0.804,
+    "metal": 0.676,
+    "spread": 0.333,
+    "drive": 0.0,
+    "choke": 0.189,
+    "level": 0.789
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 19,
+  "name": "Static Dot Dub 19",
+  "params": {
+    "pitch": 0.405,
+    "decay": 0.158,
+    "click": 0.811,
+    "metal": 0.683,
+    "spread": 0.375,
+    "drive": 0.404,
+    "choke": 0.474,
+    "level": 0.468
+  }
+}

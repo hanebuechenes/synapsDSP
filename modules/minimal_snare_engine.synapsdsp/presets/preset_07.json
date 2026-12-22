@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 7,
+  "name": "Wood Shot Tight 07",
+  "params": {
+    "pitch": 0.181,
+    "decay": 0.257,
+    "wire": 0.797,
+    "fm": 0.387,
+    "tone": 0.35,
+    "drive": 0.178,
+    "width": 0.305,
+    "level": 0.539
+  }
+}

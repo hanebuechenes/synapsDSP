@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 19,
+  "name": "Micro Roll Dub 19",
+  "params": {
+    "pitch": 0.285,
+    "decay": 0.056,
+    "wire": 0.671,
+    "fm": 0.443,
+    "tone": 0.445,
+    "drive": 0.384,
+    "width": 0.404,
+    "level": 0.468
+  }
+}

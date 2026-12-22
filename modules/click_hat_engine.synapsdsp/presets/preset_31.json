@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 31,
+  "name": "Micro Click Metallic 31",
+  "params": {
+    "pitch": 0.749,
+    "decay": 0.398,
+    "click": 0.655,
+    "metal": 0.44,
+    "spread": 0.293,
+    "drive": 0.248,
+    "choke": 0.477,
+    "level": 0.894
+  }
+}

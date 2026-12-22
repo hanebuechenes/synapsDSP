@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 25,
+  "name": "Steel Tack Crisp 25",
+  "params": {
+    "pitch": 0.42,
+    "decay": 0.262,
+    "click": 0.718,
+    "metal": 0.723,
+    "spread": 0.67,
+    "drive": 0.514,
+    "choke": 0.501,
+    "level": 0.68
+  }
+}

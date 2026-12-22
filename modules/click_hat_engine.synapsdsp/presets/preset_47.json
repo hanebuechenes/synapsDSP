@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 47,
+  "name": "Pulse Snap Tape 47",
+  "params": {
+    "pitch": 0.518,
+    "decay": 0.483,
+    "click": 0.815,
+    "metal": 0.634,
+    "spread": 0.339,
+    "drive": 0.434,
+    "choke": 0.64,
+    "level": 0.698
+  }
+}

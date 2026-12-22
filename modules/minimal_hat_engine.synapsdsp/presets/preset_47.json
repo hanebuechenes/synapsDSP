@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "preset_index": 47,
+  "name": "Berlin Tick Stereo 47",
+  "params": {
+    "pitch": 0.438,
+    "decay": 0.149,
+    "open": 0.395,
+    "cutoff": 0.654,
+    "reso": 0.229,
+    "drive": 0.354,
+    "pan": 0.79,
+    "level": 0.678
+  }
+}

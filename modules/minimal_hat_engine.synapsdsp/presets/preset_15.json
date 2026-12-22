@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "preset_index": 15,
+  "name": "Rusty Ride Dubby 15",
+  "params": {
+    "pitch": 0.417,
+    "decay": 0.226,
+    "open": 0.95,
+    "cutoff": 0.648,
+    "reso": 0.137,
+    "drive": 0.387,
+    "pan": 0.445,
+    "level": 0.818
+  }
+}

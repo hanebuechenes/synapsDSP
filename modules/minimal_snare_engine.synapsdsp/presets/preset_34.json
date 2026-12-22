@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 34,
+  "name": "Tape Clap Crisp 34",
+  "params": {
+    "pitch": 0.405,
+    "decay": 0.2,
+    "wire": 0.693,
+    "fm": 0.646,
+    "tone": 0.585,
+    "drive": 0.084,
+    "width": 0.191,
+    "level": 0.763
+  }
+}

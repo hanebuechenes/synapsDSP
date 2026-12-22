@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 24,
+  "name": "Dub Ping Crisp 24",
+  "params": {
+    "pitch": 0.474,
+    "decay": 0.32,
+    "click": 0.899,
+    "metal": 0.788,
+    "spread": 0.541,
+    "drive": 0.214,
+    "choke": 0.159,
+    "level": 0.47
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 42,
+  "name": "Comb Hat Tape 42",
+  "params": {
+    "pitch": 0.796,
+    "decay": 0.508,
+    "click": 0.739,
+    "metal": 0.525,
+    "spread": 0.451,
+    "drive": 0.386,
+    "choke": 0.41,
+    "level": 0.904
+  }
+}

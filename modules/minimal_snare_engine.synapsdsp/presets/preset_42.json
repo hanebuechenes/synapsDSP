@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 42,
+  "name": "Dry Wire Dark 42",
+  "params": {
+    "pitch": 0.676,
+    "decay": 0.218,
+    "wire": 0.599,
+    "fm": 0.285,
+    "tone": 0.521,
+    "drive": 0.366,
+    "width": 0.34,
+    "level": 0.904
+  }
+}

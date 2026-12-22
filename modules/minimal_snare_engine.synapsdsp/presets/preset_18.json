@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 18,
+  "name": "Dub Crack Dub 18",
+  "params": {
+    "pitch": 0.231,
+    "decay": 0.267,
+    "wire": 0.791,
+    "fm": 0.295,
+    "tone": 0.562,
+    "drive": 0.356,
+    "width": 0.033,
+    "level": 0.593
+  }
+}

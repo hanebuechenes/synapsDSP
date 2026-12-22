@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 30,
+  "name": "Noise Burst Analog 30",
+  "params": {
+    "pitch": 0.468,
+    "decay": 0.373,
+    "wire": 0.692,
+    "fm": 0.5,
+    "tone": 0.622,
+    "drive": 0.275,
+    "width": 0.183,
+    "level": 0.501
+  }
+}

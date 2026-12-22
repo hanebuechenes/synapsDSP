@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "preset_index": 10,
+  "name": "Choke Pulse Tight 10",
+  "params": {
+    "pitch": 0.522,
+    "decay": 0.247,
+    "open": 0.65,
+    "cutoff": 0.582,
+    "reso": 0.249,
+    "drive": 0.064,
+    "pan": 0.709,
+    "level": 0.635
+  }
+}

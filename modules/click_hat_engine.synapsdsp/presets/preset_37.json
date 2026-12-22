@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 37,
+  "name": "Pulse Snap Metallic 37",
+  "params": {
+    "pitch": 0.538,
+    "decay": 0.515,
+    "click": 0.641,
+    "metal": 0.441,
+    "spread": 0.56,
+    "drive": 0.208,
+    "choke": 0.398,
+    "level": 0.953
+  }
+}

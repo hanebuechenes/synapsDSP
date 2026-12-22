@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 23,
+  "name": "Glitch Tick Crisp 23",
+  "params": {
+    "pitch": 0.64,
+    "decay": 0.356,
+    "click": 0.875,
+    "metal": 0.582,
+    "spread": 0.3,
+    "drive": 0.129,
+    "choke": 0.313,
+    "level": 0.756
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 27,
+  "name": "Wood Shot Analog 27",
+  "params": {
+    "pitch": 0.39,
+    "decay": 0.23,
+    "wire": 0.439,
+    "fm": 0.145,
+    "tone": 0.264,
+    "drive": 0.026,
+    "width": 0.117,
+    "level": 0.593
+  }
+}

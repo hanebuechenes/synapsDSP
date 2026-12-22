@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "preset_index": 39,
+  "name": "Glass Hat Gritty 39",
+  "params": {
+    "pitch": 0.556,
+    "decay": 0.373,
+    "open": 0.325,
+    "cutoff": 0.888,
+    "reso": 0.209,
+    "drive": 0.299,
+    "pan": 0.333,
+    "level": 0.647
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 45,
+  "name": "Steel Tack Tape 45",
+  "params": {
+    "pitch": 0.426,
+    "decay": 0.564,
+    "click": 0.781,
+    "metal": 0.68,
+    "spread": 0.718,
+    "drive": 0.215,
+    "choke": 0.276,
+    "level": 0.767
+  }
+}

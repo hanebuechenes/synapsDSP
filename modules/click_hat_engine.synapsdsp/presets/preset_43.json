@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 43,
+  "name": "Glitch Tick Tape 43",
+  "params": {
+    "pitch": 0.775,
+    "decay": 0.58,
+    "click": 0.666,
+    "metal": 0.734,
+    "spread": 0.226,
+    "drive": 0.392,
+    "choke": 0.29,
+    "level": 0.824
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 37,
+  "name": "Wood Shot Crisp 37",
+  "params": {
+    "pitch": 0.418,
+    "decay": 0.496,
+    "wire": 0.501,
+    "fm": 0.201,
+    "tone": 0.63,
+    "drive": 0.188,
+    "width": 0.328,
+    "level": 0.953
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 41,
+  "name": "Micro Click Tape 41",
+  "params": {
+    "pitch": 0.71,
+    "decay": 0.43,
+    "click": 0.839,
+    "metal": 0.495,
+    "spread": 0.712,
+    "drive": 0.252,
+    "choke": 0.61,
+    "level": 0.548
+  }
+}

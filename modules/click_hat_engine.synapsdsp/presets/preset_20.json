@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 20,
+  "name": "Clock Bite Dub 20",
+  "params": {
+    "pitch": 0.591,
+    "decay": 0.187,
+    "click": 0.577,
+    "metal": 0.684,
+    "spread": 0.458,
+    "drive": 0.195,
+    "choke": 0.474,
+    "level": 0.869
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 14,
+  "name": "Dub Ping Dub 14",
+  "params": {
+    "pitch": 0.491,
+    "decay": 0.188,
+    "click": 0.663,
+    "metal": 0.559,
+    "spread": 0.51,
+    "drive": 0.366,
+    "choke": 0.358,
+    "level": 0.671
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 2,
+  "name": "Comb Hat Dry 02",
+  "params": {
+    "pitch": 0.558,
+    "decay": 0.163,
+    "click": 0.873,
+    "metal": 0.685,
+    "spread": 0.468,
+    "drive": 0.152,
+    "choke": 0.097,
+    "level": 0.376
+  }
+}

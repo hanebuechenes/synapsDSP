@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 29,
+  "name": "Static Dot Crisp 29",
+  "params": {
+    "pitch": 0.492,
+    "decay": 0.412,
+    "click": 0.9,
+    "metal": 0.859,
+    "spread": 0.694,
+    "drive": 0.445,
+    "choke": 0.409,
+    "level": 0.654
+  }
+}

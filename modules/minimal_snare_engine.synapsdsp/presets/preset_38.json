@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 38,
+  "name": "Dub Crack Crisp 38",
+  "params": {
+    "pitch": 0.508,
+    "decay": 0.585,
+    "wire": 0.493,
+    "fm": 0.469,
+    "tone": 0.459,
+    "drive": 0.088,
+    "width": 0.425,
+    "level": 0.606
+  }
+}

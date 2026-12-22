@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 31,
+  "name": "Rim Snap Crisp 31",
+  "params": {
+    "pitch": 0.629,
+    "decay": 0.393,
+    "wire": 0.515,
+    "fm": 0.2,
+    "tone": 0.363,
+    "drive": 0.228,
+    "width": 0.407,
+    "level": 0.894
+  }
+}

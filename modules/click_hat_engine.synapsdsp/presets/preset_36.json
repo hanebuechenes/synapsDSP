@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 36,
+  "name": "Phase Chip Metallic 36",
+  "params": {
+    "pitch": 0.412,
+    "decay": 0.494,
+    "click": 0.77,
+    "metal": 0.451,
+    "spread": 0.501,
+    "drive": 0.54,
+    "choke": 0.347,
+    "level": 0.689
+  }
+}

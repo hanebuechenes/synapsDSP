@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 50,
+  "name": "Clock Bite Tape 50",
+  "params": {
+    "pitch": 0.754,
+    "decay": 0.668,
+    "click": 0.725,
+    "metal": 0.643,
+    "spread": 0.538,
+    "drive": 0.427,
+    "choke": 0.436,
+    "level": 0.627
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 39,
+  "name": "Static Dot Metallic 39",
+  "params": {
+    "pitch": 0.636,
+    "decay": 0.422,
+    "click": 0.745,
+    "metal": 0.868,
+    "spread": 0.319,
+    "drive": 0.379,
+    "choke": 0.183,
+    "level": 0.667
+  }
+}

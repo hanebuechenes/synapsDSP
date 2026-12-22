@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 1,
+  "name": "Micro Click Dry 01",
+  "params": {
+    "pitch": 0.606,
+    "decay": 0.143,
+    "click": 0.904,
+    "metal": 0.699,
+    "spread": 0.516,
+    "drive": 0.291,
+    "choke": 0.355,
+    "level": 0.726
+  }
+}

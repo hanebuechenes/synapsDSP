@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 10,
+  "name": "Clock Bite Dry 10",
+  "params": {
+    "pitch": 0.602,
+    "decay": 0.181,
+    "click": 0.451,
+    "metal": 0.562,
+    "spread": 0.359,
+    "drive": 0.144,
+    "choke": 0.559,
+    "level": 0.655
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 25,
+  "name": "Ghost Snare Analog 25",
+  "params": {
+    "pitch": 0.3,
+    "decay": 0.198,
+    "wire": 0.578,
+    "fm": 0.483,
+    "tone": 0.74,
+    "drive": 0.494,
+    "width": 0.431,
+    "level": 0.68
+  }
+}

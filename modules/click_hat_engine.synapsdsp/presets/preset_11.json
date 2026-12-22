@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 11,
+  "name": "Micro Click Dub 11",
+  "params": {
+    "pitch": 0.724,
+    "decay": 0.121,
+    "click": 0.662,
+    "metal": 0.628,
+    "spread": 0.163,
+    "drive": 0.296,
+    "choke": 0.246,
+    "level": 0.662
+  }
+}

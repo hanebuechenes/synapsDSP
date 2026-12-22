@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "preset_index": 29,
+  "name": "Glass Hat Airy 29",
+  "params": {
+    "pitch": 0.412,
+    "decay": 0.279,
+    "open": 0.48,
+    "cutoff": 0.879,
+    "reso": 0.584,
+    "drive": 0.365,
+    "pan": 0.559,
+    "level": 0.634
+  }
+}

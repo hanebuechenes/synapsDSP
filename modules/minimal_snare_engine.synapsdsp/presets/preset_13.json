@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 13,
+  "name": "FM Pop Dub 13",
+  "params": {
+    "pitch": 0.439,
+    "decay": 0.083,
+    "wire": 0.758,
+    "fm": 0.253,
+    "tone": 0.739,
+    "drive": 0.098,
+    "width": 0.351,
+    "level": 0.413
+  }
+}

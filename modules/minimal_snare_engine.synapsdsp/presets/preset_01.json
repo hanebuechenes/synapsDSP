@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 1,
+  "name": "Rim Snap Tight 01",
+  "params": {
+    "pitch": 0.486,
+    "decay": 0.427,
+    "wire": 0.764,
+    "fm": 0.459,
+    "tone": 0.586,
+    "drive": 0.271,
+    "width": 0.285,
+    "level": 0.726
+  }
+}

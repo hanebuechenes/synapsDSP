@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "preset_index": 35,
+  "name": "Rusty Ride Gritty 35",
+  "params": {
+    "pitch": 0.305,
+    "decay": 0.085,
+    "open": 0.95,
+    "cutoff": 0.756,
+    "reso": 0.299,
+    "drive": 0.319,
+    "pan": 0.671,
+    "level": 0.524
+  }
+}

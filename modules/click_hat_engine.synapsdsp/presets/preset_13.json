@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 13,
+  "name": "Glitch Tick Dub 13",
+  "params": {
+    "pitch": 0.559,
+    "decay": 0.115,
+    "click": 0.898,
+    "metal": 0.493,
+    "spread": 0.669,
+    "drive": 0.118,
+    "choke": 0.421,
+    "level": 0.413
+  }
+}

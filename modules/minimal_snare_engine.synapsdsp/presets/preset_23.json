@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 23,
+  "name": "FM Pop Analog 23",
+  "params": {
+    "pitch": 0.52,
+    "decay": 0.504,
+    "wire": 0.735,
+    "fm": 0.342,
+    "tone": 0.37,
+    "drive": 0.109,
+    "width": 0.243,
+    "level": 0.756
+  }
+}

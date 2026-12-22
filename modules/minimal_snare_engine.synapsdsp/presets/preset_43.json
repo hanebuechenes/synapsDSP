@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 43,
+  "name": "FM Pop Dark 43",
+  "params": {
+    "pitch": 0.655,
+    "decay": 0.46,
+    "wire": 0.526,
+    "fm": 0.494,
+    "tone": 0.296,
+    "drive": 0.372,
+    "width": 0.22,
+    "level": 0.824
+  }
+}

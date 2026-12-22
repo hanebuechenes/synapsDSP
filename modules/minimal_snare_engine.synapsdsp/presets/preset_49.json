@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 49,
+  "name": "Micro Roll Dark 49",
+  "params": {
+    "pitch": 0.665,
+    "decay": 0.365,
+    "wire": 0.563,
+    "fm": 0.491,
+    "tone": 0.653,
+    "drive": 0.246,
+    "width": 0.124,
+    "level": 0.626
+  }
+}

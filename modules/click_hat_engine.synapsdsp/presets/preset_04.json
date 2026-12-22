@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 4,
+  "name": "Dub Ping Dry 04",
+  "params": {
+    "pitch": 0.56,
+    "decay": 0.063,
+    "click": 0.422,
+    "metal": 0.328,
+    "spread": 0.415,
+    "drive": 0.441,
+    "choke": 0.56,
+    "level": 0.757
+  }
+}

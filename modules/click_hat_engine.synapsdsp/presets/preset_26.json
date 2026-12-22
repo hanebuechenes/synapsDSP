@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 26,
+  "name": "Phase Chip Crisp 26",
+  "params": {
+    "pitch": 0.468,
+    "decay": 0.233,
+    "click": 0.547,
+    "metal": 0.46,
+    "spread": 0.405,
+    "drive": 0.36,
+    "choke": 0.533,
+    "level": 0.904
+  }
+}

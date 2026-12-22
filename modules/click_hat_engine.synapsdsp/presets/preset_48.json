@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 48,
+  "name": "Nano Ring Tape 48",
+  "params": {
+    "pitch": 0.701,
+    "decay": 0.518,
+    "click": 0.746,
+    "metal": 0.748,
+    "spread": 0.4,
+    "drive": 0.134,
+    "choke": 0.434,
+    "level": 0.981
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 22,
+  "name": "Dry Wire Analog 22",
+  "params": {
+    "pitch": 0.667,
+    "decay": 0.463,
+    "wire": 0.523,
+    "fm": 0.176,
+    "tone": 0.43,
+    "drive": 0.307,
+    "width": 0.324,
+    "level": 0.618
+  }
+}

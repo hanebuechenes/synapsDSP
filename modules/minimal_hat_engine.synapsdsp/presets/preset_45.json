@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "preset_index": 45,
+  "name": "Rusty Ride Stereo 45",
+  "params": {
+    "pitch": 0.346,
+    "decay": 0.442,
+    "open": 0.95,
+    "cutoff": 0.7,
+    "reso": 0.608,
+    "drive": 0.135,
+    "pan": 0.426,
+    "level": 0.747
+  }
+}

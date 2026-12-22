@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 34,
+  "name": "Dub Ping Metallic 34",
+  "params": {
+    "pitch": 0.525,
+    "decay": 0.345,
+    "click": 0.833,
+    "metal": 0.886,
+    "spread": 0.515,
+    "drive": 0.104,
+    "choke": 0.261,
+    "level": 0.763
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 18,
+  "name": "Nano Ring Dub 18",
+  "params": {
+    "pitch": 0.351,
+    "decay": 0.188,
+    "click": 0.931,
+    "metal": 0.535,
+    "spread": 0.492,
+    "drive": 0.376,
+    "choke": 0.103,
+    "level": 0.593
+  }
+}

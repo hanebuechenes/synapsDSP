@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 12,
+  "name": "Dry Wire Dub 12",
+  "params": {
+    "pitch": 0.56,
+    "decay": 0.184,
+    "wire": 0.761,
+    "fm": 0.312,
+    "tone": 0.475,
+    "drive": 0.212,
+    "width": 0.042,
+    "level": 0.743
+  }
+}

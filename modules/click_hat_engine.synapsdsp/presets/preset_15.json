@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 15,
+  "name": "Steel Tack Dub 15",
+  "params": {
+    "pitch": 0.497,
+    "decay": 0.26,
+    "click": 0.472,
+    "metal": 0.628,
+    "spread": 0.247,
+    "drive": 0.467,
+    "choke": 0.295,
+    "level": 0.838
+  }
+}

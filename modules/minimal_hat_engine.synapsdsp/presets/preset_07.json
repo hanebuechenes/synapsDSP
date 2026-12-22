@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "preset_index": 7,
+  "name": "Berlin Tick Tight 07",
+  "params": {
+    "pitch": 0.221,
+    "decay": 0.177,
+    "open": 0.517,
+    "cutoff": 0.647,
+    "reso": 0.17,
+    "drive": 0.118,
+    "pan": 0.525,
+    "level": 0.519
+  }
+}

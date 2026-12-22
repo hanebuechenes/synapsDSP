@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "preset_index": 3,
+  "name": "Offbeat Hat Tight 03",
+  "params": {
+    "pitch": 0.453,
+    "decay": 0.123,
+    "open": 0.191,
+    "cutoff": 0.459,
+    "reso": 0.229,
+    "drive": 0.119,
+    "pan": 0.451,
+    "level": 0.641
+  }
+}

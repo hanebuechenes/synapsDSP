@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 44,
+  "name": "Tape Clap Dark 44",
+  "params": {
+    "pitch": 0.492,
+    "decay": 0.596,
+    "wire": 0.552,
+    "fm": 0.572,
+    "tone": 0.512,
+    "drive": 0.106,
+    "width": 0.384,
+    "level": 0.544
+  }
+}

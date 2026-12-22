@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 8,
+  "name": "Dub Crack Tight 08",
+  "params": {
+    "pitch": 0.135,
+    "decay": 0.281,
+    "wire": 0.637,
+    "fm": 0.22,
+    "tone": 0.583,
+    "drive": 0.439,
+    "width": 0.148,
+    "level": 0.451
+  }
+}

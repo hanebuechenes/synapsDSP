@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 50,
+  "name": "Noise Burst Dark 50",
+  "params": {
+    "pitch": 0.634,
+    "decay": 0.434,
+    "wire": 0.585,
+    "fm": 0.403,
+    "tone": 0.608,
+    "drive": 0.407,
+    "width": 0.366,
+    "level": 0.627
+  }
+}

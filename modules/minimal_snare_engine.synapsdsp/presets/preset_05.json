@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 5,
+  "name": "Ghost Snare Tight 05",
+  "params": {
+    "pitch": 0.438,
+    "decay": 0.106,
+    "wire": 0.386,
+    "fm": 0.254,
+    "tone": 0.55,
+    "drive": 0.257,
+    "width": 0.182,
+    "level": 0.582
+  }
+}

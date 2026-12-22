@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 9,
+  "name": "Static Dot Dry 09",
+  "params": {
+    "pitch": 0.387,
+    "decay": 0.217,
+    "click": 0.513,
+    "metal": 0.435,
+    "spread": 0.626,
+    "drive": 0.268,
+    "choke": 0.314,
+    "level": 0.827
+  }
+}

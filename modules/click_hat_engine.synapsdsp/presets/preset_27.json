@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 27,
+  "name": "Pulse Snap Crisp 27",
+  "params": {
+    "pitch": 0.51,
+    "decay": 0.264,
+    "click": 0.579,
+    "metal": 0.385,
+    "spread": 0.194,
+    "drive": 0.046,
+    "choke": 0.187,
+    "level": 0.593
+  }
+}

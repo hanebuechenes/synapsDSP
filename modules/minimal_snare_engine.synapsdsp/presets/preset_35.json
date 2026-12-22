@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 35,
+  "name": "Ghost Snare Crisp 35",
+  "params": {
+    "pitch": 0.265,
+    "decay": 0.165,
+    "wire": 0.737,
+    "fm": 0.496,
+    "tone": 0.479,
+    "drive": 0.379,
+    "width": 0.451,
+    "level": 0.544
+  }
+}

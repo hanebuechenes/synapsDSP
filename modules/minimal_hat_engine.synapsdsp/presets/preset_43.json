@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_hat_engine",
+  "preset_index": 43,
+  "name": "Offbeat Hat Stereo 43",
+  "params": {
+    "pitch": 0.695,
+    "decay": 0.38,
+    "open": 0.246,
+    "cutoff": 0.754,
+    "reso": 0.116,
+    "drive": 0.312,
+    "pan": 0.44,
+    "level": 0.804
+  }
+}

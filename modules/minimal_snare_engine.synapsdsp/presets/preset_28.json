@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 28,
+  "name": "Dub Crack Analog 28",
+  "params": {
+    "pitch": 0.375,
+    "decay": 0.319,
+    "wire": 0.629,
+    "fm": 0.39,
+    "tone": 0.493,
+    "drive": 0.198,
+    "width": 0.236,
+    "level": 0.71
+  }
+}

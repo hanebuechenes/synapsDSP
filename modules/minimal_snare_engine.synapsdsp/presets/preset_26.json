@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 26,
+  "name": "Sub Tack Analog 26",
+  "params": {
+    "pitch": 0.348,
+    "decay": 0.155,
+    "wire": 0.407,
+    "fm": 0.22,
+    "tone": 0.475,
+    "drive": 0.34,
+    "width": 0.463,
+    "level": 0.904
+  }
+}

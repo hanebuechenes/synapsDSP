@@ -1,0 +1,256 @@
+{
+  "module": "minimal_hat_engine",
+  "count": 50,
+  "presets": [
+    {
+      "index": 1,
+      "file": "preset_01.json",
+      "name": "Closed 909 Tight 01"
+    },
+    {
+      "index": 2,
+      "file": "preset_02.json",
+      "name": "Open Wash Tight 02"
+    },
+    {
+      "index": 3,
+      "file": "preset_03.json",
+      "name": "Offbeat Hat Tight 03"
+    },
+    {
+      "index": 4,
+      "file": "preset_04.json",
+      "name": "Textured HH Tight 04"
+    },
+    {
+      "index": 5,
+      "file": "preset_05.json",
+      "name": "Rusty Ride Tight 05"
+    },
+    {
+      "index": 6,
+      "file": "preset_06.json",
+      "name": "Shaker Gate Tight 06"
+    },
+    {
+      "index": 7,
+      "file": "preset_07.json",
+      "name": "Berlin Tick Tight 07"
+    },
+    {
+      "index": 8,
+      "file": "preset_08.json",
+      "name": "Dub Splash Tight 08"
+    },
+    {
+      "index": 9,
+      "file": "preset_09.json",
+      "name": "Glass Hat Tight 09"
+    },
+    {
+      "index": 10,
+      "file": "preset_10.json",
+      "name": "Choke Pulse Tight 10"
+    },
+    {
+      "index": 11,
+      "file": "preset_11.json",
+      "name": "Closed 909 Dubby 11"
+    },
+    {
+      "index": 12,
+      "file": "preset_12.json",
+      "name": "Open Wash Dubby 12"
+    },
+    {
+      "index": 13,
+      "file": "preset_13.json",
+      "name": "Offbeat Hat Dubby 13"
+    },
+    {
+      "index": 14,
+      "file": "preset_14.json",
+      "name": "Textured HH Dubby 14"
+    },
+    {
+      "index": 15,
+      "file": "preset_15.json",
+      "name": "Rusty Ride Dubby 15"
+    },
+    {
+      "index": 16,
+      "file": "preset_16.json",
+      "name": "Shaker Gate Dubby 16"
+    },
+    {
+      "index": 17,
+      "file": "preset_17.json",
+      "name": "Berlin Tick Dubby 17"
+    },
+    {
+      "index": 18,
+      "file": "preset_18.json",
+      "name": "Dub Splash Dubby 18"
+    },
+    {
+      "index": 19,
+      "file": "preset_19.json",
+      "name": "Glass Hat Dubby 19"
+    },
+    {
+      "index": 20,
+      "file": "preset_20.json",
+      "name": "Choke Pulse Dubby 20"
+    },
+    {
+      "index": 21,
+      "file": "preset_21.json",
+      "name": "Closed 909 Airy 21"
+    },
+    {
+      "index": 22,
+      "file": "preset_22.json",
+      "name": "Open Wash Airy 22"
+    },
+    {
+      "index": 23,
+      "file": "preset_23.json",
+      "name": "Offbeat Hat Airy 23"
+    },
+    {
+      "index": 24,
+      "file": "preset_24.json",
+      "name": "Textured HH Airy 24"
+    },
+    {
+      "index": 25,
+      "file": "preset_25.json",
+      "name": "Rusty Ride Airy 25"
+    },
+    {
+      "index": 26,
+      "file": "preset_26.json",
+      "name": "Shaker Gate Airy 26"
+    },
+    {
+      "index": 27,
+      "file": "preset_27.json",
+      "name": "Berlin Tick Airy 27"
+    },
+    {
+      "index": 28,
+      "file": "preset_28.json",
+      "name": "Dub Splash Airy 28"
+    },
+    {
+      "index": 29,
+      "file": "preset_29.json",
+      "name": "Glass Hat Airy 29"
+    },
+    {
+      "index": 30,
+      "file": "preset_30.json",
+      "name": "Choke Pulse Airy 30"
+    },
+    {
+      "index": 31,
+      "file": "preset_31.json",
+      "name": "Closed 909 Gritty 31"
+    },
+    {
+      "index": 32,
+      "file": "preset_32.json",
+      "name": "Open Wash Gritty 32"
+    },
+    {
+      "index": 33,
+      "file": "preset_33.json",
+      "name": "Offbeat Hat Gritty 33"
+    },
+    {
+      "index": 34,
+      "file": "preset_34.json",
+      "name": "Textured HH Gritty 34"
+    },
+    {
+      "index": 35,
+      "file": "preset_35.json",
+      "name": "Rusty Ride Gritty 35"
+    },
+    {
+      "index": 36,
+      "file": "preset_36.json",
+      "name": "Shaker Gate Gritty 36"
+    },
+    {
+      "index": 37,
+      "file": "preset_37.json",
+      "name": "Berlin Tick Gritty 37"
+    },
+    {
+      "index": 38,
+      "file": "preset_38.json",
+      "name": "Dub Splash Gritty 38"
+    },
+    {
+      "index": 39,
+      "file": "preset_39.json",
+      "name": "Glass Hat Gritty 39"
+    },
+    {
+      "index": 40,
+      "file": "preset_40.json",
+      "name": "Choke Pulse Gritty 40"
+    },
+    {
+      "index": 41,
+      "file": "preset_41.json",
+      "name": "Closed 909 Stereo 41"
+    },
+    {
+      "index": 42,
+      "file": "preset_42.json",
+      "name": "Open Wash Stereo 42"
+    },
+    {
+      "index": 43,
+      "file": "preset_43.json",
+      "name": "Offbeat Hat Stereo 43"
+    },
+    {
+      "index": 44,
+      "file": "preset_44.json",
+      "name": "Textured HH Stereo 44"
+    },
+    {
+      "index": 45,
+      "file": "preset_45.json",
+      "name": "Rusty Ride Stereo 45"
+    },
+    {
+      "index": 46,
+      "file": "preset_46.json",
+      "name": "Shaker Gate Stereo 46"
+    },
+    {
+      "index": 47,
+      "file": "preset_47.json",
+      "name": "Berlin Tick Stereo 47"
+    },
+    {
+      "index": 48,
+      "file": "preset_48.json",
+      "name": "Dub Splash Stereo 48"
+    },
+    {
+      "index": 49,
+      "file": "preset_49.json",
+      "name": "Glass Hat Stereo 49"
+    },
+    {
+      "index": 50,
+      "file": "preset_50.json",
+      "name": "Choke Pulse Stereo 50"
+    }
+  ]
+}

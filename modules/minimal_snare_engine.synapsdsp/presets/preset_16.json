@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 16,
+  "name": "Sub Tack Dub 16",
+  "params": {
+    "pitch": 0.372,
+    "decay": 0.485,
+    "wire": 0.403,
+    "fm": 0.327,
+    "tone": 0.4,
+    "drive": 0.105,
+    "width": 0.422,
+    "level": 0.586
+  }
+}

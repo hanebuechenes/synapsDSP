@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 21,
+  "name": "Micro Click Crisp 21",
+  "params": {
+    "pitch": 0.769,
+    "decay": 0.261,
+    "click": 0.5,
+    "metal": 0.506,
+    "spread": 0.519,
+    "drive": 0.272,
+    "choke": 0.245,
+    "level": 0.717
+  }
+}

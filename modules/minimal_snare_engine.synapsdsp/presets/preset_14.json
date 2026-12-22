@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 14,
+  "name": "Tape Clap Dub 14",
+  "params": {
+    "pitch": 0.371,
+    "decay": 0.12,
+    "wire": 0.523,
+    "fm": 0.319,
+    "tone": 0.58,
+    "drive": 0.346,
+    "width": 0.288,
+    "level": 0.671
+  }
+}

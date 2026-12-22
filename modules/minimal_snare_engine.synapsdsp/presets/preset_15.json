@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "minimal_snare_engine",
+  "preset_index": 15,
+  "name": "Ghost Snare Dub 15",
+  "params": {
+    "pitch": 0.377,
+    "decay": 0.306,
+    "wire": 0.332,
+    "fm": 0.388,
+    "tone": 0.317,
+    "drive": 0.447,
+    "width": 0.225,
+    "level": 0.838
+  }
+}

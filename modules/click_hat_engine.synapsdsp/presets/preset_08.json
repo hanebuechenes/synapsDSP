@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "click_hat_engine",
+  "preset_index": 8,
+  "name": "Nano Ring Dry 08",
+  "params": {
+    "pitch": 0.255,
+    "decay": 0.194,
+    "click": 0.777,
+    "metal": 0.46,
+    "spread": 0.513,
+    "drive": 0.459,
+    "choke": 0.218,
+    "level": 0.451
+  }
+}
