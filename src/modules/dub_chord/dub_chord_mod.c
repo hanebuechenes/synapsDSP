@@ -411,8 +411,8 @@ static synaps_dsp_status_t dc_process(synaps_dsp_instance_t* instance,
         inst->dc_x_r = mix_r; inst->dc_y_r = dcr;
 
         float gain = (level <= 0.005f) ? 0.0f : clampf(powf(level, 0.75f) * 1.58f, 0.0f, 1.85f);
-        float yl = soft_clip(dcl * gain, 0.78f);
-        float yr = soft_clip(dcr * gain, 0.78f);
+        float yl = soft_clip(dcl * gain * 0.90f, 0.74f);
+        float yr = soft_clip(dcr * gain * 0.90f, 0.74f);
         float max_step = 0.28f;
         float prev_l = (i > 0u) ? out_l[i - 1u] : inst->last_out_l;
         float prev_r = (i > 0u) ? out_r[i - 1u] : inst->last_out_r;
