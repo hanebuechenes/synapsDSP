@@ -207,7 +207,7 @@ static void w5_get_io(const synaps_dsp_instance_t* inst, synaps_dsp_io_spec_t* o
 
 static uint32_t w5_param_count(const synaps_dsp_instance_t*) { return 9u; }
 
-static synaps_dsp_status_t w5_param_info(const synaps_dsp_instance_t*, uint32_t idx, synaps_dsp_param_info_t* info) {
+[[maybe_unused]] static synaps_dsp_status_t w5_param_info(const synaps_dsp_instance_t*, uint32_t idx, synaps_dsp_param_info_t* info) {
     if (!info || idx >= 3u) return SYNAPS_DSP_ERR_INVALID_ARG;
     static const char* ids[3] = {"freq", "coupling", "space"};
     static const char* names[3] = {"Freq", "Coupling", "Space"};
