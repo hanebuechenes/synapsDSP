@@ -39,6 +39,7 @@ typedef struct zeta_inst {
     float zero_f1;
     float zero_phase;
     float zero_pan;
+    float dc_xl, dc_xr, dc_yl, dc_yr;
     uint32_t zero_cooldown;
 
     /* Stufe 3: Zeta-Spektralrauschen & Stereo-Raum */
@@ -108,6 +109,7 @@ static void zeta_reset_state(zeta_inst_t* inst, uint64_t seed) {
     inst->zero_f1 = 820.0f;
     inst->zero_phase = det_unit_float(inst, 5ULL);
     inst->zero_pan = 0.0f;
+    inst->dc_xl = inst->dc_xr = inst->dc_yl = inst->dc_yr = 0.0f;
     inst->zero_cooldown = 0u;
 
     inst->zeta_lp = 0.0f;
@@ -214,6 +216,7 @@ static synaps_dsp_status_t zeta_process(synaps_dsp_instance_t* instance, const s
 
     float z_lp_a = 1.0f - expf(-ZETA_TWO_PI * 8500.0f * inv_sr);
     float z_hp_a = 1.0f - expf(-ZETA_TWO_PI * 1550.0f * inv_sr);
+    float dc_r = expf(-ZETA_TWO_PI * 20.0f * inv_sr);
 
     float* out_l = ctx->audio_out[0];
     float* out_r = ctx->audio_out[1];
@@ -311,8 +314,14 @@ static synaps_dsp_status_t zeta_process(synaps_dsp_instance_t* instance, const s
         float mid = 0.5f * (sig_l + sig_r);
         float side = 0.5f * (sig_l - sig_r) * (0.45f + 1.15f * space_n);
 
-        out_l[i] = tanhf((mid + side) * gain);
-        out_r[i] = tanhf((mid - side) * gain);
+        float raw_l = tanhf((mid + side) * gain);
+        float raw_r = tanhf((mid - side) * gain);
+        float dcl = raw_l - inst->dc_xl + dc_r * inst->dc_yl;
+        inst->dc_xl = raw_l; inst->dc_yl = dcl;
+        float dcr = raw_r - inst->dc_xr + dc_r * inst->dc_yr;
+        inst->dc_xr = raw_r; inst->dc_yr = dcr;
+        out_l[i] = dcl;
+        out_r[i] = dcr;
 
         inst->sample_counter += 1ULL;
     }

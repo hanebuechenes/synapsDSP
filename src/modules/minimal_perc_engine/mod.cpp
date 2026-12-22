@@ -106,16 +106,24 @@ void synaps_mod_process_stereo(void* handle, float* left, float* right, int num_
         double _mix_r = 0.60 * _raw_r + 0.40 * s->lp;
         auto& dly = g_min_perc_dly[handle];
         if (dly.buf_l.size() != 1024u) { dly.buf_l.assign(1024u, 0.0); dly.buf_r.assign(1024u, 0.0); dly.idx = 0; }
-        const size_t tap_l = (dly.idx + 1024u - 137u) & 1023u;
-        const size_t tap_r = (dly.idx + 1024u - 311u) & 1023u;
+        const size_t tap_l = (dly.idx + 1024u - 193u) & 1023u;
+        const size_t tap_r = (dly.idx + 1024u - 677u) & 1023u;
         const double dl = dly.buf_l[tap_l];
         const double dr = dly.buf_r[tap_r];
         dly.buf_l[dly.idx] = _mix_l;
         dly.buf_r[dly.idx] = _mix_r;
         dly.idx = (dly.idx + 1u) & 1023u;
-        const double sp = 0.22 * static_cast<double>(s->mix);
-        const double out_l = _mix_l * (1.0 - 0.5 * sp) + dl * sp;
-        const double out_r = _mix_r * (1.0 - 0.5 * sp) + dr * sp;
+        const double sp = 0.24 + 0.36 * static_cast<double>(s->mix);
+        const double dry_l = _mix_l * (1.0 - 0.35 * sp);
+        const double dry_r = _mix_r * (1.0 - 0.35 * sp);
+        const double wet_l = dl * sp;
+        const double wet_r = dr * sp;
+        const double mid_d = 0.5 * (dry_l + dry_r);
+        const double side_d = 0.5 * (dry_l - dry_r);
+        const double mid_w = 0.5 * (wet_l + wet_r);
+        const double side_w = 0.5 * (wet_l - wet_r) * 1.25;
+        const double out_l = mid_d + side_d + mid_w + side_w;
+        const double out_r = mid_d - side_d + mid_w - side_w;
         left[i] = static_cast<float>(std::isfinite(out_l) ? std::clamp(out_l, -0.98, 0.98) : 0.0);
         right[i] = static_cast<float>(std::isfinite(out_r) ? std::clamp(out_r, -0.98, 0.98) : 0.0);
     }
