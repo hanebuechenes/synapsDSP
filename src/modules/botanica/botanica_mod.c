@@ -830,7 +830,7 @@ static synaps_dsp_status_t bot_process(synaps_dsp_instance_t* instance,
         instance->dc_x_r = instance->air_lp_r;
         instance->dc_y_r = dc_r_val;
 
-        float gain = (level_n <= 0.005f) ? 0.0f : (powf(level_n, 0.72f) * 1.25f);
+        float gain = (level_n <= 0.005f) ? 0.0f : (powf(level_n, 0.72f) * 0.90f);
         {
             float _ol = organic_sat(dc_l * gain, 1.15f) * 0.50f;
             float _or = organic_sat(dc_r_val * gain, 1.15f) * 0.50f;
