@@ -54,7 +54,7 @@ static inline float rnd01(rb_inst_t* inst) {
 static void rb_reset_state(rb_inst_t* inst, uint64_t seed) {
     inst->seed = seed ? seed : RB_DEFAULT_SEED; inst->rng = inst->seed;
     for (uint32_t i = 0u; i < P_COUNT; ++i) inst->smooth[i] = inst->params[i];
-    inst->imp_env = 0.0f; inst->ping_env = 0.5f; inst->declick = 1.0f;
+    inst->imp_env = 0.55f; inst->ping_env = 0.72f; inst->declick = 1.0f;
     inst->trig_acc = 0.0f; inst->lp = inst->bp = 0.0f;
     inst->dc_x = inst->dc_y = inst->last_l = inst->last_r = 0.0f;
 }
@@ -154,8 +154,9 @@ static synaps_dsp_status_t rb_process(synaps_dsp_instance_t* instance, const syn
         float fa = clampf(RB_TWO_PI * phz * inv_sr, 0.004f, 0.72f);
         float damp = clampf((1.0f - res) * 0.9f + 0.05f, 0.05f, 0.95f);
 
-        inst->lp += fa * ((exc - damp * inst->bp) - inst->lp);
-        inst->bp += fa * (inst->lp - inst->bp);
+        float fb_coupling = 0.06f * res * inst->bp;
+        inst->lp += fa * ((exc - damp * inst->bp + fb_coupling) - inst->lp);
+        inst->bp += fa * (inst->lp - inst->bp - 0.03f * inst->lp * inst->lp * inst->bp);
 
         float ping_sig = softclip((inst->lp + inst->bp * (0.4f + 0.8f * res)) * (1.0f + drv * 2.0f), 0.75f);
         float s = ping_sig * (0.15f + 0.85f * inst->ping_env) * (0.35f + 0.65f * dcs);
