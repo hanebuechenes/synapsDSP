@@ -46,6 +46,10 @@ typedef struct water_bach_inst {
     /* Stufe 3: Riesel-Schimmer & Stereo-Raum */
     float glint_lp;
     float glint_hp;
+    float dc_x_l;
+    float dc_x_r;
+    float dc_y_l;
+    float dc_y_r;
     float space_lfo_phase;
 } water_bach_inst_t;
 
@@ -115,6 +119,10 @@ static void water_bach_reset_state(water_bach_inst_t* inst, uint64_t seed) {
 
     inst->glint_lp = 0.0f;
     inst->glint_hp = 0.0f;
+    inst->dc_x_l = 0.0f;
+    inst->dc_x_r = 0.0f;
+    inst->dc_y_l = 0.0f;
+    inst->dc_y_r = 0.0f;
     inst->space_lfo_phase = det_unit_float(inst, 4ULL);
 }
 
@@ -312,8 +320,17 @@ static synaps_dsp_status_t water_bach_process(synaps_dsp_instance_t* instance, c
         float mid = 0.5f * (sig_l + sig_r);
         float side = 0.5f * (sig_l - sig_r) * (0.45f + 1.15f * space_n);
 
-        out_l[i] = tanhf((mid + side) * gain);
-        out_r[i] = tanhf((mid - side) * gain);
+        float dc_r = expf(-WATER_BACH_TWO_PI * 20.0f * inv_sr);
+        float raw_l = tanhf((mid + side) * gain);
+        float raw_r = tanhf((mid - side) * gain);
+        float dc_l = raw_l - inst->dc_x_l + dc_r * inst->dc_y_l;
+        float dc_r_out = raw_r - inst->dc_x_r + dc_r * inst->dc_y_r;
+        inst->dc_x_l = raw_l;
+        inst->dc_x_r = raw_r;
+        inst->dc_y_l = dc_l;
+        inst->dc_y_r = dc_r_out;
+        out_l[i] = dc_l;
+        out_r[i] = dc_r_out;
 
         inst->sample_counter += 1ULL;
     }
