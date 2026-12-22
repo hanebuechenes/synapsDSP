@@ -487,11 +487,11 @@ static synaps_dsp_status_t ae_process(synaps_dsp_instance_t* instance,
         inst->lp_out_l += c_out * (mix_l - inst->lp_out_l);
         inst->lp_out_r += c_out * (mix_r - inst->lp_out_r);
 
-        float dc_l = inst->lp_out_l - inst->dc_x_l + dc_r * inst->dc_y_l;
+        float ae_dc_r = dc_r * 0.990f;
+        float dc_l = inst->lp_out_l - inst->dc_x_l + ae_dc_r * inst->dc_y_l;
         inst->dc_x_l = inst->lp_out_l;
         inst->dc_y_l = dc_l;
-
-        float dc_r_val = inst->lp_out_r - inst->dc_x_r + dc_r * inst->dc_y_r;
+        float dc_r_val = inst->lp_out_r - inst->dc_x_r + ae_dc_r * inst->dc_y_r;
         inst->dc_x_r = inst->lp_out_r;
         inst->dc_y_r = dc_r_val;
 

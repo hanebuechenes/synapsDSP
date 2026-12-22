@@ -385,7 +385,7 @@ static synaps_dsp_status_t planet_process(synaps_dsp_instance_t* instance, const
         float raw_r = mid - side;
 
         float lvl = clampf(inst->smooth[PARAM_LEVEL], 0.0f, 1.0f);
-        float out_gain = (lvl <= 0.01f) ? 0.0f : (powf(lvl, 0.76f) * 0.76f);
+        float out_gain = (lvl <= 0.01f) ? 0.0f : (powf(lvl, 0.78f) * 0.62f);
         float dc_l = raw_l - inst->dc_x_l + dc_r * inst->dc_y_l;
         inst->dc_x_l = raw_l; inst->dc_y_l = dc_l;
         float dc_r_val = raw_r - inst->dc_x_r + dc_r * inst->dc_y_r;
