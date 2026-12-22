@@ -3,7 +3,7 @@
   "id": "org.synapslabs.dsp.tape_dub_echo",
   "name": "Tape Dub Echo",
   "version": "0.1.0",
-  "category": "effect",
+  "category": "fx",
   "roles": [
     "fx"
   ],

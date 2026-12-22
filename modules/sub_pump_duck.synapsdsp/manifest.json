@@ -3,7 +3,7 @@
   "id": "org.synapslabs.dsp.sub_pump_duck",
   "name": "Sub Pump Duck",
   "version": "0.1.0",
-  "category": "effect",
+  "category": "fx",
   "roles": [
     "fx"
   ],
