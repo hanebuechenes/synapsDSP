@@ -20,7 +20,7 @@ typedef struct ps_inst {
     float params[P_COUNT], smooth[P_COUNT];
     float step_acc, env, declick, osc_ph, lp;
     uint32_t step_i;
-    float dc_x, dc_y, last_l, last_r;
+    float dc_x, dc_y, out_dc_xl, out_dc_xr, out_dc_yl, out_dc_yr, last_l, last_r;
 } ps_inst_t;
 
 static const synaps_dsp_param_info_t g_params[P_COUNT] = {
@@ -53,7 +53,7 @@ static void ps_reset_state(ps_inst_t* inst, uint64_t seed) {
     for (uint32_t i = 0u; i < P_COUNT; ++i) inst->smooth[i] = inst->params[i];
     inst->step_acc = 0.0f; inst->env = 0.5f; inst->declick = 1.0f;
     inst->osc_ph = 0.0f; inst->lp = 0.0f; inst->step_i = 0u;
-    inst->dc_x = inst->dc_y = inst->last_l = inst->last_r = 0.0f;
+    inst->dc_x = inst->dc_y = inst->out_dc_xl = inst->out_dc_xr = inst->out_dc_yl = inst->out_dc_yr = inst->last_l = inst->last_r = 0.0f;
 }
 static synaps_dsp_status_t ps_create(double sr, uint32_t mb, synaps_dsp_instance_t** out) {
     if (!out || !(sr > 0.0) || mb == 0u) return SYNAPS_DSP_ERR_INVALID_ARG;
@@ -176,8 +176,12 @@ static synaps_dsp_status_t ps_process(synaps_dsp_instance_t* instance, const syn
         float y_mid  = 0.5f * (y + yr);
         float l_out = clampf(y_mid + y_diff * 1.15f, pl - max_step, pl + max_step);
         float r_out = clampf(y_mid - y_diff * 1.15f, pr - max_step, pr + max_step);
-        ol[i] = l_out;
-        orr[i] = r_out;
+        float od_l = l_out - inst->out_dc_xl + dc_r * inst->out_dc_yl;
+        inst->out_dc_xl = l_out; inst->out_dc_yl = od_l;
+        float od_r = r_out - inst->out_dc_xr + dc_r * inst->out_dc_yr;
+        inst->out_dc_xr = r_out; inst->out_dc_yr = od_r;
+        ol[i] = od_l;
+        orr[i] = od_r;
         inst->last_l = ol[i]; inst->last_r = orr[i];
     }
     return SYNAPS_DSP_OK;
