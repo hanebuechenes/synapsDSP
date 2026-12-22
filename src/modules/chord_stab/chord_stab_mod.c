@@ -213,7 +213,7 @@ static synaps_dsp_status_t cs_process(synaps_dsp_instance_t* instance, const syn
         float el = inst->dl[(inst->widx + cap - ds_l) % cap];
         float er = inst->dr[(inst->widx + cap - ds_r) % cap];
         inst->dl[inst->widx] = softclip(inst->lp_l * 0.55f + er * fb, 0.78f);
-        inst->dr[inst->widx] = softclip(inst->lp_r * 0.55f + el * fb, 0.78f);
+        inst->dr[inst->widx] = softclip(inst->lp_r * (0.55f + 0.04f * inst->env) + el * fb, 0.78f);
         inst->widx = (inst->widx + 1u) % cap;
 
         float dry_l = inst->lp_l * (1.0f - 0.5f * wd) + el * (0.35f + 0.45f * wd);

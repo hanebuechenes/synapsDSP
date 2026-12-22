@@ -189,7 +189,7 @@ static synaps_dsp_status_t te_process(synaps_dsp_instance_t* instance, const syn
 
         float fa = clampf(TE_TWO_PI * lp_hz * inv_sr, 0.004f, 0.68f);
         inst->lp_l += fa * (softclip(dry * 0.65f + er * fb, 0.78f) - inst->lp_l);
-        inst->lp_r += fa * (softclip(dry * 0.55f + el * fb, 0.78f) - inst->lp_r);
+        inst->lp_r += fa * (softclip(dry * (0.55f + 0.05f * sinf(inst->wow_ph)) + el * fb * 1.04f, 0.78f) - inst->lp_r);
         inst->dl[inst->widx] = inst->lp_l;
         inst->dr[inst->widx] = inst->lp_r;
         inst->widx = (inst->widx + 1u) % cap;

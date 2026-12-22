@@ -224,8 +224,9 @@ static synaps_dsp_status_t dp_process(synaps_dsp_instance_t* instance, const syn
         inst->dc_xr = mr; inst->dc_yr = dcr;
 
         float g = lvl <= 0.005f ? 0.0f : clampf(powf(lvl, 0.82f) * 0.88f, 0.0f, 0.92f);
-        float yl = softclip(dcl * g, 0.62f);
-        float yr = softclip(dcr * g, 0.62f);
+        float drift = 0.05f * sinf(inst->lfo_ph);
+        float yl = softclip((dcl * (1.0f - drift) + dcr * drift) * g, 0.62f);
+        float yr = softclip((dcr * (1.0f - drift) - dcl * drift) * g, 0.62f);
 
         float max_step = 0.075f;
         float pl = i > 0u ? ol[i - 1u] : inst->last_l;
