@@ -241,7 +241,8 @@ static synaps_dsp_status_t sv_process(synaps_dsp_instance_t* instance, const syn
             float xr = orr[i] - sp * ol[i];
             float al = synaps_adda_process_sample(&inst->adda_l, &cfg, xl, 1.0f);
             float ar = synaps_adda_process_sample(&inst->adda_r, &cfg, xr, 1.0f);
-            float dl = al - inst->dc_x + dc_r * inst->dc_y; inst->dc_x = al; inst->dc_y = dl;
+            float sv_dc_r = dc_r * 0.988f;
+            float dl = al - inst->dc_x + sv_dc_r * inst->dc_y; inst->dc_x = al; inst->dc_y = dl;
             ol[i] = softclip(dl, 0.72f);
             orr[i] = softclip(ar - 0.15f * (al - dl), 0.72f);
         }

@@ -495,7 +495,7 @@ static synaps_dsp_status_t ae_process(synaps_dsp_instance_t* instance,
         inst->dc_x_r = inst->lp_out_r;
         inst->dc_y_r = dc_r_val;
 
-        float out_gain = (level_norm <= 0.01f) ? 0.0f : (powf(level_norm, 0.72f) * 1.65f * 0.18f);
+        float out_gain = (level_norm <= 0.01f) ? 0.0f : (powf(level_norm, 0.74f) * 1.50f * 0.18f);
         out_l[i] = soft_clip((dc_l * 0.96f + dc_r_val * 0.04f) * out_gain, 0.78f);
         out_r[i] = soft_clip((dc_r_val * 0.96f - dc_l * 0.04f) * out_gain, 0.78f);
     }

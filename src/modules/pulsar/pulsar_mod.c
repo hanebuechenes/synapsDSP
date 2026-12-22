@@ -382,8 +382,9 @@ static synaps_dsp_status_t psr_process(synaps_dsp_instance_t* instance,
         float sc_l = soft_clip(dc_l * out_gain * 0.84f, 0.64f);
         float sc_r = soft_clip(dc_r_val * out_gain * 0.84f, 0.64f);
 
-        float post_l = sc_l - inst->dc2_x_l + dc_r_coeff * inst->dc2_y_l;
-        float post_r = sc_r - inst->dc2_x_r + dc_r_coeff * inst->dc2_y_r;
+        float psr_dc2 = dc_r_coeff * 0.990f;
+        float post_l = sc_l - inst->dc2_x_l + psr_dc2 * inst->dc2_y_l;
+        float post_r = sc_r - inst->dc2_x_r + psr_dc2 * inst->dc2_y_r;
         inst->dc2_x_l = sc_l;
         inst->dc2_x_r = sc_r;
         inst->dc2_y_l = post_l;
