@@ -940,11 +940,13 @@
     "mi_grids.synapsdsp": {
       "ready": true,
       "category": "pattern",
-      "audio_output": false,
+      "audio_output": true,
       "roles": [
         "pattern",
         "trigger_sequencer"
-      ]
+      ],
+      "audio_outputs": 2,
+      "mod_outputs": 0
     },
     "mi_marbles.synapsdsp": {
       "ready": true

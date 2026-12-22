@@ -12,10 +12,10 @@
   },
   "io": {
     "audio_inputs": 0,
-    "audio_outputs": 0,
+    "audio_outputs": 2,
     "sample_rate": 48000,
     "block_size": 256,
-    "mod_outputs": 3
+    "mod_outputs": 0
   },
   "parameters": [
     {
