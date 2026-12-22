@@ -938,7 +938,13 @@
       "ready": true
     },
     "mi_grids.synapsdsp": {
-      "ready": true
+      "ready": true,
+      "category": "pattern",
+      "audio_output": false,
+      "roles": [
+        "pattern",
+        "trigger_sequencer"
+      ]
     },
     "mi_marbles.synapsdsp": {
       "ready": true
