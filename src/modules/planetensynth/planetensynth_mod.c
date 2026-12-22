@@ -14,6 +14,7 @@ typedef enum planet_param_idx {
     PARAM_TIMBRE,
     PARAM_SPACE,
     PARAM_LEVEL,
+    PARAM_PRESET,
     PARAM_COUNT
 } planet_param_idx_t;
 
@@ -62,7 +63,8 @@ static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
     { 1u, "rate",    "Rate",    "",   "Motion",  0.0f,   1.0f,  0.40f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
     { 2u, "timbre",  "Timbre",  "",   "Timbre",  0.0f,   1.0f,  0.50f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
     { 3u, "space",   "Space",   "",   "Space",   0.0f,   1.0f,  0.50f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
-    { 4u, "level",   "Level",   "",   "Output",  0.0f,   1.0f,  0.75f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE }
+    { 4u, "level",   "Level",   "",   "Output",  0.0f,   1.0f,  0.75f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 5u, "preset",  "Planet",  "",   "Body",    0.0f,  11.0f,  4.0f,  1.0f,  SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE }
 };
 
 static float soft_clip(float x, float lim) {
@@ -110,6 +112,35 @@ static float det_unit_float(const planet_inst_t* inst, uint64_t stream_tag) {
 static float det_bipolar_float(const planet_inst_t* inst, uint64_t stream_tag) {
     return det_unit_float(inst, stream_tag) * 2.0f - 1.0f;
 }
+
+typedef struct planet_body_spec {
+    const char* name;
+    float base_scale;
+    float r_fifth;
+    float r_oct;
+    float r_upper;
+    float sub_w;
+    float drift_hz;
+    float whistler_w;
+    float az_spread;
+} planet_body_spec_t;
+
+static const planet_body_spec_t g_planet_bodies[12] = {
+    /* Reale Körper (0..7) - normierte Rotations-/Magnetosphären-Ratios */
+    { "Mercury",      1.35f, 1.414f, 2.000f, 3.31f, 0.14f, 0.19f, 0.06f, 0.25f },
+    { "Venus",        0.88f, 1.333f, 1.890f, 2.82f, 0.22f, 0.07f, 0.12f, 0.45f },
+    { "Earth",        1.00f, 1.498f, 2.000f, 3.00f, 0.24f, 0.12f, 0.10f, 0.55f },
+    { "Mars",         1.12f, 1.587f, 2.120f, 3.64f, 0.18f, 0.16f, 0.08f, 0.40f },
+    { "Jupiter",      0.56f, 1.500f, 2.000f, 4.00f, 0.34f, 0.31f, 0.26f, 0.85f },
+    { "Saturn",       0.64f, 1.480f, 2.000f, 3.50f, 0.30f, 0.24f, 0.22f, 0.92f },
+    { "Uranus",       0.78f, 1.414f, 1.960f, 3.18f, 0.20f, 0.14f, 0.18f, 0.98f },
+    { "Neptune",      0.72f, 1.618f, 2.000f, 3.24f, 0.28f, 0.11f, 0.24f, 0.80f },
+    /* Fiktive / Spekulative Körper (8..11) */
+    { "Arrakis",      1.22f, 1.667f, 2.250f, 4.33f, 0.12f, 0.22f, 0.14f, 0.65f },
+    { "Caladan",      0.52f, 1.333f, 2.000f, 2.66f, 0.38f, 0.09f, 0.20f, 0.78f },
+    { "SolInvictus",  1.50f, 1.500f, 2.000f, 5.00f, 0.16f, 0.42f, 0.30f, 0.70f },
+    { "Krypton9",     0.94f, 1.782f, 2.414f, 4.67f, 0.26f, 0.37f, 0.28f, 0.95f }
+};
 
 static void planet_reset_state(planet_inst_t* inst, uint64_t seed) {
     inst->seed = (seed != 0ULL) ? seed : PLANET_DEFAULT_SEED;
@@ -277,10 +308,14 @@ static synaps_dsp_status_t planet_process(synaps_dsp_instance_t* instance, const
         float lfo1 = sinf(inst->orbit_lfo1 * PLANET_TWO_PI);
         float lfo2 = sinf(inst->orbit_lfo2 * PLANET_TWO_PI);
 
-        float f_root = clampf(hz * (1.0f + 0.015f * timb_n * lfo1), 24.0f, 600.0f);
-        float f_fifth = clampf(hz * 1.498f * (1.0f + 0.020f * timb_n * lfo2), 36.0f, 900.0f);
-        float f_oct = clampf(hz * 2.0f * (1.0f - 0.018f * timb_n * lfo1), 48.0f, 1200.0f);
-        float f_upper = clampf(hz * (3.0f + 2.0f * timb_n) * (1.0f + 0.025f * timb_n * lfo2), 72.0f, 2400.0f);
+        uint32_t body_idx = (uint32_t)clampf(inst->smooth[PARAM_PRESET] + 0.5f, 0.0f, 11.0f);
+        const planet_body_spec_t* body = &g_planet_bodies[body_idx];
+        float hz_b = clampf(hz * body->base_scale, 24.0f, 600.0f);
+        float whistler = sinf((float)inst->sample_counter * (PLANET_TWO_PI * body->drift_hz * inv_sr));
+        float f_root = clampf(hz_b * (1.0f + 0.015f * timb_n * lfo1), 24.0f, 600.0f);
+        float f_fifth = clampf(hz_b * body->r_fifth * (1.0f + 0.020f * timb_n * lfo2), 36.0f, 900.0f);
+        float f_oct = clampf(hz_b * body->r_oct * (1.0f - 0.018f * timb_n * lfo1), 48.0f, 1200.0f);
+        float f_upper = clampf(hz_b * (body->r_upper + 1.4f * timb_n) * (1.0f + 0.025f * timb_n * lfo2), 72.0f, 2400.0f);
 
         inst->p_root = wrap01f(inst->p_root + f_root * inv_sr);
         inst->p_fifth = wrap01f(inst->p_fifth + f_fifth * inv_sr);
@@ -293,7 +328,7 @@ static synaps_dsp_status_t planet_process(synaps_dsp_instance_t* instance, const
         float s_upper = sinf(inst->p_upper * PLANET_TWO_PI);
 
         float s_sub = sinf(inst->p_root * PLANET_TWO_PI * 0.5f - 0.25f * timb_n * s_root);
-        float chord_mix = s_sub * 0.24f
+        float chord_mix = s_sub * (0.55f * body->sub_w + 0.10f * whistler * body->whistler_w)
                         + s_root * 0.40f
                         + s_fifth * (0.16f + 0.22f * timb_n)
                         + s_oct * (0.14f + 0.20f * timb_n)
@@ -344,7 +379,7 @@ static synaps_dsp_status_t planet_process(synaps_dsp_instance_t* instance, const
         float sig_r = planet_core * (0.86f - 0.14f * lfo1) + conj_tone * w_r + cosmic_veil * 1.15f;
 
         float mid = 0.5f * (sig_l + sig_r);
-        float side = 0.5f * (sig_l - sig_r) * (0.45f + 1.15f * space_n);
+        float side = 0.5f * (sig_l - sig_r) * (0.40f + 1.10f * space_n * body->az_spread);
 
         float raw_l = mid + side;
         float raw_r = mid - side;
@@ -357,12 +392,14 @@ static synaps_dsp_status_t planet_process(synaps_dsp_instance_t* instance, const
         inst->dc_x_r = raw_r; inst->dc_y_r = dc_r_val;
         float sc_l = soft_clip(dc_l * out_gain, 0.72f);
         float sc_r = soft_clip(dc_r_val * out_gain, 0.72f);
-        float p2_l = sc_l - inst->dc2_x_l + dc_r * inst->dc2_y_l;
+        const float dc2_r = expf(-PLANET_TWO_PI * 32.0f * inv_sr);
+          float p2_l = sc_l - inst->dc2_x_l + dc2_r * inst->dc2_y_l;
         inst->dc2_x_l = sc_l; inst->dc2_y_l = p2_l;
-        float p2_r = sc_r - inst->dc2_x_r + dc_r * inst->dc2_y_r;
+        float p2_r = sc_r - inst->dc2_x_r + dc2_r * inst->dc2_y_r;
         inst->dc2_x_r = sc_r; inst->dc2_y_r = p2_r;
         out_l[i] = p2_l;
         out_r[i] = p2_r;
+        inst->sample_counter += 1ULL;
 
         inst->sample_counter += 1ULL;
     }
