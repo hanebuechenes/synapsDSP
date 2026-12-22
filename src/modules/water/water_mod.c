@@ -45,6 +45,10 @@ typedef struct water_inst {
     /* Stufe 3: Oberflaechen-Knistern & Stereo-Raum */
     float surface_lp;
     float surface_hp;
+    float dc_x_l;
+    float dc_x_r;
+    float dc_y_l;
+    float dc_y_r;
     float space_lfo_phase;
 } water_inst_t;
 
@@ -114,6 +118,10 @@ static void water_reset_state(water_inst_t* inst, uint64_t seed) {
 
     inst->surface_lp = 0.0f;
     inst->surface_hp = 0.0f;
+    inst->dc_x_l = 0.0f;
+    inst->dc_x_r = 0.0f;
+    inst->dc_y_l = 0.0f;
+    inst->dc_y_r = 0.0f;
     inst->space_lfo_phase = det_unit_float(inst, 5ULL);
 }
 
@@ -216,6 +224,7 @@ static synaps_dsp_status_t water_process(synaps_dsp_instance_t* instance, const 
 
     float surf_lp_a = 1.0f - expf(-WATER_TWO_PI * 8800.0f * inv_sr);
     float surf_hp_a = 1.0f - expf(-WATER_TWO_PI * 2200.0f * inv_sr);
+    float dc_r = expf(-WATER_TWO_PI * 20.0f * inv_sr);
 
     float* out_l = ctx->audio_out[0];
     float* out_r = ctx->audio_out[1];
@@ -309,8 +318,16 @@ static synaps_dsp_status_t water_process(synaps_dsp_instance_t* instance, const 
         float mid = 0.5f * (sig_l + sig_r);
         float side = 0.5f * (sig_l - sig_r) * (0.45f + 1.15f * space_n);
 
-        out_l[i] = tanhf((mid + side) * gain);
-        out_r[i] = tanhf((mid - side) * gain);
+        float raw_l = tanhf((mid + side) * gain);
+        float raw_r = tanhf((mid - side) * gain);
+        float dc_l = raw_l - inst->dc_x_l + dc_r * inst->dc_y_l;
+        float dc_r_out = raw_r - inst->dc_x_r + dc_r * inst->dc_y_r;
+        inst->dc_x_l = raw_l;
+        inst->dc_x_r = raw_r;
+        inst->dc_y_l = dc_l;
+        inst->dc_y_r = dc_r_out;
+        out_l[i] = dc_l;
+        out_r[i] = dc_r_out;
 
         inst->sample_counter += 1ULL;
     }

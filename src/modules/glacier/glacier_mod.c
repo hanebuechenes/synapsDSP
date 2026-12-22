@@ -678,7 +678,7 @@ static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
         float shaped_l = inst->out_lp_l - inst->out_hp_l * 0.35f;
         float shaped_r = inst->out_lp_r - inst->out_hp_r * 0.35f;
 
-        float out_gain = (level <= 0.01f) ? 0.0f : (powf(level, 0.72f) * 2.10f);
+        float out_gain = (level <= 0.01f) ? 0.0f : (powf(level, 0.72f) * 1.45f);
         float pre_l = soft_clip(shaped_l * out_gain, 0.80f);
         float pre_r = soft_clip(shaped_r * out_gain, 0.80f);
         float dc_l = pre_l - inst->dc_x_l + dc_r * inst->dc_y_l;
