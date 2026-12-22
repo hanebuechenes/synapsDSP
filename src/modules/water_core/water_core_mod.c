@@ -23,6 +23,7 @@ typedef struct water_core_inst {
     uint32_t max_block;
     uint64_t seed;
     uint64_t sample_counter;
+    float wc_dc_xl, wc_dc_xr, wc_dc_yl, wc_dc_yr;
 
     float params[PARAM_COUNT];
     float smooth[PARAM_COUNT];
@@ -223,6 +224,7 @@ static synaps_dsp_status_t water_core_process(synaps_dsp_instance_t* instance, c
     const float* m2 = (ctx->mod_in && ctx->mod_in[2]) ? ctx->mod_in[2] : NULL;
     const float* m3 = (ctx->mod_in && ctx->mod_in[3]) ? ctx->mod_in[3] : NULL;
 
+    const float wc_dc_r = expf(-6.2831853f * 20.0f / (float)((ctx->sample_rate > 1.0) ? ctx->sample_rate : 48000.0));
     for (uint32_t i = 0u; i < ctx->num_frames; ++i) {
         for (uint32_t p = 0u; p < PARAM_COUNT; ++p) {
             inst->smooth[p] += (inst->params[p] - inst->smooth[p]) * smooth_coeff;
@@ -308,8 +310,18 @@ static synaps_dsp_status_t water_core_process(synaps_dsp_instance_t* instance, c
         float mid = 0.5f * (sig_l + sig_r);
         float side = 0.5f * (sig_l - sig_r) * (0.45f + 1.15f * space_n);
 
-        out_l[i] = tanhf((mid + side) * gain);
-        out_r[i] = tanhf((mid - side) * gain);
+        /* wc_hydro_spatial_v2 */
+        float wc_t = (float)inst->sample_counter * (6.2831853f * 0.11f / 48000.0f);
+        float wc_az = sinf(wc_t);
+        float wc_qd = cosf(wc_t * 0.5f);
+        float wc_xl = (mid + side * (1.0f + 0.12f * wc_az)) * gain + side * (0.13f * wc_qd);
+        float wc_xr = (mid - side * (1.0f - 0.12f * wc_az)) * gain - side * (0.13f * wc_qd);
+        float wc_dl = wc_xl - inst->wc_dc_xl + wc_dc_r * inst->wc_dc_yl;
+        float wc_dr = wc_xr - inst->wc_dc_xr + wc_dc_r * inst->wc_dc_yr;
+        inst->wc_dc_xl = wc_xl; inst->wc_dc_yl = wc_dl;
+        inst->wc_dc_xr = wc_xr; inst->wc_dc_yr = wc_dr;
+        out_l[i] = tanhf(wc_dl * 0.92f);
+        out_r[i] = tanhf(wc_dr * 0.92f);
 
         inst->sample_counter += 1ULL;
     }
