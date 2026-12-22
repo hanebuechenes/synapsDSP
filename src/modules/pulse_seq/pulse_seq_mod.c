@@ -170,8 +170,14 @@ static synaps_dsp_status_t ps_process(synaps_dsp_instance_t* instance, const syn
         float pl = i > 0u ? ol[i - 1u] : inst->last_l;
         float pr = i > 0u ? orr[i - 1u] : inst->last_r;
         y = clampf(y, pl - max_step, pl + max_step);
-        ol[i] = y;
-        orr[i] = clampf(y, pr - max_step, pr + max_step);
+        float side_env = 0.22f * sinf(inst->osc_ph * 0.5f + 0.65f) * g_on * (0.4f + 0.6f * inst->env);
+        float yr = softclip(dc * g * 0.94f + side_env * g, 0.65f);
+        float y_diff = 0.5f * (y - yr);
+        float y_mid  = 0.5f * (y + yr);
+        float l_out = clampf(y_mid + y_diff * 1.15f, pl - max_step, pl + max_step);
+        float r_out = clampf(y_mid - y_diff * 1.15f, pr - max_step, pr + max_step);
+        ol[i] = l_out;
+        orr[i] = r_out;
         inst->last_l = ol[i]; inst->last_r = orr[i];
     }
     return SYNAPS_DSP_OK;

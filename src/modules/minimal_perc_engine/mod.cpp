@@ -4,6 +4,18 @@
 #include <cstdio>
 #include <cstring>
 
+#include <unordered_map>
+#include <vector>
+
+namespace {
+struct MinPercStereoDelay {
+    std::vector<double> buf_l;
+    std::vector<double> buf_r;
+    size_t idx = 0;
+};
+std::unordered_map<const void*, MinPercStereoDelay> g_min_perc_dly;
+}
+
 extern "C" {
 
 struct minimal_perc_engine_state {
@@ -92,8 +104,20 @@ void synaps_mod_process_stereo(void* handle, float* left, float* right, int num_
         s->lp += 0.32 * (0.5 * (_raw_l + _raw_r) - s->lp);
         double _mix_l = 0.60 * _raw_l + 0.40 * s->lp;
         double _mix_r = 0.60 * _raw_r + 0.40 * s->lp;
-        left[i] = static_cast<float>(std::isfinite(_mix_l) ? std::clamp(_mix_l, -0.98, 0.98) : 0.0);
-        right[i] = static_cast<float>(std::isfinite(_mix_r) ? std::clamp(_mix_r, -0.98, 0.98) : 0.0);
+        auto& dly = g_min_perc_dly[handle];
+        if (dly.buf_l.size() != 1024u) { dly.buf_l.assign(1024u, 0.0); dly.buf_r.assign(1024u, 0.0); dly.idx = 0; }
+        const size_t tap_l = (dly.idx + 1024u - 137u) & 1023u;
+        const size_t tap_r = (dly.idx + 1024u - 311u) & 1023u;
+        const double dl = dly.buf_l[tap_l];
+        const double dr = dly.buf_r[tap_r];
+        dly.buf_l[dly.idx] = _mix_l;
+        dly.buf_r[dly.idx] = _mix_r;
+        dly.idx = (dly.idx + 1u) & 1023u;
+        const double sp = 0.22 * static_cast<double>(s->mix);
+        const double out_l = _mix_l * (1.0 - 0.5 * sp) + dl * sp;
+        const double out_r = _mix_r * (1.0 - 0.5 * sp) + dr * sp;
+        left[i] = static_cast<float>(std::isfinite(out_l) ? std::clamp(out_l, -0.98, 0.98) : 0.0);
+        right[i] = static_cast<float>(std::isfinite(out_r) ? std::clamp(out_r, -0.98, 0.98) : 0.0);
     }
 
 }

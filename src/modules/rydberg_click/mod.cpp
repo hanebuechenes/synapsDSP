@@ -125,8 +125,9 @@ void synaps_mod_process_stereo(void* p, float* l, float* r, int n) {
             uint32_t period = static_cast<uint32_t>(std::max(120.0, sr / (4.0 + 36.0 * k_cpl)));
             double gate = ((s->tick++ % period) < 160) ? 1.0 : 0.0;
             s->phase_l += two_pi * (base_f * 2.5) / sr;
+            s->phase_r += two_pi * (base_f * 2.507) / sr;
             dl = gate * (0.7 * nrm + 0.3 * std::sin(s->phase_l));
-            dr = -dl * 0.85;
+            dr = gate * (0.7 * rnd(s) * 0.85 + 0.3 * std::sin(s->phase_r + 0.55));
         } else {
             s->lp_l += 0.015 * (nrm - s->lp_l);
             s->lp_r += 0.015 * (rnd(s) - s->lp_r);
