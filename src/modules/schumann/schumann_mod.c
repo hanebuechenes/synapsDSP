@@ -448,8 +448,10 @@ static synaps_dsp_status_t sc_process(synaps_dsp_instance_t* instance,
         inst->dc_y_r = dc_r_val;
 
         float out_gain = (level_norm <= 0.01f) ? 0.0f : powf(clampf(level_norm, 0.0f, 1.0f), 0.72f) * 1.00f;
-        out_l[i] = level_soft_limit(dc_l * out_gain, 0.72f);
-        out_r[i] = level_soft_limit(dc_r_val * out_gain, 0.72f);
+        float sc_l = level_soft_limit((dc_l + 0.05f * dc_r_val) * out_gain, 0.70f);
+        float sc_r = level_soft_limit((dc_r_val - 0.05f * dc_l) * out_gain, 0.70f);
+        out_l[i] = sc_l;
+        out_r[i] = sc_r;
     }
 
     inst->flare_env = clampf(inst->flare_env * flare_dec, 0.0f, 1.0f);

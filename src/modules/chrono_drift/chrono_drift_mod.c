@@ -363,8 +363,8 @@ static synaps_dsp_status_t cd_process(synaps_dsp_instance_t* instance,
         instance->dc_y_r = dc_r_val;
 
         float gain = (level <= 0.01f) ? 0.0f : clampf(powf(level, 0.72f) * 1.20f, 0.0f, 1.30f);
-        out_l[i] = soft_clip(dc_l * gain, 0.72f);
-        out_r[i] = soft_clip(dc_r_val * gain, 0.72f);
+        out_l[i] = soft_clip(dc_l * gain * 0.86f, 0.66f);
+        out_r[i] = soft_clip(dc_r_val * gain * 0.86f, 0.66f);
     }
 
     return SYNAPS_DSP_OK;
