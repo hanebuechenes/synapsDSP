@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.1806,
+  "space": 0.1806,
+  "lfo_hz": 0.1806,
+  "freq": 0.1806,
+  "id": "sc_04_polar_duct_pulse",
+  "name": "Polar Duct Pulse",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "reflections"
+  ]
+}

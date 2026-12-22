@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.349,
+  "space": 0.349,
+  "lfo_hz": 0.349,
+  "freq": 0.349,
+  "id": "sc_01_ionosphere_sub_anchor",
+  "name": "Ionosphere Sub Anchor",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "modes"
+  ]
+}

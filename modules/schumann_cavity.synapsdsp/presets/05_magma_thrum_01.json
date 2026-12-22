@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.3796,
+  "space": 0.3796,
+  "lfo_hz": 0.3796,
+  "freq": 0.3796,
+  "id": "sc_05_magma_thrum_01",
+  "name": "Magma Thrum 01",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "modes"
+  ]
+}

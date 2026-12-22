@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.6245,
+  "space": 0.6245,
+  "lfo_hz": 0.6245,
+  "freq": 0.6245,
+  "id": "sc_37_standing_node_b2",
+  "name": "Standing Node B2",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "modes"
+  ]
+}

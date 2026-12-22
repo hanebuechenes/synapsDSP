@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.3184,
+  "space": 0.3184,
+  "lfo_hz": 0.3184,
+  "freq": 0.3184,
+  "id": "sc_47_eigen_comb_wide",
+  "name": "Eigen Comb Wide",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "modes"
+  ]
+}

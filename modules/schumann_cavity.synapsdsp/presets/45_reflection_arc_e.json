@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.6857,
+  "space": 0.6857,
+  "lfo_hz": 0.6857,
+  "freq": 0.6857,
+  "id": "sc_45_reflection_arc_e",
+  "name": "Reflection Arc E",
+  "role": "melody",
+  "tags": [
+    "schumann_cavity",
+    "melody",
+    "modes"
+  ]
+}

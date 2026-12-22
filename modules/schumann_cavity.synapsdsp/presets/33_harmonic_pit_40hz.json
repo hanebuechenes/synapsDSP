@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.5939,
+  "space": 0.5939,
+  "lfo_hz": 0.5939,
+  "freq": 0.5939,
+  "id": "sc_33_harmonic_pit_40hz",
+  "name": "Harmonic Pit 40Hz",
+  "role": "melody",
+  "tags": [
+    "schumann_cavity",
+    "melody",
+    "modes"
+  ]
+}

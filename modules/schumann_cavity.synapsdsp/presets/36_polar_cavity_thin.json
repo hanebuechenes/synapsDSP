@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.4255,
+  "space": 0.4255,
+  "lfo_hz": 0.4255,
+  "freq": 0.4255,
+  "id": "sc_36_polar_cavity_thin",
+  "name": "Polar Cavity Thin",
+  "role": "melody",
+  "tags": [
+    "schumann_cavity",
+    "melody",
+    "reflections"
+  ]
+}

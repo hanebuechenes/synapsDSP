@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.2571,
+  "space": 0.2571,
+  "lfo_hz": 0.2571,
+  "freq": 0.2571,
+  "id": "sc_39_low_end_baffle",
+  "name": "Low End Baffle",
+  "role": "melody",
+  "tags": [
+    "schumann_cavity",
+    "melody",
+    "modes"
+  ]
+}

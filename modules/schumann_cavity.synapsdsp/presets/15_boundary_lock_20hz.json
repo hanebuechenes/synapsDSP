@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.8388,
+  "space": 0.8388,
+  "lfo_hz": 0.8388,
+  "freq": 0.8388,
+  "id": "sc_15_boundary_lock_20hz",
+  "name": "Boundary Lock 20Hz",
+  "role": "melody",
+  "tags": [
+    "schumann_cavity",
+    "melody",
+    "modes"
+  ]
+}

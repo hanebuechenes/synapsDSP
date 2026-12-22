@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.548,
+  "space": 0.548,
+  "lfo_hz": 0.548,
+  "freq": 0.548,
+  "id": "sc_02_cavity_node_783",
+  "name": "Cavity Node 783",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "reflections"
+  ]
+}

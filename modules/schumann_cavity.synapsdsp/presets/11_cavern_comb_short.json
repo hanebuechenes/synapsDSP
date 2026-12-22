@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.8082,
+  "space": 0.8082,
+  "lfo_hz": 0.8082,
+  "freq": 0.8082,
+  "id": "sc_11_cavern_comb_short",
+  "name": "Cavern Comb Short",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "modes"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.15,
+  "space": 0.15,
+  "lfo_hz": 0.15,
+  "freq": 0.15,
+  "id": "sc_50_horizon_mode_final",
+  "name": "Horizon Mode Final",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "reflections"
+  ]
+}

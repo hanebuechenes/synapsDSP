@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.8235,
+  "space": 0.8235,
+  "lfo_hz": 0.8235,
+  "freq": 0.8235,
+  "id": "sc_38_duct_phase_shift",
+  "name": "Duct Phase Shift",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "reflections"
+  ]
+}

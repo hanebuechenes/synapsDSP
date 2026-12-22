@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.2112,
+  "space": 0.2112,
+  "lfo_hz": 0.2112,
+  "freq": 0.2112,
+  "id": "sc_08_duct_whisper_drift",
+  "name": "Duct Whisper Drift",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "reflections"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.3643,
+  "space": 0.3643,
+  "lfo_hz": 0.3643,
+  "freq": 0.3643,
+  "id": "sc_28_sub_pillar_warm",
+  "name": "Sub Pillar Warm",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "reflections"
+  ]
+}

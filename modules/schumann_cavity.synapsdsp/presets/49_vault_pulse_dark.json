@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.7163,
+  "space": 0.7163,
+  "lfo_hz": 0.7163,
+  "freq": 0.7163,
+  "id": "sc_49_vault_pulse_dark",
+  "name": "Vault Pulse Dark",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "modes"
+  ]
+}

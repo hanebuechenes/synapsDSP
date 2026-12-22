@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.4408,
+  "space": 0.4408,
+  "lfo_hz": 0.4408,
+  "freq": 0.4408,
+  "id": "sc_13_sub_harmonic_well",
+  "name": "Sub Harmonic Well",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "modes"
+  ]
+}

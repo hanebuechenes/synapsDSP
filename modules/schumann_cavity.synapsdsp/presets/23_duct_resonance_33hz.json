@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.9,
+  "space": 0.9,
+  "lfo_hz": 0.9,
+  "freq": 0.9,
+  "id": "sc_23_duct_resonance_33hz",
+  "name": "Duct Resonance 33Hz",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "modes"
+  ]
+}

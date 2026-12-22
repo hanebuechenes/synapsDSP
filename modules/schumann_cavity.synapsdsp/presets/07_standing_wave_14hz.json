@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.7776,
+  "space": 0.7776,
+  "lfo_hz": 0.7776,
+  "freq": 0.7776,
+  "id": "sc_07_standing_wave_14hz",
+  "name": "Standing Wave 14Hz",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "modes"
+  ]
+}

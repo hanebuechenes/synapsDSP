@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.3031,
+  "space": 0.3031,
+  "lfo_hz": 0.3031,
+  "freq": 0.3031,
+  "id": "sc_20_reflection_step_b",
+  "name": "Reflection Step B",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "reflections"
+  ]
+}

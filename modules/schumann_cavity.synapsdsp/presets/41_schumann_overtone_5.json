@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.6551,
+  "space": 0.6551,
+  "lfo_hz": 0.6551,
+  "freq": 0.6551,
+  "id": "sc_41_schumann_overtone_5",
+  "name": "Schumann Overtone 5",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "modes"
+  ]
+}

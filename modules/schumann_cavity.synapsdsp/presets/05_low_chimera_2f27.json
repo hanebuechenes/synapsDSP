@@ -1,7 +1,0 @@
-{
-  "module": "schumann_cavity",
-  "coupling": 0.128,
-  "space": 0.69,
-  "lfo_hz": 0.126,
-  "freq": 126.75
-}

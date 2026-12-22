@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.5633,
+  "space": 0.5633,
+  "lfo_hz": 0.5633,
+  "freq": 0.5633,
+  "id": "sc_29_wall_bounce_tight",
+  "name": "Wall Bounce Tight",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "modes"
+  ]
+}

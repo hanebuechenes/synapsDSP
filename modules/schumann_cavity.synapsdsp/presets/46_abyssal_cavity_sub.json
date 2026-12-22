@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.8847,
+  "space": 0.8847,
+  "lfo_hz": 0.8847,
+  "freq": 0.8847,
+  "id": "sc_46_abyssal_cavity_sub",
+  "name": "Abyssal Cavity Sub",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "reflections"
+  ]
+}

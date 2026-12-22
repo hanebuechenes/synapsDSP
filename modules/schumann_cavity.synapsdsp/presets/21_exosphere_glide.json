@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.502,
+  "space": 0.502,
+  "lfo_hz": 0.502,
+  "freq": 0.502,
+  "id": "sc_21_exosphere_glide",
+  "name": "Exosphere Glide",
+  "role": "melody",
+  "tags": [
+    "schumann_cavity",
+    "melody",
+    "modes"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.2878,
+  "space": 0.2878,
+  "lfo_hz": 0.2878,
+  "freq": 0.2878,
+  "id": "sc_43_mode_split_stereo",
+  "name": "Mode Split Stereo",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "modes"
+  ]
+}

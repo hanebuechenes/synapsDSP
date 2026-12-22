@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.8694,
+  "space": 0.8694,
+  "lfo_hz": 0.8694,
+  "freq": 0.8694,
+  "id": "sc_19_deep_trench_drone",
+  "name": "Deep Trench Drone",
+  "role": "bass",
+  "tags": [
+    "schumann_cavity",
+    "bass",
+    "modes"
+  ]
+}

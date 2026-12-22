@@ -1,0 +1,15 @@
+{
+  "module": "schumann_cavity",
+  "coupling": 0.5786,
+  "space": 0.5786,
+  "lfo_hz": 0.5786,
+  "freq": 0.5786,
+  "id": "sc_06_early_wall_slap_a",
+  "name": "Early Wall Slap A",
+  "role": "melody",
+  "tags": [
+    "schumann_cavity",
+    "melody",
+    "reflections"
+  ]
+}
