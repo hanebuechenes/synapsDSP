@@ -590,7 +590,10 @@ def _render_drum_grid_wav(
         by_step[0] = {"step": 0.0, "midi": 36.0, "velocity": 0.9}
 
     # Hit-Dauer begrenzen, damit Tails nicht unkontrolliert in den nächsten Beat schmieren
-    hit_dur = min(max(0.18, sec_per_step * 1.75), 0.55)
+    avg_dur_steps = (
+        sum(max(0.25, float(n.get("dur_steps", 1.5) or 1.5)) for n in by_step.values()) / max(1, len(by_step))
+    )
+    hit_dur = min(max(0.14, sec_per_step * max(0.85, avg_dur_steps * 0.95)), 0.85)
 
     with tempfile.TemporaryDirectory(prefix="synaps_drum_") as tmpdir:
         tmp_p = Path(tmpdir)
