@@ -173,7 +173,7 @@ def analyze_module(mod: str, duration: float, sr: int, block: int, timeout: floa
             "module": mod, "status": status, "frames": n_total,
             "peak": round(peak, 4), "rms": round(rms, 4), "dc_abs": round(dc_abs, 5),
             "inner_p95": round(inner_p95, 4), "edge_p95": round(edge_p95, 4),
-            "ratio_p95": round(ratio_p95, 3), "ratio_p99": round(ratio_p99, 3), "ratio_max": round(ratio_max, 3),
+            "ratio_p95": round(ratio_p95, 3), "ratio_p99": round(ratio_p99, 3), "ratio_max": round(ratio_max, 3), "edge_ratio": round(ratio_max, 3),
             "edge_outliers": sum(phases.values()), "phases": dict(phases),
             "det_diff_samples": det_diff, "nan_inf": nan_inf, "elapsed_ms": round(elapsed_ms, 1),
         }
@@ -200,7 +200,7 @@ def compute_exit_code(results, counts, *, strict_outliers: bool = False, max_out
         if total_out > max_outliers:
             return 1
         for r in results:
-            ratio = float(r.get("edge_ratio", 0.0) or 0.0)
+            ratio = float(r.get("edge_ratio") if r.get("edge_ratio") is not None else (r.get("ratio_max") or r.get("ratio_p99") or 0.0))
             if ratio > 3.0:
                 return 1
     return 0
