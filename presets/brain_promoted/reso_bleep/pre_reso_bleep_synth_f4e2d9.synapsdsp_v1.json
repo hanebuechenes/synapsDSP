@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_reso_bleep_synth_f4e2d9",
+  "module_key": "reso_bleep",
+  "kernel_build_tag": "reso_bleep@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-27T09:30:40.105858+00:00",
+  "composite_score": 0.9476,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "reso_bleep.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_chrono_drift_synth_00066d",
+  "module_key": "chrono_drift",
+  "kernel_build_tag": "chrono_drift@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-27T09:30:40.105858+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "chrono_drift.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

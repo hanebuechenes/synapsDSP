@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_formant_choir_dub_chord_00187b",
+  "module_key": "formant_choir_dub",
+  "kernel_build_tag": "formant_choir_dub@v0.1.0",
+  "role": "chord",
+  "style": "deep_techno",
+  "synced_at": "2026-12-27T09:30:40.105858+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "formant_choir_dub.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_daisysp_ladder_bass_synth_058819",
+  "module_key": "daisysp_ladder_bass",
+  "kernel_build_tag": "daisysp_ladder_bass@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-27T09:30:40.105858+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "daisysp_ladder_bass.synapsdsp",
+      "bypass": false,
+      "params": {
+        "gain": 0.1229,
+        "#0": 0.1229,
+        "param_1": 0.8656,
+        "#1": 0.8656,
+        "param_2": 0.0307,
+        "#2": 0.0307,
+        "param_3": 0.1093,
+        "#3": 0.1093
+      }
+    }
+  ]
+}

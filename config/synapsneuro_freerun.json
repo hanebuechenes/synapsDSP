@@ -1,0 +1,405 @@
+{
+  "role": "freerun",
+  "modules": [
+    "aether",
+    "air",
+    "atomic",
+    "biolumineszenz",
+    "biorhythm",
+    "bird",
+    "botanica",
+    "bubbles",
+    "cantor_gitter",
+    "chaos_lab",
+    "chrono_drift",
+    "cymatics",
+    "electronic",
+    "elektro_statik",
+    "ferrofluid",
+    "glacier",
+    "glitch",
+    "jungle",
+    "kaskaden_impuls",
+    "koch_kante",
+    "kuramoto_swarm",
+    "leafs",
+    "lorenz_rauschen",
+    "lorenz_sub",
+    "magma",
+    "mandel_orbit",
+    "mechanica",
+    "membran_feld",
+    "mi_braids",
+    "mi_clouds",
+    "mi_elements",
+    "mi_peaks",
+    "mi_plaits",
+    "mi_rings",
+    "mi_tides",
+    "mi_warps",
+    "mycelium",
+    "octomolar",
+    "planet",
+    "planetensynth",
+    "pulsar",
+    "quantum_radio",
+    "schumann",
+    "schumann_cavity",
+    "solaris",
+    "spacedrone",
+    "spektral_streuung",
+    "stochastik_regen",
+    "subterranea",
+    "tectonic",
+    "tibetan_bowls",
+    "water_core",
+    "zeta"
+  ],
+  "excluded_fx": [
+    "cloud_reverb",
+    "diffus_kammer",
+    "magnetband",
+    "tape_dub_echo",
+    "tape_echo"
+  ],
+  "excluded_control": [
+    "mi_grids",
+    "mi_marbles"
+  ],
+  "audit_meta": {
+    "metric": "relative_edge_inner_p95_and_outliers",
+    "verified_ok_override": [
+      "electronic",
+      "stochastik_regen",
+      "water_core"
+    ],
+    "modules": {
+      "aether": {
+        "status": "OK",
+        "ratio_p95": 0.959,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "air": {
+        "status": "OK",
+        "ratio_p95": 0.992,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "atomic": {
+        "status": "OK",
+        "ratio_p95": 0.892,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "biolumineszenz": {
+        "status": "OK",
+        "ratio_p95": 0.992,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "biorhythm": {
+        "status": "OK",
+        "ratio_p95": 0.981,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "bird": {
+        "status": "OK",
+        "ratio_p95": 1.0,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "botanica": {
+        "status": "OK",
+        "ratio_p95": 0.995,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "bubbles": {
+        "status": "OK",
+        "ratio_p95": 1.015,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "cantor_gitter": {
+        "status": "OK",
+        "ratio_p95": 1.012,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "chaos_lab": {
+        "status": "EDGE_CLICK",
+        "ratio_p95": 9.862,
+        "edge_outliers": 516,
+        "det_diff_samples": 0
+      },
+      "chrono_drift": {
+        "status": "OK",
+        "ratio_p95": 0.994,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "cymatics": {
+        "status": "OK",
+        "ratio_p95": 0.989,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "electronic": {
+        "status": "OK",
+        "ratio_p95": 1.006,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "elektro_statik": {
+        "status": "OK",
+        "ratio_p95": 0.988,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "ferrofluid": {
+        "status": "OK",
+        "ratio_p95": 1.0,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "glacier": {
+        "status": "EDGE_CLICK",
+        "ratio_p95": 11.73,
+        "edge_outliers": 686,
+        "det_diff_samples": 0
+      },
+      "glitch": {
+        "status": "OK",
+        "ratio_p95": 0.999,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "jungle": {
+        "status": "OK",
+        "ratio_p95": 0.988,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "kaskaden_impuls": {
+        "status": "OK",
+        "ratio_p95": 0.998,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "koch_kante": {
+        "status": "OK",
+        "ratio_p95": 0.993,
+        "edge_outliers": 1,
+        "det_diff_samples": 0
+      },
+      "kuramoto_swarm": {
+        "status": "OK",
+        "ratio_p95": 0.994,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "leafs": {
+        "status": "OK",
+        "ratio_p95": 0.968,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "lorenz_rauschen": {
+        "status": "OK",
+        "ratio_p95": 1.0,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "lorenz_sub": {
+        "status": "OK",
+        "ratio_p95": 1.022,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "magma": {
+        "status": "OK",
+        "ratio_p95": 0.984,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "mandel_orbit": {
+        "status": "OK",
+        "ratio_p95": 0.979,
+        "edge_outliers": 1,
+        "det_diff_samples": 0
+      },
+      "mechanica": {
+        "status": "OK",
+        "ratio_p95": 0.987,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "membran_feld": {
+        "status": "OK",
+        "ratio_p95": 0.987,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "mi_braids": {
+        "status": "OK",
+        "ratio_p95": 0.901,
+        "edge_outliers": 0,
+        "det_diff_samples": 0,
+        "trigger_driven": true
+      },
+      "mi_clouds": {
+        "status": "SILENT",
+        "ratio_p95": null,
+        "edge_outliers": null,
+        "det_diff_samples": 0,
+        "trigger_driven": true
+      },
+      "mi_elements": {
+        "status": "SILENT",
+        "ratio_p95": null,
+        "edge_outliers": null,
+        "det_diff_samples": 0,
+        "trigger_driven": true
+      },
+      "mi_peaks": {
+        "status": "OK",
+        "ratio_p95": 1.005,
+        "edge_outliers": 0,
+        "det_diff_samples": 0,
+        "trigger_driven": true
+      },
+      "mi_plaits": {
+        "status": "OK",
+        "ratio_p95": 1.0,
+        "edge_outliers": 0,
+        "det_diff_samples": 0,
+        "trigger_driven": true
+      },
+      "mi_rings": {
+        "status": "OK",
+        "ratio_p95": 0.841,
+        "edge_outliers": 0,
+        "det_diff_samples": 0,
+        "trigger_driven": true
+      },
+      "mi_tides": {
+        "status": "OK",
+        "ratio_p95": 1.245,
+        "edge_outliers": 0,
+        "det_diff_samples": 0,
+        "trigger_driven": true
+      },
+      "mi_warps": {
+        "status": "OK",
+        "ratio_p95": 0.974,
+        "edge_outliers": 0,
+        "det_diff_samples": 0,
+        "trigger_driven": true
+      },
+      "mycelium": {
+        "status": "EDGE_CLICK",
+        "ratio_p95": 159.112,
+        "edge_outliers": 718,
+        "det_diff_samples": 0
+      },
+      "octomolar": {
+        "status": "OK",
+        "ratio_p95": 0.892,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "planet": {
+        "status": "OK",
+        "ratio_p95": 0.981,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "planetensynth": {
+        "status": "OK",
+        "ratio_p95": 0.978,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "pulsar": {
+        "status": "OK",
+        "ratio_p95": 0.907,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "quantum_radio": {
+        "status": "OK",
+        "ratio_p95": 0.995,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "schumann": {
+        "status": "OK",
+        "ratio_p95": 1.023,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "schumann_cavity": {
+        "status": "OK",
+        "ratio_p95": 1.023,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "solaris": {
+        "status": "OK",
+        "ratio_p95": 0.98,
+        "edge_outliers": 1,
+        "det_diff_samples": 0
+      },
+      "spacedrone": {
+        "status": "OK",
+        "ratio_p95": 0.99,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "spektral_streuung": {
+        "status": "OK",
+        "ratio_p95": 0.983,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "stochastik_regen": {
+        "status": "OK",
+        "ratio_p95": 0.969,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "subterranea": {
+        "status": "OK",
+        "ratio_p95": 0.979,
+        "edge_outliers": 1,
+        "det_diff_samples": 0
+      },
+      "tectonic": {
+        "status": "OK",
+        "ratio_p95": 0.996,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "tibetan_bowls": {
+        "status": "OK",
+        "ratio_p95": 0.953,
+        "edge_outliers": 1,
+        "det_diff_samples": 0
+      },
+      "water_core": {
+        "status": "OK",
+        "ratio_p95": 1.011,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      },
+      "zeta": {
+        "status": "OK",
+        "ratio_p95": 0.998,
+        "edge_outliers": 0,
+        "det_diff_samples": 0
+      }
+    }
+  }
+}

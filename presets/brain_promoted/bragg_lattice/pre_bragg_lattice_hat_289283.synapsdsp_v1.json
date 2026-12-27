@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_bragg_lattice_hat_289283",
+  "module_key": "bragg_lattice",
+  "kernel_build_tag": "bragg_lattice@v4.0.0",
+  "role": "hat",
+  "style": "deep_techno",
+  "synced_at": "2026-12-27T09:30:40.105858+00:00",
+  "composite_score": 0.9532,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "bragg_lattice.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

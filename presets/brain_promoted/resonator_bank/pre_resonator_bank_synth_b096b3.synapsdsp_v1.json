@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_resonator_bank_synth_b096b3",
+  "module_key": "resonator_bank",
+  "kernel_build_tag": "resonator_bank@v1.0.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-27T09:30:40.105858+00:00",
+  "composite_score": 0.9232,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "resonator_bank.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

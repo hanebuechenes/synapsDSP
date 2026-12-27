@@ -1,0 +1,36 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_dub_kick_engine_kick_00618b",
+  "module_key": "dub_kick_engine",
+  "kernel_build_tag": "dub_kick_engine@v0.1.0",
+  "role": "kick",
+  "style": "deep_techno",
+  "synced_at": "2026-12-27T09:30:40.105858+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "dub_kick_engine.synapsdsp",
+      "bypass": false,
+      "params": {
+        "dub": 0.2986,
+        "#0": 0.2986,
+        "sub": 0.2878,
+        "#1": 0.2878,
+        "chord": 0.2964,
+        "#2": 0.2964,
+        "click": 0.5392,
+        "#3": 0.5392,
+        "decay": 0.3417,
+        "#4": 0.3417,
+        "drive": 0.4197,
+        "#5": 0.4197,
+        "pitch": 0.1596,
+        "#6": 0.1596,
+        "sweep": 0.6192,
+        "#7": 0.6192
+      }
+    }
+  ]
+}

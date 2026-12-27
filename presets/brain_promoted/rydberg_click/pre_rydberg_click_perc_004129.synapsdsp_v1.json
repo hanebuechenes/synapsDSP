@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_rydberg_click_perc_004129",
+  "module_key": "rydberg_click",
+  "kernel_build_tag": "rydberg_click@v4.0.0",
+  "role": "perc",
+  "style": "deep_techno",
+  "synced_at": "2026-12-27T09:30:40.105858+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "rydberg_click.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

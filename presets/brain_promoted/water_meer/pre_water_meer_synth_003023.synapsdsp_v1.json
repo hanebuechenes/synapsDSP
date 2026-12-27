@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_water_meer_synth_003023",
+  "module_key": "water_meer",
+  "kernel_build_tag": "water_meer@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-27T09:30:40.105858+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "water_meer.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_bessel_caustic_bassline_0397b1",
+  "module_key": "bessel_caustic",
+  "kernel_build_tag": "bessel_caustic@audit-dc-16k-caustic-v4",
+  "role": "bassline",
+  "style": "deep_techno",
+  "synced_at": "2026-12-27T09:30:40.105858+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "bessel_caustic.synapsdsp",
+      "bypass": false,
+      "params": {
+        "drive": 0.1349,
+        "#0": 0.1349,
+        "cutoff_hz": 3969.1273,
+        "#1": 3969.1273,
+        "resonance": 0.3841,
+        "#2": 0.3841
+      }
+    }
+  ]
+}

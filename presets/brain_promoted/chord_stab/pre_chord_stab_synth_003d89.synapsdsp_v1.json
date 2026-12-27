@@ -1,0 +1,36 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_chord_stab_synth_003d89",
+  "module_key": "chord_stab",
+  "kernel_build_tag": "chord_stab@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-27T09:30:40.105858+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "chord_stab.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.0129,
+        "#0": 0.0129,
+        "root_hz": 179.0315,
+        "#1": 179.0315,
+        "voicing": 1.7272,
+        "#2": 1.7272,
+        "wet_dry": 0.4452,
+        "#3": 0.4452,
+        "delay_ms": 457.2958,
+        "#4": 457.2958,
+        "feedback": 0.5422,
+        "#5": 0.5422,
+        "lp_cutoff": 6783.0504,
+        "#6": 6783.0504,
+        "chord_type": 1.4362,
+        "#7": 1.4362
+      }
+    }
+  ]
+}

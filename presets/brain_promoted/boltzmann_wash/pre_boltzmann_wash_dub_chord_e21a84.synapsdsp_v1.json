@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_boltzmann_wash_dub_chord_e21a84",
+  "module_key": "boltzmann_wash",
+  "kernel_build_tag": "boltzmann_wash@v4.0.0",
+  "role": "dub_chord",
+  "style": "deep_techno",
+  "synced_at": "2026-12-27T09:30:40.105858+00:00",
+  "composite_score": 0.9236,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "boltzmann_wash.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}
