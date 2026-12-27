@@ -192,9 +192,24 @@ def classify_module_status(module_name: str, peak: float, det_diff: int, rc: int
         return "INPUT_DRIVEN" if module_name in INPUT_DRIVEN_MODULES else "SILENT"
     return "OK"
 
+def compute_exit_code(results, counts, *, strict_outliers: bool = False, max_outliers: int = 0) -> int:
+    if counts.get("FAIL", 0) > 0 or counts.get("NONDET", 0) > 0 or counts.get("SILENT", 0) > 0:
+        return 1
+    if strict_outliers:
+        total_out = sum(int(r.get("outliers", 0) or 0) for r in results)
+        if total_out > max_outliers:
+            return 1
+        for r in results:
+            ratio = float(r.get("edge_ratio", 0.0) or 0.0)
+            if int(r.get("outliers", 0) or 0) > 0 and ratio > 3.0:
+                return 1
+    return 0
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--duration", type=float, default=4.0)
+    ap.add_argument("--strict-outliers", action="store_true")
+    ap.add_argument("--max-outliers", type=int, default=0)
     ap.add_argument("--sr", type=int, default=48000)
     ap.add_argument("--block", type=int, default=256)
     ap.add_argument("--timeout", type=float, default=25.0)
