@@ -133,8 +133,9 @@ def analyze_module(mod: str, duration: float, sr: int, block: int, timeout: floa
         rms = math.sqrt(sum_sq / max(n_total, 1))
         dc_abs = max(abs(sum_l / n_total), abs(sum_r / n_total))
         if peak < 1e-6:
+            status = "INPUT_DRIVEN" if mod in INPUT_DRIVEN_MODULES else "SILENT"
             return {
-                "module": mod, "status": "SILENT", "frames": n_total,
+                "module": mod, "status": status, "frames": n_total,
                 "peak": 0.0, "rms": 0.0, "dc_abs": 0.0,
                 "det_diff_samples": det_diff, "elapsed_ms": round(elapsed_ms, 1),
             }
@@ -179,6 +180,17 @@ def analyze_module(mod: str, duration: float, sr: int, block: int, timeout: floa
     finally:
         wav_path.unlink(missing_ok=True)
 
+
+INPUT_DRIVEN_MODULES = frozenset({"mi_clouds", "mi_elements"})
+
+def classify_module_status(module_name: str, peak: float, det_diff: int, rc: int) -> str:
+    if rc != 0:
+        return "FAIL"
+    if det_diff != 0:
+        return "NONDET"
+    if peak <= 1e-6:
+        return "INPUT_DRIVEN" if module_name in INPUT_DRIVEN_MODULES else "SILENT"
+    return "OK"
 
 def main():
     ap = argparse.ArgumentParser()
