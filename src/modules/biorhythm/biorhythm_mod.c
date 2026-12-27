@@ -59,6 +59,10 @@ typedef struct synaps_dsp_instance {
 
     float params[PARAM_COUNT];
     float smooth[PARAM_COUNT];
+    uint32_t world_hold;
+    uint32_t world_ramp_rem;
+    float world_ratio_cur;
+    float world_ratio_target;
 
     bior_cell_t cells[BIO_R_CELLS];
     float breath_phase;
@@ -165,6 +169,10 @@ static synaps_dsp_status_t bior_reset_internal(synaps_dsp_instance_t* inst, uint
 
     for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
         inst->smooth[i] = inst->params[i];
+    inst->world_hold = 0u;
+    inst->world_ramp_rem = 0u;
+    inst->world_ratio_cur = 1.0f;
+    inst->world_ratio_target = 1.0f;
     }
 
     for (uint32_t c = 0u; c < BIO_R_CELLS; ++c) {
@@ -328,6 +336,22 @@ static synaps_dsp_status_t bior_process(synaps_dsp_instance_t* instance,
         float m3 = (ctx->mod_in && ctx->mod_in[3]) ? clampf(ctx->mod_in[3][i], -1.5f, 1.5f) : 0.0f;
 
         uint32_t world_idx = (uint32_t)lroundf(clampf(instance->smooth[PARAM_WORLD], 0.0f, 3.0f));
+        float world_ratio_target = (world_idx == 1u) ? 1.059463f : ((world_idx == 2u) ? 1.33484f : ((world_idx == 3u) ? 0.74915f : 1.0f));
+        if (world_idx != instance->world_hold) {
+            instance->world_hold = world_idx;
+            instance->world_ratio_target = world_ratio_target;
+            instance->world_ramp_rem = 256u;
+        }
+        float world_ratio = instance->world_ratio_cur;
+        if (instance->world_ramp_rem > 0u) {
+            float step = (instance->world_ratio_target - instance->world_ratio_cur) / (float)instance->world_ramp_rem;
+            world_ratio = instance->world_ratio_cur + step;
+            instance->world_ratio_cur = world_ratio;
+            --instance->world_ramp_rem;
+        } else {
+            world_ratio = instance->world_ratio_target;
+            instance->world_ratio_cur = world_ratio;
+        }
         float base_hz = clampf(instance->smooth[PARAM_BASE_HZ] * powf(2.0f, m0 * 0.25f), 36.0f, 240.0f);
         float breath_rt = clampf(instance->smooth[PARAM_BREATH_RT] + 0.25f * m0, 0.0f, 1.0f);
         float pulse_rt = clampf(instance->smooth[PARAM_PULSE_RT] + 0.25f * m1, 0.0f, 1.0f);
@@ -362,7 +386,7 @@ static synaps_dsp_status_t bior_process(synaps_dsp_instance_t* instance,
             cell->rate_mod = clampf(cell->rate_mod + coupling, 0.60f, 1.40f);
             next->rate_mod = clampf(next->rate_mod - coupling * 0.75f, 0.60f, 1.40f);
 
-            float world_ratio = (world_idx == 1u) ? 1.059463f : ((world_idx == 2u) ? 1.33484f : ((world_idx == 3u) ? 0.74915f : 1.0f));
+
             float drift_detune = 1.0f + drift_mix * 0.018f * sinf(cell->env_phase * 0.5f + (float)c);
             float f_cell = clampf(base_hz * cell->ratio * world_ratio * drift_detune * (0.96f + 0.08f * cell->rate_mod), 28.0f, 1400.0f);
 
