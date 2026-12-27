@@ -201,7 +201,7 @@ def compute_exit_code(results, counts, *, strict_outliers: bool = False, max_out
             return 1
         for r in results:
             ratio = float(r.get("edge_ratio", 0.0) or 0.0)
-            if int(r.get("edge_outliers", 0) or 0) > 0 and ratio > 3.0:
+            if ratio > 3.0:
                 return 1
     return 0
 
