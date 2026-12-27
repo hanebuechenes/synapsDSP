@@ -196,12 +196,12 @@ def compute_exit_code(results, counts, *, strict_outliers: bool = False, max_out
     if counts.get("FAIL", 0) > 0 or counts.get("NONDET", 0) > 0 or counts.get("SILENT", 0) > 0:
         return 1
     if strict_outliers:
-        total_out = sum(int(r.get("outliers", 0) or 0) for r in results)
+        total_out = sum(int(r.get("edge_outliers", 0) or 0) for r in results)
         if total_out > max_outliers:
             return 1
         for r in results:
             ratio = float(r.get("edge_ratio", 0.0) or 0.0)
-            if int(r.get("outliers", 0) or 0) > 0 and ratio > 3.0:
+            if int(r.get("edge_outliers", 0) or 0) > 0 and ratio > 3.0:
                 return 1
     return 0
 
