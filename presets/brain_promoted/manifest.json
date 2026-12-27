@@ -1,7 +1,7 @@
 {
   "format": "synaps_brain_promoted_manifest",
   "version": 1,
-  "synced_at": "2026-12-27T09:30:40.105858+00:00",
+  "synced_at": "2026-12-27T10:43:54.233974+00:00",
   "count": 194,
   "entries": [
     {
@@ -11,7 +11,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/aether/pre_aether_synth_000510.synapsdsp_v1.json",
-      "sha256": "8c9c168935b725a5e203d2ac7b3060ec92a5370b15c39b29d7d9ac4eb420b180",
+      "sha256": "dbdb2d79c4369166d7797b4d29d320c4af07045996c5cec6c430ab67a399f25d",
       "composite_score": 0.97
     },
     {
@@ -21,7 +21,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/aether/pre_aether_synth_000bf3.synapsdsp_v1.json",
-      "sha256": "abb2587954987270d82b346d4bba969e72abc8b9c5026847428d5215202ed335",
+      "sha256": "e5d3d0592e6d6bda46d2e4298b3752895c4cd13f8d605ed18ab5ecdeac5a7bb3",
       "composite_score": 0.97
     },
     {
@@ -31,7 +31,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/air/pre_air_synth_00016e.synapsdsp_v1.json",
-      "sha256": "7e53fd46f2bcb278d6502bf26d34cb2d992c6439cf98e5ed434588ffeaa877df",
+      "sha256": "c0fa4134c3ef88f28e6372765b0dfbb5f502bfa6c98d3150af32aa56402d3887",
       "composite_score": 0.97
     },
     {
@@ -41,7 +41,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/air/pre_air_synth_00064a.synapsdsp_v1.json",
-      "sha256": "e2d6cbfc10abeb78d063f12e7b65442b74ec4ca6366d06160969b87128dff2b0",
+      "sha256": "b7a4e92555625cfd3809e161ce72920c6ba81d8b05e88f79f7204ae7d2cf006e",
       "composite_score": 0.97
     },
     {
@@ -51,7 +51,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/atomic/pre_atomic_synth_003272.synapsdsp_v1.json",
-      "sha256": "f53707cbf0f1eaed05450a439bbc4d79e983985acb00f33da63c392f19975d8a",
+      "sha256": "127168b806cd0b8fb1e2dcfffe92547b81e49afde84f30b88a68fa0e4406356d",
       "composite_score": 0.97
     },
     {
@@ -61,7 +61,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/atomic/pre_atomic_synth_00341f.synapsdsp_v1.json",
-      "sha256": "fad4b866174b6b2da5cede295abf4c93084b4702fc1ba6d58bd3694e25b1c271",
+      "sha256": "d883084c2a48365c49f012405ef057a3d3ad4b52a1f553fa75a60f8f2730fa7a",
       "composite_score": 0.97
     },
     {
@@ -71,7 +71,7 @@
       "role": "bassline",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/bessel_caustic/pre_bessel_caustic_bassline_038d1d.synapsdsp_v1.json",
-      "sha256": "799d9feb984e503701d4db7e1b5a95c9e447e678f50129b16c2768aaabf9f37d",
+      "sha256": "eec913bfd0999963dddabbf59ba10eb04da2eeb30968a4702c3ea3b91d3c8cf5",
       "composite_score": 0.97
     },
     {
@@ -81,7 +81,7 @@
       "role": "bassline",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/bessel_caustic/pre_bessel_caustic_bassline_0397b1.synapsdsp_v1.json",
-      "sha256": "ac29be2c6a66bf08263a2a603584a3af80f7646a112e279383ca0f87dcf1b812",
+      "sha256": "920d8255994bb0202b9330ab4f6898e11cc86280f9556c1a2555a2de7f5ebcc3",
       "composite_score": 0.97
     },
     {
@@ -91,7 +91,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/biolumineszenz/pre_biolumineszenz_synth_002b21.synapsdsp_v1.json",
-      "sha256": "bacd498b2e491aa1ac45e450b445f6056ebe3b9fe0e8970602edc2f3ccb3fcd2",
+      "sha256": "79decc04a9a70b38fade41081c7bd88af0ab996d4c4754a879c16ca8a653c921",
       "composite_score": 0.97
     },
     {
@@ -101,7 +101,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/biolumineszenz/pre_biolumineszenz_synth_00512a.synapsdsp_v1.json",
-      "sha256": "6dbd16d836ffbd6fd1bb7474d5ecae1d2940327f843abb0269731510d8d28658",
+      "sha256": "318d51675374a13bddd9a200ffe641768c1aee85b80375973e26482d5a0270c1",
       "composite_score": 0.97
     },
     {
@@ -111,7 +111,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/biorhythm/pre_biorhythm_synth_0018a7.synapsdsp_v1.json",
-      "sha256": "a3e43bd7e15cd6102be06080d5c026c174e7d7073b7c7c62a863c0db536af9db",
+      "sha256": "5b8062b11c0e2f37940f00160a5479e8da3936e5fd7718ddd04d39e20c72b052",
       "composite_score": 0.97
     },
     {
@@ -121,7 +121,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/biorhythm/pre_biorhythm_synth_0026c5.synapsdsp_v1.json",
-      "sha256": "1ba58af0c9e91bed7c47d8b4cd3691b4a1ea7812c8e881be2d7dd56f78aadfce",
+      "sha256": "2ead8e9fe408ee01faefe1bd407b1799ee880940a7f55021c044814be36c30f7",
       "composite_score": 0.97
     },
     {
@@ -131,7 +131,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/bird/pre_bird_synth_0005cb.synapsdsp_v1.json",
-      "sha256": "d00f2890513f6c62e14e0ec9525ec0a755f5bf5f58a29b84b9b7ea12d43df662",
+      "sha256": "d66c2433ff05af10c4bfe04f88d39263003f59fcfd433dfc6106e10f851d7562",
       "composite_score": 0.97
     },
     {
@@ -141,7 +141,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/bird/pre_bird_synth_002202.synapsdsp_v1.json",
-      "sha256": "f5bce1cc2836ccccd67e682ac7953adc945489dfcc8202c38fc65800647ab5c4",
+      "sha256": "4b243bd8f7c9fac98d25b618bf46212f4c41567c9da4eff08be36ea9b0a737c8",
       "composite_score": 0.97
     },
     {
@@ -151,7 +151,7 @@
       "role": "dub_chord",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/boltzmann_wash/pre_boltzmann_wash_dub_chord_eecf85.synapsdsp_v1.json",
-      "sha256": "43ad811e0e3cb9f6c8dcf87486c7fca50a5576b1ae52cc65dc5b7442afeee78d",
+      "sha256": "edeb7fdafac16c4d11009a56e08a7a1802104ad0775808fe12cacc404491a302",
       "composite_score": 0.9264
     },
     {
@@ -161,7 +161,7 @@
       "role": "dub_chord",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/boltzmann_wash/pre_boltzmann_wash_dub_chord_e21a84.synapsdsp_v1.json",
-      "sha256": "a117104fa8929c01639ed7127aa6d164d27f23eeba3c251571c11af1f1fb8837",
+      "sha256": "f97c9d6652e31194f4e12015c12d1ce5bee36a68749a3c6862ef2a6f7552b5b4",
       "composite_score": 0.9236
     },
     {
@@ -171,7 +171,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/botanica/pre_botanica_synth_002288.synapsdsp_v1.json",
-      "sha256": "bead0e3e060cb4bbdc9e821f29001f5d171dbd2001f66018dcd966960cac2a13",
+      "sha256": "34e5b4812e991ecc41ff4484f325d37502ef09d9dd0fac9a2117abcc06ca4542",
       "composite_score": 0.97
     },
     {
@@ -181,7 +181,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/botanica/pre_botanica_synth_002bb2.synapsdsp_v1.json",
-      "sha256": "9c3c9eb4f92e35b5b3287c41f3f84fc1664b58b323db34ae76962affec252aa5",
+      "sha256": "50a0ec799291fc995635bb265705f27f6beda72fe27d9fa9a35b0c3b2c778188",
       "composite_score": 0.97
     },
     {
@@ -191,7 +191,7 @@
       "role": "hat",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/bragg_lattice/pre_bragg_lattice_hat_f81f28.synapsdsp_v1.json",
-      "sha256": "6330ca53bf30acf2eea0d2e479ae804391e94d54b26f33e1798b868e91e5377e",
+      "sha256": "8ec489d99a4f3c7ca4ddf37134184ad01a65a8ad0300f5b84adf6bb8a1739775",
       "composite_score": 0.954
     },
     {
@@ -201,7 +201,7 @@
       "role": "hat",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/bragg_lattice/pre_bragg_lattice_hat_289283.synapsdsp_v1.json",
-      "sha256": "789fd0f391eff9bdd9fb90d20c4031eab2e575e0a293216a286f19d5513b94bc",
+      "sha256": "b88ff302ee422bed54736999cfbcba7e2e0b16be0de4e404a9f40d917d47df77",
       "composite_score": 0.9532
     },
     {
@@ -211,7 +211,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/bubbles/pre_bubbles_synth_000af4.synapsdsp_v1.json",
-      "sha256": "514faf8d155d7bd5ce6ecdacbacef5c1bba8cf604360a4db1ecc3ac028b0f2f3",
+      "sha256": "fd856e9c1e516d7a1b2d157be5d929fa3438a004f32075278a746c75ca229b3d",
       "composite_score": 0.97
     },
     {
@@ -221,7 +221,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/bubbles/pre_bubbles_synth_001321.synapsdsp_v1.json",
-      "sha256": "00f3954705bf924e8dda45383471b60257d08626f27a8cef14711baede5d96a7",
+      "sha256": "15d6145ed05668fbb3622d7dd4fb76484b3524f3621d6d6398a29eb4463f4cc6",
       "composite_score": 0.97
     },
     {
@@ -231,7 +231,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/cantor_gitter/pre_cantor_gitter_synth_0094d1.synapsdsp_v1.json",
-      "sha256": "60cd0be065805f16ab2d673b553052e3d67e1c523786760f31b755977bb22e4c",
+      "sha256": "0dcdead70ae1d0dd1395cc70e76ddc9fd3bf9dac361539a071e51386ec7d40c6",
       "composite_score": 0.97
     },
     {
@@ -241,7 +241,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/cantor_gitter/pre_cantor_gitter_synth_010456.synapsdsp_v1.json",
-      "sha256": "e5f3e19801c2ddc5b74042783282df24b4323de3edfb250e34eb19e693f5fe3f",
+      "sha256": "167a1da613b0056d2898f66e955fcc1a805d41e5a2f7554b91d92ff55de0c9a3",
       "composite_score": 0.97
     },
     {
@@ -251,7 +251,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/chaos_lab/pre_chaos_lab_synth_023d12.synapsdsp_v1.json",
-      "sha256": "a76cb2e25b0fd660320caa645a9296ee9055c06f7e7c868adaab870e42cc53b3",
+      "sha256": "699a0d550edd4cc5b2d8fb70f194f608ceef0b169d64971de3dfa7e6a0906da4",
       "composite_score": 0.97
     },
     {
@@ -261,7 +261,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/chaos_lab/pre_chaos_lab_synth_0612b9.synapsdsp_v1.json",
-      "sha256": "9217404c1f933e0437cb068e902f7da187fc4fca5ef12d6a042c01d322d63973",
+      "sha256": "ebe46c2750eb6af40516da3fe8acb46196dfa7a62da08bef9edf4b52ef3d97b9",
       "composite_score": 0.97
     },
     {
@@ -271,7 +271,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/chord_stab/pre_chord_stab_synth_003d89.synapsdsp_v1.json",
-      "sha256": "8ee7e96fd38bd77aded966017835fb503595b60f0af128b0fedbf145683e8fba",
+      "sha256": "32569d93c9f431f577c59d47302c9623dcb3ad22cec3f58603792ae641065634",
       "composite_score": 0.97
     },
     {
@@ -281,7 +281,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/chord_stab/pre_chord_stab_synth_0048cc.synapsdsp_v1.json",
-      "sha256": "8f107222bd141e36dfd6790c21cdfe2774627968ee0ee4a7eb538b50b8909fca",
+      "sha256": "b490cad27dcd7686ab92dae05db3030521441dbe07d86141f37cfb006d5eaa40",
       "composite_score": 0.97
     },
     {
@@ -291,7 +291,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/chrono_drift/pre_chrono_drift_synth_00066d.synapsdsp_v1.json",
-      "sha256": "21cda7bfdd2114d42129d13fdf96d3835b4e00fda308350e3a0a021dc22682ac",
+      "sha256": "50111e5eeac419ebad071eec4d30a4b428b8b0b48edad50060792bff3b7cbc33",
       "composite_score": 0.97
     },
     {
@@ -301,7 +301,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/chrono_drift/pre_chrono_drift_synth_003e97.synapsdsp_v1.json",
-      "sha256": "f9e55d160316163ebb1b0e6d4d3b183a77339a50d03294851f4770cb03c05eb7",
+      "sha256": "abe737cfdb48b28b919f53280afc26aa156bcb5da027dde9b89794f4c22b0b8d",
       "composite_score": 0.97
     },
     {
@@ -311,7 +311,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/cymatics/pre_cymatics_synth_002d3d.synapsdsp_v1.json",
-      "sha256": "4202459406381047c4d255ad0b42bb1ce5b4becc81ad0b5d3689c17dfe9afe1d",
+      "sha256": "efec097a7a0882280f7bff50c467aa7268f0b3d534ec2073b4c0f8ea4a0dad87",
       "composite_score": 0.97
     },
     {
@@ -321,7 +321,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/cymatics/pre_cymatics_synth_0037f3.synapsdsp_v1.json",
-      "sha256": "7a64ac33cba063f6c1195b70d5e1c222bfd3b2f405f5afff89426475b3be8001",
+      "sha256": "bf3c8a13dd005e32ee0875c403c461c08bbe728530846397c17e5fb05264166f",
       "composite_score": 0.97
     },
     {
@@ -331,7 +331,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/daisysp_ladder_bass/pre_daisysp_ladder_bass_synth_035122.synapsdsp_v1.json",
-      "sha256": "5481f9e343f9bb3cbd77b1114d72c316d6787aa4232f4d7ecf4aadf0264e7811",
+      "sha256": "8360564848c27970df942cd0100c77f63d579466b6fb7730ce84038d897d24bd",
       "composite_score": 0.97
     },
     {
@@ -341,7 +341,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/daisysp_ladder_bass/pre_daisysp_ladder_bass_synth_058819.synapsdsp_v1.json",
-      "sha256": "f932f8d871d59a5508389e80cdd5dcd1ac17eded2cd96d86e5664b8d02123f9a",
+      "sha256": "9054c2d0b82a3fca3fe671fb8c5803045c9a6720b92718dea49b5b994cd108dc",
       "composite_score": 0.97
     },
     {
@@ -351,7 +351,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/dark_pad_drone/pre_dark_pad_drone_synth_002fa1.synapsdsp_v1.json",
-      "sha256": "e9e1b17c28370260dfd5db4a99664cd26638a51522505a979bd0759b58a6b248",
+      "sha256": "50897bdd197788167327e08c08f71053f9716720909139560d4b7202dce7cc04",
       "composite_score": 0.97
     },
     {
@@ -361,7 +361,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/dark_pad_drone/pre_dark_pad_drone_synth_004503.synapsdsp_v1.json",
-      "sha256": "363e1afeb96d84dd6669bcefb37db15605485aadb608fdd7aceae13c5f0a2c27",
+      "sha256": "b9ce89e2ad56ea0afedf46716d0b8c2943a37b0fc8f90115b2a1f80d642677eb",
       "composite_score": 0.97
     },
     {
@@ -371,7 +371,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/deep_kick/pre_deep_kick_synth_6c2f1c.synapsdsp_v1.json",
-      "sha256": "c22cc570b918e96db7226c8c9d4c2bcaa4cc309571c1914bdc36e68baaa92f97",
+      "sha256": "b86558ece4ead8b462d01bc2e0256f07ebaa5f5b7b91989ac899274d8ba581a0",
       "composite_score": 0.9204
     },
     {
@@ -381,7 +381,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/deep_kick/pre_deep_kick_synth_958f2d.synapsdsp_v1.json",
-      "sha256": "f596b329dd871d660775367e1e4c50131e219d85e6c46b0e63230488441e1e81",
+      "sha256": "61949ec89411fd6ffa6b24c32aba2c3a44885d17acc3a7866bdbd6a747ab6476",
       "composite_score": 0.9204
     },
     {
@@ -391,7 +391,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/deep_perc/pre_deep_perc_synth_0002ea.synapsdsp_v1.json",
-      "sha256": "0368809d47adfe7a5bf7614bf18fe07e11735dfb92010a1a5af1412c4a44c9f1",
+      "sha256": "a289a22199a45af7f03358b00cf8e8b57374c776149780888feeb5f28c2741a2",
       "composite_score": 0.97
     },
     {
@@ -401,7 +401,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/deep_perc/pre_deep_perc_synth_000dcb.synapsdsp_v1.json",
-      "sha256": "bbf68bd075f930eba308b49c32a702e3c2f49d7499eba49c9b79cfb8b97c126a",
+      "sha256": "6a520c370df2ab62c80f2c1c0faea0a31bc675ee2a8d468a49e8ac0641e2cb1d",
       "composite_score": 0.97
     },
     {
@@ -411,7 +411,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/deep_sub/pre_deep_sub_synth_091ea7.synapsdsp_v1.json",
-      "sha256": "00518fbd79d02a588852c77427710755fe56ac26eb6bf3c567c038707089ca78",
+      "sha256": "c4f83413ca383a5c9871c2a53208116e6820b313765f9c95121c1e39107b3bfd",
       "composite_score": 0.97
     },
     {
@@ -421,7 +421,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/deep_sub/pre_deep_sub_synth_0a9b73.synapsdsp_v1.json",
-      "sha256": "be5560eb1a1af7879a197e6dd1450428b863782a55d2ee0f14156a90912d21c6",
+      "sha256": "7ab118fb0ed287d48446fcbe68edb5cccef0282cbd3ba825b32accc963ee36e0",
       "composite_score": 0.97
     },
     {
@@ -431,7 +431,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/dub_chord/pre_dub_chord_synth_000318.synapsdsp_v1.json",
-      "sha256": "6288b4c804ec8542fe3a042b579a5706e65c4ef60b79ea52bf2754ba772f2fd4",
+      "sha256": "791d407d2b9b35e6f3c9c1a2b19043514e82047f534be97e7c19fe9e5fe05b45",
       "composite_score": 0.97
     },
     {
@@ -441,7 +441,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/dub_chord/pre_dub_chord_synth_004cc0.synapsdsp_v1.json",
-      "sha256": "fdd5e4842d961708327566c2c0c1864b9a56084ac4fe0db36393048dfaa1d91d",
+      "sha256": "fa96974d803a69c99adb187476183542dcec6e8995d49bf46c2b7de967c34ecb",
       "composite_score": 0.97
     },
     {
@@ -451,7 +451,7 @@
       "role": "kick",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/dub_kick_engine/pre_dub_kick_engine_kick_00567a.synapsdsp_v1.json",
-      "sha256": "b3899ec03f0d8aa9710c3a389388f4b6ec4e432293b7e5262c5151273cd25d79",
+      "sha256": "1edcc15e448c6c8baa48b955c961ed6b4524afa35ed1c9cc23648dbaa3b84e5f",
       "composite_score": 0.97
     },
     {
@@ -461,7 +461,7 @@
       "role": "kick",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/dub_kick_engine/pre_dub_kick_engine_kick_00618b.synapsdsp_v1.json",
-      "sha256": "4194056e8b405002d5daa2875628db76da8260b837d2c0add9e68ef5c4ed8d31",
+      "sha256": "62ea7cdc420f3036a8a53bf09de5d004a7f66bd8b76e241ce72cd4ead736ed6b",
       "composite_score": 0.97
     },
     {
@@ -471,7 +471,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/dub_siren/pre_dub_siren_synth_000385.synapsdsp_v1.json",
-      "sha256": "fc50066b0844e3fe4876c3a9771dbfd93578298ff86a775e77d283a7297745ac",
+      "sha256": "f6daf0e68f0a00aef4a01238817e4ade231d9819b3e9df88bd49bf0dd2f75b3f",
       "composite_score": 0.97
     },
     {
@@ -481,7 +481,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/dub_siren/pre_dub_siren_synth_0014d8.synapsdsp_v1.json",
-      "sha256": "b8c57d2a4472a394a9bc80c3185ba34609dfc9fdeac2ca858eb5cb6448ef794f",
+      "sha256": "f35506554a52e455839fd2a31eb0173a627215ab4d7a1c65010ff332df7381b2",
       "composite_score": 0.97
     },
     {
@@ -491,7 +491,7 @@
       "role": "snare",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/dub_snare_engine/pre_dub_snare_engine_snare_1180ca.synapsdsp_v1.json",
-      "sha256": "116cb7c2680430557cf54e9e1de4417619837e3832379f961bcc6fc75f7bbaa8",
+      "sha256": "5c2d0fe29edf9d1186f57ca4cadba908a7bfd6f80249ec396ba36bc589363201",
       "composite_score": 0.97
     },
     {
@@ -501,7 +501,7 @@
       "role": "snare",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/dub_snare_engine/pre_dub_snare_engine_snare_17f67c.synapsdsp_v1.json",
-      "sha256": "9f615b124f93090a7a8133885011141fff9c700e284ce62fb6351a125f6756a0",
+      "sha256": "67dd22f5f697114919fa39b3b5c86f57d58185ed262f9668015d4f5ea1279e9f",
       "composite_score": 0.97
     },
     {
@@ -511,7 +511,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/dub_stab_chord/pre_dub_stab_chord_synth_02dfe7.synapsdsp_v1.json",
-      "sha256": "872d9cf605abc4ae2a3abbc0039610966244744cbc0d4972d31dea25a0efdc91",
+      "sha256": "251d75ae54e68a7bd6771b2ff0fcbc15b4d256981ce973354f2c24ea4298a662",
       "composite_score": 0.9054
     },
     {
@@ -521,7 +521,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/dub_stab_chord/pre_dub_stab_chord_synth_044acf.synapsdsp_v1.json",
-      "sha256": "fad9869efbb3b1d402276f747fab5610c0eb9611185a1e1af566d1c8aa80e655",
+      "sha256": "f2184570c6564a30b961fa48ceaadb8bc529c437cfd37a297ddbed286e99392d",
       "composite_score": 0.9054
     },
     {
@@ -531,7 +531,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/electronic/pre_electronic_synth_000eab.synapsdsp_v1.json",
-      "sha256": "b3d16d9ce0d070e2e29289a420b8081ea1f8dc0755afecdaf5b9cca817ddba41",
+      "sha256": "1d134f4f988da3f52ce0cb652149c6dd273eef5109b0d73dc1d9e9da660f85e1",
       "composite_score": 0.97
     },
     {
@@ -541,7 +541,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/electronic/pre_electronic_synth_00185a.synapsdsp_v1.json",
-      "sha256": "e38e99d309e8e4181ea66894c43d2713976418f77897af69950d960462a28b19",
+      "sha256": "6207c8e39c83215ec5e8be10d06f55fe083b101450a63e3a119d8534dcf8ce8f",
       "composite_score": 0.97
     },
     {
@@ -551,7 +551,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/elektro_statik/pre_elektro_statik_synth_000d6f.synapsdsp_v1.json",
-      "sha256": "48204b9c5d50acd47e3a6fd372e23971b4f9a86ba27188729b8844dd9ef773ea",
+      "sha256": "7063ffed78b1204fd488ea13de0471a0b8a2e0facd54f3a0c6dbe8e7e239ac4d",
       "composite_score": 0.97
     },
     {
@@ -561,7 +561,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/elektro_statik/pre_elektro_statik_synth_001988.synapsdsp_v1.json",
-      "sha256": "2913325e0c20d570ab63de92576686cab77836eadac8b3cbbee7686eb0b0bedb",
+      "sha256": "ba00849243fb00aeefff25a75862bfdd996ab9d02d9f2396c17bf9dbf11a743e",
       "composite_score": 0.97
     },
     {
@@ -571,7 +571,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/ferrofluid/pre_ferrofluid_synth_000562.synapsdsp_v1.json",
-      "sha256": "3379b0b9f085637bdf92285ad72d9dc99f1ad283980a9bb43cd4773f6e6f35ff",
+      "sha256": "7d16814a2de4e442851e47a46373930661ca86b9f1fb89ce166995b6c1f33221",
       "composite_score": 0.97
     },
     {
@@ -581,7 +581,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/ferrofluid/pre_ferrofluid_synth_002df7.synapsdsp_v1.json",
-      "sha256": "7a4e547964a288830e026f92a1851d6210a6843120b56934c19647fe3c8a1fbd",
+      "sha256": "031d40382935a5e804d1ed33b7280a2d5a7b6a8be66d1c6c1a301a5a5b115108",
       "composite_score": 0.97
     },
     {
@@ -591,7 +591,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/fm_blip/pre_fm_blip_synth_0003d8.synapsdsp_v1.json",
-      "sha256": "c8f9f9ad2f2366824c1ffa98bd1ff5a0008541613a7790b71891365eb90d3383",
+      "sha256": "6d74a9fa52c3199da4d30508589924445975b5e5966730570fb58a3f6e3afb34",
       "composite_score": 0.97
     },
     {
@@ -601,7 +601,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/fm_blip/pre_fm_blip_synth_001891.synapsdsp_v1.json",
-      "sha256": "15c4e98f0ce6232a105aa28fc12e0558ef8f5da16177302c210303f6f2f486f4",
+      "sha256": "c5f0a44cd5a0f2c313dcab958bd2f5d7d53e35eb470f85ac0d824439cd342bd8",
       "composite_score": 0.97
     },
     {
@@ -611,7 +611,7 @@
       "role": "chord",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/formant_choir_dub/pre_formant_choir_dub_chord_00187b.synapsdsp_v1.json",
-      "sha256": "b5f988338254a038b9db4051c6f1e12df039fcdc0e5f2b0473027ee99e422da1",
+      "sha256": "fe36ebe1533eff8870e82c14e794e26c1a20210d2416f4ab5f131a24e208041c",
       "composite_score": 0.97
     },
     {
@@ -621,7 +621,7 @@
       "role": "chord",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/formant_choir_dub/pre_formant_choir_dub_chord_002031.synapsdsp_v1.json",
-      "sha256": "5b97b7cd3e11474e4b088940692c8be4051c25b54c9dacc76ffa7f9b042e44d7",
+      "sha256": "8963a8380788238791bfa5c33454098fd83d95f8d0ee40dbc16f880f26e0b214",
       "composite_score": 0.97
     },
     {
@@ -631,7 +631,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/formant_pad_lead/pre_formant_pad_lead_synth_018cc7.synapsdsp_v1.json",
-      "sha256": "119e97cc717881d7be7f7ddc7d4817e4b6783bce98e3038f9e96cac21939e00d",
+      "sha256": "76da1b9c5d14d2aed348ac416f0bebb9709cd59ffd2108ac859cd7ef6b32e49f",
       "composite_score": 0.97
     },
     {
@@ -641,7 +641,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/formant_pad_lead/pre_formant_pad_lead_synth_07025f.synapsdsp_v1.json",
-      "sha256": "2d0f2ada8feb9d9814ff3123ff5c3d1a88b3056b6fa15236bedee1e787918772",
+      "sha256": "fbab8ec3f1dba39924296f652da7348c1bcc66286560cccb4286fcae9ad9c272",
       "composite_score": 0.97
     },
     {
@@ -651,7 +651,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/glacier/pre_glacier_synth_000698.synapsdsp_v1.json",
-      "sha256": "bd61859fc9ffb6f8a849f5aaf62883185a1022e5d52417feb5ef47d216a4ba84",
+      "sha256": "b35523d84796c03c287911213a1188bd7a460f3f1914b25234ac7cd5bb055dfe",
       "composite_score": 0.97
     },
     {
@@ -661,7 +661,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/glacier/pre_glacier_synth_000f27.synapsdsp_v1.json",
-      "sha256": "14d1a8dfcaf59325519ed7e553b9746edd5b96eabdca34862e00953e1a3e8512",
+      "sha256": "10d34c277c99397a63ff7115056ea8e6eb7ecbe385c0939d3889cbee7a4a8ce8",
       "composite_score": 0.97
     },
     {
@@ -671,7 +671,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/glitch/pre_glitch_synth_009b06.synapsdsp_v1.json",
-      "sha256": "86755550b95abf18e87a1f1d4643a0c5f5a98cd60c2384f35a3f67c5df52e9c6",
+      "sha256": "f09b1a3a087dccf3961754f4a3f9ad74f3559d5e1609b836dfc8ce7bb0943233",
       "composite_score": 0.97
     },
     {
@@ -681,7 +681,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/glitch/pre_glitch_synth_00b238.synapsdsp_v1.json",
-      "sha256": "f08d23e4e78b524665ec5a04a72a55ae68ded0de1037195f59d18cac1c82bfd2",
+      "sha256": "f30ec1fa35c27785b681452d4dcade6b75bde53d580864f2bcd5e1e0821719c9",
       "composite_score": 0.97
     },
     {
@@ -691,7 +691,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/granular_cloud/pre_granular_cloud_synth_0006b7.synapsdsp_v1.json",
-      "sha256": "102f9f73c2a62723be469deb0a011a41a76cbd63bb6b6c0ae3230e86ac735576",
+      "sha256": "0044da4abb995624364bb65bc6388562204a6a631b8ef0dfd72e73dc1cbe0e49",
       "composite_score": 0.97
     },
     {
@@ -701,7 +701,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/granular_cloud/pre_granular_cloud_synth_000c97.synapsdsp_v1.json",
-      "sha256": "3f18d521360f23c43ef3c8a1acd805b0eb1f027877a7fe08435ce796015dad96",
+      "sha256": "069af6e4ad0180244b9a86ff3cd451a51de4a3dceb7e6c83d68f206ea5c9afdc",
       "composite_score": 0.97
     },
     {
@@ -711,7 +711,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/hydro_akustik/pre_hydro_akustik_synth_0006e5.synapsdsp_v1.json",
-      "sha256": "c4bf9dd88f03c41d5a8d71d6e1a72ad080e5720ecc59080ee951c2e27edae10f",
+      "sha256": "f6b875dfaae613dc42e5a50d8f9593db21c9d13a051fc57b9577d8f85b3879e1",
       "composite_score": 0.97
     },
     {
@@ -721,7 +721,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/hydro_akustik/pre_hydro_akustik_synth_000bf2.synapsdsp_v1.json",
-      "sha256": "0e15afa8cc9b8a8af31e4a504952b0ff1c36a2f6a63b42ef4a7a9d20736de0a0",
+      "sha256": "f48416d12e233363530ca47d369b0bd875b43599275883ff52ff3c30cd5a61c5",
       "composite_score": 0.97
     },
     {
@@ -731,7 +731,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/hypnotic_arp/pre_hypnotic_arp_synth_00038a.synapsdsp_v1.json",
-      "sha256": "53d299000a301fecc64b58480eaa16a2175e0beb860d003581b654ad207ca1d6",
+      "sha256": "59bfd92c61896db466021dcdf89e11227efef6547d96a0803100f217992d1da0",
       "composite_score": 0.97
     },
     {
@@ -741,7 +741,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/hypnotic_arp/pre_hypnotic_arp_synth_000d90.synapsdsp_v1.json",
-      "sha256": "e3137c67023877af547c2b64e02480086a4c9efd0f4ee5da683d98e6bed5b80f",
+      "sha256": "fda22bedc5b9584c432aa21898e7dc99d486326c754f1c45198eee819d501d01",
       "composite_score": 0.97
     },
     {
@@ -751,7 +751,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/jungle/pre_jungle_synth_8c82a2.synapsdsp_v1.json",
-      "sha256": "afc44be93c38149099b280fcb520f1d1ce9658cfce51dbabdc760c375463012f",
+      "sha256": "fe84e992cd772123060656e9f2ca4c03b61da5761fb7135ca8832593bf23f2b1",
       "composite_score": 0.962
     },
     {
@@ -761,7 +761,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/jungle/pre_jungle_synth_72ee49.synapsdsp_v1.json",
-      "sha256": "d9135c32cbfdf73e504ae6d289dfe090f2aec9c5937758fea58908ca34e7b3be",
+      "sha256": "3014950d85e9904a87f8f3a7502a2903bb425fe193cc6c10ec0d5c386b97bec0",
       "composite_score": 0.9596
     },
     {
@@ -771,7 +771,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/kaskaden_impuls/pre_kaskaden_impuls_synth_00027a.synapsdsp_v1.json",
-      "sha256": "9244988ec7165f268c33f3eb3422e0a1cc4c08fd208d170b04f1220c64efd4de",
+      "sha256": "282cabda76739bccc394304820171e0cebafd9d683469aa5661ca6887b8d2871",
       "composite_score": 0.97
     },
     {
@@ -781,7 +781,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/kaskaden_impuls/pre_kaskaden_impuls_synth_0005f3.synapsdsp_v1.json",
-      "sha256": "f4eaf04efda77c1a12bd264bfbe7f8bfd034b3218fbd44011ff8d45bd37f4558",
+      "sha256": "e4d053c35f03d836eb2d6c01efc5f62dd7c721479abed435a26d8dfc8e89c56f",
       "composite_score": 0.97
     },
     {
@@ -791,7 +791,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/koch_kante/pre_koch_kante_synth_00097b.synapsdsp_v1.json",
-      "sha256": "4795955b7e9bbbaaeda91de052219c8eed38b3f0d778e2926f7784aab31b8244",
+      "sha256": "c5806ed788179488bc76188aabc88b48002dad4dd3a1e3057320a68aa206dfa0",
       "composite_score": 0.97
     },
     {
@@ -801,7 +801,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/koch_kante/pre_koch_kante_synth_000d8c.synapsdsp_v1.json",
-      "sha256": "955678410bab717c2cc01fa56c033797a1c9b0c1e3226d8a7d47f3d7ef608428",
+      "sha256": "98f1cf27f6066ceff7e0559ff2c1794af57347fd48d8205d833649fbaaa5adf6",
       "composite_score": 0.97
     },
     {
@@ -811,7 +811,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/kryo_glas/pre_kryo_glas_synth_00008c.synapsdsp_v1.json",
-      "sha256": "05f78e60f25bbda3434a6dbed8db9f599bcd1681eab7d294bcea872c9525e3c5",
+      "sha256": "b4489e31392233dbda2502de90eee2ae4c4f6407e31d966c6363d2554c5d9dc2",
       "composite_score": 0.97
     },
     {
@@ -821,7 +821,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/kryo_glas/pre_kryo_glas_synth_008f2d.synapsdsp_v1.json",
-      "sha256": "e2cb5bd64047e0b263fbe9a5be10cc24aaf72176a9e2001e7a67c35552feb2b1",
+      "sha256": "1f0e5f41141e9dff0e1a215f825631096cab97a5d75579d07678de697939c34f",
       "composite_score": 0.97
     },
     {
@@ -831,7 +831,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/leafs/pre_leafs_synth_76fc5a.synapsdsp_v1.json",
-      "sha256": "2dbd760bb10033f9a52487e318602f38a4a1a1e8e321f4b88c1ec8f8c3f6cc53",
+      "sha256": "35ce708022175cf8a0c87ca1f1544f591341c2765e936aa84ed987bda64f5f39",
       "composite_score": 0.988
     },
     {
@@ -841,7 +841,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/leafs/pre_leafs_synth_dd9b43.synapsdsp_v1.json",
-      "sha256": "0f3049a9b27c6088445386a57f858de3256248732fd3cdf8ffebb9f1fba5f143",
+      "sha256": "9a647324d244391459d509d19784830c7cf921ab8cc4df0186a16ca8762616ad",
       "composite_score": 0.986
     },
     {
@@ -851,7 +851,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/lorenz_rauschen/pre_lorenz_rauschen_synth_000658.synapsdsp_v1.json",
-      "sha256": "1ff77cfe59bb5cc143e017d2eaa3c2176f323995beea27af2d3051c40aa60eaa",
+      "sha256": "03bb2cb1f7a3b0891a214e50753cef1c05a87e5e24ea876d8df3390859af3da6",
       "composite_score": 0.97
     },
     {
@@ -861,7 +861,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/lorenz_rauschen/pre_lorenz_rauschen_synth_0016cc.synapsdsp_v1.json",
-      "sha256": "52d0c36f540aeb8063523afeb3819daea484a5ff7354aa6560beb7208bda4cd3",
+      "sha256": "65d49dab8d29653c2df196a7895cdec31e21161476e577a7050a523cdcba1ed6",
       "composite_score": 0.97
     },
     {
@@ -871,7 +871,7 @@
       "role": "bass",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/lorenz_sub/pre_lorenz_sub_bass_000ac4.synapsdsp_v1.json",
-      "sha256": "ff02ebee496e1cebbd4af364677e9e44517603d35e3d1dfc83764ab4b7af104e",
+      "sha256": "c4b6b0290df93f059b8b1e29e774522e540289c880896bf324f8fc17fc78d3ff",
       "composite_score": 0.97
     },
     {
@@ -881,7 +881,7 @@
       "role": "bass",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/lorenz_sub/pre_lorenz_sub_bass_001134.synapsdsp_v1.json",
-      "sha256": "a3bcd361d098a773b6e4222229f70327a681ce47ce14818d529968ae3a581ef3",
+      "sha256": "f7994c99497b0114c88cc73ad6bbb05d03bc527c82e5cf197fd1f12c2d34f2a4",
       "composite_score": 0.97
     },
     {
@@ -891,7 +891,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/magma/pre_magma_synth_006a2a.synapsdsp_v1.json",
-      "sha256": "c23197edcef66a948dbece6e90c77438cfd5440750a237e8bb7d60704c6943a0",
+      "sha256": "c1758c9c31cb825d9e46abe9ade6bef9610abd2f0741934671984cd90478e8fd",
       "composite_score": 0.97
     },
     {
@@ -901,7 +901,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/magma/pre_magma_synth_00bb10.synapsdsp_v1.json",
-      "sha256": "09c23caa973a289b21f69ac9496a5fa0649373b7f55363be11427d1f5fd178e9",
+      "sha256": "6eec500d31ac38860b84e8af7d0a0e4573ba9d95016da794edf434fccdb42ff5",
       "composite_score": 0.97
     },
     {
@@ -911,7 +911,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/magnetband/pre_magnetband_synth_001937.synapsdsp_v1.json",
-      "sha256": "f9b51fd0255246702fc1e715fa2848357f04d9123f4dcdc2d968f28c35e505f0",
+      "sha256": "5f6473efa425a3415c53d6aeee151c08cf530848bb7fb719aeacc51c4a31b7da",
       "composite_score": 0.97
     },
     {
@@ -921,7 +921,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/magnetband/pre_magnetband_synth_001c8f.synapsdsp_v1.json",
-      "sha256": "3c6ce671f25da35c7926930bf7b7760c131b2a8f4a5f9a21cc1d148b4422ed09",
+      "sha256": "7b6fa1b117aabdd51b65787467beb7811ae058df6346efca3cc7b7bed6fda87e",
       "composite_score": 0.97
     },
     {
@@ -931,7 +931,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mandel_orbit/pre_mandel_orbit_synth_00146a.synapsdsp_v1.json",
-      "sha256": "6641fc4c228b38d11a75dd26b11331d04234e59257e8e2adef7eb1a25d16b087",
+      "sha256": "e64fb5ffbb58993966765bca8674b0ef3424b958e285565b08b561b9c742b446",
       "composite_score": 0.97
     },
     {
@@ -941,7 +941,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mandel_orbit/pre_mandel_orbit_synth_0051b4.synapsdsp_v1.json",
-      "sha256": "9d73d60514db07cafa062a89d58333dda17dd188120fe6169499499518e33165",
+      "sha256": "602e7599a82b76fb421ad058dff18059bb65e54660e6b244d9bd4b15fd8742dc",
       "composite_score": 0.97
     },
     {
@@ -951,7 +951,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mechanica/pre_mechanica_synth_63e594.synapsdsp_v1.json",
-      "sha256": "e70556816b50fdc68b6ad09178c5a265d66e8f8cce99703aeb987337b16ca6c2",
+      "sha256": "9bf4d3d0fd30f37bc2001a7c6bde60e91b311f9ca3eb327d716761e763ed8404",
       "composite_score": 0.954
     },
     {
@@ -961,7 +961,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mechanica/pre_mechanica_synth_e64b98.synapsdsp_v1.json",
-      "sha256": "67a2045f66e22d707028dd6695c17ad41e4c8b4a2201ae11bfa7fb07f62ecd42",
+      "sha256": "58b71b954bea0411ce75480152ef2aa3fadb28d05185b5b6c0c35e52eff5a41a",
       "composite_score": 0.9526
     },
     {
@@ -971,7 +971,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/membran_feld/pre_membran_feld_synth_01566c.synapsdsp_v1.json",
-      "sha256": "e4827e90dbb9df37fd26ce337ebe0783cdb43b435bbc31876fe3c54cf1910ea1",
+      "sha256": "7f44231d748321911e52cd7033621263a850bff5ab5a258f7ee592f72a33c1d7",
       "composite_score": 0.97
     },
     {
@@ -981,7 +981,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/membran_feld/pre_membran_feld_synth_01a0b7.synapsdsp_v1.json",
-      "sha256": "c36f0fd5d1c3501a5ce4f4d0e6e8ef121c85ffc234441922b634a664710fc1dd",
+      "sha256": "15d6c246a13e4aa83eec2e37a13886d8cbd33694fb5d676f6cc88c7ffc5fa428",
       "composite_score": 0.97
     },
     {
@@ -991,7 +991,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/metal_perc/pre_metal_perc_synth_00201a.synapsdsp_v1.json",
-      "sha256": "5711ed546872c8657df5b5e227d733b2e9e3bcffa73df4dfda047bd1d7c49970",
+      "sha256": "4600b48e88bb62d9e00769136e61aff19db84fcb401151f473fea026b7abfadc",
       "composite_score": 0.97
     },
     {
@@ -1001,7 +1001,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/metal_perc/pre_metal_perc_synth_00245c.synapsdsp_v1.json",
-      "sha256": "7fd3afdf0cd7fa94e3a5ec5a44682ad9657026bfd373334fcb90fed04fa99250",
+      "sha256": "e9d44c50593c5b30a69c9f20745b91708e24c3455c00dbd8803fd19e0daf602c",
       "composite_score": 0.97
     },
     {
@@ -1011,7 +1011,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/metallic_fm_bell/pre_metallic_fm_bell_synth_0035ab.synapsdsp_v1.json",
-      "sha256": "c393957fcc6687b2ed1846538a68cd3e119f8c3c60979b89d838863db2a5c309",
+      "sha256": "35c4864085e1acc6713df309f381e0597026eb3d533e42aff01fe7a9016cfdb1",
       "composite_score": 0.97
     },
     {
@@ -1021,7 +1021,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/metallic_fm_bell/pre_metallic_fm_bell_synth_088da2.synapsdsp_v1.json",
-      "sha256": "13f2c3652e74a6a7efbe986b35b1a4137162f47cdc8be1439adb010d9734482c",
+      "sha256": "6181cdb9f91809fb1afa6b41da4a67478621ad61ea7e104a342efc499b2fd8f4",
       "composite_score": 0.97
     },
     {
@@ -1031,7 +1031,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mi_braids/pre_mi_braids_synth_008230.synapsdsp_v1.json",
-      "sha256": "008a2b3bf62dc122988f40632764e0bb9d374c2fd670e4d6addb84d2b503495a",
+      "sha256": "1e50af7370c46fbd6788b0a96c38c5183a43281d0f96e2d9857e6de72ee9137a",
       "composite_score": 0.97
     },
     {
@@ -1041,7 +1041,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mi_braids/pre_mi_braids_synth_013069.synapsdsp_v1.json",
-      "sha256": "2fcc89e24ee162a6b694be978a6b73017ed6b6be5d61ba74535c8705a86c0482",
+      "sha256": "470cf07112f6ba6defeddcd1fc61ff85c93d5177216e16bec9265f367f13a056",
       "composite_score": 0.97
     },
     {
@@ -1051,7 +1051,7 @@
       "role": "pattern",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mi_grids/pre_mi_grids_pattern_044f88.synapsdsp_v1.json",
-      "sha256": "b35a135232ef18bde1c34122f6bd5837e03c305a9b42b9efa7ce4e491146887c",
+      "sha256": "b35a1dcab3ee912a0a961e3a285db7d31108e29852438191839e549a5d552671",
       "composite_score": 0.907
     },
     {
@@ -1061,7 +1061,7 @@
       "role": "pattern",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mi_grids/pre_mi_grids_pattern_0909d4.synapsdsp_v1.json",
-      "sha256": "116fa125c17683a18e4692d373a851bcffeec8c8c1dc02a3a5e4daa5f04eb00e",
+      "sha256": "3bf020b4f789c8af52d7d4b3bf80ba0ef246558316dede1adcb931661c400d44",
       "composite_score": 0.907
     },
     {
@@ -1071,7 +1071,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mi_marbles/pre_mi_marbles_synth_051b29.synapsdsp_v1.json",
-      "sha256": "baba114911cb3d9ffb742a05d7c1a878711604b5547f69e3681d00482ae32634",
+      "sha256": "02a19efd42b2167a71e90c855d80a46a336057a27154ed1b1f7c6d6e604fa44f",
       "composite_score": 0.97
     },
     {
@@ -1081,7 +1081,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mi_marbles/pre_mi_marbles_synth_0599f1.synapsdsp_v1.json",
-      "sha256": "473ce7dfc41964415500b35b178b0df7cb75dfaba2524c1e5e9e38ee8fcb7872",
+      "sha256": "c9da73959f954addc552c0f6ad88fcd3724989e8c0e0ad2eda3b77ddc87af6f9",
       "composite_score": 0.97
     },
     {
@@ -1091,7 +1091,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mi_plaits/pre_mi_plaits_synth_05c413.synapsdsp_v1.json",
-      "sha256": "f15613a111f3f0b72167721e2fb19a415599437989a37e2aec4370bdae499786",
+      "sha256": "af6e802277758b577f0f9dd084d51aece3829a535d458f21e4d447fd0455d20d",
       "composite_score": 0.97
     },
     {
@@ -1101,7 +1101,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mi_plaits/pre_mi_plaits_synth_060665.synapsdsp_v1.json",
-      "sha256": "30d4db65d29909438726291a46c9080a3ea70eb32bf4e11f279f74a151ac89d5",
+      "sha256": "79ff1b28218e60d67ad6e381ac0ae53d5abf3ed957fb51dc2e764b5fbcb5c0a6",
       "composite_score": 0.97
     },
     {
@@ -1111,7 +1111,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mi_tides/pre_mi_tides_synth_06c0e0.synapsdsp_v1.json",
-      "sha256": "be111baa542e56f422bd0148bb651675e519aed5929d4bc150198d1fe495cd41",
+      "sha256": "78fd8f21f309c7082b412720564c4aa7d21fcbc009c5e195b6557eece2870ed8",
       "composite_score": 0.9096
     },
     {
@@ -1121,7 +1121,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mi_tides/pre_mi_tides_synth_08bc42.synapsdsp_v1.json",
-      "sha256": "378d02756491da22ea505c8d3a8765d549c829c24cd395e40ad9539866acbcb6",
+      "sha256": "334b1a183842d3ae784bbdd830bd4f51cd31c89433fcb35536288f0a24c4df92",
       "composite_score": 0.9096
     },
     {
@@ -1131,7 +1131,7 @@
       "role": "hat",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/minimal_hat_engine/pre_minimal_hat_engine_hat_653da8.synapsdsp_v1.json",
-      "sha256": "1b3aec3c964244b6516c5d47aa74cdc3ac347d3a10117e49b53f9b97e2e0da43",
+      "sha256": "ab522586817f66f0ec9248a44bc57265be370399c9f7fbc092a526e9792e0a8d",
       "composite_score": 0.9648
     },
     {
@@ -1141,7 +1141,7 @@
       "role": "hat",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/minimal_hat_engine/pre_minimal_hat_engine_hat_c3ab72.synapsdsp_v1.json",
-      "sha256": "85d27da9faa39e5190ef24e7895075f9d59be42dff1b771e8dcac4fc33c79d3a",
+      "sha256": "30acac0d3d1ae4c1362485b5ffaefd3869ef87dcca178efb41c8aeed9e72ee02",
       "composite_score": 0.9592
     },
     {
@@ -1151,7 +1151,7 @@
       "role": "kick",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/minimal_kick_engine/pre_minimal_kick_engine_kick_0e24d1.synapsdsp_v1.json",
-      "sha256": "6cc951ee6565534fb657fa2209d6d32eaeb54deea6b5f7e0615a1b856ca7b7ac",
+      "sha256": "f578dfbecfc911cd23011feaf25786428bee68e01ee6ad30b7add566218f633d",
       "composite_score": 0.928
     },
     {
@@ -1161,7 +1161,7 @@
       "role": "kick",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/minimal_kick_engine/pre_minimal_kick_engine_kick_12a03e.synapsdsp_v1.json",
-      "sha256": "df55088b1b04b61882de8841aca6d6544c99a770dde4d3865f1891cb8e870f50",
+      "sha256": "cb5343c3a7bf32a5b9ff003e2d5e1234f4e8762e329df9ca9cd648dca3ee0ee1",
       "composite_score": 0.928
     },
     {
@@ -1171,7 +1171,7 @@
       "role": "perc",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/modal_rim_knock/pre_modal_rim_knock_perc_001465.synapsdsp_v1.json",
-      "sha256": "4106ac2b89f530a203d32df6a908e1955221cd69397a56e738d09551eeb92251",
+      "sha256": "53c7c673e564c9113a47c0c7229b4dce3e91207b938a37b74a7c2ce2a985078e",
       "composite_score": 0.97
     },
     {
@@ -1181,7 +1181,7 @@
       "role": "perc",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/modal_rim_knock/pre_modal_rim_knock_perc_021922.synapsdsp_v1.json",
-      "sha256": "926fa18a90eeb4c7a06425426e0fc3c8298b150843242f44ff3ca8b0b6dec2c6",
+      "sha256": "79e55798b536817458c1b3ebd49ce6d64a407a808a312fd453a1e166b4ee6623",
       "composite_score": 0.97
     },
     {
@@ -1191,7 +1191,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mycelium/pre_mycelium_synth_0136d7.synapsdsp_v1.json",
-      "sha256": "d3af870405f8dc6782f758fac21fb3ee48ae579690a1d9c6b397df0fbd5c6b2a",
+      "sha256": "42f2cff28066b2b52a8ad8b392781c4de59e729947aa33b20fcf1a3d814ec25d",
       "composite_score": 0.97
     },
     {
@@ -1201,7 +1201,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/mycelium/pre_mycelium_synth_018ab2.synapsdsp_v1.json",
-      "sha256": "de0b4464511f11e904f5d2ecc8340f4721ffe41c42975a0ffca67c2b727d101d",
+      "sha256": "4d5d63b4f37502618ce761dab0d04c7da6ebfc2ab384375cfdbd5da6093ebdb1",
       "composite_score": 0.97
     },
     {
@@ -1211,7 +1211,7 @@
       "role": "perc",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/navier_vortex/pre_navier_vortex_perc_00db2e.synapsdsp_v1.json",
-      "sha256": "f54f37771bbbf2287de2588a67939d7105f0d1e19339813025c838d3e4afb69b",
+      "sha256": "63512170bfea07d00e77f8401a8df7ac5410011ce5f5a317e88c10db3f7609dc",
       "composite_score": 0.97
     },
     {
@@ -1221,7 +1221,7 @@
       "role": "perc",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/navier_vortex/pre_navier_vortex_perc_029a6b.synapsdsp_v1.json",
-      "sha256": "0de6823e9332fab16cf92d9dbe4e3d80c4ae23c8873b8d84723e905fcbcb22f5",
+      "sha256": "e97a9eff06962e3dc64a7a4c40b4b957cab8f8664688736c0f8b789261121eae",
       "composite_score": 0.97
     },
     {
@@ -1231,7 +1231,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/noise_texture/pre_noise_texture_synth_000bbd.synapsdsp_v1.json",
-      "sha256": "204cbd21945ff2376811395f81b90c000ae2a789c2d8cd04bc29d8d439b119da",
+      "sha256": "b735aac8ae150e2d685135575c04d671c8bc13340d905778b33b3a4cd0697722",
       "composite_score": 0.97
     },
     {
@@ -1241,7 +1241,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/noise_texture/pre_noise_texture_synth_000c25.synapsdsp_v1.json",
-      "sha256": "22bddfdaad27c3dea23c42675927fa1aeefe17edd885139186d3e0a87dfb0710",
+      "sha256": "feba6fc47a8fc04b1f1f70d43ef523cb4bd144903a168ae89232886c92f12d96",
       "composite_score": 0.97
     },
     {
@@ -1251,7 +1251,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/octomolar/pre_octomolar_synth_0033ea.synapsdsp_v1.json",
-      "sha256": "413eaaacbbde62e61358fe7a10212e81519b244bb4a19233bf2f23fad1771262",
+      "sha256": "ee200be29c7662394c4fd71127bdadbcb517dc6cb482036605b396d2e32eda4c",
       "composite_score": 0.97
     },
     {
@@ -1261,7 +1261,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/octomolar/pre_octomolar_synth_0077b4.synapsdsp_v1.json",
-      "sha256": "dcb49744a600fdabac453655e7d645833fc47bf9ec7ac66a88ebd409c64a4e8c",
+      "sha256": "07e897006f3647e16d9dbb4d7a90f8b16411fcdbc72ecd6cc55f3c246134000a",
       "composite_score": 0.97
     },
     {
@@ -1271,7 +1271,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/phasor_field/pre_phasor_field_synth_001d16.synapsdsp_v1.json",
-      "sha256": "48768561eb8426b949c84ff5940a3edd9737dd5c6aff2a08764b766eec00f283",
+      "sha256": "a2c656cf67fa41bc4c1ef08fe7fb964724a65656df7f50fda2cd2348451bed99",
       "composite_score": 0.97
     },
     {
@@ -1281,7 +1281,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/phasor_field/pre_phasor_field_synth_0023b2.synapsdsp_v1.json",
-      "sha256": "477ed451267ba95bf100a09e9614b2b9c723020207d25cc976a5fb948b2644c7",
+      "sha256": "c63d3dbc4c745e75b28ba5bd9d9e9e32aab524c3d09ec38d0265e9b62466a4b3",
       "composite_score": 0.97
     },
     {
@@ -1291,7 +1291,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/plaits_voice/pre_plaits_voice_synth_0047c5.synapsdsp_v1.json",
-      "sha256": "63123c4a3ea33bf19fe90ae99d0b792b63d0d4efe986356b1807fa8b3eb8ba37",
+      "sha256": "8ca875e048bfcf8f7bc50e0d7718c2d1668d6a10ab6a467ee0b96e25ceba463a",
       "composite_score": 0.97
     },
     {
@@ -1301,7 +1301,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/plaits_voice/pre_plaits_voice_synth_007143.synapsdsp_v1.json",
-      "sha256": "76058a46816c1d5713ece355501024431251542a0fd73843c24a635ab577092b",
+      "sha256": "d453485b118e9d6233b3338ea5ba5c3c26eaa5828003fa379a40c8211a8c0bfd",
       "composite_score": 0.97
     },
     {
@@ -1311,7 +1311,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/planet/pre_planet_synth_004ef5.synapsdsp_v1.json",
-      "sha256": "3877d2553052a40e0d56d2a5edda03698b25fd46ecf48bc764343e26c15b43af",
+      "sha256": "fd68627917325f856a42729fa21c88bb14e1e9d7833890ab9840b808c66c3b23",
       "composite_score": 0.97
     },
     {
@@ -1321,7 +1321,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/planet/pre_planet_synth_007fb8.synapsdsp_v1.json",
-      "sha256": "ddeb7f8bc70196a286e69be32af39103cc5e5cddf349af5ff805d1e6fe509b13",
+      "sha256": "fb3df22d56945129d486e337b37ce018e583a9a8f8976edd8c377b929a65396e",
       "composite_score": 0.97
     },
     {
@@ -1331,7 +1331,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/planetensynth/pre_planetensynth_synth_008a8e.synapsdsp_v1.json",
-      "sha256": "43f908a3a491aca4b3836352a6aca202f58f66035ea262c7b3df9fa431c0ae97",
+      "sha256": "2cb0e58719af27defcbb8dd9b2a09430d7b366e1abfcf16e6bfb747d997ff1ac",
       "composite_score": 0.97
     },
     {
@@ -1341,7 +1341,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/planetensynth/pre_planetensynth_synth_00bfc9.synapsdsp_v1.json",
-      "sha256": "7b95c78be15f3d7a02a1f62f69f98a39b6172a826125dd137b616d320a956127",
+      "sha256": "e055df421176fa8ad25ac24c21b4eb5406bc10dff6f2c69a3659a10f73edd4a8",
       "composite_score": 0.97
     },
     {
@@ -1351,7 +1351,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/pulsar/pre_pulsar_synth_0014f7.synapsdsp_v1.json",
-      "sha256": "ba4a5c2275971b7736dc9039560a4c359cf80ac61be2256429894811cd7b25ad",
+      "sha256": "5fb439090e44c7fb3ceb7bbfeba20c826014406580b2584149edc74e8cc8b767",
       "composite_score": 0.97
     },
     {
@@ -1361,7 +1361,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/pulsar/pre_pulsar_synth_00365d.synapsdsp_v1.json",
-      "sha256": "3bdeea736b5d8a97388be67ee4fd4ec58f7c140a4817bff6fcf92150b890e9d4",
+      "sha256": "2393a6fac12cc3d9901aaff1c0185f9069e220beedb1f3cd38cf98f5a5112d40",
       "composite_score": 0.97
     },
     {
@@ -1371,7 +1371,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/pulse_seq/pre_pulse_seq_synth_006fcc.synapsdsp_v1.json",
-      "sha256": "4fcc893c050e33608502899753191e34cc58cde506d951967fd24260c67444a4",
+      "sha256": "d9848fdf1ff8eabaaadacf322ed68d13adb4cab0061191ca57b6682991489e55",
       "composite_score": 0.97
     },
     {
@@ -1381,7 +1381,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/pulse_seq/pre_pulse_seq_synth_007273.synapsdsp_v1.json",
-      "sha256": "0d376d1919bcb08bd117a445bf966587a6f32bb011ab3467514f3e65fe329e17",
+      "sha256": "1b4529542a007acc1272f88faa95dee50f28e9057919bf75d13641538e0197b4",
       "composite_score": 0.97
     },
     {
@@ -1391,7 +1391,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/quantum_radio/pre_quantum_radio_synth_000edb.synapsdsp_v1.json",
-      "sha256": "ac9c916a078b32a29f4670125bd69445950d90b90feda97a5843387b6a38b263",
+      "sha256": "e238036242d5ee59f74276886668ac8a9c2c2c60e0af5b487eeda36a06ac82d9",
       "composite_score": 0.97
     },
     {
@@ -1401,7 +1401,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/quantum_radio/pre_quantum_radio_synth_001146.synapsdsp_v1.json",
-      "sha256": "a6757c2fef044c591d4d6605520336480c040f3cd4f8cd6bbd470fbdfc8d6c9a",
+      "sha256": "070835e91ecc50fb3550d6e700e0eeb53b408de8f9526cbc2fa335788f272f47",
       "composite_score": 0.97
     },
     {
@@ -1411,7 +1411,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/reso_bleep/pre_reso_bleep_synth_f4e2d9.synapsdsp_v1.json",
-      "sha256": "9a68ff20cb2f307aaa0ffb5238a8fc2889a2e36b4c7f61fe69eafd735746df4e",
+      "sha256": "15628dbf8b22c5862eb4791eb85ceaaa7260955b7d87084db3f3af36a8365ecd",
       "composite_score": 0.9476
     },
     {
@@ -1421,7 +1421,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/reso_bleep/pre_reso_bleep_synth_6fe261.synapsdsp_v1.json",
-      "sha256": "cb150ac2cd74d4bf2bd1f52fd0134d2828d982bcb0648587031c0f8ed8d7c2d4",
+      "sha256": "6018be6425aaafb7f4873add0526b0127b3d3cc300dab3a6baafab592603e1eb",
       "composite_score": 0.9464
     },
     {
@@ -1431,7 +1431,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/resonator/pre_resonator_synth_0020a1.synapsdsp_v1.json",
-      "sha256": "96c8eafdb9eccbd7386381f6c4a114cfd4b16aff9f14a83a747919d92fa06e38",
+      "sha256": "02c2b413eee680a7de255e7a6d39233c9d88a9a5b8f2ac3e7f6d26b044dcd4f2",
       "composite_score": 0.97
     },
     {
@@ -1441,7 +1441,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/resonator/pre_resonator_synth_0039a6.synapsdsp_v1.json",
-      "sha256": "7cba197961d626a3919b90db7ddfbaa36a2f0f4370a7d4e11c892234fd541b08",
+      "sha256": "bc7bc9c31219b985d2af432f9789dd56edeb8d73ab1571b6f826fa9d777199b0",
       "composite_score": 0.97
     },
     {
@@ -1451,7 +1451,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/resonator_bank/pre_resonator_bank_synth_f4e9cc.synapsdsp_v1.json",
-      "sha256": "82e0a2b48727e91999c5b64ce54611d369e72b4f06d29a179e842cdb6491902b",
+      "sha256": "c17f0c079150e7490b70f7da0f1a85f36befd22792d431159e0884c643057446",
       "composite_score": 0.93
     },
     {
@@ -1461,7 +1461,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/resonator_bank/pre_resonator_bank_synth_b096b3.synapsdsp_v1.json",
-      "sha256": "9280e0fb7172f5023f199a672eb706d1472ecbf72268ce3723174efbe6ed8d60",
+      "sha256": "5b83f30b300f152c7c2726a8e62aa1e01f77399a9dd65ae0b462311380f1d5d5",
       "composite_score": 0.9232
     },
     {
@@ -1471,7 +1471,7 @@
       "role": "perc",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/rydberg_click/pre_rydberg_click_perc_004129.synapsdsp_v1.json",
-      "sha256": "66279f159ae475f0728a82c79f310ae37a1ada1164ea116b90af19c7e424c254",
+      "sha256": "be341b3e1a260c8fc72125d7ca7d8e96e4be2c70dec226c85cecd8d11a67611c",
       "composite_score": 0.97
     },
     {
@@ -1481,7 +1481,7 @@
       "role": "perc",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/rydberg_click/pre_rydberg_click_perc_00454f.synapsdsp_v1.json",
-      "sha256": "796d851a130bba90db9d4dc5c67a301ef841d511f16b17214baafbf883306d81",
+      "sha256": "a424625303c7cc2efe4fec85e898bbede36f3e324502660a02ea4c1f9720afbe",
       "composite_score": 0.97
     },
     {
@@ -1491,7 +1491,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/schumann/pre_schumann_synth_00b3f1.synapsdsp_v1.json",
-      "sha256": "d44666b81779f8f0d9ad99c35db9f28ac80afd04878233a5e2c646760e68d315",
+      "sha256": "440b7fc6d59a1046706d980b1989c79171d1611a4e26b2118f21da622890fb66",
       "composite_score": 0.97
     },
     {
@@ -1501,7 +1501,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/schumann/pre_schumann_synth_015d42.synapsdsp_v1.json",
-      "sha256": "9f5c461a3d3b54bfa477bde93f821c6bbbabaf2b89d26c2aab12bd3c20e2fd14",
+      "sha256": "7106333124256c502cacec7f2277f6e1178fc495434fc00274b6311e66ab3ab2",
       "composite_score": 0.97
     },
     {
@@ -1511,7 +1511,7 @@
       "role": "bass",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/schumann_cavity/pre_schumann_cavity_bass_003e77.synapsdsp_v1.json",
-      "sha256": "7be66f48b17c1484ed4e092a4121dc449cbe446078b3df6b0bcf2876344b4c5a",
+      "sha256": "3c22462a87b24f3aed3018a51d4412d83c1b572438971d7f039db491d5157662",
       "composite_score": 0.97
     },
     {
@@ -1521,7 +1521,7 @@
       "role": "bass",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/schumann_cavity/pre_schumann_cavity_bass_01ef06.synapsdsp_v1.json",
-      "sha256": "4559b97a61fe557c6f0e3ec9b46b738959b510aff3fa71c5955b35d763275add",
+      "sha256": "4e3eb95b935ce0de6da41c60fe6538a20806d3b7379cba36490a428f61bbcae8",
       "composite_score": 0.97
     },
     {
@@ -1531,7 +1531,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/solaris/pre_solaris_synth_01fc54.synapsdsp_v1.json",
-      "sha256": "cef293163828d95a6d06e32655c8bc8c5474a50b8b236be1ae31e729dcd50392",
+      "sha256": "c1963e8e2897879ada50cb6552e96b88e86cf123216637c290167d91736bc603",
       "composite_score": 0.97
     },
     {
@@ -1541,7 +1541,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/solaris/pre_solaris_synth_05b6ed.synapsdsp_v1.json",
-      "sha256": "abc735e9850f847475a4d7d12409df0ed317094a69369f9eca16df536b594e1a",
+      "sha256": "1eb9d5ebdc285717a0f8d7fb162179a85d1a286be47369cfea772634d44a0b24",
       "composite_score": 0.97
     },
     {
@@ -1551,7 +1551,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/spacedrone/pre_spacedrone_synth_003f26.synapsdsp_v1.json",
-      "sha256": "9f4889e06b904adbe10cc5841f9152c5fca0b47b138cbe7b963a5cb48e233479",
+      "sha256": "7480efea4cbd0ca2c4f5deb95ad1af600e5221f18ac156ec91530be56d3478ce",
       "composite_score": 0.97
     },
     {
@@ -1561,7 +1561,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/spacedrone/pre_spacedrone_synth_004aab.synapsdsp_v1.json",
-      "sha256": "d412b5b5e3b73afe7905e66493948e4cb2ba6d2836e808befdfb1e6c3404693f",
+      "sha256": "f9bc2a128d3cfbcf16d6e94c0416de9dddffbab6da5c409407a4166281f9f702",
       "composite_score": 0.97
     },
     {
@@ -1571,7 +1571,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/spark/pre_spark_synth_00414d.synapsdsp_v1.json",
-      "sha256": "d87660521aa574fbe76ea6f525287756b87ae0538865b65a702a0f600be98599",
+      "sha256": "abc778b9c748324fea1e27b1f7a0e28a9d524351b7bcb12315ac4afbdb570b10",
       "composite_score": 0.97
     },
     {
@@ -1581,7 +1581,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/spark/pre_spark_synth_005ead.synapsdsp_v1.json",
-      "sha256": "751e24ef518186539caa0c1bf18b086d8a01ea841a1f9aecc670d230d14f3e36",
+      "sha256": "572c692050e0da8f766540e4e1684b845d7c124b743e48c898da0dc8c2b4e8ac",
       "composite_score": 0.97
     },
     {
@@ -1591,7 +1591,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/spektral_streuung/pre_spektral_streuung_synth_00056c.synapsdsp_v1.json",
-      "sha256": "37757ac557bde20ab1c8b429aa0aaac9ee29e98176043ea3b3f21ff855c09fd2",
+      "sha256": "c651b9d86a91b6e4467cc66ee22f2ca557688a2d48637436f78ad4ab543d1582",
       "composite_score": 0.97
     },
     {
@@ -1601,7 +1601,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/spektral_streuung/pre_spektral_streuung_synth_0057c5.synapsdsp_v1.json",
-      "sha256": "080c973c2bcb2ab56565d70baea6b7cf304cd11100e052f7346ea41813d84cdf",
+      "sha256": "5f09098d65b61d523c5c4d5dcd56b0130b9a7830aab17b93acaea4941e22963e",
       "composite_score": 0.97
     },
     {
@@ -1611,7 +1611,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/stochastik_regen/pre_stochastik_regen_synth_000c43.synapsdsp_v1.json",
-      "sha256": "2bf1a0d309bdf8148732dbe7d5a985f8f311292d91fc3d28af542280e66c2def",
+      "sha256": "ce59dd99f42821f79f7dd382039d93628ba55c0073bccd979bdac376b52261a2",
       "composite_score": 0.97
     },
     {
@@ -1621,7 +1621,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/stochastik_regen/pre_stochastik_regen_synth_00210f.synapsdsp_v1.json",
-      "sha256": "182eff00a39d0fc7fd9a0fab6b6d523e0fc0b1fdd521cdea101453aa915e851a",
+      "sha256": "86e9c84319c32ea16b9d1eef824a22a0818d22c091d82d6dd85ad21ca259cf4c",
       "composite_score": 0.97
     },
     {
@@ -1631,7 +1631,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/sub_arp_plucked/pre_sub_arp_plucked_synth_005f60.synapsdsp_v1.json",
-      "sha256": "7ba1b0d6afd575c8ab350a50b3e7f68b72eae2fdf0bd1734cc667a86fee44220",
+      "sha256": "fb552b4a95c649828061887ab96dd68666befe083d2f3d18f6bd2e7869b68b9c",
       "composite_score": 0.9418
     },
     {
@@ -1641,7 +1641,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/sub_arp_plucked/pre_sub_arp_plucked_synth_00fbf6.synapsdsp_v1.json",
-      "sha256": "f5f135e9baca24c7fa405db40057e75f1699e72d264b1260fd133dd85b3d3dd9",
+      "sha256": "6af0c70c74869a2395683cad94614dbc1eaed46c4e562fec65c90c3474dda713",
       "composite_score": 0.9418
     },
     {
@@ -1651,7 +1651,7 @@
       "role": "sub",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/sub_harmonic_drone/pre_sub_harmonic_drone_sub_006247.synapsdsp_v1.json",
-      "sha256": "8085c364d97f8b8d893a1d2750e0374132bb3285cb45a9299c447c66bb0fc964",
+      "sha256": "979c59289f9a4e39fca8ed79d69d80fda9c3114edd266e53ce1b8ec2ecc54119",
       "composite_score": 0.97
     },
     {
@@ -1661,7 +1661,7 @@
       "role": "sub",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/sub_harmonic_drone/pre_sub_harmonic_drone_sub_011779.synapsdsp_v1.json",
-      "sha256": "a7421eed7235669f202cb224b408d3a293d3440098c911d8813af2bf7929a64b",
+      "sha256": "7fccf903b5a46cb969d14953aa1b00e8a9626cf3b7c5cab8cd0293a77caab977",
       "composite_score": 0.97
     },
     {
@@ -1671,7 +1671,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/sub_voice/pre_sub_voice_synth_00812e.synapsdsp_v1.json",
-      "sha256": "aa11232d1dfaf06f3cc64f517ea29ef1dc1c6b2879e70232f36ec814cf166e81",
+      "sha256": "a9d85fbaf90f83030254a4b021aebc9772aae2fe6af8236ad7c11ff4a5b25307",
       "composite_score": 0.97
     },
     {
@@ -1681,7 +1681,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/sub_voice/pre_sub_voice_synth_008166.synapsdsp_v1.json",
-      "sha256": "1ece161c2378a8142c9f40abacd989c0621e9898b7be7fd0d6bc8c7cc1ce9f32",
+      "sha256": "bde1a93c362f1c137a95c34bf049d75056096c0364af80ff953ea6723c1ac0a5",
       "composite_score": 0.97
     },
     {
@@ -1691,7 +1691,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/subterranea/pre_subterranea_synth_000929.synapsdsp_v1.json",
-      "sha256": "efb16e95225db9a4eb6696cbf4e0291f1f868c0f27b51de0914d74c10e9cb6ab",
+      "sha256": "e5c15a430ebedbf0c4b1562087e7bb18ab4791abb61ff8c17e69ccda17080053",
       "composite_score": 0.97
     },
     {
@@ -1701,7 +1701,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/subterranea/pre_subterranea_synth_00203b.synapsdsp_v1.json",
-      "sha256": "36d5d70139496c9dc82c460201f58e68acfa78b0dd5801ff9ee401822aab55b2",
+      "sha256": "c676d909e9f72f420a1129264041dfc404996f7e1a0cbc7f0e1092b842227458",
       "composite_score": 0.97
     },
     {
@@ -1711,7 +1711,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/techno_drum/pre_techno_drum_synth_000eb7.synapsdsp_v1.json",
-      "sha256": "8eb59152db96f13307589c379f04e82b685ff198e67d866a226caa91beeb636e",
+      "sha256": "1c6fb85cf735d69b6a0c5007e2c98bd47a1c9c8bf6d10a7496769fba3820cb42",
       "composite_score": 0.97
     },
     {
@@ -1721,7 +1721,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/techno_drum/pre_techno_drum_synth_002b76.synapsdsp_v1.json",
-      "sha256": "d405d8fb1c3b703e1e90d1e29e1ce337405aced62c8f2e48049c978ee1de050a",
+      "sha256": "0895361c3566c945838d760b764a4ed0b5cb41039072d896fb827d16536a4aef",
       "composite_score": 0.97
     },
     {
@@ -1731,7 +1731,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/tectonic/pre_tectonic_synth_000f62.synapsdsp_v1.json",
-      "sha256": "df03cdfc2a96500cee83d9206a180bff0dd76c0d871493ed372049a8fdacf6f2",
+      "sha256": "f003e4c01aa2365617f256e6655745d035a0d84551933b20c6eeb85a644d0e5f",
       "composite_score": 0.97
     },
     {
@@ -1741,7 +1741,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/tectonic/pre_tectonic_synth_00eed2.synapsdsp_v1.json",
-      "sha256": "6695adfcffd5b85d0f0bc7b5f69b4a520515d59cc8b75549a40a4955e95b4418",
+      "sha256": "e03340429a8bc22da80c01d74ad6677225b6ab5e7e0be921c8f73cfcc2ea4b21",
       "composite_score": 0.97
     },
     {
@@ -1751,7 +1751,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/tibetan_bowls/pre_tibetan_bowls_synth_0120d8.synapsdsp_v1.json",
-      "sha256": "9047d8c76a894256e8c667fc071a076fbc371d597cdeb8c8acf89494792393d7",
+      "sha256": "c6c1e57fc8b2cf458cd0678fd5767dbf45209e6939eb8288caf15e4157bb0639",
       "composite_score": 0.97
     },
     {
@@ -1761,7 +1761,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/tibetan_bowls/pre_tibetan_bowls_synth_014575.synapsdsp_v1.json",
-      "sha256": "83b971b98f1514376742e387f02349e13d5e258b0fa9667dbe6b80f50a4ae900",
+      "sha256": "d5421aaaface1c7191ae208de20d92b8f626e99e4f9cf035be89c7434ebca721",
       "composite_score": 0.97
     },
     {
@@ -1771,7 +1771,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water/pre_water_synth_0041ed.synapsdsp_v1.json",
-      "sha256": "2609a359d05ca02a01e7c824da953a405477a25675f3ec8edade404354d0b077",
+      "sha256": "7983e26429cf18d3fb6ae46df362fa6d7602b7ee167b5ed331b78e59e0fe9b35",
       "composite_score": 0.97
     },
     {
@@ -1781,7 +1781,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water/pre_water_synth_00cf73.synapsdsp_v1.json",
-      "sha256": "a7dd74b834df042888f80930bb3a829535d4bb51a05a75eaadca2fe14c7d8d76",
+      "sha256": "540f667e613f18ba8cacbe8d1b02353b67845d8fe2c325ee24935eecfd70b295",
       "composite_score": 0.97
     },
     {
@@ -1791,7 +1791,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_bach/pre_water_bach_synth_00427f.synapsdsp_v1.json",
-      "sha256": "9856ee7db16576d4c8fafc048a384cdf1a52b51c43232f43f9f9f260b34faa18",
+      "sha256": "5600ce69ffa4f91bb9fa84c10aa21acc7bd6c4510c47b8de67f13a8765f56ec9",
       "composite_score": 0.97
     },
     {
@@ -1801,7 +1801,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_bach/pre_water_bach_synth_00731c.synapsdsp_v1.json",
-      "sha256": "93d96109f7d0c01967839a3213eda436ff19a05735eb0e760f4d30b62d1aa6a1",
+      "sha256": "ff9c642163c3e76e32f1e8ad03e8502ce3643175cd51006a7e794f254bc16202",
       "composite_score": 0.97
     },
     {
@@ -1811,7 +1811,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_core/pre_water_core_synth_0008d1.synapsdsp_v1.json",
-      "sha256": "6bb92478a08972684d2e0eeae27341883a623c43f5385e2b13222d76a343e1c8",
+      "sha256": "e2f307f6fb4b2f1d9770cba144647cf5b0cd30f8aae7eb0ae33ec3c600ee7d30",
       "composite_score": 0.97
     },
     {
@@ -1821,7 +1821,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_core/pre_water_core_synth_007561.synapsdsp_v1.json",
-      "sha256": "c4ab87718a58cd7fbfd1ab83090fe8ca8a5bd6d5cb60ad0a08ab7f98bd630bdc",
+      "sha256": "7e902f51bc297443a7101bb5707e4a38e11c5df357279938b4d235805fdb2be1",
       "composite_score": 0.97
     },
     {
@@ -1831,7 +1831,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_dschungel/pre_water_dschungel_synth_006aec.synapsdsp_v1.json",
-      "sha256": "a0d40fee2460fee79c15c9e624461f3513675f25484e71fdceb59298bdf63c31",
+      "sha256": "257959b724abb2e3f92174008c69ec110d78942fdb88414e1aa326d92e5c1d37",
       "composite_score": 0.97
     },
     {
@@ -1841,7 +1841,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_dschungel/pre_water_dschungel_synth_0075e2.synapsdsp_v1.json",
-      "sha256": "5ee96d4125bd5ce2d624d2cb2056b70e5ccc690d7d0bc0f6b7768471c2c2baea",
+      "sha256": "c5ad7cafffdaddc0af3d607998cf54bbec9b4e51d8d8952c28e7f23b8b32f2ce",
       "composite_score": 0.97
     },
     {
@@ -1851,7 +1851,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_meer/pre_water_meer_synth_0024b5.synapsdsp_v1.json",
-      "sha256": "83fcb23d2be3424dcda45b166fb0d415381717ce5470be0da1035798d09c901d",
+      "sha256": "17032013dd324125590af806fa493f6f28432ed1c0d203faa40da4e35d0f450c",
       "composite_score": 0.97
     },
     {
@@ -1861,7 +1861,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_meer/pre_water_meer_synth_003023.synapsdsp_v1.json",
-      "sha256": "ddaaeeb3ae4735f335bb1a022e735a7a05fca07a9b82bafcd7b76671ffe6648b",
+      "sha256": "b8ace6e27ea8c945e0d6725662fb7213c0370f889243e635b96ba8f05b906c0d",
       "composite_score": 0.97
     },
     {
@@ -1871,7 +1871,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_regen/pre_water_regen_synth_00069d.synapsdsp_v1.json",
-      "sha256": "1d0fe70da32c5e9aaf6ba1f89f92dbf74370dfa6d91cee042e4c584cce316cb5",
+      "sha256": "e16f3e161bb8c16a5d900a2583f5dbc00fb31d29f0572ddecfe2431814e93878",
       "composite_score": 0.97
     },
     {
@@ -1881,7 +1881,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_regen/pre_water_regen_synth_00079e.synapsdsp_v1.json",
-      "sha256": "1c4eef1ad07dadb5ac1ac818121e9ef00450d1203a1c7315c35974315044a374",
+      "sha256": "2abc3c084ee3749d5f7b976f25cdee1b37a71790df2ece64faa008adb3348dc7",
       "composite_score": 0.97
     },
     {
@@ -1891,7 +1891,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_tropfen/pre_water_tropfen_synth_d9cb3b.synapsdsp_v1.json",
-      "sha256": "7e3a17730c11fe14d9658901421f670abecd039ff600482f8a2fe7c93ed3a3c9",
+      "sha256": "60c37e09e6ac58ba6356237bdd0c7f958b77f25895c1a5e464859237ec9af5ec",
       "composite_score": 0.9608
     },
     {
@@ -1901,7 +1901,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_tropfen/pre_water_tropfen_synth_e60603.synapsdsp_v1.json",
-      "sha256": "4b9309ae28de9792f5ac03817e3b145ad0042933f31dab80802e903b65bcdd73",
+      "sha256": "ae6a0ad7bc7d474a7f408453aff163fff1faffbcc6d67c044955d469013da734",
       "composite_score": 0.9568
     },
     {
@@ -1911,7 +1911,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_wasserfall/pre_water_wasserfall_synth_003165.synapsdsp_v1.json",
-      "sha256": "c2e52043f9d47d8e917a92c7f7cef84c9a027867f133b62b365eb7193076783c",
+      "sha256": "e5d1e7a9ae7fa925800ff0e5e3eede5ba316a9f6d323ae619a74090637a29152",
       "composite_score": 0.97
     },
     {
@@ -1921,7 +1921,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/water_wasserfall/pre_water_wasserfall_synth_006959.synapsdsp_v1.json",
-      "sha256": "79e451003a7e2933ceed7286de12811fce424ca712f2ad6141f853f70cbc496d",
+      "sha256": "289711e38391dce0ba5052f4cbfeee9a5c37c87c68b2797923fa5dfbf3a41ed3",
       "composite_score": 0.97
     },
     {
@@ -1931,7 +1931,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/zeta/pre_zeta_synth_009778.synapsdsp_v1.json",
-      "sha256": "90bd241e636c6d91bae3e7d4be102deb674b2d7d94e937cc9d6f33881fd030d0",
+      "sha256": "99758aa2cd46115c103de17c41b9c894abedcb678ced49dd521cf7850212ae79",
       "composite_score": 0.97
     },
     {
@@ -1941,7 +1941,7 @@
       "role": "synth",
       "style": "deep_techno",
       "rel_path": "presets/brain_promoted/zeta/pre_zeta_synth_00f100.synapsdsp_v1.json",
-      "sha256": "65effb97b6f351d1ff7b462b3e48446a8bbc9bebd6bb627a7ad739b86f75e132",
+      "sha256": "3678e68316603cf3c12b37a70f68eef4e2f5bbf03e685d7a266fafb013c0549e",
       "composite_score": 0.97
     }
   ]
