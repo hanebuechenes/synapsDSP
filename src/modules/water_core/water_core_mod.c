@@ -94,6 +94,7 @@ static float det_bipolar_float(const water_core_inst_t* inst, uint64_t stream_ta
 static void water_core_reset_state(water_core_inst_t* inst, uint64_t seed) {
     inst->seed = (seed != 0ULL) ? seed : WATER_CORE_DEFAULT_SEED;
     inst->sample_counter = 0ULL;
+    inst->wc_dc_xl = inst->wc_dc_xr = inst->wc_dc_yl = inst->wc_dc_yr = 0.0f;
 
     for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
         inst->smooth[i] = inst->params[i];
@@ -107,7 +108,7 @@ static void water_core_reset_state(water_core_inst_t* inst, uint64_t seed) {
 
     inst->bub_accum = 0.70f;
     inst->bub_env = 0.0f;
-    inst->bub_freq_start = 320.0f;
+    inst->bub_freq_start = 420.0f;
     inst->bub_freq_end = 900.0f;
     inst->bub_phase = det_unit_float(inst, 3ULL);
     inst->bub_cooldown = 0u;
@@ -271,12 +272,11 @@ static synaps_dsp_status_t water_core_process(synaps_dsp_instance_t* instance, c
         float u_trig = det_unit_float(inst, 92ULL);
         if (inst->bub_accum >= (0.85f + 0.30f * u_trig) && inst->bub_cooldown == 0u) {
             float u_f = det_unit_float(inst, 93ULL);
-            float u_s = det_unit_float(inst, 94ULL);
             float u_a = det_unit_float(inst, 95ULL);
             inst->bub_accum = 0.0f;
             inst->bub_freq_start = clampf(hz * (3.0f + 9.0f * u_f), 140.0f, 1600.0f);
-            inst->bub_freq_end = clampf(inst->bub_freq_start * (1.45f + 1.35f * u_s), 240.0f, 3800.0f);
-            inst->bub_env = 0.30f + 0.70f * u_a;
+            float next_env = 0.30f + 0.70f * u_a;
+            inst->bub_env = (inst->bub_env > next_env) ? inst->bub_env : (0.55f * inst->bub_env + 0.45f * next_env);
             inst->bub_cooldown = (uint32_t)(sr * (0.02 + 0.09 * (1.0 - 0.75 * rate_n)));
         }
 

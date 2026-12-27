@@ -107,8 +107,8 @@ static void rain_reset_state(rain_inst_t* inst, uint64_t seed) {
 
     inst->drop_accum = 0.75f;
     inst->drop_env = 0.0f;
-    inst->drop_f0 = 640.0f;
-    inst->drop_f1 = 1750.0f;
+    inst->drop_f0 = 600.0f;
+    inst->drop_f1 = 1200.0f;
     inst->drop_phase = det_unit_float(inst, 2ULL);
     inst->drop_pan = 0.0f;
     inst->drop_cooldown = 0u;
@@ -273,10 +273,13 @@ static synaps_dsp_status_t rain_process(synaps_dsp_instance_t* instance, const s
             float u_p = det_bipolar_float(inst, 206ULL);
 
             inst->drop_accum = 0.0f;
-            inst->drop_f0 = clampf(hz * (6.0f + 18.0f * u_f), 280.0f, 2600.0f);
-            inst->drop_f1 = clampf(inst->drop_f0 * (1.15f + 1.40f * u_s) * (0.85f + 0.50f * timb_n), 400.0f, 4800.0f);
-            inst->drop_env = 0.20f + 0.80f * u_a;
-            inst->drop_pan = u_p * (0.45f + 0.55f * space_n);
+            float nf0 = clampf(hz * (6.0f + 18.0f * u_f), 280.0f, 2600.0f);
+            float nf1 = clampf(nf0 * (1.15f + 1.40f * u_s) * (0.85f + 0.50f * timb_n), 400.0f, 4800.0f);
+            inst->drop_f0 = 0.65f * inst->drop_f0 + 0.35f * nf0;
+            inst->drop_f1 = 0.65f * inst->drop_f1 + 0.35f * nf1;
+            float next_env = 0.20f + 0.80f * u_a;
+            inst->drop_env = (inst->drop_env > next_env) ? inst->drop_env : (0.55f * inst->drop_env + 0.45f * next_env);
+            inst->drop_pan = 0.65f * inst->drop_pan + 0.35f * (u_p * (0.45f + 0.55f * space_n));
             inst->drop_cooldown = (uint32_t)(sr * (0.012 + 0.08 * (1.0 - 0.72 * rate_n)));
         }
 

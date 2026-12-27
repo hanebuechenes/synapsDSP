@@ -88,6 +88,7 @@ typedef struct tec_inst {
     float dc_y_r;
 
     int last_trig_high;
+    float pdc_xl, pdc_yl, pdc_xr, pdc_yr;
     synaps_adda_state_t adda_l;
     synaps_adda_state_t adda_r;
 } tec_inst_t;
@@ -245,6 +246,7 @@ static void tec_reset_state(tec_inst_t* inst, uint64_t seed) {
     inst->dc_x_r = 0.0f;
     inst->dc_y_l = 0.0f;
     inst->dc_y_r = 0.0f;
+    inst->pdc_xl = inst->pdc_yl = inst->pdc_xr = inst->pdc_yr = 0.0f;
     inst->last_trig_high = 0;
 
     if (inst->echo_l && inst->echo_len > 0u) {
@@ -568,12 +570,11 @@ static synaps_dsp_status_t tec_process(synaps_dsp_instance_t* instance,
             out_r[i] = synaps_adda_process_sample(&inst->adda_r, &cfg, out_r[i], 1.0f);
             /* synaps_post_dc2 (eigener State, damit Pre- und Post-ADDA sich nicht gegenseitig zerlegen) */
             {
-                static float pdc_xl = 0.0f, pdc_yl = 0.0f, pdc_xr = 0.0f, pdc_yr = 0.0f;
                 float dc2_r = expf(-TEC_TWO_PI * 40.0f * inv_sr);
-                float d2l = out_l[i] - pdc_xl + dc2_r * pdc_yl;
-                pdc_xl = out_l[i]; pdc_yl = d2l;
-                float d2r = out_r[i] - pdc_xr + dc2_r * pdc_yr;
-                pdc_xr = out_r[i]; pdc_yr = d2r;
+                float d2l = out_l[i] - inst->pdc_xl + dc2_r * inst->pdc_yl;
+                inst->pdc_xl = out_l[i]; inst->pdc_yl = d2l;
+                float d2r = out_r[i] - inst->pdc_xr + dc2_r * inst->pdc_yr;
+                inst->pdc_xr = out_r[i]; inst->pdc_yr = d2r;
                 out_l[i] = soft_clip(d2l, 0.92f);
                 out_r[i] = soft_clip(d2r, 0.92f);
             }

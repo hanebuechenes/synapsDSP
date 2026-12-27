@@ -931,20 +931,6 @@ static synaps_dsp_status_t my_process(synaps_dsp_instance_t* instance,
             out_r[i] = _sr - inst->dc2_xr + dc2_r * inst->dc2_yr; inst->dc2_xr = _sr; inst->dc2_yr = out_r[i];
         }
     }
-
-        {
-        double dc_trim_sum_l = 0.0, dc_trim_sum_r = 0.0;
-        for (uint32_t _i = 0; _i < ctx->num_frames; ++_i) {
-            dc_trim_sum_l += out_l[_i]; dc_trim_sum_r += out_r[_i];
-        }
-        if (ctx->num_frames > 0) {
-            float _ml = (float)(dc_trim_sum_l / (double)ctx->num_frames);
-            float _mr = (float)(dc_trim_sum_r / (double)ctx->num_frames);
-            for (uint32_t _i = 0; _i < ctx->num_frames; ++_i) {
-                out_l[_i] -= _ml; out_r[_i] -= _mr;
-            }
-        }
-    }
     return SYNAPS_DSP_OK;
 }
 

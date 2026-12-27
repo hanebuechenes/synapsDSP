@@ -95,6 +95,11 @@ static const float g_chord_offsets[4] = { 0.0f, 7.0f, -5.0f, 12.0f };
 static const float g_ratio_base[SD_OSC_COUNT] = { 1.0f, 1.0f, 1.5f, 2.0f, 0.5f, 1.002f };
 static const float g_spread_cents[SD_OSC_COUNT] = { -7.0f, 7.0f, -4.5f, 5.5f, 0.0f, 9.0f };
 
+static inline float flush_denormal(float x) {
+    if (!isfinite(x) || fabsf(x) < 1.0e-30f) return 0.0f;
+    return x;
+}
+
 static inline float clampf(float v, float lo, float hi) {
     if (!isfinite(v)) return lo;
     if (v < lo) return lo;
@@ -517,8 +522,10 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
         float fb = clampf(0.14f + space_norm * 0.32f, 0.0f, 0.48f);
         float wet = clampf(0.14f + space_norm * 0.36f, 0.0f, 0.52f);
 
-        inst->del_l[inst->del_idx] = soft_limit(inst->lp1 * 0.75f + d_val_r * fb + harm_res_r * 0.12f * space_norm, 0.90f);
-        inst->del_r[inst->del_idx] = soft_limit(inst->lp2 * 0.75f + d_val_l * fb + harm_res_l * 0.12f * space_norm, 0.90f);
+        float fb_l = flush_denormal(d_val_r) * fb * 0.85f;
+        float fb_r = flush_denormal(d_val_l) * fb * 0.85f;
+        inst->del_l[inst->del_idx] = soft_limit(flush_denormal(inst->lp1) * 0.75f + fb_l + harm_res_r * 0.12f * space_norm, 0.90f);
+        inst->del_r[inst->del_idx] = soft_limit(flush_denormal(inst->lp2) * 0.75f + fb_r + harm_res_l * 0.12f * space_norm, 0.90f);
         inst->del_idx = (inst->del_idx + 1u) % del_len;
 
         float env_scale = 0.72f + 0.28f * inst->swell_env;
@@ -539,12 +546,14 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
         float pre_l = soft_limit(mix_l * out_gain, 0.88f);
         float pre_r = soft_limit(mix_r * out_gain, 0.88f);
         float dc_l = pre_l - inst->dc_x_l + dc_r * inst->dc_y_l;
+        dc_l = flush_denormal(dc_l);
         inst->dc_x_l = pre_l; inst->dc_y_l = dc_l;
         float dc_r_val = pre_r - inst->dc_x_r + dc_r * inst->dc_y_r;
+        dc_r_val = flush_denormal(dc_r_val);
         inst->dc_x_r = pre_r; inst->dc_y_r = dc_r_val;
         out_l[i] = soft_limit(dc_l, 0.88f);
         out_r[i] = soft_limit(dc_r_val, 0.88f);
-        /* synaps_post_dc2 (per-frame highpass 40Hz) */
+        /* pHz) */
         {
             float _sl = soft_limit(out_l[i], 0.88f);
             float _sr = soft_limit(out_r[i], 0.88f);

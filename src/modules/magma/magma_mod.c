@@ -197,6 +197,8 @@ static synaps_dsp_status_t mag_reset_internal(synaps_dsp_instance_t* inst, uint6
     inst->dc_x_r = 0.0f;
     inst->dc_y_l = 0.0f;
     inst->dc_y_r = 0.0f;
+    inst->fb_dc_xl = inst->fb_dc_yl = inst->fb_dc_xr = inst->fb_dc_yr = 0.0f;
+    inst->dc2_xl = inst->dc2_yl = inst->dc2_xr = inst->dc2_yr = 0.0f;
 
     inst->last_gate_high = 0u;
     inst->buf_idx = 0u;

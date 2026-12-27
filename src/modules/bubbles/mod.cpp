@@ -186,15 +186,17 @@ synaps_dsp_status_t native_process(synaps_dsp_instance_t* instance, const synaps
         if (inst->trig_acc >= 1.0f) {
             inst->trig_acc -= 1.0f;
             float base_f = 180.0f + 650.0f * (0.5f + 0.5f * inst->next_rand() * jitter);
-            inst->chirp_hz = base_f * std::pow(2.0f, chirp_oct * (0.4f + 0.6f * (0.5f + 0.5f * inst->next_rand())));
-            inst->env = 0.85f;
+            float next_chirp = base_f * std::pow(2.0f, chirp_oct * (0.4f + 0.6f * (0.5f + 0.5f * inst->next_rand())));
+            inst->chirp_hz = 0.65f * inst->chirp_hz + 0.35f * next_chirp;
+            inst->env = std::max(inst->env, 0.55f * inst->env + 0.35f);
         }
-        inst->env *= std::exp(-inv_sr / std::max(0.008f, 0.065f * (0.4f + visc)));
-        inst->chirp_hz = 140.0f + (inst->chirp_hz - 140.0f) * std::exp(-inv_sr / 0.035f);
+        inst->env *= std::exp(-inv_sr / std::max(0.012f, 0.065f * (0.4f + visc)));
+        inst->chirp_hz = 140.0f + (inst->chirp_hz - 140.0f) * std::exp(-inv_sr / 0.045f);
         inst->phase_a += static_cast<double>(inst->chirp_hz) / sr;
         if (inst->phase_a >= 1.0) inst->phase_a -= std::floor(inst->phase_a);
         const float tone = std::sin(static_cast<float>(inst->phase_a * 6.28318530718)) * inst->env;
-        const float pan = 0.5f + 0.45f * inst->next_rand() * wet;
+        inst->lp_l += (0.5f + 0.35f * wet - inst->lp_l) * std::min(1.0f, 40.0f * inv_sr);
+        const float pan = inst->lp_l;
         l = tone * (1.0f - pan) * level * 0.9f;
         r = tone * pan * level * 0.9f;
 #elif defined(MOD_CLOUD_REVERB)

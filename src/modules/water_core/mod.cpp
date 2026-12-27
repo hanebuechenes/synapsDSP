@@ -24,7 +24,9 @@ struct CppCoreInstance {
     double sr = 48000.0;
     synaps::dsp::DcBlocker dc_l;
     synaps::dsp::DcBlocker dc_r;
-    float out_lp_l = 0.0f;
+        float lp_l = 0.0f;
+    float lp_r = 0.0f;
+float out_lp_l = 0.0f;
     float out_lp_r = 0.0f;
 };
 
@@ -61,6 +63,10 @@ synaps_dsp_status_t cpp_reset(synaps_dsp_instance_t* instance, uint64_t seed) {
     auto* inst = reinterpret_cast<CppCoreInstance*>(instance);
     inst->dc_l.reset();
     inst->dc_r.reset();
+    inst->lp_l = 0.0f;
+    inst->lp_r = 0.0f;
+    inst->out_lp_l = 0.0f;
+    inst->out_lp_r = 0.0f;
     if (inst->api && inst->api->reset && inst->inner) return inst->api->reset(inst->inner, seed);
     return SYNAPS_DSP_OK;
 }
@@ -74,6 +80,8 @@ synaps_dsp_status_t cpp_set_sample_rate(synaps_dsp_instance_t* instance, double 
     inst->dc_r.set_cutoff_hz(40.0f, sample_rate);
     inst->dc_l.reset();
     inst->dc_r.reset();
+    inst->lp_l = 0.0f;
+    inst->lp_r = 0.0f;
     if (inst->api && inst->api->set_sample_rate && inst->inner) {
         return inst->api->set_sample_rate(inst->inner, sample_rate, max_block_frames);
     }
@@ -121,14 +129,13 @@ synaps_dsp_status_t cpp_process(synaps_dsp_instance_t* instance, const synaps_ds
         float* r = ctx->audio_out[1] ? ctx->audio_out[1] : nullptr;
         const double sr = (ctx->sample_rate > 0.0) ? ctx->sample_rate : 48000.0;
         const float lp_a = std::clamp(static_cast<float>(2.0 * 3.14159265358979323846 * 9500.0 / sr), 0.05f, 0.95f);
-        static thread_local float lp_l = 0.0f, lp_r = 0.0f;
         for (uint32_t i = 0; i < ctx->num_frames; ++i) {
             float vl = l ? inst->dc_l.process(l[i]) : 0.0f;
             float vr = r ? inst->dc_r.process(r[i]) : vl;
-            lp_l += lp_a * (vl - lp_l);
-            lp_r += lp_a * (vr - lp_r);
-            vl = lp_l;
-            vr = lp_r;
+            inst->lp_l += lp_a * (vl - inst->lp_l);
+            inst->lp_r += lp_a * (vr - inst->lp_r);
+            vl = inst->lp_l;
+            vr = inst->lp_r;
             if (vl > 0.98f || vl < -0.98f) vl = 0.98f * std::tanh(vl);
             if (vr > 0.98f || vr < -0.98f) vr = 0.98f * std::tanh(vr);
             if (l) l[i] = vl;

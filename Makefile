@@ -28,15 +28,12 @@ GLACIER_SO := modules/glacier.synapsdsp/bin/linux_x86_64/libglacier.so
 MECHANICA_SO := modules/mechanica.synapsdsp/bin/linux_x86_64/libmechanica.so
 PLANETENSYNTH_SO := modules/planetensynth.synapsdsp/bin/linux_x86_64/libplanetensynth.so
 PLANET_SO := modules/planet.synapsdsp/bin/linux_x86_64/libplanet.so
-RESONATOR_BANK_SO := modules/resonator_bank.synapsdsp/bin/linux_x86_64/libresonator_bank.so
 BIRD_SO := modules/bird.synapsdsp/bin/linux_x86_64/libbird.so
 CANTOR_GITTER_SO := modules/cantor_gitter.synapsdsp/bin/linux_x86_64/libcantor_gitter.so
 CHAOS_LAB_SO := modules/chaos_lab.synapsdsp/bin/linux_x86_64/libchaos_lab.so
 CHRONO_DRIFT_SO := modules/chrono_drift.synapsdsp/bin/linux_x86_64/libchrono_drift.so
 CYMATICS_SO := modules/cymatics.synapsdsp/bin/linux_x86_64/libcymatics.so
 DIFFUS_KAMMER_SO := modules/diffus_kammer.synapsdsp/bin/linux_x86_64/libdiffus_kammer.so
-DUB_CHORD_SO     := modules/dub_chord.synapsdsp/bin/linux_x86_64/libdub_chord.so
-DUB_SIREN_SO     := modules/dub_siren.synapsdsp/bin/linux_x86_64/libdub_siren.so
 CHAIN_COMP_SO    := modules/chain_comp.synapsdsp/bin/linux_x86_64/libchain_comp.so
 CHAIN_DUCK_SO    := modules/chain_duck.synapsdsp/bin/linux_x86_64/libchain_duck.so
 CHAIN_BITCRUSHER_SO := modules/chain_bitcrusher.synapsdsp/bin/linux_x86_64/libchain_bitcrusher.so
@@ -46,51 +43,28 @@ CHAIN_SATURATOR_SO := modules/chain_saturator.synapsdsp/bin/linux_x86_64/libchai
 CHAIN_DELAY_SO   := modules/chain_delay.synapsdsp/bin/linux_x86_64/libchain_delay.so
 CHAIN_REVERB_SO  := modules/chain_reverb.synapsdsp/bin/linux_x86_64/libchain_reverb.so
 CHAIN_FILTER_SO  := modules/chain_filter.synapsdsp/bin/linux_x86_64/libchain_filter.so
-RESO_BLEEP_SO    := modules/reso_bleep.synapsdsp/bin/linux_x86_64/libreso_bleep.so
 TAPE_ECHO_SO     := modules/tape_echo.synapsdsp/bin/linux_x86_64/libtape_echo.so
-PULSE_SEQ_SO     := modules/pulse_seq.synapsdsp/bin/linux_x86_64/libpulse_seq.so
-METAL_PERC_SO    := modules/metal_perc.synapsdsp/bin/linux_x86_64/libmetal_perc.so
-GRANULAR_CLOUD_SO := modules/granular_cloud.synapsdsp/bin/linux_x86_64/libgranular_cloud.so
-CHORD_STAB_SO    := modules/chord_stab.synapsdsp/bin/linux_x86_64/libchord_stab.so
-NOISE_TEXTURE_SO := modules/noise_texture.synapsdsp/bin/linux_x86_64/libnoise_texture.so
-FM_BLIP_SO       := modules/fm_blip.synapsdsp/bin/linux_x86_64/libfm_blip.so
-DARK_PAD_DRONE_SO := modules/dark_pad_drone.synapsdsp/bin/linux_x86_64/libdark_pad_drone.so
-SUB_VOICE_SO     := modules/sub_voice.synapsdsp/bin/linux_x86_64/libsub_voice.so
-HYPNOTIC_ARP_SO  := modules/hypnotic_arp.synapsdsp/bin/linux_x86_64/libhypnotic_arp.so
 ELECTRONIC_SO := modules/electronic.synapsdsp/bin/linux_x86_64/libelectronic.so
 ELEKTRO_STATIK_SO := modules/elektro_statik.synapsdsp/bin/linux_x86_64/libelektro_statik.so
 FERROFLUID_SO := modules/ferrofluid.synapsdsp/bin/linux_x86_64/libferrofluid.so
 GLITCH_SO := modules/glitch.synapsdsp/bin/linux_x86_64/libglitch.so
-HYDRO_AKUSTIK_SO := modules/hydro_akustik.synapsdsp/bin/linux_x86_64/libhydro_akustik.so
 KASKADEN_IMPULS_SO := modules/kaskaden_impuls.synapsdsp/bin/linux_x86_64/libkaskaden_impuls.so
 KOCH_KANTE_SO := modules/koch_kante.synapsdsp/bin/linux_x86_64/libkoch_kante.so
-KRYO_GLAS_SO := modules/kryo_glas.synapsdsp/bin/linux_x86_64/libkryo_glas.so
 LORENZ_RAUSCHEN_SO := modules/lorenz_rauschen.synapsdsp/bin/linux_x86_64/liblorenz_rauschen.so
 MAGNETBAND_SO := modules/magnetband.synapsdsp/bin/linux_x86_64/libmagnetband.so
 MANDEL_ORBIT_SO := modules/mandel_orbit.synapsdsp/bin/linux_x86_64/libmandel_orbit.so
 MEMBRAN_FELD_SO := modules/membran_feld.synapsdsp/bin/linux_x86_64/libmembran_feld.so
 MYCELIUM_SO := modules/mycelium.synapsdsp/bin/linux_x86_64/libmycelium.so
-PHASOR_FIELD_SO := modules/phasor_field.synapsdsp/bin/linux_x86_64/libphasor_field.so
 PULSAR_SO := modules/pulsar.synapsdsp/bin/linux_x86_64/libpulsar.so
 QUANTUM_RADIO_SO := modules/quantum_radio.synapsdsp/bin/linux_x86_64/libquantum_radio.so
-RESONATOR_SO := modules/resonator.synapsdsp/bin/linux_x86_64/libresonator.so
 SCHUMANN_SO := modules/schumann.synapsdsp/bin/linux_x86_64/libschumann.so
 SOLARIS_SO := modules/solaris.synapsdsp/bin/linux_x86_64/libsolaris.so
 SPACEDRONE_SO := modules/spacedrone.synapsdsp/bin/linux_x86_64/libspacedrone.so
 SPEKTRAL_STREUUNG_SO := modules/spektral_streuung.synapsdsp/bin/linux_x86_64/libspektral_streuung.so
 STOCHASTIK_REGEN_SO := modules/stochastik_regen.synapsdsp/bin/linux_x86_64/libstochastik_regen.so
-TECHNO_DRUM_SO := modules/techno_drum.synapsdsp/bin/linux_x86_64/libtechno_drum.so
 TIBETAN_BOWLS_SO := modules/tibetan_bowls.synapsdsp/bin/linux_x86_64/libtibetan_bowls.so
-WATER_SO := modules/water.synapsdsp/bin/linux_x86_64/libwater.so
-WATER_BACH_SO := modules/water_bach.synapsdsp/bin/linux_x86_64/libwater_bach.so
 WATER_CORE_SO := modules/water_core.synapsdsp/bin/linux_x86_64/libwater_core.so
-WATER_MEER_SO := modules/water_meer.synapsdsp/bin/linux_x86_64/libwater_meer.so
-WATER_REGEN_SO := modules/water_regen.synapsdsp/bin/linux_x86_64/libwater_regen.so
-WATER_TROPFEN_SO := modules/water_tropfen.synapsdsp/bin/linux_x86_64/libwater_tropfen.so
-WATER_WASSERFALL_SO := modules/water_wasserfall.synapsdsp/bin/linux_x86_64/libwater_wasserfall.so
 ZETA_SO := modules/zeta.synapsdsp/bin/linux_x86_64/libzeta.so
-SPARK_SO := modules/spark.synapsdsp/bin/linux_x86_64/libspark.so
-WATER_DSCHUNGEL_SO := modules/water_dschungel.synapsdsp/bin/linux_x86_64/libwater_dschungel.so
 
 $(HOST_BIN): src/host/dsp_test_host.c include/synaps_dsp.h | build/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_HOST)
@@ -113,7 +87,6 @@ all:  \
 	$(MECHANICA_SO) \
 	$(PLANETENSYNTH_SO) \
 	$(PLANET_SO) \
-	$(RESONATOR_BANK_SO) \
 	$(BIRD_SO) \
 	$(CANTOR_GITTER_SO) \
 	$(CHAOS_LAB_SO) \
@@ -124,36 +97,23 @@ all:  \
 	$(ELEKTRO_STATIK_SO) \
 	$(FERROFLUID_SO) \
 	$(GLITCH_SO) \
-	$(HYDRO_AKUSTIK_SO) \
 	$(KASKADEN_IMPULS_SO) \
 	$(KOCH_KANTE_SO) \
-	$(KRYO_GLAS_SO) \
 	$(LORENZ_RAUSCHEN_SO) \
 	$(MAGNETBAND_SO) \
 	$(MANDEL_ORBIT_SO) \
 	$(MEMBRAN_FELD_SO) \
 	$(MYCELIUM_SO) \
-	$(PHASOR_FIELD_SO) \
 	$(PULSAR_SO) \
 	$(QUANTUM_RADIO_SO) \
-	$(RESONATOR_SO) \
 	$(SCHUMANN_SO) \
 	$(SOLARIS_SO) \
 	$(SPACEDRONE_SO) \
 	$(SPEKTRAL_STREUUNG_SO) \
 	$(STOCHASTIK_REGEN_SO) \
-	$(TECHNO_DRUM_SO) \
 	$(TIBETAN_BOWLS_SO) \
-	$(WATER_SO) \
-	$(WATER_BACH_SO) \
 	$(WATER_CORE_SO) \
-	$(WATER_MEER_SO) \
-	$(WATER_REGEN_SO) \
-	$(WATER_TROPFEN_SO) \
-	$(WATER_WASSERFALL_SO) \
 	$(ZETA_SO) \
-	$(SPARK_SO) \
-	$(WATER_DSCHUNGEL_SO) \
 	$(PLAITS_VOICE_SO) \
 	$(DEEP_KICK_SO) \
 	$(DEEP_SUB_SO) \
@@ -233,8 +193,8 @@ $(JUNGLE_SO): src/modules/jungle/jungle_mod.c include/synaps_dsp.h | modules/jun
 modules/jungle.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(GLACIER_SO): src/modules/glacier/glacier_mod.c include/synaps_dsp.h | modules/glacier.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+$(GLACIER_SO): src/modules/glacier/mod.cpp src/modules/glacier/glacier_mod.c include/synaps_dsp.h include/synaps_dsp_core.hpp | modules/glacier.synapsdsp/bin/linux_x86_64
+	g++ -O2 -Wall -Wextra -std=c++17 -fPIC -Iinclude src/modules/glacier/mod.cpp -shared -lm -o $@
 
 modules/glacier.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
@@ -251,7 +211,6 @@ $(PLANETENSYNTH_SO): src/modules/planetensynth/planetensynth_mod.c include/synap
 $(PLANET_SO): src/modules/planet/planet_mod.c include/synaps_dsp.h | modules/planet.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-$(RESONATOR_BANK_SO): src/modules/resonator_bank/resonator_bank_mod.c include/synaps_dsp.h | modules/resonator_bank.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/planetensynth.synapsdsp/bin/linux_x86_64:
@@ -269,8 +228,8 @@ $(CANTOR_GITTER_SO): src/modules/cantor_gitter/cantor_gitter_mod.c include/synap
 modules/cantor_gitter.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(CHAOS_LAB_SO): src/modules/chaos_lab/chaos_lab_mod.c include/synaps_dsp.h | modules/chaos_lab.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+$(CHAOS_LAB_SO): src/modules/chaos_lab/mod.cpp src/modules/chaos_lab/chaos_lab_mod.c include/synaps_dsp.h include/synaps_dsp_core.hpp | modules/chaos_lab.synapsdsp/bin/linux_x86_64
+	g++ -O2 -Wall -Wextra -std=c++17 -fPIC -Iinclude src/modules/chaos_lab/mod.cpp -shared -lm -o $@
 
 modules/chaos_lab.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
@@ -321,10 +280,8 @@ $(GLITCH_SO): src/modules/glitch/glitch_mod.c include/synaps_dsp.h | modules/gli
 modules/glitch.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(HYDRO_AKUSTIK_SO): src/modules/hydro_akustik/hydro_akustik_mod.c include/synaps_dsp.h | modules/hydro_akustik.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/hydro_akustik.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
 $(KASKADEN_IMPULS_SO): src/modules/kaskaden_impuls/kaskaden_impuls_mod.c include/synaps_dsp.h | modules/kaskaden_impuls.synapsdsp/bin/linux_x86_64
@@ -339,10 +296,8 @@ $(KOCH_KANTE_SO): src/modules/koch_kante/koch_kante_mod.c include/synaps_dsp.h |
 modules/koch_kante.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(KRYO_GLAS_SO): src/modules/kryo_glas/kryo_glas_mod.c include/synaps_dsp.h | modules/kryo_glas.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/kryo_glas.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
 $(LORENZ_RAUSCHEN_SO): src/modules/lorenz_rauschen/lorenz_rauschen_mod.c include/synaps_dsp.h | modules/lorenz_rauschen.synapsdsp/bin/linux_x86_64
@@ -369,16 +324,14 @@ $(MEMBRAN_FELD_SO): src/modules/membran_feld/membran_feld_mod.c include/synaps_d
 modules/membran_feld.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(MYCELIUM_SO): src/modules/mycelium/mycelium_mod.c include/synaps_dsp.h | modules/mycelium.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+$(MYCELIUM_SO): src/modules/mycelium/mod.cpp src/modules/mycelium/mycelium_mod.c include/synaps_dsp.h include/synaps_dsp_core.hpp | modules/mycelium.synapsdsp/bin/linux_x86_64
+	g++ -O2 -Wall -Wextra -std=c++17 -fPIC -Iinclude src/modules/mycelium/mod.cpp -shared -lm -o $@
 
 modules/mycelium.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(PHASOR_FIELD_SO): src/modules/phasor_field/phasor_field_mod.c include/synaps_dsp.h | modules/phasor_field.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/phasor_field.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
 $(PULSAR_SO): src/modules/pulsar/pulsar_mod.c include/synaps_dsp.h | modules/pulsar.synapsdsp/bin/linux_x86_64
@@ -393,10 +346,8 @@ $(QUANTUM_RADIO_SO): src/modules/quantum_radio/quantum_radio_mod.c include/synap
 modules/quantum_radio.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(RESONATOR_SO): src/modules/resonator/resonator_mod.c include/synaps_dsp.h | modules/resonator.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/resonator.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
 $(SCHUMANN_SO): src/modules/schumann/schumann_mod.c include/synaps_dsp.h | modules/schumann.synapsdsp/bin/linux_x86_64
@@ -429,10 +380,8 @@ $(STOCHASTIK_REGEN_SO): src/modules/stochastik_regen/stochastik_regen_mod.c incl
 modules/stochastik_regen.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(TECHNO_DRUM_SO): src/modules/techno_drum/techno_drum_mod.c include/synaps_dsp.h | modules/techno_drum.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/techno_drum.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
 $(TIBETAN_BOWLS_SO): src/modules/tibetan_bowls/tibetan_bowls_mod.c include/synaps_dsp.h | modules/tibetan_bowls.synapsdsp/bin/linux_x86_64
@@ -441,64 +390,41 @@ $(TIBETAN_BOWLS_SO): src/modules/tibetan_bowls/tibetan_bowls_mod.c include/synap
 modules/tibetan_bowls.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(WATER_SO): src/modules/water/water_mod.c include/synaps_dsp.h | modules/water.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/water.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(WATER_BACH_SO): src/modules/water_bach/water_bach_mod.c include/synaps_dsp.h | modules/water_bach.synapsdsp/bin/linux_x86_64
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/water_bach.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(WATER_CORE_SO): src/modules/water_core/water_core_mod.c include/synaps_dsp.h | modules/water_core.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
+$(WATER_CORE_SO): src/modules/water_core/mod.cpp src/modules/water_core/water_core_mod.c include/synaps_dsp.h | modules/water_core.synapsdsp/bin/linux_x86_64
+	$(CXX) $(CXXFLAGS) -fPIC src/modules/water_core/mod.cpp -o $@ $(LDFLAGS_MOD)
 
 modules/water_core.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(WATER_MEER_SO): src/modules/water_meer/water_meer_mod.c include/synaps_dsp.h | modules/water_meer.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/water_meer.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(WATER_REGEN_SO): src/modules/water_regen/water_regen_mod.c include/synaps_dsp.h | modules/water_regen.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/water_regen.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(WATER_TROPFEN_SO): src/modules/water_tropfen/water_tropfen_mod.c include/synaps_dsp.h | modules/water_tropfen.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/water_tropfen.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(WATER_WASSERFALL_SO): src/modules/water_wasserfall/water_wasserfall_mod.c include/synaps_dsp.h | modules/water_wasserfall.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/water_wasserfall.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
 $(ZETA_SO): src/modules/zeta/zeta_mod.c include/synaps_dsp.h | modules/zeta.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/zeta.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(SPARK_SO): src/modules/spark/spark_mod.c include/synaps_dsp.h | modules/spark.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/spark.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(WATER_DSCHUNGEL_SO): src/modules/water_dschungel/water_dschungel_mod.c include/synaps_dsp.h | modules/water_dschungel.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/water_dschungel.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
 # --- Plaits Voice (C++17 + stmlib/plaits) ---
@@ -568,80 +494,43 @@ $(DEEP_PERC_SO): src/modules/deep_perc/deep_perc_mod.cpp src/modules/deep_drums/
 	@mkdir -p $(dir $@)
 	$(CXX) $(DEEP_CXXFLAGS) $< $(DEEP_LDFLAGS) -o $@
 
-$(DUB_CHORD_SO): src/modules/dub_chord/dub_chord_mod.c include/synaps_dsp.h | modules/dub_chord.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/dub_chord.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(HYPNOTIC_ARP_SO): src/modules/hypnotic_arp/hypnotic_arp_mod.c include/synaps_dsp.h | modules/hypnotic_arp.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/hypnotic_arp.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(DUB_SIREN_SO): src/modules/dub_siren/dub_siren_mod.c include/synaps_dsp.h | modules/dub_siren.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/dub_siren.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(SUB_VOICE_SO): src/modules/sub_voice/sub_voice_mod.c include/synaps_dsp.h | modules/sub_voice.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/sub_voice.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(DARK_PAD_DRONE_SO): src/modules/dark_pad_drone/dark_pad_drone_mod.c include/synaps_dsp.h | modules/dark_pad_drone.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/dark_pad_drone.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(FM_BLIP_SO): src/modules/fm_blip/fm_blip_mod.c include/synaps_dsp.h | modules/fm_blip.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/fm_blip.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(NOISE_TEXTURE_SO): src/modules/noise_texture/noise_texture_mod.c include/synaps_dsp.h | modules/noise_texture.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/noise_texture.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(RESO_BLEEP_SO): src/modules/reso_bleep/reso_bleep_mod.c include/synaps_dsp.h | modules/reso_bleep.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/reso_bleep.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(CHORD_STAB_SO): src/modules/chord_stab/chord_stab_mod.c include/synaps_dsp.h | modules/chord_stab.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/chord_stab.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(GRANULAR_CLOUD_SO): src/modules/granular_cloud/granular_cloud_mod.c include/synaps_dsp.h | modules/granular_cloud.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/granular_cloud.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(METAL_PERC_SO): src/modules/metal_perc/metal_perc_mod.c include/synaps_dsp.h | modules/metal_perc.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/metal_perc.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-$(PULSE_SEQ_SO): src/modules/pulse_seq/pulse_seq_mod.c include/synaps_dsp.h | modules/pulse_seq.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
-modules/pulse_seq.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
 $(TAPE_ECHO_SO): src/modules/tape_echo/tape_echo_mod.c include/synaps_dsp.h | modules/tape_echo.synapsdsp/bin/linux_x86_64
-	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS_MOD)
 
 modules/tape_echo.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
@@ -721,7 +610,6 @@ modules/plaits_voice.synapsdsp/bin/linux_x86_64:
 modules/planet.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
-modules/resonator_bank.synapsdsp/bin/linux_x86_64:
 	mkdir -p $@
 
 modules/stereo_delay.synapsdsp/bin/linux_x86_64:

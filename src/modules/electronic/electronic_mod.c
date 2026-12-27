@@ -310,7 +310,7 @@ static synaps_dsp_status_t el_process(synaps_dsp_instance_t* instance,
         float pulse_env = powf(0.5f + 0.5f * sinf(instance->pulse_phase), 2.0f);
 
         if (rng_unit(instance) < (0.0005f + 0.0045f * rate)) {
-            instance->spark_env = clampf(instance->spark_env + 0.5f + 0.45f * rng_unit(instance), 0.0f, 1.0f);
+            float sp_target = clampf(instance->spark_env + 0.45f + 0.35f * rng_unit(instance), 0.0f, 1.0f); instance->spark_env = 0.65f * instance->spark_env + 0.35f * sp_target;
         }
         instance->spark_env *= expf(-14.0f * inv_sr);
 
