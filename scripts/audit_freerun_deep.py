@@ -232,7 +232,7 @@ def main():
     REPORT_JSON.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     cols = [
         "module", "status", "peak", "rms", "dc_abs",
-        "inner_p95", "edge_p95", "ratio_p95", "ratio_p99", "ratio_max",
+        "inner_p95", "edge_p95", "ratio_p95", "ratio_p99", "ratio_max", "edge_ratio",
         "edge_outliers", "det_diff_samples", "nan_inf", "elapsed_ms",
     ]
     with REPORT_CSV.open("w", encoding="utf-8") as f:
