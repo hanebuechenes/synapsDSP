@@ -1,9 +1,0 @@
-{
-  "schema_version": 1,
-  "name": "Brain 5 (bb7b)",
-  "module_id": "org.synapslabs.dsp.cantor_gitter",
-  "seed": 1848685621,
-  "params": {
-    "level": 0.2113
-  }
-}
