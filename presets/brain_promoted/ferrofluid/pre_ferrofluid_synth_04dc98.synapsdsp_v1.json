@@ -1,0 +1,42 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_ferrofluid_synth_04dc98",
+  "module_key": "ferrofluid",
+  "kernel_build_tag": "ferrofluid@v0.2.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "ferrofluid.synapsdsp",
+      "bypass": false,
+      "params": {
+        "hp_hz": 140.5486,
+        "#0": 140.5486,
+        "level": 0.1407,
+        "#1": 0.1407,
+        "space": 0.1622,
+        "#2": 0.1622,
+        "reso_q": 0.7062,
+        "#3": 0.7062,
+        "room_fb": 0.1243,
+        "#4": 0.1243,
+        "field_hz": 145.5802,
+        "#5": 145.5802,
+        "flux_mod": 0.8036,
+        "#6": 0.8036,
+        "stereo_w": 0.9083,
+        "#7": 0.9083,
+        "glide_amt": 0.6807,
+        "#8": 0.6807,
+        "viscosity": 0.522,
+        "#9": 0.522,
+        "spike_dens": 0.3591,
+        "#10": 0.3591
+      }
+    }
+  ]
+}

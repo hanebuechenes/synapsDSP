@@ -1,0 +1,48 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_botanica_synth_06f6f1",
+  "module_key": "botanica",
+  "kernel_build_tag": "botanica@v2.0.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "botanica.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.7403,
+        "#0": 0.7403,
+        "growth": 0.0584,
+        "#1": 0.0584,
+        "warmth": 0.7937,
+        "#2": 0.7937,
+        "base_hz": 83.2675,
+        "#3": 83.2675,
+        "sap_flow": 0.9224,
+        "#4": 0.9224,
+        "space_3d": 0.2311,
+        "#5": 0.2311,
+        "stereo_w": 0.8126,
+        "#6": 0.8126,
+        "micro_bio": 0.1659,
+        "#7": 0.1659,
+        "cavity_res": 0.3802,
+        "#8": 0.3802,
+        "pulse_rate": 0.0415,
+        "#9": 0.0415,
+        "scale_mode": 9.804,
+        "#10": 9.804,
+        "wood_modal": 0.8548,
+        "#11": 0.8548,
+        "leaf_canopy": 0.0956,
+        "#12": 0.0956,
+        "bio_coupling": 0.0117,
+        "#13": 0.0117
+      }
+    }
+  ]
+}

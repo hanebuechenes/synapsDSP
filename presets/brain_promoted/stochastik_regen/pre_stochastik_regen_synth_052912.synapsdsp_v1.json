@@ -1,0 +1,30 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_stochastik_regen_synth_052912",
+  "module_key": "stochastik_regen",
+  "kernel_build_tag": "stochastik_regen@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "stochastik_regen.synapsdsp",
+      "bypass": false,
+      "params": {
+        "rate": 0.1179,
+        "#0": 0.1179,
+        "level": 0.5999,
+        "#1": 0.5999,
+        "space": 0.4313,
+        "#2": 0.4313,
+        "timbre": 0.1244,
+        "#3": 0.1244,
+        "base_hz": 112.3988,
+        "#4": 112.3988
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_magnetband_synth_033237",
+  "module_key": "magnetband",
+  "kernel_build_tag": "magnetband@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "magnetband.synapsdsp",
+      "bypass": false,
+      "params": {
+        "drift": 0.3419,
+        "#0": 0.3419,
+        "level": 0.3283,
+        "#1": 0.3283,
+        "splice": 0.1645,
+        "#2": 0.1645,
+        "hiss_lp": 2489.2842,
+        "#3": 2489.2842,
+        "loop_fb": 0.7596,
+        "#4": 0.7596,
+        "loop_sp": 0.6032,
+        "#5": 0.6032,
+        "tone_hz": 140.6583,
+        "#6": 140.6583,
+        "wow_flt": 0.9417,
+        "#7": 0.9417,
+        "hiss_amt": 0.9138,
+        "#8": 0.9138,
+        "stereo_w": 0.2802,
+        "#9": 0.2802,
+        "sat_drive": 0.4156,
+        "#10": 0.4156,
+        "tape_stage": 0.0795,
+        "#11": 0.0795,
+        "flutter_spd": 0.9037,
+        "#12": 0.9037
+      }
+    }
+  ]
+}

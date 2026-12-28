@@ -1,0 +1,38 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_schumann_synth_0798a4",
+  "module_key": "schumann",
+  "kernel_build_tag": "schumann@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "schumann.synapsdsp",
+      "bypass": false,
+      "params": {
+        "seed": 9515.2358,
+        "#0": 9515.2358,
+        "drift": 0.3973,
+        "#1": 0.3973,
+        "level": 0.5096,
+        "#2": 0.5096,
+        "space": 0.8221,
+        "#3": 0.8221,
+        "stereo": 0.5665,
+        "#4": 0.5665,
+        "voices": 11.7691,
+        "#5": 11.7691,
+        "prox_rf": 0.6716,
+        "#6": 0.6716,
+        "schumann": 0.7389,
+        "#7": 0.7389,
+        "solar_kp": 0.7951,
+        "#8": 0.7951
+      }
+    }
+  ]
+}

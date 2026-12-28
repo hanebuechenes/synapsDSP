@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_spektral_streuung_synth_03e939",
+  "module_key": "spektral_streuung",
+  "kernel_build_tag": "spektral_streuung@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "spektral_streuung.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

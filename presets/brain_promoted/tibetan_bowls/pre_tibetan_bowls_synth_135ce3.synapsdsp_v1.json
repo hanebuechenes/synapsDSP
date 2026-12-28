@@ -1,0 +1,32 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_tibetan_bowls_synth_135ce3",
+  "module_key": "tibetan_bowls",
+  "kernel_build_tag": "tibetan_bowls@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "tibetan_bowls.synapsdsp",
+      "bypass": false,
+      "params": {
+        "mod": 0.0459,
+        "#0": 0.0459,
+        "reso": 0.6981,
+        "#1": 0.6981,
+        "level": 0.1256,
+        "#2": 0.1256,
+        "decay_ms": 613.1934,
+        "#3": 613.1934,
+        "pitch_hz": 55.1409,
+        "#4": 55.1409,
+        "cutoff_hz": 1583.4002,
+        "#5": 1583.4002
+      }
+    }
+  ]
+}

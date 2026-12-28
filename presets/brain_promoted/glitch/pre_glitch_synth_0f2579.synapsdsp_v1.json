@@ -1,0 +1,42 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_glitch_synth_0f2579",
+  "module_key": "glitch",
+  "kernel_build_tag": "glitch@v0.2.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "glitch.synapsdsp",
+      "bypass": false,
+      "params": {
+        "rate": 0.0594,
+        "#0": 0.0594,
+        "tone": 0.986,
+        "#1": 0.986,
+        "chaos": 0.9922,
+        "#2": 0.9922,
+        "level": 0.1564,
+        "#3": 0.1564,
+        "pitch": 793.1692,
+        "#4": 793.1692,
+        "space": 0.62,
+        "#5": 0.62,
+        "glitch": 0.6864,
+        "#6": 0.6864,
+        "echo_fb": 0.0239,
+        "#7": 0.0239,
+        "entangle": 0.4394,
+        "#8": 0.4394,
+        "fm_depth": 0.5179,
+        "#9": 0.5179,
+        "slice_len": 0.5101,
+        "#10": 0.5101
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_dub_stab_chord_synth_1f4d08",
+  "module_key": "dub_stab_chord",
+  "kernel_build_tag": "dub_stab_chord@v0.2.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.9054,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "dub_stab_chord.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

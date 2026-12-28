@@ -1,0 +1,30 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_elektro_statik_synth_010780",
+  "module_key": "elektro_statik",
+  "kernel_build_tag": "elektro_statik@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "elektro_statik.synapsdsp",
+      "bypass": false,
+      "params": {
+        "rate": 0.0744,
+        "#0": 0.0744,
+        "level": 0.9794,
+        "#1": 0.9794,
+        "space": 0.5219,
+        "#2": 0.5219,
+        "timbre": 0.4167,
+        "#3": 0.4167,
+        "base_hz": 106.0594,
+        "#4": 106.0594
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_jungle_synth_01f277",
+  "module_key": "jungle",
+  "kernel_build_tag": "jungle@v0.2.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.9464,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "jungle.synapsdsp",
+      "bypass": false,
+      "params": {
+        "rate": 0.7197,
+        "#0": 0.7197,
+        "chirp": 0.2542,
+        "#1": 0.2542,
+        "level": 0.5824,
+        "#2": 0.5824,
+        "space": 0.951,
+        "#3": 0.951,
+        "echo_fb": 0.101,
+        "#4": 0.101,
+        "humidity": 0.7766,
+        "#5": 0.7766,
+        "pitch_hz": 881.9504,
+        "#6": 881.9504,
+        "stereo_w": 0.3364,
+        "#7": 0.3364,
+        "sweep_amt": 0.3612,
+        "#8": 0.3612,
+        "ambient_lp": 1569.9824,
+        "#9": 1569.9824
+      }
+    }
+  ]
+}

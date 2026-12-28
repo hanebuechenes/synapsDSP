@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_mi_grids_pattern_6fd7c7",
+  "module_key": "mi_grids",
+  "kernel_build_tag": "mi_grids@v0.1.0",
+  "role": "pattern",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.907,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "mi_grids.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

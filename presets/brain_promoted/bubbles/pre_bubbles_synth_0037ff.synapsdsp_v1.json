@@ -1,0 +1,32 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_bubbles_synth_0037ff",
+  "module_key": "bubbles",
+  "kernel_build_tag": "bubbles@blackbox-v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "bubbles.synapsdsp",
+      "bypass": false,
+      "params": {
+        "wet": 0.7151,
+        "#0": 0.7151,
+        "level": 0.2909,
+        "#1": 0.2909,
+        "jitter": 0.4724,
+        "#2": 0.4724,
+        "rate_hz": 5.371,
+        "#3": 5.371,
+        "chirp_oct": 1.8425,
+        "#4": 1.8425,
+        "viscosity": 0.7721,
+        "#5": 0.7721
+      }
+    }
+  ]
+}

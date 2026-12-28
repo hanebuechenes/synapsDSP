@@ -1,0 +1,40 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_koch_kante_synth_01d89f",
+  "module_key": "koch_kante",
+  "kernel_build_tag": "koch_kante@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "koch_kante.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.4164,
+        "#0": 0.4164,
+        "space": 0.3111,
+        "#1": 0.3111,
+        "stages": 3.0829,
+        "#2": 3.0829,
+        "base_hz": 76.5596,
+        "#3": 76.5596,
+        "echo_fb": 0.6001,
+        "#4": 0.6001,
+        "drift_rt": 0.2486,
+        "#5": 0.2486,
+        "edge_amt": 0.4854,
+        "#6": 0.4854,
+        "stereo_w": 0.3278,
+        "#7": 0.3278,
+        "lp_cutoff": 2014.0124,
+        "#8": 2014.0124,
+        "detune_amt": 0.0805,
+        "#9": 0.0805
+      }
+    }
+  ]
+}

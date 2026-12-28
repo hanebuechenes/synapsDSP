@@ -1,0 +1,42 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_mi_plaits_synth_769005",
+  "module_key": "mi_plaits",
+  "kernel_build_tag": "mi_plaits@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "mi_plaits.synapsdsp",
+      "bypass": false,
+      "params": {
+        "gain": 0.85,
+        "#0": 0.85,
+        "gate": 0.4333,
+        "#1": 0.4333,
+        "trig": 0.767,
+        "#2": 0.767,
+        "decay": 0.3433,
+        "#3": 0.3433,
+        "morph": 0.1316,
+        "#4": 0.1316,
+        "pitch": 0.8681,
+        "#5": 0.8681,
+        "accent": 0.2665,
+        "#6": 0.2665,
+        "engine": 0.4699,
+        "#7": 0.4699,
+        "timbre": 0.9058,
+        "#8": 0.9058,
+        "harmonics": 0.52,
+        "#9": 0.52,
+        "note_midi": 82.3066,
+        "#10": 82.3066
+      }
+    }
+  ]
+}

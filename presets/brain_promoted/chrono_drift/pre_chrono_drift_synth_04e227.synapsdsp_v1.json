@@ -1,0 +1,32 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_chrono_drift_synth_04e227",
+  "module_key": "chrono_drift",
+  "kernel_build_tag": "chrono_drift@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "chrono_drift.synapsdsp",
+      "bypass": false,
+      "params": {
+        "mod": 0.7428,
+        "#0": 0.7428,
+        "reso": 0.5015,
+        "#1": 0.5015,
+        "level": 0.2485,
+        "#2": 0.2485,
+        "decay_ms": 1087.9315,
+        "#3": 1087.9315,
+        "pitch_hz": 2016.0044,
+        "#4": 2016.0044,
+        "cutoff_hz": 9507.6757,
+        "#5": 9507.6757
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_lorenz_rauschen_synth_033ac8",
+  "module_key": "lorenz_rauschen",
+  "kernel_build_tag": "lorenz_rauschen@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "lorenz_rauschen.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.3175,
+        "#0": 0.3175,
+        "space": 0.8748,
+        "#1": 0.8748,
+        "echo_fb": 0.9418,
+        "#2": 0.9418,
+        "stereo_w": 0.2592,
+        "#3": 0.2592,
+        "chaos_spd": 0.9036,
+        "#4": 0.9036,
+        "filter_hz": 1745.229,
+        "#5": 1745.229,
+        "noise_amt": 0.0083,
+        "#6": 0.0083,
+        "rho_drift": 0.8824,
+        "#7": 0.8824,
+        "sigma_amt": 0.6012,
+        "#8": 0.6012,
+        "kick_decay": 0.4956,
+        "#9": 0.4956
+      }
+    }
+  ]
+}

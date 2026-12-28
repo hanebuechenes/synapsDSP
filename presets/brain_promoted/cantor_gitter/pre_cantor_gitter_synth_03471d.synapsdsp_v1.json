@@ -1,0 +1,30 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_cantor_gitter_synth_03471d",
+  "module_key": "cantor_gitter",
+  "kernel_build_tag": "cantor_gitter@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "cantor_gitter.synapsdsp",
+      "bypass": false,
+      "params": {
+        "rate": 0.8279,
+        "#0": 0.8279,
+        "level": 0.6427,
+        "#1": 0.6427,
+        "space": 0.4255,
+        "#2": 0.4255,
+        "timbre": 0.4812,
+        "#3": 0.4812,
+        "base_hz": 124.9538,
+        "#4": 124.9538
+      }
+    }
+  ]
+}

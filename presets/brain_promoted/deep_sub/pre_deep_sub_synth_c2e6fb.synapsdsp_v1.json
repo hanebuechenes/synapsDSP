@@ -1,0 +1,36 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_deep_sub_synth_c2e6fb",
+  "module_key": "deep_sub",
+  "kernel_build_tag": "deep_sub@v2.0.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "deep_sub.synapsdsp",
+      "bypass": false,
+      "params": {
+        "sub": 0.2397,
+        "#0": 0.2397,
+        "note": 0.8707,
+        "#1": 0.8707,
+        "reso": 0.7922,
+        "#2": 0.7922,
+        "decay": 0.1664,
+        "#3": 0.1664,
+        "level": 0.406,
+        "#4": 0.406,
+        "cutoff": 0.9482,
+        "#5": 0.9482,
+        "detune": 0.463,
+        "#6": 0.463,
+        "warmth": 0.5844,
+        "#7": 0.5844
+      }
+    }
+  ]
+}

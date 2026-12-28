@@ -1,0 +1,36 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_plaits_voice_synth_077b53",
+  "module_key": "plaits_voice",
+  "kernel_build_tag": "plaits_voice@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "plaits_voice.synapsdsp",
+      "bypass": false,
+      "params": {
+        "note": 18.8276,
+        "#0": 18.8276,
+        "decay": 0.6069,
+        "#1": 0.6069,
+        "level": 0.7767,
+        "#2": 0.7767,
+        "morph": 0.6638,
+        "#3": 0.6638,
+        "engine": 3.2302,
+        "#4": 3.2302,
+        "timbre": 0.3168,
+        "#5": 0.3168,
+        "harmonics": 0.3565,
+        "#6": 0.3565,
+        "lpg_colour": 0.1337,
+        "#7": 0.1337
+      }
+    }
+  ]
+}

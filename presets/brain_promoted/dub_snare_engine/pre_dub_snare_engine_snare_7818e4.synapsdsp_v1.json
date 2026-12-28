@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_dub_snare_engine_snare_7818e4",
+  "module_key": "dub_snare_engine",
+  "kernel_build_tag": "dub_snare_engine@v0.1.0",
+  "role": "snare",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "dub_snare_engine.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

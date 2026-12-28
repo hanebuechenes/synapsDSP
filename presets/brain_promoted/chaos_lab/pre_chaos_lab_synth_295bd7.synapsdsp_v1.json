@@ -1,0 +1,32 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_chaos_lab_synth_295bd7",
+  "module_key": "chaos_lab",
+  "kernel_build_tag": "chaos_lab@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "chaos_lab.synapsdsp",
+      "bypass": false,
+      "params": {
+        "mod": 0.0369,
+        "#0": 0.0369,
+        "reso": 0.5149,
+        "#1": 0.5149,
+        "level": 0.203,
+        "#2": 0.203,
+        "decay_ms": 1956.6342,
+        "#3": 1956.6342,
+        "pitch_hz": 3725.6773,
+        "#4": 3725.6773,
+        "cutoff_hz": 5831.2881,
+        "#5": 5831.2881
+      }
+    }
+  ]
+}

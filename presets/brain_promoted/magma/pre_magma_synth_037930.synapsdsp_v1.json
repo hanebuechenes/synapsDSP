@@ -1,0 +1,42 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_magma_synth_037930",
+  "module_key": "magma",
+  "kernel_build_tag": "magma@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "magma.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.6064,
+        "#0": 0.6064,
+        "space": 0.829,
+        "#1": 0.829,
+        "plasma": 0.9469,
+        "#2": 0.9469,
+        "crackle": 0.8925,
+        "#3": 0.8925,
+        "echo_fb": 0.8367,
+        "#4": 0.8367,
+        "heat_lp": 1501.2822,
+        "#5": 1501.2822,
+        "lava_spd": 0.5222,
+        "#6": 0.5222,
+        "stereo_w": 0.5118,
+        "#7": 0.5118,
+        "erupt_dec": 0.0787,
+        "#8": 0.0787,
+        "plasma_hz": 247.6642,
+        "#9": 247.6642,
+        "magma_zone": 1.8032,
+        "#10": 1.8032
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_mandel_orbit_synth_02dbc5",
+  "module_key": "mandel_orbit",
+  "kernel_build_tag": "mandel_orbit@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "mandel_orbit.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.3923,
+        "#0": 0.3923,
+        "space": 0.8699,
+        "#1": 0.8699,
+        "base_hz": 230.9815,
+        "#2": 230.9815,
+        "c_space": 0.6693,
+        "#3": 0.6693,
+        "echo_fb": 0.0772,
+        "#4": 0.0772,
+        "stereo_w": 0.6685,
+        "#5": 0.6685,
+        "lp_cutoff": 3811.0197,
+        "#6": 3811.0197,
+        "orbit_spd": 0.1021,
+        "#7": 0.1021,
+        "escape_dec": 0.4057,
+        "#8": 0.4057,
+        "fract_harm": 0.5282,
+        "#9": 0.5282
+      }
+    }
+  ]
+}

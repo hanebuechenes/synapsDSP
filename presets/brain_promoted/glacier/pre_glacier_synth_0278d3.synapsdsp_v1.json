@@ -1,0 +1,42 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_glacier_synth_0278d3",
+  "module_key": "glacier",
+  "kernel_build_tag": "glacier@v2.0.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "glacier.synapsdsp",
+      "bypass": false,
+      "params": {
+        "drift": 0.6615,
+        "#0": 0.6615,
+        "level": 0.124,
+        "#1": 0.124,
+        "space": 0.6874,
+        "#2": 0.6874,
+        "base_hz": 1131.7229,
+        "#3": 1131.7229,
+        "shimmer": 0.248,
+        "#4": 0.248,
+        "frost_hz": 2593.8009,
+        "#5": 2593.8009,
+        "stereo_w": 0.7012,
+        "#6": 0.7012,
+        "calve_amt": 0.5608,
+        "#7": 0.5608,
+        "crack_amt": 0.0132,
+        "#8": 0.0132,
+        "chaos_rate": 0.4892,
+        "#9": 0.4892,
+        "echo_decay": 0.6088,
+        "#10": 0.6088
+      }
+    }
+  ]
+}

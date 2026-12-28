@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_dub_kick_engine_kick_0382ce",
+  "module_key": "dub_kick_engine",
+  "kernel_build_tag": "dub_kick_engine@v0.1.0",
+  "role": "kick",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "dub_kick_engine.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_cantor_gitter_synth_066b21",
+  "module_key": "cantor_gitter",
+  "kernel_build_tag": "cantor_gitter@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "cantor_gitter.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_kaskaden_impuls_synth_0209d2",
+  "module_key": "kaskaden_impuls",
+  "kernel_build_tag": "kaskaden_impuls@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "kaskaden_impuls.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.4682,
+        "#0": 0.4682,
+        "space": 0.981,
+        "#1": 0.981,
+        "echo_fb": 0.7105,
+        "#2": 0.7105,
+        "burst_lp": 2578.954,
+        "#3": 2578.954,
+        "decay_rt": 0.581,
+        "#4": 0.581,
+        "stereo_w": 0.2478,
+        "#5": 0.2478,
+        "pop_pitch": 2078.0524,
+        "#6": 2078.0524,
+        "feed_chaos": 0.6412,
+        "#7": 0.6412,
+        "noise_burst": 0.3099,
+        "#8": 0.3099,
+        "pitch_spread": 0.8372,
+        "#9": 0.8372
+      }
+    }
+  ]
+}

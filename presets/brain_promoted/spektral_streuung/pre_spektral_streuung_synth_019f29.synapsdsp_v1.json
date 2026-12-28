@@ -1,0 +1,34 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_spektral_streuung_synth_019f29",
+  "module_key": "spektral_streuung",
+  "kernel_build_tag": "spektral_streuung@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "spektral_streuung.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.6115,
+        "#0": 0.6115,
+        "res_q": 0.5884,
+        "#1": 0.5884,
+        "space": 0.3356,
+        "#2": 0.3356,
+        "stereo_w": 0.9331,
+        "#3": 0.9331,
+        "center_hz": 1446.6704,
+        "#4": 1446.6704,
+        "chaos_mod": 0.1832,
+        "#5": 0.1832,
+        "spread_rt": 0.0712,
+        "#6": 0.0712
+      }
+    }
+  ]
+}

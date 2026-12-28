@@ -1,0 +1,42 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_mycelium_synth_0ca74d",
+  "module_key": "mycelium",
+  "kernel_build_tag": "mycelium@v2.0.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "mycelium.synapsdsp",
+      "bypass": false,
+      "params": {
+        "root": -8.8774,
+        "#0": -8.8774,
+        "level": 0.1166,
+        "#1": 0.1166,
+        "spores": 0.7241,
+        "#2": 0.7241,
+        "fm_depth": 0.5268,
+        "#3": 0.5268,
+        "moisture": 0.9016,
+        "#4": 0.9016,
+        "orbit_3d": 0.3248,
+        "#5": 0.3248,
+        "space_3d": 0.5594,
+        "#6": 0.5594,
+        "spore_rm": 0.9354,
+        "#7": 0.9354,
+        "stereo_w": 0.5824,
+        "#8": 0.5824,
+        "toxicity": 0.8608,
+        "#9": 0.8608,
+        "wave_pulse": 0.9981,
+        "#10": 0.9981
+      }
+    }
+  ]
+}

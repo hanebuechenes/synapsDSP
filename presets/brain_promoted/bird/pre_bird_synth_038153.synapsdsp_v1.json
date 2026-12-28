@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_bird_synth_038153",
+  "module_key": "bird",
+  "kernel_build_tag": "bird@v0.3.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "bird.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_schumann_cavity_bass_097710",
+  "module_key": "schumann_cavity",
+  "kernel_build_tag": "schumann_cavity@v4.0.0",
+  "role": "bass",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "schumann_cavity.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

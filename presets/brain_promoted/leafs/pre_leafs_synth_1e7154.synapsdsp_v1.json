@@ -1,0 +1,32 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_leafs_synth_1e7154",
+  "module_key": "leafs",
+  "kernel_build_tag": "leafs@blackbox-v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.978,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "leafs.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.3062,
+        "#0": 0.3062,
+        "spread": 0.6301,
+        "#1": 0.6301,
+        "density": 0.4704,
+        "#2": 0.4704,
+        "grain_ms": 46.9616,
+        "#3": 46.9616,
+        "resonator": 0.7515,
+        "#4": 0.7515,
+        "wind_tilt": 0.5359,
+        "#5": 0.5359
+      }
+    }
+  ]
+}

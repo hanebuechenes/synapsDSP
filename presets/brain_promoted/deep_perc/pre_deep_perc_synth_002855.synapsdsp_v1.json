@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_deep_perc_synth_002855",
+  "module_key": "deep_perc",
+  "kernel_build_tag": "deep_perc@v2.0.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "deep_perc.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

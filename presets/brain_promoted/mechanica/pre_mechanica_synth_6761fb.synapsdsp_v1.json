@@ -1,0 +1,36 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_mechanica_synth_6761fb",
+  "module_key": "mechanica",
+  "kernel_build_tag": "mechanica@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.936,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "mechanica.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.1951,
+        "#0": 0.1951,
+        "tempo": 0.9038,
+        "#1": 0.9038,
+        "warmth": 0.7951,
+        "#2": 0.7951,
+        "base_hz": 283.1644,
+        "#3": 283.1644,
+        "space_3d": 0.2467,
+        "#4": 0.2467,
+        "stereo_w": 0.0442,
+        "#5": 0.0442,
+        "mechanics": 0.6727,
+        "#6": 0.6727,
+        "percussion": 0.6341,
+        "#7": 0.6341
+      }
+    }
+  ]
+}

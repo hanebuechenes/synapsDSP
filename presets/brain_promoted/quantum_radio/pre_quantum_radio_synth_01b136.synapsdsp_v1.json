@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_quantum_radio_synth_01b136",
+  "module_key": "quantum_radio",
+  "kernel_build_tag": "quantum_radio@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "quantum_radio.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_membran_feld_synth_1e1d8a",
+  "module_key": "membran_feld",
+  "kernel_build_tag": "membran_feld@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "membran_feld.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.2622,
+        "#0": 0.2622,
+        "space": 0.5545,
+        "#1": 0.5545,
+        "base_hz": 297.1153,
+        "#2": 297.1153,
+        "damping": 0.2568,
+        "#3": 0.2568,
+        "echo_fb": 0.4926,
+        "#4": 0.4926,
+        "impulse": 0.5268,
+        "#5": 0.5268,
+        "tension": 0.467,
+        "#6": 0.467,
+        "bend_amt": 0.3065,
+        "#7": 0.3065,
+        "stereo_w": 0.8033,
+        "#8": 0.8033,
+        "lp_cutoff": 516.4919,
+        "#9": 516.4919
+      }
+    }
+  ]
+}

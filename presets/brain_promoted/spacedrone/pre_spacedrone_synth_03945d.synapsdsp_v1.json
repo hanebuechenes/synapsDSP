@@ -1,0 +1,36 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_spacedrone_synth_03945d",
+  "module_key": "spacedrone",
+  "kernel_build_tag": "spacedrone@v2.0.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "spacedrone.synapsdsp",
+      "bypass": false,
+      "params": {
+        "sub": 0.5625,
+        "#0": 0.5625,
+        "root": 19.4126,
+        "#1": 19.4126,
+        "drone": 0.9044,
+        "#2": 0.9044,
+        "level": 0.8736,
+        "#3": 0.8736,
+        "space": 0.253,
+        "#4": 0.253,
+        "sweep": 0.0043,
+        "#5": 0.0043,
+        "detune": 0.9524,
+        "#6": 0.9524,
+        "stereo": 0.079,
+        "#7": 0.079
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_zeta_synth_09685f",
+  "module_key": "zeta",
+  "kernel_build_tag": "zeta@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "zeta.synapsdsp",
+      "bypass": false,
+      "params": {
+        "rate": 0.5032,
+        "#0": 0.5032,
+        "level": 0.4879,
+        "#1": 0.4879,
+        "space": 0.5483,
+        "#2": 0.5483,
+        "timbre": 0.3468,
+        "#3": 0.3468,
+        "base_hz": 218.4117,
+        "#4": 218.4117
+      }
+    }
+  ]
+}

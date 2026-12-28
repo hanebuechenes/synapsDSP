@@ -1,0 +1,32 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_electronic_synth_056029",
+  "module_key": "electronic",
+  "kernel_build_tag": "electronic@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "electronic.synapsdsp",
+      "bypass": false,
+      "params": {
+        "mod": 0.9422,
+        "#0": 0.9422,
+        "reso": 0.1105,
+        "#1": 0.1105,
+        "level": 0.5726,
+        "#2": 0.5726,
+        "decay_ms": 1699.3006,
+        "#3": 1699.3006,
+        "pitch_hz": 3711.7853,
+        "#4": 3711.7853,
+        "cutoff_hz": 11106.3163,
+        "#5": 11106.3163
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_sub_arp_plucked_synth_1b8c12",
+  "module_key": "sub_arp_plucked",
+  "kernel_build_tag": "sub_arp_plucked@v0.2.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.9412,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "sub_arp_plucked.synapsdsp",
+      "bypass": false,
+      "params": {
+        "mix": 0.9349,
+        "#0": 0.9349,
+        "drive": 0.5547,
+        "#1": 0.5547,
+        "res_q": 2.6076,
+        "#2": 2.6076,
+        "decay_s": 0.1671,
+        "#3": 0.1671,
+        "sub_mix": 0.0739,
+        "#4": 0.0739,
+        "click_amt": 0.8807,
+        "#5": 0.8807,
+        "cutoff_hz": 5848.2555,
+        "#6": 5848.2555,
+        "pitch_drop": 13.8704,
+        "#7": 13.8704
+      }
+    }
+  ]
+}

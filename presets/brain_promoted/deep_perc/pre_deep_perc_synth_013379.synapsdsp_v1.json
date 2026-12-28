@@ -1,0 +1,40 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_deep_perc_synth_013379",
+  "module_key": "deep_perc",
+  "kernel_build_tag": "deep_perc@v2.0.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "deep_perc.synapsdsp",
+      "bypass": false,
+      "params": {
+        "note": 39.4747,
+        "#0": 39.4747,
+        "reso": 0.612,
+        "#1": 0.612,
+        "decay": 0.3731,
+        "#2": 0.3731,
+        "drive": 0.5491,
+        "#3": 0.5491,
+        "level": 0.3309,
+        "#4": 0.3309,
+        "noise": 0.8494,
+        "#5": 0.8494,
+        "fm_amt": 0.324,
+        "#6": 0.324,
+        "stereo": 0.9231,
+        "#7": 0.9231,
+        "freq_hz": 0.4176,
+        "#8": 0.4176,
+        "dub_tail": 0.2876,
+        "#9": 0.2876
+      }
+    }
+  ]
+}

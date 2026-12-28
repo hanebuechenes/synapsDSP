@@ -1,0 +1,48 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_biorhythm_synth_038501",
+  "module_key": "biorhythm",
+  "kernel_build_tag": "biorhythm@v0.2.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "biorhythm.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.149,
+        "#0": 0.149,
+        "space": 0.5379,
+        "#1": 0.5379,
+        "world": 1.5502,
+        "#2": 1.5502,
+        "base_hz": 117.7205,
+        "#3": 117.7205,
+        "feedback": 0.0896,
+        "#4": 0.0896,
+        "pulse_rt": 0.0743,
+        "#5": 0.0743,
+        "stereo_w": 0.3483,
+        "#6": 0.3483,
+        "breath_rt": 0.6224,
+        "#7": 0.6224,
+        "cell_fuse": 0.1504,
+        "#8": 0.1504,
+        "drift_mix": 0.7996,
+        "#9": 0.7996,
+        "sub_depth": 0.8517,
+        "#10": 0.8517,
+        "chamber_lp": 1757.9623,
+        "#11": 1757.9623,
+        "chorus_mix": 0.1224,
+        "#12": 0.1224,
+        "fluid_flow": 0.0679,
+        "#13": 0.0679
+      }
+    }
+  ]
+}

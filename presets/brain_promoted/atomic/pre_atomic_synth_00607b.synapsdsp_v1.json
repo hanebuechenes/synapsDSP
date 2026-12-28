@@ -1,0 +1,38 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_atomic_synth_00607b",
+  "module_key": "atomic",
+  "kernel_build_tag": "atomic@v0.2.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "atomic.synapsdsp",
+      "bypass": false,
+      "params": {
+        "flux": 0.7596,
+        "#0": 0.7596,
+        "chaos": 0.4383,
+        "#1": 0.4383,
+        "decay": 0.0418,
+        "#2": 0.0418,
+        "level": 0.5813,
+        "#3": 0.5813,
+        "space": 0.276,
+        "#4": 0.276,
+        "world": 1.0458,
+        "#5": 1.0458,
+        "car_hz": 575.1032,
+        "#6": 575.1032,
+        "fm_idx": 0.5835,
+        "#7": 0.5835,
+        "stereo_w": 0.6461,
+        "#8": 0.6461
+      }
+    }
+  ]
+}

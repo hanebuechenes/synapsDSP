@@ -1,0 +1,46 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_bird_synth_03bade",
+  "module_key": "bird",
+  "kernel_build_tag": "bird@v0.3.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "bird.synapsdsp",
+      "bypass": false,
+      "params": {
+        "rate": 0.0987,
+        "#0": 0.0987,
+        "level": 0.1167,
+        "#1": 0.1167,
+        "space": 0.1406,
+        "#2": 0.1406,
+        "trill": 0.4452,
+        "#3": 0.4452,
+        "breath": 0.8957,
+        "#4": 0.8957,
+        "dialog": 0.9366,
+        "#5": 0.9366,
+        "base_hz": 106.4592,
+        "#6": 106.4592,
+        "contour": 0.7388,
+        "#7": 0.7388,
+        "formant": 0.3228,
+        "#8": 0.3228,
+        "species": 2.1094,
+        "#9": 2.1094,
+        "stereo_w": 0.5739,
+        "#10": 0.5739,
+        "syrinx_fm": 0.0888,
+        "#11": 0.0888,
+        "syrinx_nl": 0.0063,
+        "#12": 0.0063
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_tectonic_synth_078545",
+  "module_key": "tectonic",
+  "kernel_build_tag": "tectonic@v2.0.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "tectonic.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.4723,
+        "#0": 0.4723,
+        "space": 0.6593,
+        "#1": 0.6593,
+        "drift_rt": 0.6838,
+        "#2": 0.6838,
+        "magma_bl": 0.0869,
+        "#3": 0.0869,
+        "plate_hz": 76.1873,
+        "#4": 76.1873,
+        "scree_lp": 330.6228,
+        "#5": 330.6228,
+        "stereo_w": 0.9415,
+        "#6": 0.9415
+      }
+    }
+  ]
+}

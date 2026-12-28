@@ -1,0 +1,36 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_minimal_hat_engine_hat_fb2d41",
+  "module_key": "minimal_hat_engine",
+  "kernel_build_tag": "minimal_hat_engine@v0.1.0",
+  "role": "hat",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.9288,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "minimal_hat_engine.synapsdsp",
+      "bypass": false,
+      "params": {
+        "pan": 0.4468,
+        "#0": 0.4468,
+        "open": 0.4935,
+        "#1": 0.4935,
+        "reso": 0.2161,
+        "#2": 0.2161,
+        "decay": 0.6073,
+        "#3": 0.6073,
+        "drive": 0.7647,
+        "#4": 0.7647,
+        "level": 0.0288,
+        "#5": 0.0288,
+        "pitch": 0.2488,
+        "#6": 0.2488,
+        "cutoff": 0.0069,
+        "#7": 0.0069
+      }
+    }
+  ]
+}

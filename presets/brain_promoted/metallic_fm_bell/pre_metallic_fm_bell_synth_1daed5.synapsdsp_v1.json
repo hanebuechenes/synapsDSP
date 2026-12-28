@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_metallic_fm_bell_synth_1daed5",
+  "module_key": "metallic_fm_bell",
+  "kernel_build_tag": "metallic_fm_bell@v0.2.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "metallic_fm_bell.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

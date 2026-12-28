@@ -1,0 +1,28 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_dub_snare_engine_snare_40e96b",
+  "module_key": "dub_snare_engine",
+  "kernel_build_tag": "dub_snare_engine@v0.1.0",
+  "role": "snare",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "dub_snare_engine.synapsdsp",
+      "bypass": false,
+      "params": {
+        "mix": 0.9702,
+        "#0": 0.9702,
+        "decay": 0.2226,
+        "#1": 0.2226,
+        "drive": 0.0644,
+        "#2": 0.0644,
+        "pitch": 0.369,
+        "#3": 0.369
+      }
+    }
+  ]
+}

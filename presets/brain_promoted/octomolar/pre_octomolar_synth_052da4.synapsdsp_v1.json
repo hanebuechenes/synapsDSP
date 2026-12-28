@@ -1,0 +1,32 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_octomolar_synth_052da4",
+  "module_key": "octomolar",
+  "kernel_build_tag": "octomolar@blackbox-v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "octomolar.synapsdsp",
+      "bypass": false,
+      "params": {
+        "decay": 2.2043,
+        "#0": 2.2043,
+        "level": 0.7482,
+        "#1": 0.7482,
+        "cutoff": 0.3808,
+        "#2": 0.3808,
+        "detune": 0.4968,
+        "#3": 0.4968,
+        "sub_mix": 0.5369,
+        "#4": 0.5369,
+        "chord_semis": 23.256,
+        "#5": 23.256
+      }
+    }
+  ]
+}

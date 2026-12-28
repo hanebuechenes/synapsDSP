@@ -1,0 +1,36 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_dub_stab_chord_synth_940ce0",
+  "module_key": "dub_stab_chord",
+  "kernel_build_tag": "dub_stab_chord@v0.2.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.9054,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "dub_stab_chord.synapsdsp",
+      "bypass": false,
+      "params": {
+        "mix": 0.6636,
+        "#0": 0.6636,
+        "drive": 0.4589,
+        "#1": 0.4589,
+        "decay_s": 0.3994,
+        "#2": 0.3994,
+        "echo_fb": 0.6019,
+        "#3": 0.6019,
+        "env_amt": 592.388,
+        "#4": 592.388,
+        "cutoff_hz": 4008.6226,
+        "#5": 4008.6226,
+        "echo_time": 0.2241,
+        "#6": 0.2241,
+        "chord_mode": 0.1376,
+        "#7": 0.1376
+      }
+    }
+  ]
+}

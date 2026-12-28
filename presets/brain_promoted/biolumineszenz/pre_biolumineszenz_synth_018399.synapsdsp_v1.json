@@ -1,0 +1,34 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_biolumineszenz_synth_018399",
+  "module_key": "biolumineszenz",
+  "kernel_build_tag": "biolumineszenz@v0.2.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "biolumineszenz.synapsdsp",
+      "bypass": false,
+      "params": {
+        "drift": 0.4407,
+        "#0": 0.4407,
+        "level": 0.6644,
+        "#1": 0.6644,
+        "pulse": 0.023,
+        "#2": 0.023,
+        "space": 0.7022,
+        "#3": 0.7022,
+        "glow_hz": 146.1042,
+        "#4": 146.1042,
+        "shimmer": 0.3537,
+        "#5": 0.3537,
+        "stereo_w": 0.6552,
+        "#6": 0.6552
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_solaris_synth_63047f",
+  "module_key": "solaris",
+  "kernel_build_tag": "solaris@v2.0.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "solaris.synapsdsp",
+      "bypass": false,
+      "params": {
+        "focus": 3.0743,
+        "#0": 3.0743,
+        "level": 0.5384,
+        "#1": 0.5384,
+        "trans": 6.2415,
+        "#2": 6.2415,
+        "corona": 0.9079,
+        "#3": 0.9079,
+        "proxim": 0.0782,
+        "#4": 0.0782,
+        "warmth": 0.2174,
+        "#5": 0.2174,
+        "doppler": 0.8562,
+        "#6": 0.8562,
+        "ring_sat": 0.1884,
+        "#7": 0.1884,
+        "space_3d": 0.1684,
+        "#8": 0.1684,
+        "stereo_w": 0.4949,
+        "#9": 0.4949,
+        "warp_spd": 0.0576,
+        "#10": 0.0576,
+        "storm_jup": 0.7354,
+        "#11": 0.7354,
+        "gravity_res": 0.2498,
+        "#12": 0.2498
+      }
+    }
+  ]
+}

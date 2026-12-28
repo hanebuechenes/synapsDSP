@@ -1,0 +1,40 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_deep_kick_synth_091a9e",
+  "module_key": "deep_kick",
+  "kernel_build_tag": "deep_kick@v2.0.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.92,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "deep_kick.synapsdsp",
+      "bypass": false,
+      "params": {
+        "note": 118.6192,
+        "#0": 118.6192,
+        "tone": 0.4009,
+        "#1": 0.4009,
+        "click": 0.2934,
+        "#2": 0.2934,
+        "decay": 0.6078,
+        "#3": 0.6078,
+        "drive": 0.6834,
+        "#4": 0.6834,
+        "level": 1.2721,
+        "#5": 1.2721,
+        "punch": 0.117,
+        "#6": 0.117,
+        "pitch_env": 0.5233,
+        "#7": 0.5233,
+        "sub_weight": 0.7309,
+        "#8": 0.7309,
+        "pitch_decay": 0.3657,
+        "#9": 0.3657
+      }
+    }
+  ]
+}

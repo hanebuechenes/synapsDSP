@@ -1,0 +1,30 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_water_core_synth_033091",
+  "module_key": "water_core",
+  "kernel_build_tag": "water_core@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "water_core.synapsdsp",
+      "bypass": false,
+      "params": {
+        "rate": 0.4936,
+        "#0": 0.4936,
+        "level": 0.3763,
+        "#1": 0.3763,
+        "space": 0.3395,
+        "#2": 0.3395,
+        "timbre": 0.2679,
+        "#3": 0.2679,
+        "base_hz": 50.2007,
+        "#4": 50.2007
+      }
+    }
+  ]
+}

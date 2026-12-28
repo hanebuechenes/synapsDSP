@@ -1,0 +1,42 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_mi_tides_synth_566418",
+  "module_key": "mi_tides",
+  "kernel_build_tag": "mi_tides@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.9096,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "mi_tides.synapsdsp",
+      "bypass": false,
+      "params": {
+        "freq": 0.289,
+        "#0": 0.289,
+        "gain": 0.2008,
+        "#1": 0.2008,
+        "gate": 0.3526,
+        "#2": 0.3526,
+        "mode": 0.5956,
+        "#3": 0.5956,
+        "trig": 0.947,
+        "#4": 0.947,
+        "range": 0.6308,
+        "#5": 0.6308,
+        "shape": 0.1235,
+        "#6": 0.1235,
+        "slope": 0.626,
+        "#7": 0.626,
+        "accent": 0.5383,
+        "#8": 0.5383,
+        "smooth": 0.1938,
+        "#9": 0.1938,
+        "note_midi": 52.9404,
+        "#10": 52.9404
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_deep_sub_synth_e19d55",
+  "module_key": "deep_sub",
+  "kernel_build_tag": "deep_sub@v2.0.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "deep_sub.synapsdsp",
+      "bypass": false,
+      "params": {}
+    }
+  ]
+}

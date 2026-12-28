@@ -1,0 +1,34 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_subterranea_synth_02b999",
+  "module_key": "subterranea",
+  "kernel_build_tag": "subterranea@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "subterranea.synapsdsp",
+      "bypass": false,
+      "params": {
+        "fifth": 0.0388,
+        "#0": 0.0388,
+        "level": 0.3643,
+        "#1": 0.3643,
+        "space": 0.5738,
+        "#2": 0.5738,
+        "sub_hz": 50.7874,
+        "#3": 50.7874,
+        "cave_lp": 454.5895,
+        "#4": 454.5895,
+        "drip_rt": 0.4977,
+        "#5": 0.4977,
+        "stereo_w": 0.7571,
+        "#6": 0.7571
+      }
+    }
+  ]
+}

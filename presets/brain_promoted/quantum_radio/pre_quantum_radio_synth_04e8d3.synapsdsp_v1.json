@@ -1,0 +1,40 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_quantum_radio_synth_04e8d3",
+  "module_key": "quantum_radio",
+  "kernel_build_tag": "quantum_radio@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "quantum_radio.synapsdsp",
+      "bypass": false,
+      "params": {
+        "level": 0.3799,
+        "#0": 0.3799,
+        "space": 0.4367,
+        "#1": 0.4367,
+        "fading": 0.5613,
+        "#2": 0.5613,
+        "tuning": 0.3274,
+        "#3": 0.3274,
+        "band_bw": 0.8676,
+        "#4": 0.8676,
+        "cw_rtty": 0.8322,
+        "#5": 0.8322,
+        "num_stn": 0.4628,
+        "#6": 0.4628,
+        "ssb_vox": 0.8836,
+        "#7": 0.8836,
+        "stereo_w": 0.4712,
+        "#8": 0.4712,
+        "static_amt": 0.3677,
+        "#9": 0.3677
+      }
+    }
+  ]
+}

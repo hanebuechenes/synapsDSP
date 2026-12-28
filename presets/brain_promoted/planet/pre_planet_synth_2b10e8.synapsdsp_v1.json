@@ -1,0 +1,32 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_planet_synth_2b10e8",
+  "module_key": "planet",
+  "kernel_build_tag": "planet@v1.0.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "planet.synapsdsp",
+      "bypass": false,
+      "params": {
+        "mod": 0.3774,
+        "#0": 0.3774,
+        "reso": 0.4217,
+        "#1": 0.4217,
+        "level": 0.4155,
+        "#2": 0.4155,
+        "decay_ms": 1588.6026,
+        "#3": 1588.6026,
+        "pitch_hz": 260.9723,
+        "#4": 260.9723,
+        "cutoff_hz": 5061.3155,
+        "#5": 5061.3155
+      }
+    }
+  ]
+}

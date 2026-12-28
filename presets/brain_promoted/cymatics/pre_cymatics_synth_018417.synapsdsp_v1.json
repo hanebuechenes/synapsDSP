@@ -1,0 +1,32 @@
+{
+  "format": "synaps_brain_promoted_preset",
+  "version": 1,
+  "preset_id": "pre_cymatics_synth_018417",
+  "module_key": "cymatics",
+  "kernel_build_tag": "cymatics@v0.1.0",
+  "role": "synth",
+  "style": "deep_techno",
+  "synced_at": "2026-12-28T11:54:56.657698+00:00",
+  "composite_score": 0.97,
+  "slots": [
+    {
+      "slot": 1,
+      "module": "cymatics.synapsdsp",
+      "bypass": false,
+      "params": {
+        "mod": 0.3956,
+        "#0": 0.3956,
+        "reso": 0.7979,
+        "#1": 0.7979,
+        "level": 0.7567,
+        "#2": 0.7567,
+        "decay_ms": 342.0882,
+        "#3": 342.0882,
+        "pitch_hz": 2988.3023,
+        "#4": 2988.3023,
+        "cutoff_hz": 1070.0067,
+        "#5": 1070.0067
+      }
+    }
+  ]
+}
