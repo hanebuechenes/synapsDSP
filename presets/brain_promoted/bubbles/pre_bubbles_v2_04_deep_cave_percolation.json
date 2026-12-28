@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "module_key": "bubbles",
+  "module_version": "2.0.0",
+  "preset_id": "pre_bubbles_v2_04_deep_cave_percolation",
+  "name": "04_deep_cave_percolation",
+  "role": "fx_texture",
+  "style": "deep_techno",
+  "source": "bubbles_v2_starter",
+  "params": {
+    "rate_hz": 2.4,
+    "chirp_oct": 2.1,
+    "viscosity": 0.68,
+    "jitter": 0.3,
+    "wet": 0.95,
+    "level": 0.72,
+    "regime": 3.0,
+    "burst_rate": 0.42,
+    "size_min": 0.42,
+    "size_max": 0.98,
+    "tension": 0.38,
+    "drift": 0.72,
+    "sub_mix": 0.95,
+    "fizz_mix": 0.18,
+    "pop_amount": 0.22,
+    "depth_spread": 0.88,
+    "room_mix": 0.74
+  }
+}

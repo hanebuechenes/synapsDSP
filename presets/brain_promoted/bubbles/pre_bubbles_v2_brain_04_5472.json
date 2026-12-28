@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "module_key": "bubbles",
+  "module_version": "2.0.0",
+  "preset_id": "pre_bubbles_v2_brain_04_5472",
+  "name": "Brain 4 (5472)",
+  "role": "fx_texture",
+  "style": "deep_techno",
+  "source": "bubbles_v2_starter",
+  "params": {
+    "wet": 0.3479,
+    "level": 0.4908,
+    "jitter": 0.436,
+    "rate_hz": 4.0757,
+    "chirp_oct": 2.4781,
+    "viscosity": 0.7746
+  }
+}

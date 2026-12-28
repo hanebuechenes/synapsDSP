@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "module_key": "bubbles",
+  "module_version": "2.0.0",
+  "preset_id": "pre_bubbles_v2_03_soap_bubbles_air",
+  "name": "03_soap_bubbles_air",
+  "role": "fx_texture",
+  "style": "deep_techno",
+  "source": "bubbles_v2_starter",
+  "params": {
+    "rate_hz": 4.2,
+    "chirp_oct": 0.9,
+    "viscosity": 0.3,
+    "jitter": 0.35,
+    "wet": 0.92,
+    "level": 0.7,
+    "regime": 2.0,
+    "burst_rate": 0.35,
+    "size_min": 0.28,
+    "size_max": 0.9,
+    "tension": 0.88,
+    "drift": 0.65,
+    "sub_mix": 0.1,
+    "fizz_mix": 0.22,
+    "pop_amount": 0.72,
+    "depth_spread": 0.9,
+    "room_mix": 0.58
+  }
+}

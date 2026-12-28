@@ -29,7 +29,18 @@ typedef enum el_param_idx {
     PARAM_TIMBRE = 2,
     PARAM_SPACE = 3,
     PARAM_LEVEL = 4,
-    PARAM_COUNT = 5
+    PARAM_MODE_M = 5,
+    PARAM_MODE_N = 6,
+    PARAM_TENSION = 7,
+    PARAM_COUPLING = 8,
+    PARAM_ITD_MS = 9,
+    PARAM_WIDTH = 10,
+    PARAM_DAMP = 11,
+    PARAM_SUB_RATIO = 12,
+    PARAM_FOLD_DRIVE = 13,
+    PARAM_FORM_Q = 14,
+    PARAM_AIR_MIX = 15,
+    PARAM_COUNT = 16
 } el_param_idx_t;
 
 typedef struct el_voice {
@@ -67,15 +78,38 @@ typedef struct synaps_dsp_instance {
     float dc_x_l;
     float dc_x_r;
     float dc_y_l;
+    float el_env;
+    int el_gate;
+    float el_drift_ph;
+    float* el_itd_l;
+    float* el_itd_r;
+    uint32_t el_itd_cap;
+    uint32_t el_itd_idx;
+
     float dc_y_r;
+    float el_sub_ph;
+    float el_diff_l;
+    float el_diff_r;
+    float el_air_lp;
 } synaps_dsp_instance_t;
 
 static const synaps_dsp_param_info_t g_el_params[PARAM_COUNT] = {
-    { 0u, "base_hz", "Base Hz", "Hz", "core",   36.0f, 240.0f, 65.0f, 1.0f,  1u, SYNAPS_DSP_PARAM_NONE },
-    { 1u, "rate",    "Rate",    "",   "motion", 0.0f,  1.0f,   0.40f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 2u, "timbre",  "Timbre",  "",   "timbre", 0.0f,  1.0f,   0.50f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 3u, "space",   "Space",   "",   "space",  0.0f,  1.0f,   0.50f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 4u, "level",   "Level",   "",   "out",    0.0f,  1.0f,   0.75f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE }
+    { 0u,  "base_hz",  "Base Hz",     "Hz", "core",    36.0f, 240.0f, 65.0f, 1.0f,  1u, SYNAPS_DSP_PARAM_NONE },
+    { 1u,  "rate",     "Rate",        "",   "motion",   0.0f,  1.0f,  0.40f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 2u,  "timbre",   "Timbre",      "",   "timbre",   0.0f,  1.0f,  0.50f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 3u,  "space",    "Space",       "",   "space",    0.0f,  1.0f,  0.50f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 4u,  "level",    "Level",       "",   "out",      0.0f,  1.0f,  0.75f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 5u,  "mode_m",   "Harmonic M",  "",   "matrix",   1.0f,  9.0f,  3.0f,  1.0f,  0u, SYNAPS_DSP_PARAM_NONE },
+    { 6u,  "mode_n",   "Harmonic N",  "",   "matrix",   1.0f,  9.0f,  5.0f,  1.0f,  0u, SYNAPS_DSP_PARAM_NONE },
+    { 7u,  "tension",  "Tension",     "",   "matrix",   0.2f,  2.5f,  1.15f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 8u,  "coupling", "Coupling",    "",   "matrix",   0.0f,  1.0f,  0.60f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 9u,  "itd_ms",   "ITD Delay",   "ms", "spatial",  0.0f,  2.0f,  0.75f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 10u, "width",    "Stereo W",    "",   "spatial",  0.0f,  2.0f,  1.30f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+        { 11u, "damp",       "Echo Damp",   "",   "spatial",  0.0f,  1.0f,  0.45f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 12u, "sub_ratio",  "Sub Ratio",   "",   "core",     0.25f, 2.0f,  0.50f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 13u, "fold_drive", "Fold Drive",  "",   "matrix",   0.0f,  2.5f,  0.75f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 14u, "form_q",     "Formant Q",   "",   "timbre",   0.0f,  1.0f,  0.45f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 15u, "air_mix",    "Air Mix",     "",   "spatial",  0.0f,  1.0f,  0.30f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE }
 };
 
 static inline float clampf(float v, float lo, float hi) {
@@ -152,6 +186,20 @@ static synaps_dsp_status_t el_reset_internal(synaps_dsp_instance_t* inst, uint64
         inst->voices[v].pan = (((float)v / (float)(EL_VOICES - 1u)) * 2.0f - 1.0f) * 0.85f;
         inst->voices[v].lp = 0.0f;
     }
+    inst->el_env = 0.8f;
+    inst->el_gate = 1;
+    inst->el_drift_ph = 0.0f;
+    uint32_t icap = (uint32_t)(inst->sample_rate * 0.006) + 16u;
+    if (icap < 64u) icap = 64u;
+    free(inst->el_itd_l); free(inst->el_itd_r);
+    inst->el_itd_l = (float*)calloc(icap, sizeof(float));
+    inst->el_itd_r = (float*)calloc(icap, sizeof(float));
+    inst->el_itd_cap = (inst->el_itd_l && inst->el_itd_r) ? icap : 0u;
+    inst->el_itd_idx = 0u;
+    inst->el_sub_ph = 0.0f;
+    inst->el_diff_l = 0.0f;
+    inst->el_diff_r = 0.0f;
+    inst->el_air_lp = 0.0f;
     return SYNAPS_DSP_OK;
 }
 
@@ -189,6 +237,8 @@ static void el_destroy(synaps_dsp_instance_t* instance) {
     if (!instance) return;
     free(instance->dly_l);
     free(instance->dly_r);
+    free(instance->el_itd_l);
+    free(instance->el_itd_r);
     free(instance);
 }
 
@@ -264,8 +314,10 @@ static synaps_dsp_status_t el_process(synaps_dsp_instance_t* instance,
         for (uint32_t _ev_i = 0u; _ev_i < ctx->num_events; ++_ev_i) {
             const synaps_dsp_event_t* _ev = &ctx->events[_ev_i];
             if (_ev->type == SYNAPS_DSP_EVENT_NOTE_ON && (_ev->data2 > 0 || _ev->value > 0.0f)) {
-                const float _p = (_ev->data1 > 0 && _ev->data1 < 128) ? ((float)_ev->data1 / 127.0f) : 0.5f;
-                el_set_param(instance, 0u, _p);
+                instance->el_gate = 1;
+                instance->el_env = 1.0f;
+            } else if (_ev->type == SYNAPS_DSP_EVENT_NOTE_OFF) {
+                instance->el_gate = 0;
             } else if (_ev->type == SYNAPS_DSP_EVENT_PITCH_CV) {
                 el_set_param(instance, 0u, _ev->value);
             } else if (_ev->type == SYNAPS_DSP_EVENT_CC && _ev->data1 >= 0) {
@@ -343,13 +395,40 @@ static synaps_dsp_status_t el_process(synaps_dsp_instance_t* instance,
             dry_r += v->lp * 0.5f * (1.0f + p);
         }
 
+        
+        if (instance->el_itd_cap > 4u) {
+            float itd_ms = clampf(instance->smooth[PARAM_ITD_MS], 0.0f, 2.0f);
+            uint32_t itd_s = (uint32_t)clampf((float)sr * itd_ms * 0.001f, 0.0f, (float)(instance->el_itd_cap - 2u));
+            uint32_t r_i = (instance->el_itd_idx + instance->el_itd_cap - itd_s) % instance->el_itd_cap;
+            instance->el_itd_l[instance->el_itd_idx] = dry_l;
+            instance->el_itd_r[instance->el_itd_idx] = dry_r;
+            float tl = 0.88f * dry_l + 0.12f * instance->el_itd_r[r_i];
+            float tr = 0.88f * dry_r + 0.12f * instance->el_itd_l[r_i];
+            instance->el_itd_idx = (instance->el_itd_idx + 1u) % instance->el_itd_cap;
+            dry_l = tl; dry_r = tr;
+        }
+        float mode_m = clampf(instance->smooth[PARAM_MODE_M], 1.0f, 9.0f);
+        float mode_n = clampf(instance->smooth[PARAM_MODE_N], 1.0f, 9.0f);
+        float tension = clampf(instance->smooth[PARAM_TENSION], 0.2f, 2.5f);
+        float coupling = clampf(instance->smooth[PARAM_COUPLING], 0.0f, 1.0f);
+        float width = clampf(instance->smooth[PARAM_WIDTH], 0.0f, 2.0f);
+        float damp = clampf(instance->smooth[PARAM_DAMP], 0.0f, 1.0f);
+        instance->el_drift_ph += EL_TWO_PI * (0.012f + 0.04f * rate) * inv_sr;
+        if (instance->el_drift_ph > EL_TWO_PI) instance->el_drift_ph -= EL_TWO_PI;
+        float drift = 0.5f + 0.5f * sinf(instance->el_drift_ph);
+        float env_t = instance->el_gate ? 1.0f : 0.30f;
+        instance->el_env += (env_t - instance->el_env) * (1.0f - expf(-inv_sr / 0.22f));
+        float col_gain = 1.0f + coupling * 0.35f * fabsf(cosf(mode_m * 0.5f) - sinf(mode_n * 0.5f));
+        dry_l = soft_clip(dry_l * tension * col_gain * (0.84f + 0.16f * drift), 1.25f);
+        dry_r = soft_clip(dry_r * tension * col_gain * (0.84f + 0.16f * (1.0f - drift)), 1.25f);
+
         uint32_t d_l = (uint32_t)clampf((float)sr * (0.12f + 0.42f * space), 64.0f, (float)(cap - 16u));
         uint32_t d_r = (uint32_t)clampf((float)sr * (0.21f + 0.54f * space), 64.0f, (float)(cap - 16u));
 
         float tap_l = instance->dly_l[(instance->dly_idx + cap - d_l) % cap];
         float tap_r = instance->dly_r[(instance->dly_idx + cap - d_r) % cap];
-        instance->echo_lp_l += 0.020f * (tap_l - instance->echo_lp_l);
-        instance->echo_lp_r += 0.020f * (tap_r - instance->echo_lp_r);
+        instance->echo_lp_l += clampf(0.006f + 0.045f * (1.0f - damp), 0.004f, 0.06f) * (tap_l - instance->echo_lp_l);
+        instance->echo_lp_r += clampf(0.006f + 0.045f * (1.0f - damp), 0.004f, 0.06f) * (tap_r - instance->echo_lp_r);
 
         float fb = clampf(0.14f + 0.42f * space, 0.06f, 0.58f);
         instance->dly_l[instance->dly_idx] = soft_clip(dry_l + instance->echo_lp_r * fb, 1.15f);
@@ -363,6 +442,8 @@ static synaps_dsp_status_t el_process(synaps_dsp_instance_t* instance,
         instance->hp_l += hp_alpha * (mix_l - instance->hp_l);
         instance->hp_r += hp_alpha * (mix_r - instance->hp_r);
 
+        float _m = 0.5f * (mix_l + mix_r); float _s = 0.5f * (mix_l - mix_r) * width;
+        mix_l = (_m + _s) * instance->el_env; mix_r = (_m - _s) * instance->el_env;
         float pre_l = mix_l - instance->hp_l;
         float pre_r = mix_r - instance->hp_r;
 
@@ -374,6 +455,32 @@ static synaps_dsp_status_t el_process(synaps_dsp_instance_t* instance,
         float dc_r_val = pre_r - instance->dc_x_r + dc_r * instance->dc_y_r;
         instance->dc_x_r = pre_r;
         instance->dc_y_r = dc_r_val;
+
+                /* SYNAPS_EL_V12_STAGE */
+        float sub_ratio = clampf(instance->smooth[PARAM_SUB_RATIO], 0.25f, 2.0f);
+        float fold_drive = clampf(instance->smooth[PARAM_FOLD_DRIVE], 0.0f, 2.5f);
+        float form_q = clampf(instance->smooth[PARAM_FORM_Q], 0.0f, 1.0f);
+        float air_mix = clampf(instance->smooth[PARAM_AIR_MIX], 0.0f, 1.0f);
+
+        instance->el_sub_ph += EL_TWO_PI * clampf(base_hz * sub_ratio, 18.0f, 600.0f) * inv_sr;
+        if (instance->el_sub_ph > EL_TWO_PI) instance->el_sub_ph -= EL_TWO_PI;
+        float sub_sig = sinf(instance->el_sub_ph) * 0.22f * instance->el_env;
+
+        float fold_l = sinf(pre_l * (1.0f + fold_drive * 2.2f) + 0.35f * form_q * sinf(pre_l * 5.0f));
+        float fold_r = sinf(pre_r * (1.0f + fold_drive * 2.2f) - 0.35f * form_q * sinf(pre_r * 5.0f));
+        float mix_f = 0.25f * fold_drive / 2.5f;
+        pre_l = (1.0f - mix_f) * pre_l + mix_f * fold_l + sub_sig * 0.65f;
+        pre_r = (1.0f - mix_f) * pre_r + mix_f * fold_r + sub_sig * 0.65f;
+
+        instance->el_diff_l = 0.82f * instance->el_diff_l + 0.18f * (pre_r * (0.06f + 0.10f * space));
+        instance->el_diff_r = 0.82f * instance->el_diff_r + 0.18f * (pre_l * (0.06f + 0.10f * space));
+        pre_l = soft_clip(pre_l + instance->el_diff_l, 1.10f);
+        pre_r = soft_clip(pre_r + instance->el_diff_r, 1.10f);
+
+        float air_a = clampf(EL_TWO_PI * 6500.0f * inv_sr, 0.02f, 0.85f);
+        instance->el_air_lp += air_a * ((pre_l - pre_r) - instance->el_air_lp);
+        pre_l += air_mix * 0.14f * instance->el_air_lp;
+        pre_r -= air_mix * 0.14f * instance->el_air_lp;
 
         float gain = (level <= 0.01f) ? 0.0f : clampf(powf(level, 0.72f) * 1.20f, 0.0f, 1.30f);
         out_l[i] = soft_clip(dc_l * gain, 0.72f);

@@ -402,9 +402,20 @@ static synaps_dsp_status_t lr_process(synaps_dsp_instance_t* instance,
         inst->dc_x_r = raw_r;
         inst->dc_y_r = dc_r_val;
 
-        float out_gain = (level_norm <= 0.01f) ? 0.0f : powf(clampf(level_norm, 0.0f, 1.0f), 0.72f) * 1.20f;
-        out_l[i] = soft_clip(dc_l * out_gain, 0.72f);
-        out_r[i] = soft_clip(dc_r_val * out_gain, 0.72f);
+        // Geglaettetes 3D-Raum-Morphing ohne Sample-Klicks
+        float pan_pos = clampf(0.5f + (norm_x - 0.5f) * (0.2f + 0.8f * stereo_norm), 0.05f, 0.95f);
+        float pan_l = cosf(pan_pos * 1.5707963f);
+        float pan_r = sinf(pan_pos * 1.5707963f);
+
+        float elev_tilt = clampf((norm_z - 0.5f) * 0.25f * stereo_norm, -0.20f, 0.20f);
+        float l_3d = dc_l * pan_l * (1.0f + elev_tilt);
+        float r_3d = dc_r_val * pan_r * (1.0f - elev_tilt);
+
+        float depth_att = 1.0f - 0.12f * space_norm * echo_fb_n;
+        float out_gain = (level_norm <= 0.005f) ? 0.0f : powf(clampf(level_norm, 0.0f, 1.0f), 0.65f) * 1.35f * depth_att;
+
+        out_l[i] = soft_clip(l_3d * out_gain, 0.78f);
+        out_r[i] = soft_clip(r_3d * out_gain, 0.78f);
     }
 
     return SYNAPS_DSP_OK;

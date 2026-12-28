@@ -29,7 +29,14 @@ typedef enum cym_param_idx {
     PARAM_TIMBRE = 2,
     PARAM_SPACE = 3,
     PARAM_LEVEL = 4,
-    PARAM_COUNT = 5
+    PARAM_MODE_M = 5,
+    PARAM_MODE_N = 6,
+    PARAM_TENSION = 7,
+    PARAM_COUPLING = 8,
+    PARAM_ITD_MS = 9,
+    PARAM_WIDTH = 10,
+    PARAM_DAMP = 11,
+    PARAM_COUNT = 12
 } cym_param_idx_t;
 
 typedef struct cym_mode {
@@ -66,14 +73,27 @@ typedef struct synaps_dsp_instance {
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
+    float env;
+    int gate_on;
+    float* itd_l;
+    float* itd_r;
+    uint32_t itd_cap;
+    uint32_t itd_idx;
 } synaps_dsp_instance_t;
 
 static const synaps_dsp_param_info_t g_cym_params[PARAM_COUNT] = {
-    { 0u, "base_hz", "Base Hz", "Hz", "core",   36.0f, 240.0f, 65.0f, 1.0f,  1u, SYNAPS_DSP_PARAM_NONE },
-    { 1u, "rate",    "Rate",    "",   "motion", 0.0f,  1.0f,   0.40f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 2u, "timbre",  "Timbre",  "",   "timbre", 0.0f,  1.0f,   0.50f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 3u, "space",   "Space",   "",   "space",  0.0f,  1.0f,   0.50f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
-    { 4u, "level",   "Level",   "",   "out",    0.0f,  1.0f,   0.75f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE }
+    { 0u,  "base_hz",  "Base Hz",     "Hz", "core",    36.0f, 240.0f, 65.0f, 1.0f,  1u, SYNAPS_DSP_PARAM_NONE },
+    { 1u,  "rate",     "Rate",        "",   "motion",   0.0f,  1.0f,  0.40f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 2u,  "timbre",   "Timbre",      "",   "timbre",   0.0f,  1.0f,  0.50f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 3u,  "space",    "Space",       "",   "space",    0.0f,  1.0f,  0.50f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 4u,  "level",    "Level",       "",   "out",      0.0f,  1.0f,  0.75f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 5u,  "mode_m",   "Chladni M",   "",   "chladni",  1.0f,  9.0f,  3.0f,  1.0f,  0u, SYNAPS_DSP_PARAM_NONE },
+    { 6u,  "mode_n",   "Chladni N",   "",   "chladni",  1.0f,  9.0f,  5.0f,  1.0f,  0u, SYNAPS_DSP_PARAM_NONE },
+    { 7u,  "tension",  "Tension",     "",   "chladni",  0.2f,  2.5f,  1.15f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 8u,  "coupling", "Coupling",    "",   "chladni",  0.0f,  1.0f,  0.55f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 9u,  "itd_ms",   "ITD Delay",   "ms", "spatial",  0.0f,  2.0f,  0.80f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 10u, "width",    "Stereo W",    "",   "spatial",  0.0f,  2.0f,  1.25f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE },
+    { 11u, "damp",     "Echo Damp",   "",   "spatial",  0.0f,  1.0f,  0.45f, 0.01f, 0u, SYNAPS_DSP_PARAM_NONE }
 };
 
 static inline float clampf(float v, float lo, float hi) {
@@ -150,6 +170,15 @@ static synaps_dsp_status_t cym_reset_internal(synaps_dsp_instance_t* inst, uint6
         inst->modes[m].pan = (((float)m / (float)(CYM_MODES - 1u)) * 2.0f - 1.0f) * 0.85f;
         inst->modes[m].lp = 0.0f;
     }
+    inst->env = 0.75f;
+    inst->gate_on = 1;
+    uint32_t itd_cap = (uint32_t)(inst->sample_rate * 0.006) + 16u;
+    if (itd_cap < 64u) itd_cap = 64u;
+    free(inst->itd_l); free(inst->itd_r);
+    inst->itd_l = (float*)calloc(itd_cap, sizeof(float));
+    inst->itd_r = (float*)calloc(itd_cap, sizeof(float));
+    inst->itd_cap = (inst->itd_l && inst->itd_r) ? itd_cap : 0u;
+    inst->itd_idx = 0u;
     return SYNAPS_DSP_OK;
 }
 
@@ -262,11 +291,13 @@ static synaps_dsp_status_t cym_process(synaps_dsp_instance_t* instance,
         for (uint32_t _ev_i = 0u; _ev_i < ctx->num_events; ++_ev_i) {
             const synaps_dsp_event_t* _ev = &ctx->events[_ev_i];
             if (_ev->type == SYNAPS_DSP_EVENT_NOTE_ON && (_ev->data2 > 0 || _ev->value > 0.0f)) {
-                const float _p = (_ev->data1 > 0 && _ev->data1 < 128) ? ((float)_ev->data1 / 127.0f) : 0.5f;
-                cym_set_param(instance, 0u, _p);
+                instance->gate_on = 1;
+                instance->env = 1.0f;
+            } else if (_ev->type == SYNAPS_DSP_EVENT_NOTE_OFF) {
+                instance->gate_on = 0;
             } else if (_ev->type == SYNAPS_DSP_EVENT_PITCH_CV) {
                 cym_set_param(instance, 0u, _ev->value);
-            } else if (_ev->type == SYNAPS_DSP_EVENT_CC && _ev->data1 >= 0) {
+            } else if (_ev->type == SYNAPS_DSP_EVENT_CC && _ev->data1 >= 0 && _ev->data1 < (int32_t)PARAM_COUNT) {
                 cym_set_param(instance, (uint32_t)_ev->data1, _ev->value);
             }
         }
@@ -316,23 +347,55 @@ static synaps_dsp_status_t cym_process(synaps_dsp_instance_t* instance,
         float cut_hz = clampf(320.0f + powf(timbre, 1.2f) * 3800.0f + 220.0f * sweep, 140.0f, 6400.0f);
         float lp_a = clampf(CYM_TWO_PI * cut_hz * inv_sr, 0.004f, 0.70f);
 
+        float mode_m = clampf(instance->smooth[PARAM_MODE_M], 1.0f, 9.0f);
+        float mode_n = clampf(instance->smooth[PARAM_MODE_N], 1.0f, 9.0f);
+        float tension = clampf(instance->smooth[PARAM_TENSION], 0.2f, 2.5f);
+        float coupling = clampf(instance->smooth[PARAM_COUPLING], 0.0f, 1.0f);
+        float itd_ms = clampf(instance->smooth[PARAM_ITD_MS], 0.0f, 2.0f);
+        float width = clampf(instance->smooth[PARAM_WIDTH], 0.0f, 2.0f);
+        float damp = clampf(instance->smooth[PARAM_DAMP], 0.0f, 1.0f);
+
+        float env_target = instance->gate_on ? 1.0f : 0.35f;
+        instance->env += (env_target - instance->env) * (1.0f - expf(-inv_sr / 0.18f));
+
+        float mean_mod = 0.0f;
+        for (uint32_t m_idx = 0u; m_idx < CYM_MODES; ++m_idx) mean_mod += instance->modes[m_idx].mod_phase;
+        mean_mod /= (float)CYM_MODES;
+
         for (uint32_t m_idx = 0u; m_idx < CYM_MODES; ++m_idx) {
             cym_mode_t* mode = &instance->modes[m_idx];
             float mod_hz = (0.15f + 0.90f * rate) * (0.7f + 0.18f * (float)m_idx);
-            mode->mod_phase = wrap_two_pi(mode->mod_phase + CYM_TWO_PI * mod_hz * inv_sr);
-            float node_env = 0.45f + 0.55f * (0.5f + 0.5f * sinf(mode->mod_phase + (float)m_idx * 0.75f));
+            float kuramoto_pull = coupling * 1.4f * sinf(mean_mod - mode->mod_phase);
+            mode->mod_phase = wrap_two_pi(mode->mod_phase + CYM_TWO_PI * (mod_hz + kuramoto_pull) * inv_sr);
 
-            float f_mode = clampf(base_hz * 1.5f * mode->ratio * (1.0f + 0.025f * timbre * sinf(mode->mod_phase)), 30.0f, 2800.0f);
+            float x_k = 0.15f + 0.13f * (float)m_idx;
+            float y_k = 0.85f - 0.11f * (float)m_idx;
+            float chladni_w = fabsf(cosf(mode_m * 3.14159265f * x_k) * cosf(mode_n * 3.14159265f * y_k)
+                                  - cosf(mode_n * 3.14159265f * x_k) * cosf(mode_m * 3.14159265f * y_k));
+            float node_env = (0.35f + 0.65f * chladni_w) * (0.55f + 0.45f * sinf(mode->mod_phase + (float)m_idx * 0.75f));
+
+            float f_mode = clampf(base_hz * 1.5f * mode->ratio * tension * (1.0f + 0.03f * timbre * sinf(mode->mod_phase)), 30.0f, 3200.0f);
             mode->phase = wrap_two_pi(mode->phase + CYM_TWO_PI * f_mode * inv_sr);
 
-            float fm = sinf(mode->phase + timbre * 0.75f * sinf(mode->phase * 2.0f + sweep));
+            float fm = sinf(mode->phase + timbre * 0.85f * sinf(mode->phase * 2.0f + sweep));
             float over = sinf(mode->phase * 3.0f) * (0.15f + 0.35f * timbre);
-            float raw = soft_clip((fm + over) * node_env * 0.21f, 0.78f);
+            float raw = soft_clip((fm + over) * node_env * 0.22f, 0.78f);
 
             mode->lp += lp_a * (raw - mode->lp);
-            float p = clampf(mode->pan * (0.4f + 0.55f * space), -0.95f, 0.95f);
+            float p = clampf((mode->pan + 0.25f * (chladni_w - 0.5f)) * (0.4f + 0.55f * space), -0.95f, 0.95f);
             dry_l += mode->lp * 0.5f * (1.0f - p);
             dry_r += mode->lp * 0.5f * (1.0f + p);
+        }
+
+        if (instance->itd_cap > 4u) {
+            uint32_t itd_s = (uint32_t)clampf((float)sr * itd_ms * 0.001f, 0.0f, (float)(instance->itd_cap - 2u));
+            uint32_t r_i = (instance->itd_idx + instance->itd_cap - itd_s) % instance->itd_cap;
+            instance->itd_l[instance->itd_idx] = dry_l;
+            instance->itd_r[instance->itd_idx] = dry_r;
+            float it_l = 0.75f * dry_l + 0.25f * instance->itd_r[r_i];
+            float it_r = 0.75f * dry_r + 0.25f * instance->itd_l[r_i];
+            instance->itd_idx = (instance->itd_idx + 1u) % instance->itd_cap;
+            dry_l = it_l; dry_r = it_r;
         }
 
         uint32_t d_l = (uint32_t)clampf((float)sr * (0.14f + 0.42f * space), 64.0f, (float)(cap - 16u));
@@ -340,17 +403,23 @@ static synaps_dsp_status_t cym_process(synaps_dsp_instance_t* instance,
 
         float tap_l = instance->dly_l[(instance->dly_idx + cap - d_l) % cap];
         float tap_r = instance->dly_r[(instance->dly_idx + cap - d_r) % cap];
-        instance->echo_lp_l += 0.018f * (tap_l - instance->echo_lp_l);
-        instance->echo_lp_r += 0.018f * (tap_r - instance->echo_lp_r);
+        float lp_damp = clampf(0.006f + 0.045f * (1.0f - damp), 0.004f, 0.06f);
+        instance->echo_lp_l += lp_damp * (tap_l - instance->echo_lp_l);
+        instance->echo_lp_r += lp_damp * (tap_r - instance->echo_lp_r);
 
-        float fb = clampf(0.14f + 0.42f * space, 0.06f, 0.58f);
+        float fb = clampf(0.14f + 0.44f * space, 0.06f, 0.62f);
         instance->dly_l[instance->dly_idx] = soft_clip(dry_l + instance->echo_lp_r * fb, 1.15f);
         instance->dly_r[instance->dly_idx] = soft_clip(dry_r + instance->echo_lp_l * fb, 1.15f);
         instance->dly_idx = (instance->dly_idx + 1u) % cap;
 
-        float wet = clampf(0.12f + 0.44f * space, 0.05f, 0.56f);
-        float mix_l = dry_l * (1.0f - 0.14f * wet) + instance->echo_lp_l * wet;
-        float mix_r = dry_r * (1.0f - 0.14f * wet) + instance->echo_lp_r * wet;
+        float wet = clampf(0.12f + 0.44f * space, 0.05f, 0.58f);
+        float mix_l = (dry_l * (1.0f - 0.14f * wet) + instance->echo_lp_l * wet) * instance->env;
+        float mix_r = (dry_r * (1.0f - 0.14f * wet) + instance->echo_lp_r * wet) * instance->env;
+
+        float mid = 0.5f * (mix_l + mix_r);
+        float side = 0.5f * (mix_l - mix_r) * width;
+        mix_l = mid + side;
+        mix_r = mid - side;
 
         instance->hp_l += hp_alpha * (mix_l - instance->hp_l);
         instance->hp_r += hp_alpha * (mix_r - instance->hp_r);
@@ -358,18 +427,9 @@ static synaps_dsp_status_t cym_process(synaps_dsp_instance_t* instance,
         float pre_l = mix_l - instance->hp_l;
         float pre_r = mix_r - instance->hp_r;
 
-        float dc_r = expf(-CYM_TWO_PI * 20.0f * inv_sr);
-        float dc_l = pre_l - instance->dc_x_l + dc_r * instance->dc_y_l;
-        instance->dc_x_l = pre_l;
-        instance->dc_y_l = dc_l;
-
-        float dc_r_val = pre_r - instance->dc_x_r + dc_r * instance->dc_y_r;
-        instance->dc_x_r = pre_r;
-        instance->dc_y_r = dc_r_val;
-
         float gain = (level <= 0.01f) ? 0.0f : clampf(powf(level, 0.72f) * 1.20f, 0.0f, 1.30f);
-        out_l[i] = soft_clip(dc_l * gain, 0.72f);
-        out_r[i] = soft_clip(dc_r_val * gain, 0.72f);
+        out_l[i] = soft_clip(pre_l * gain, 0.72f);
+        out_r[i] = soft_clip(pre_r * gain, 0.72f);
     }
 
     return SYNAPS_DSP_OK;

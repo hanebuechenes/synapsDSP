@@ -14,6 +14,11 @@ typedef enum estat_param_idx {
     PARAM_TIMBRE,
     PARAM_SPACE,
     PARAM_LEVEL,
+    PARAM_CORONA_RATE,
+    PARAM_ARC_ENERGY,
+    PARAM_LICHT_MODES,
+    PARAM_COMB_FB,
+    PARAM_CHARGE_DRIFT,
     PARAM_COUNT
 } estat_param_idx_t;
 
@@ -50,6 +55,12 @@ typedef struct estat_inst {
     float dc_y_l;
     float dc_x_r;
     float dc_y_r;
+    float estat_corona_env;
+    float estat_charge_ph;
+    float estat_comb_l;
+    float estat_comb_r;
+    uint32_t estat_rng;
+
 } estat_inst_t;
 
 static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
@@ -57,7 +68,12 @@ static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
     { 1u, "rate",    "Rate",    "",   "Motion",  0.0f,   1.0f,  0.40f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
     { 2u, "timbre",  "Timbre",  "",   "Timbre",  0.0f,   1.0f,  0.50f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
     { 3u, "space",   "Space",   "",   "Space",   0.0f,   1.0f,  0.50f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
-    { 4u, "level",   "Level",   "",   "Output",  0.0f,   1.0f,  0.75f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE }
+        { 4u, "level",        "Level",        "",   "Output",     0.0f,  1.0f,  0.75f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 5u, "corona_rate",  "Corona Rate",  "Hz", "Discharge",  0.2f, 45.0f,  8.50f, 0.10f, SYNAPS_DSP_CURVE_LOG,    SYNAPS_DSP_PARAM_NONE },
+    { 6u, "arc_energy",   "Arc Energy",   "",   "Discharge",  0.0f,  1.0f,  0.65f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 7u, "licht_modes",  "Lichtenberg",  "",   "Resonator",  1.0f,  8.0f,  4.00f, 1.00f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 8u, "comb_fb",      "Comb FB",      "",   "Resonator",  0.0f,  0.92f, 0.55f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE },
+    { 9u, "charge_drift", "Charge Drift", "",   "Field",      0.0f,  1.0f,  0.40f, 0.01f, SYNAPS_DSP_CURVE_LINEAR, SYNAPS_DSP_PARAM_NONE }
 };
 
 static float clampf(float v, float lo, float hi) {
@@ -122,6 +138,11 @@ static void estat_reset_state(estat_inst_t* inst, uint64_t seed) {
     inst->dc_x_l = 0.0f;
     inst->dc_y_l = 0.0f;
     inst->dc_x_r = 0.0f;
+    inst->estat_corona_env = 0.0f;
+    inst->estat_charge_ph = 0.0f;
+    inst->estat_comb_l = 0.0f;
+    inst->estat_comb_r = 0.0f;
+    inst->estat_rng = (uint32_t)(inst->seed ? inst->seed : 1337u) ^ 0x9E3779B9u;
     inst->dc_y_r = 0.0f;
 }
 
@@ -253,24 +274,24 @@ static synaps_dsp_status_t estat_process(synaps_dsp_instance_t* instance, const 
         float s_lfo = sinf(inst->stat_lfo_phase * ESTAT_TWO_PI);
         float s_cos = cosf(inst->stat_lfo_phase * ESTAT_TWO_PI);
 
-        float ratio2 = 2.236f + 2.10f * timb_n + 0.14f * s_lfo;
-        float ratio3 = 3.605f + 3.40f * timb_n + 0.20f * s_cos;
+        float ratio2 = 1.618f + 0.08f * s_lfo;
+        float ratio3 = 2.718f + 0.10f * s_cos;
 
         float f1 = clampf(hz * (1.0f + 0.04f * s_lfo), 24.0f, 1200.0f);
         float f2 = clampf(f1 * ratio2, 48.0f, 4200.0f);
         float f3 = clampf(f1 * ratio3, 72.0f, 5400.0f);
 
-        float stat_coup = 0.036f * (0.28f + 0.72f * timb_n) * (0.4f + 0.6f * fabsf(s_cos));
+        float stat_coup = 0.012f * (0.4f + 0.6f * fabsf(s_cos));
         inst->p1 = wrap01f(inst->p1 + f1 * inv_sr + inst->fb_state * stat_coup);
         inst->p2 = wrap01f(inst->p2 + f2 * inv_sr + sinf(inst->p1 * ESTAT_TWO_PI) * stat_coup * 0.85f);
         inst->p3 = wrap01f(inst->p3 + f3 * inv_sr + cosf(inst->p2 * ESTAT_TWO_PI) * stat_coup * 0.65f);
 
         float e1 = sinf(inst->p1 * ESTAT_TWO_PI) * 0.40f;
-        float e2 = sinf(inst->p2 * ESTAT_TWO_PI) * (0.16f + 0.29f * timb_n);
-        float e3 = sinf(inst->p3 * ESTAT_TWO_PI) * (0.13f + 0.26f * timb_n);
+        float e2 = sinf(inst->p2 * ESTAT_TWO_PI) * 0.04f;
+        float e3 = sinf(inst->p3 * ESTAT_TWO_PI) * 0.03f;
 
-        inst->fb_state = tanhf((e1 + e2 + e3) * (1.18f + 1.44f * timb_n));
-        float es_core = inst->fb_state * 0.56f;
+        inst->fb_state = tanhf((e1 + e2 + e3) * 0.85f);
+        float es_core = inst->fb_state * 0.14f;
 
         /* Stufe 2: Entladungs-Impulse & Sweeps */
         if (inst->disch_cooldown > 0u) {
@@ -298,17 +319,16 @@ static synaps_dsp_status_t estat_process(synaps_dsp_instance_t* instance, const 
         inst->disch_env *= expf(-d_decay * inv_sr);
         if (inst->disch_env < 1e-6f) inst->disch_env = 0.0f;
 
-        float sweep = clampf(1.0f - inst->disch_env, 0.0f, 1.0f);
-        float d_hz = inst->disch_f0 + (inst->disch_f1 - inst->disch_f0) * sweep;
-        inst->disch_phase = wrap01f(inst->disch_phase + d_hz * inv_sr);
-        float disch_tone = sinf(inst->disch_phase * ESTAT_TWO_PI) * inst->disch_env * (0.21f + 0.33f * timb_n);
+        /* Sirenen-Sinus entfernt: stattdessen trockener Entladungs-Transienten-Burst */
+        float burst_n = det_bipolar_float(inst, 419ULL);
+        float disch_tone = burst_n * inst->disch_env * (0.08f + 0.55f * timb_n);
 
         /* Stufe 3: Hochfrequentes Knistern & Stereo-Raum */
         float n_es = det_bipolar_float(inst, 416ULL);
         inst->es_lp += (n_es - inst->es_lp) * e_lp_a;
         inst->es_hp += (inst->es_lp - inst->es_hp) * e_hp_a;
         float es_sig = (inst->es_lp - inst->es_hp)
-                     * (0.048f + 0.175f * timb_n)
+                     * (0.03f + 0.32f * timb_n)
                      * (0.36f + 0.64f * inst->disch_env + 0.24f * fabsf(s_lfo));
 
         inst->space_lfo_phase = wrap01f(inst->space_lfo_phase + (0.15f + 1.45f * rate_n) * inv_sr);
@@ -321,6 +341,37 @@ static synaps_dsp_status_t estat_process(synaps_dsp_instance_t* instance, const 
 
         float mid = 0.5f * (sig_l + sig_r);
         float side = 0.5f * (sig_l - sig_r) * (0.45f + 1.15f * space_n);
+
+                /* SYNAPS_ESTAT_V11_STAGE */
+        inst->estat_rng = inst->estat_rng * 1664525u + 1013904223u;
+        float u01 = (float)(inst->estat_rng >> 8) * (1.0f / 16777216.0f);
+
+        float corona_hz = clampf(inst->smooth[PARAM_CORONA_RATE], 0.2f, 45.0f);
+        float arc_e     = clampf(inst->smooth[PARAM_ARC_ENERGY], 0.0f, 1.0f);
+        float l_modes   = clampf(inst->smooth[PARAM_LICHT_MODES], 1.0f, 8.0f);
+        float comb_fb   = clampf(inst->smooth[PARAM_COMB_FB], 0.0f, 0.92f);
+        float c_drift   = clampf(inst->smooth[PARAM_CHARGE_DRIFT], 0.0f, 1.0f);
+
+        inst->estat_charge_ph += ESTAT_TWO_PI * (0.015f + 0.08f * c_drift * rate_n) * inv_sr;
+        if (inst->estat_charge_ph > ESTAT_TWO_PI) inst->estat_charge_ph -= ESTAT_TWO_PI;
+        float charge = 0.5f + 0.5f * sinf(inst->estat_charge_ph);
+
+        float p_hit = clampf(corona_hz * (0.65f + 0.70f * charge) * inv_sr, 0.0f, 0.25f);
+        if (u01 < p_hit) {
+            inst->estat_corona_env = fmaxf(inst->estat_corona_env, 0.35f + 0.65f * arc_e * (0.4f + 0.6f * u01));
+        }
+        inst->estat_corona_env *= expf(-inv_sr / (0.008f + 0.045f * (1.0f - arc_e)));
+        float spark = (u01 * 2.0f - 1.0f) * inst->estat_corona_env * (0.35f + 0.85f * arc_e);
+
+        mid += spark * 0.55f;
+        side += spark * 0.30f * (0.3f + 0.7f * space_n);
+
+        float l_spread = 0.75f + 0.25f * (l_modes / 8.0f);
+        float fb_eff = comb_fb * 0.35f * (0.25f + 0.75f * space_n) * l_spread;
+        inst->estat_comb_l = tanhf((mid + side) * 0.65f + inst->estat_comb_l * fb_eff);
+        inst->estat_comb_r = tanhf((mid - side) * 0.65f - inst->estat_comb_r * fb_eff);
+        mid = 0.90f * mid + 0.10f * 0.5f * (inst->estat_comb_l + inst->estat_comb_r);
+        side = 0.90f * side + 0.10f * 0.5f * (inst->estat_comb_l - inst->estat_comb_r);
 
         float raw_l = tanhf((mid + side) * gain);
         float raw_r = tanhf((mid - side) * gain);

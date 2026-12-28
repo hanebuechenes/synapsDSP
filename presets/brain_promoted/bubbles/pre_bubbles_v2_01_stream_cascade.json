@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "module_key": "bubbles",
+  "module_version": "2.0.0",
+  "preset_id": "pre_bubbles_v2_01_stream_cascade",
+  "name": "01_stream_cascade",
+  "role": "fx_texture",
+  "style": "deep_techno",
+  "source": "bubbles_v2_starter",
+  "params": {
+    "rate_hz": 7.5,
+    "chirp_oct": 1.6,
+    "viscosity": 0.42,
+    "jitter": 0.45,
+    "wet": 0.88,
+    "level": 0.68,
+    "regime": 0.0,
+    "burst_rate": 0.55,
+    "size_min": 0.14,
+    "size_max": 0.85,
+    "tension": 0.5,
+    "drift": 0.4,
+    "sub_mix": 0.62,
+    "fizz_mix": 0.42,
+    "pop_amount": 0.35,
+    "depth_spread": 0.78,
+    "room_mix": 0.4
+  }
+}

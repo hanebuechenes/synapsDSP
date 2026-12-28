@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "module_key": "bubbles",
+  "module_version": "2.0.0",
+  "preset_id": "pre_bubbles_v2_brain_01_a09f",
+  "name": "Brain 1 (a09f)",
+  "role": "fx_texture",
+  "style": "deep_techno",
+  "source": "bubbles_v2_starter",
+  "params": {
+    "wet": 0.8587,
+    "level": 0.6208,
+    "jitter": 0.5199,
+    "rate_hz": 2.4255,
+    "chirp_oct": 2.43,
+    "viscosity": 0.6302
+  }
+}

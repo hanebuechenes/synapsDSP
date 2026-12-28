@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "module_key": "chrono_drift",
+  "module_version": "2.0.0",
+  "preset_id": "pre_chrono_drift_v2_04_temporal_shimmer",
+  "name": "04_temporal_shimmer",
+  "role": "synth",
+  "style": "deep_techno",
+  "source": "chrono_drift_v2_starter",
+  "params": {
+    "pitch_hz": 330.0,
+    "cutoff_hz": 5200.0,
+    "reso": 0.48,
+    "mod": 0.64,
+    "decay_ms": 580.0,
+    "level": 0.72,
+    "clock_div": 7.0,
+    "ratchet": 0.55,
+    "swing_drift": 0.46,
+    "drift_depth": 0.65,
+    "tape_wow": 0.5,
+    "echo_taps": 0.85,
+    "resonator": 0.66,
+    "layer_mix": 0.82,
+    "depth_spread": 0.94,
+    "room_mix": 0.68
+  }
+}

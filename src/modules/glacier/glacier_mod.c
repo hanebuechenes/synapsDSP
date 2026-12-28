@@ -243,8 +243,8 @@ static void gl_trigger_impulse(gl_inst_t* inst, float strength, int has_pan_over
     gl_trigger_voice(inst, pick, strength, has_pan_override, pan_override);
     gl_trigger_voice(inst, 0u, strength * 0.85f, has_pan_override, pan_override);
     gl_trigger_voice(inst, 5u, strength * 0.75f, has_pan_override, has_pan_override ? -pan_override : 0.0f);
-    inst->calving_env = clampf(inst->calving_env + 0.55f * strength, 0.0f, 1.0f);
-    inst->crack_transient = clampf(inst->crack_transient + 0.60f * strength, 0.0f, 1.0f);
+    inst->calving_env = clampf(inst->calving_env + 0.28f * strength, 0.0f, 0.90f);
+    inst->crack_transient = clampf(inst->crack_transient + 0.30f * strength, 0.0f, 0.85f);
 }
 
 static synaps_dsp_status_t gl_realloc_room(gl_inst_t* inst, double sr) {
@@ -460,7 +460,7 @@ static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
 
     uint32_t room_len = inst->room_len;
     uint32_t room_idx = inst->room_idx;
-    float smooth_coeff = clampf(GL_TWO_PI * 16.0f * inv_sr, 0.0005f, 0.14f);
+    float smooth_coeff = clampf(GL_TWO_PI * 9.0f * inv_sr, 0.0003f, 0.08f);
     float dc_r = expf(-GL_TWO_PI * 40.0f * inv_sr);
     float calving_decay = expf(-inv_sr / 1.85f);
     float crack_decay = expf(-inv_sr / 0.14f);
@@ -539,7 +539,7 @@ static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
         float bed_sig_r = biquad_step(&inst->bed_bp_r, sinf(inst->bed_ph_r + sinf(inst->bed_ph_r * 0.5f) * 0.75f))
                         * (0.24f + 0.14f * (1.0f - bed_breath)) + inst->bed_sub_lp * 0.65f;
 
-        float frost_noise = rng_signed(inst) * (0.05f + 0.18f * shimmer * (0.4f + 0.6f * inst->crack_transient + 0.3f * (0.5f + 0.5f * drift_c)));
+        float frost_noise = rng_signed(inst) * (0.02f + 0.09f * shimmer * (0.3f + 0.4f * inst->crack_transient + 0.2f * (0.5f + 0.5f * drift_c)));
 
         float sum_l = bed_sig_l + frost_noise * (0.5f + 0.3f * drift_a);
         float sum_r = bed_sig_r + frost_noise * (0.5f - 0.3f * drift_a);
@@ -646,7 +646,7 @@ static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
         inst->diff_lp_l += diff_a * (hall_l - inst->diff_lp_l);
         inst->diff_lp_r += diff_a * (hall_r - inst->diff_lp_r);
 
-        float fb = clampf(0.28f + echo_dec * 0.52f * (0.40f + 0.60f * space), 0.0f, 0.76f);
+        float fb = clampf(0.24f + echo_dec * 0.46f * (0.40f + 0.60f * space), 0.0f, 0.70f);
         float wet = clampf(0.26f + space * 0.54f, 0.0f, 0.74f);
         float dry = 1.0f - 0.14f * wet;
 
@@ -678,7 +678,7 @@ static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
         float shaped_l = inst->out_lp_l - inst->out_hp_l * 0.35f;
         float shaped_r = inst->out_lp_r - inst->out_hp_r * 0.35f;
 
-        float out_gain = (level <= 0.01f) ? 0.0f : (powf(level, 0.72f) * 1.45f);
+        float out_gain = (level <= 0.01f) ? 0.0f : (powf(level, 0.78f) * 1.15f);
         float pre_l = soft_clip(shaped_l * out_gain, 0.80f);
         float pre_r = soft_clip(shaped_r * out_gain, 0.80f);
         float dc_l = pre_l - inst->dc_x_l + dc_r * inst->dc_y_l;
@@ -688,10 +688,13 @@ static synaps_dsp_status_t gl_process(synaps_dsp_instance_t* instance,
         inst->dc_x_r = pre_r;
         inst->dc_y_r = dc_r_val;
         {
-            float _ol = soft_clip(dc_l * 0.68f, 0.80f);
-            float _or = soft_clip(dc_r_val * 0.68f, 0.80f);
+            float _ol = soft_clip(dc_l * 0.62f, 0.78f);
+            float _or = soft_clip(dc_r_val * 0.62f, 0.78f);
             float _cl = _ol - inst->dc2_xl + dc_r * inst->dc2_yl; inst->dc2_xl = _ol; inst->dc2_yl = _cl;
             float _cr = _or - inst->dc2_xr + dc_r * inst->dc2_yr; inst->dc2_xr = _or; inst->dc2_yr = _cr;
+            /* SYNAPS_GLACIER_V21_GUARD */
+            _cl = isfinite(_cl) ? soft_clip(_cl, 0.90f) : 0.0f;
+            _cr = isfinite(_cr) ? soft_clip(_cr, 0.90f) : 0.0f;
             out_l[i] = _cl; out_r[i] = _cr;
         }
     }

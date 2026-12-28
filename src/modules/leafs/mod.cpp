@@ -226,29 +226,121 @@ synaps_dsp_status_t native_process(synaps_dsp_instance_t* instance, const synaps
         l = (1.0f - mix) * x_l + mix * wl;
         r = (1.0f - mix) * x_r + mix * wr;
 #elif defined(MOD_LEAFS)
-        const float dens = std::clamp(inst->smooth[0] + 0.35f * (m0 ? m0[i] : 0.0f), 0.0f, 1.0f);
-        const float grain_ms = inst->smooth[1];
-        const float tilt = std::clamp(inst->smooth[2] + 0.4f * (m1 ? m1[i] : 0.0f), -1.0f, 1.0f);
-        const float reso = inst->smooth[3];
-        const float spread = inst->smooth[4];
-        const float level = inst->smooth[5];
-        inst->trig_acc += (1.5f + dens * 26.0f) * inv_sr;
+        auto get_p = [&](size_t idx, float fallback) -> float {
+            if constexpr (kParams.size() > 6) {
+                if (idx < kParams.size()) return inst->smooth[idx];
+            }
+            return fallback;
+        };
+
+        const float dens     = std::clamp(inst->smooth[0] + 0.30f * (m0 ? m0[i] : 0.0f), 0.0f, 1.0f);
+        const float grain_ms = std::clamp(inst->smooth[1], 8.0f, 180.0f);
+        const float tilt     = std::clamp(inst->smooth[2] + 0.35f * (m1 ? m1[i] : 0.0f), -1.0f, 1.0f);
+        const float reso     = std::clamp(inst->smooth[3], 0.0f, 1.0f);
+        const float spread   = std::clamp(inst->smooth[4], 0.0f, 1.0f);
+        const float level    = std::clamp(inst->smooth[5], 0.0f, 1.0f);
+
+        const float air_bed   = std::clamp(get_p(6, 0.04f), 0.0f, 1.0f);
+        const float diff_mix  = std::clamp(get_p(7, 0.45f), 0.0f, 1.0f);
+        const float fall_rate = std::clamp(get_p(8, 0.50f), 0.0f, 1.0f);
+
+        // 1. Zwei verstimmte Langzeit-LFOs (bricht periodisches Pumpen auf)
+        inst->phase_b += static_cast<double>(0.017f + 0.031f * dens) * inv_sr;
+        if (inst->phase_b >= 1.0) inst->phase_b -= std::floor(inst->phase_b);
+        const float lfo_slow = 0.5f - 0.5f * std::cos(static_cast<float>(inst->phase_b * 6.28318530718));
+
+        const float lfo_drift = 0.5f + 0.5f * std::sin(static_cast<float>(inst->phase_a * 6.28318530718 * 0.13));
+        const float gust = std::clamp(0.25f + 0.75f * (0.65f * lfo_slow + 0.35f * lfo_drift), 0.15f, 1.0f);
+
+        // 2. Kaskaden-Trigger: unregelmaessige Blatt-Schauer statt Metronom
+        const float burst_hz = (0.18f + dens * 1.4f + fall_rate * 1.2f) * (0.35f + 0.9f * gust);
+        inst->trig_acc += burst_hz * inv_sr;
         if (inst->trig_acc >= 1.0f) {
             inst->trig_acc -= 1.0f;
-            inst->env = 0.7f + 0.3f * inst->next_rand();
-            inst->chirp_hz = 260.0f + 1600.0f * (0.5f + 0.5f * inst->next_rand());
+            const float r_k = inst->next_rand();
+            if (r_k < (0.35f + 0.55f * dens)) {
+                // Kurzer Schwarm (mehrere ueberlappende Blaetter) oder einzelner Fall
+                const float swarm = (r_k > 0.68f) ? 1.0f : 0.45f;
+                inst->env = std::min(1.0f, inst->env * 0.55f + swarm * (0.4f + 0.6f * inst->next_rand()));
+                inst->chirp_hz = 0.55f + 0.95f * inst->next_rand(); // lokale Farb-Variante
+                inst->hp_yl = inst->next_rand(); // Pan-Position des Schwarms
+            }
         }
-        inst->env *= std::exp(-inv_sr / std::max(0.004f, grain_ms * 0.001f));
-        const float nse = inst->next_rand();
-        const float lp_a = std::clamp(static_cast<float>(6.28318530718 * (400.0 + 3500.0 * (0.5 + 0.5 * tilt)) / sr), 0.01f, 0.9f);
-        inst->lp_l += lp_a * (nse * inst->env - inst->lp_l);
-        inst->phase_a += static_cast<double>(inst->chirp_hz) / sr;
-        if (inst->phase_a >= 1.0) inst->phase_a -= std::floor(inst->phase_a);
-        const float ring = std::sin(static_cast<float>(inst->phase_a * 6.28318530718)) * inst->env * reso * 0.35f;
-        const float s = (inst->lp_l + ring) * level;
-        const float pan = 0.5f + 0.45f * spread * inst->next_rand();
-        l = s * (1.0f - pan);
-        r = s * pan;
+
+        // Zufalls-Mikro-Knackser (trockenes Laub im Wind, kein Gleichlauf)
+        float micro = 0.0f;
+        const float micro_prob = (0.00025f + 0.0024f * dens) * gust;
+        if (inst->next_rand() < micro_prob) {
+            const float m_amp = (0.25f + 0.75f * inst->next_rand()) * std::clamp(inst->env + 0.25f, 0.0f, 1.0f);
+            micro = ((inst->next_rand() * 2.0f) - 1.0f) * m_amp;
+        }
+
+        const float tau = std::clamp(grain_ms * 0.0018f * (0.5f + 1.2f * fall_rate), 0.025f, 0.45f);
+        inst->env *= std::exp(-inv_sr / tau);
+
+        // 3. Organisches Rauschen mit wechselnder Band-Fokussierung (kein UKW-Teppich)
+        const float w_l = (inst->next_rand() * 2.0f) - 1.0f;
+        const float w_r = (inst->next_rand() * 2.0f) - 1.0f;
+        const float tilt_n = std::clamp(0.5f + 0.5f * tilt, 0.0f, 1.0f);
+        const float local_cut = std::clamp((450.0f + 2600.0f * tilt_n) * inst->chirp_hz, 160.0f, 7500.0f);
+        const float lp_a = std::clamp(static_cast<float>(6.28318530718 * local_cut / sr), 0.003f, 0.55f);
+        const float hp_a = std::clamp(static_cast<float>(6.28318530718 * (local_cut * 0.42f) / sr), 0.002f, 0.35f);
+
+        inst->lp_l += lp_a * (w_l - inst->lp_l);
+        inst->lp_r += lp_a * (w_r - inst->lp_r);
+        inst->hp_xl += hp_a * (w_l - inst->hp_xl);
+        inst->hp_xr += hp_a * (w_r - inst->hp_xr);
+
+        // Bandpass-Laub + feine Mikro-Transienten
+        const float bp_l = (inst->lp_l - inst->hp_xl) * 1.45f + micro * 0.85f;
+        const float bp_r = (inst->lp_r - inst->hp_xr) * 1.45f - micro * 0.65f;
+        const float env_shaped = std::pow(std::clamp(inst->env, 0.0f, 1.0f), 0.65f);
+        float dry_l = bp_l * env_shaped;
+        float dry_r = bp_r * env_shaped;
+
+        // 4. Gedaempfter Stereo-Smear (ohne metallische Allpass-Resonanz)
+        float smear_l = dry_l;
+        float smear_r = dry_r;
+        const size_t cap = inst->buf_l.size();
+        if (cap > 512u) {
+            const float jitter_l = 0.019f + 0.014f * lfo_slow;
+            const float jitter_r = 0.029f + 0.019f * (1.0f - lfo_drift);
+            const size_t d_l = std::clamp<size_t>(static_cast<size_t>(sr * jitter_l), 32u, cap - 1u);
+            const size_t d_r = std::clamp<size_t>(static_cast<size_t>(sr * jitter_r), 32u, cap - 1u);
+            const size_t wp = inst->wpos;
+            const float tap_l = inst->buf_l[(wp + cap - d_l) % cap];
+            const float tap_r = inst->buf_r[(wp + cap - d_r) % cap];
+
+            // Stark gedämpftes Feedback (reso steuert eher Weichheit als Klingeln)
+            const float fb = 0.12f + 0.22f * reso;
+            const float damp_l = 0.35f * tap_l + 0.65f * inst->lp_l * 0.4f;
+            const float damp_r = 0.35f * tap_r + 0.65f * inst->lp_r * 0.4f;
+            inst->buf_l[wp] = std::tanh(dry_l * 0.75f + damp_l * fb);
+            inst->buf_r[wp] = std::tanh(dry_r * 0.75f + damp_r * fb);
+            inst->wpos = (wp + 1u) % cap;
+
+            const float mix = diff_mix * 0.55f;
+            smear_l = (1.0f - mix) * dry_l + mix * damp_l;
+            smear_r = (1.0f - mix) * dry_r + mix * damp_r;
+        }
+
+        // 5. Equal-Power-Panning + dezentes Luftbett + M/S-Breite
+        const float pan = std::clamp(0.5f + 0.45f * spread * (static_cast<float>(inst->hp_yl) * 2.0f - 1.0f), 0.0f, 1.0f);
+        const float g_l = std::sin(pan * 1.57079632679f);
+        const float g_r = std::cos(pan * 1.57079632679f);
+
+        const float bed = air_bed * 0.14f * gust;
+        const float pre_l = inst->lp_l * bed + smear_l * g_l * 0.9f;
+        const float pre_r = inst->lp_r * bed + smear_r * g_r * 0.9f;
+
+        const float mid = 0.5f * (pre_l + pre_r);
+        const float side = 0.5f * (pre_l - pre_r);
+        const float width = 0.5f + 0.85f * spread;
+        l = (mid + side * width) * level;
+        r = (mid - side * width) * level;
+
+        if (!std::isfinite(l)) l = 0.0f;
+        if (!std::isfinite(r)) r = 0.0f;
 #elif defined(MOD_OCTOMOLAR)
         const float semi = inst->smooth[0];
         const float det = inst->smooth[1];

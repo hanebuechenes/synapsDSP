@@ -2,144 +2,42 @@
   "schema_version": 1,
   "id": "org.synapslabs.dsp.chaos_lab",
   "name": "ChaosLab",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "category": "generator",
-  "tags": [
-    "chaos_lab",
-    "synapsdsp",
-    "procedural"
-  ],
+  "tags": ["chaos_lab", "lorenz", "rossler", "duffing", "kuramoto", "stereo", "synapsdsp"],
   "entry_symbol": "synaps_dsp_get_api",
-  "determinism": {
-    "supports_seed": true,
-    "default_seed": 1337
-  },
+  "determinism": { "supports_seed": true, "default_seed": 1337 },
   "io": {
     "audio_inputs": 0,
     "audio_outputs": 2,
     "mod_inputs": [
-      {
-        "index": 0,
-        "id": "mod_pitch",
-        "name": "Pitch Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 1,
-        "id": "mod_rate",
-        "name": "Rate Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 2,
-        "id": "mod_timbre",
-        "name": "Timbre Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      },
-      {
-        "index": 3,
-        "id": "mod_space",
-        "name": "Space Mod",
-        "range": [
-          -1.0,
-          1.0
-        ]
-      }
+      { "index": 0, "id": "mod_pitch",  "name": "Pitch Mod",  "range": [-1.0, 1.0] },
+      { "index": 1, "id": "mod_rate",   "name": "Rate Mod",   "range": [-1.0, 1.0] },
+      { "index": 2, "id": "mod_timbre", "name": "Timbre Mod", "range": [-1.0, 1.0] },
+      { "index": 3, "id": "mod_space",  "name": "Space Mod",  "range": [-1.0, 1.0] }
     ],
     "mod_outputs": [],
-    "events": [
-      "gate",
-      "note_on",
-      "note_off",
-      "cc"
-    ]
+    "events": ["gate", "note_on", "note_off", "cc"]
   },
   "params": [
-    {
-      "index": 0,
-      "id": "pitch_hz",
-      "name": "Pitch Hz",
-      "unit": "Hz",
-      "group": "Osc",
-      "min": 32.0,
-      "max": 4000.0,
-      "default": 220.0,
-      "step": 1.0,
-      "curve": "log"
-    },
-    {
-      "index": 1,
-      "id": "cutoff_hz",
-      "name": "Cutoff Hz",
-      "unit": "Hz",
-      "group": "Filter",
-      "min": 80.0,
-      "max": 12000.0,
-      "default": 1800.0,
-      "step": 10.0,
-      "curve": "log"
-    },
-    {
-      "index": 2,
-      "id": "reso",
-      "name": "Resonance",
-      "unit": "",
-      "group": "Filter",
-      "min": 0.0,
-      "max": 0.9,
-      "default": 0.35,
-      "step": 0.01,
-      "curve": "linear"
-    },
-    {
-      "index": 3,
-      "id": "mod",
-      "name": "Mod Depth",
-      "unit": "",
-      "group": "Mod",
-      "min": 0.0,
-      "max": 1.0,
-      "default": 0.4,
-      "step": 0.01,
-      "curve": "linear"
-    },
-    {
-      "index": 4,
-      "id": "decay_ms",
-      "name": "Decay ms",
-      "unit": "ms",
-      "group": "Env",
-      "min": 15.0,
-      "max": 2500.0,
-      "default": 320.0,
-      "step": 5.0,
-      "curve": "log"
-    },
-    {
-      "index": 5,
-      "id": "level",
-      "name": "Level",
-      "unit": "",
-      "group": "Output",
-      "min": 0.0,
-      "max": 1.0,
-      "default": 0.8,
-      "step": 0.01,
-      "curve": "linear"
-    }
+    { "index": 0,  "id": "pitch_hz",      "name": "Pitch Hz",       "unit": "Hz", "group": "ChaosOsc",   "min": 28.0,  "max": 4000.0,  "default": 110.0,  "step": 0.5,   "curve": "log" },
+    { "index": 1,  "id": "cutoff_hz",     "name": "Cutoff Hz",      "unit": "Hz", "group": "Filter",     "min": 60.0,  "max": 14000.0, "default": 2400.0, "step": 5.0,   "curve": "log" },
+    { "index": 2,  "id": "reso",          "name": "Resonance",      "unit": "",   "group": "Filter",     "min": 0.0,   "max": 0.92,    "default": 0.42,   "step": 0.01,  "curve": "linear" },
+    { "index": 3,  "id": "chaos_mix",     "name": "Chaos Mix",      "unit": "",   "group": "Attractor",  "min": 0.0,   "max": 1.0,     "default": 0.72,   "step": 0.01,  "curve": "linear" },
+    { "index": 4,  "id": "decay_ms",      "name": "Decay ms",       "unit": "ms", "group": "Dynamics",   "min": 12.0,  "max": 3000.0,  "default": 480.0,  "step": 2.0,   "curve": "log" },
+    { "index": 5,  "id": "level",         "name": "Level",          "unit": "",   "group": "Output",     "min": 0.0,   "max": 1.2,     "default": 0.75,   "step": 0.01,  "curve": "linear" },
+    { "index": 6,  "id": "lorenz_rho",    "name": "Lorenz Rho",     "unit": "",   "group": "Attractor",  "min": 5.0,   "max": 48.0,    "default": 28.0,   "step": 0.1,   "curve": "linear" },
+    { "index": 7,  "id": "rossler_a",     "name": "Rossler A",      "unit": "",   "group": "Attractor",  "min": 0.05,  "max": 0.65,    "default": 0.2,    "step": 0.005, "curve": "linear" },
+    { "index": 8,  "id": "duffing_drive", "name": "Duffing Drive",  "unit": "",   "group": "Attractor",  "min": 0.0,   "max": 2.5,     "default": 0.85,   "step": 0.01,  "curve": "linear" },
+    { "index": 9,  "id": "kuramoto_k",    "name": "Kuramoto K",     "unit": "",   "group": "Coupling",   "min": 0.0,   "max": 6.0,     "default": 1.6,    "step": 0.02,  "curve": "linear" },
+    { "index": 10, "id": "dt_scale",      "name": "Chaos DT Scale", "unit": "",   "group": "Integrator", "min": 0.1,   "max": 3.0,     "default": 1.0,    "step": 0.01,  "curve": "linear" },
+    { "index": 11, "id": "sub_steps",     "name": "Sub-Steps",      "unit": "",   "group": "Integrator", "min": 1.0,   "max": 8.0,     "default": 4.0,    "step": 1.0,   "curve": "linear" },
+    { "index": 12, "id": "voice_spread",  "name": "Voice Spread",   "unit": "",   "group": "Voices",     "min": 0.0,   "max": 1.0,     "default": 0.65,   "step": 0.01,  "curve": "linear" },
+    { "index": 13, "id": "formant_hz",    "name": "Formant Hz",     "unit": "Hz", "group": "Voices",     "min": 140.0, "max": 4200.0,  "default": 880.0,  "step": 5.0,   "curve": "log" },
+    { "index": 14, "id": "itd_ms",        "name": "ITD Depth",      "unit": "ms", "group": "Spatial",    "min": 0.0,   "max": 1.8,     "default": 0.65,   "step": 0.01,  "curve": "linear" },
+    { "index": 15, "id": "space_mix",     "name": "FDN Space",      "unit": "",   "group": "Spatial",    "min": 0.0,   "max": 1.0,     "default": 0.45,   "step": 0.01,  "curve": "linear" }
   ],
-  "targets": {
-    "linux_x86_64": "bin/linux_x86_64/libchaos_lab.so"
-  },
+  "targets": { "linux_x86_64": "bin/linux_x86_64/libchaos_lab.so" },
   "presets_dir": "presets",
   "type": "synthesizer",
   "style": "none"
