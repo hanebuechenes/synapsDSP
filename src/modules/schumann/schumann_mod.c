@@ -14,7 +14,7 @@
 #define SC_DEFAULT_SEED 783ULL
 #define SC_PARTIAL_COUNT 16u
 #define SC_NUM_BASE_HZ 7u
-#define SC_MAX_ECHO_SEC 0.22f
+#define SC_MAX_ECHO_SEC 1.35f
 
 typedef enum sc_param_idx {
     PARAM_SCHUMANN = 0,
@@ -66,6 +66,20 @@ typedef struct sc_inst {
     float dc_x_r;
     float dc_y_l;
     float dc_y_r;
+    /* synaps_schumann_deep_v1 */
+    float morph_phase;
+    float chorus_phase_l;
+    float chorus_phase_r;
+    float choir_lp_l;
+    float choir_lp_r;
+    float tap_lp[4];
+    /* synaps_schumann_layers_v2 */
+    float voice_gain[SC_PARTIAL_COUNT];
+    float lfo_sub_ph;
+    float lfo_formant_ph;
+    float lfo_space_ph;
+    float pad_lp_l;
+    float pad_lp_r;
 } sc_inst_t;
 
 static const float g_schumann_base_hz[SC_NUM_BASE_HZ] = {
@@ -206,6 +220,12 @@ static void sc_reset_state(sc_inst_t* inst, uint64_t seed) {
     inst->dc_x_r = 0.0f;
     inst->dc_y_l = 0.0f;
     inst->dc_y_r = 0.0f;
+    inst->morph_phase = (float)(inst->seed_val % 360u) * 0.01745329f;
+    inst->chorus_phase_l = 0.0f;
+    inst->chorus_phase_r = 1.5707963f;
+    inst->choir_lp_l = 0.0f;
+    inst->choir_lp_r = 0.0f;
+    for (int _t = 0; _t < 4; ++_t) inst->tap_lp[_t] = 0.0f;
     inst->echo_idx = 0u;
     if (inst->echo_len > 0u) {
         if (inst->echo_l) memset(inst->echo_l, 0, (size_t)inst->echo_len * sizeof(float));
@@ -357,7 +377,7 @@ static synaps_dsp_status_t sc_process(synaps_dsp_instance_t* instance,
     const float* m3 = (ctx->mod_in && ctx->mod_in[3]) ? ctx->mod_in[3] : NULL;
 
     uint32_t echo_len = inst->echo_len;
-    float smooth_coeff = clampf(SC_TWO_PI * 30.0f * inv_sr, 0.001f, 0.25f);
+    float smooth_coeff = clampf(SC_TWO_PI * 5.5f * inv_sr, 0.0003f, 0.04f);
     float flare_dec = powf(fmaxf(1.0f - 1.0f / (2.5f * (float)sr), 0.0f), (float)frames);
 
     for (uint32_t i = 0u; i < frames; ++i) {
@@ -389,54 +409,99 @@ static synaps_dsp_status_t sc_process(synaps_dsp_instance_t* instance,
         float target_drift = sinf(inst->partials[0].lfo_phase) * (0.25f + 0.75f * kp_norm) + inst->kp_target * 0.35f;
         inst->kp_drift += (target_drift - inst->kp_drift) * clampf(0.25f * inv_sr, 0.0f, 0.15f);
 
-        float base_root_hz = 95.0f + schumann_norm * 145.0f;
-        float voice_norm_scale = 2.8f / (0.70f + 0.30f * (float)active_voices);
+        /* Drei getrennte langsame LFO-Ebenen (Sub-Drift, Formant-Sweep, Raum-Orbit) */
+    inst->lfo_sub_ph     = wrap_two_pi(inst->lfo_sub_ph     + SC_TWO_PI * (0.022f + 0.055f * drift_norm) * inv_sr);
+    inst->lfo_formant_ph = wrap_two_pi(inst->lfo_formant_ph + SC_TWO_PI * (0.047f + 0.110f * kp_norm)    * inv_sr);
+    inst->lfo_space_ph   = wrap_two_pi(inst->lfo_space_ph   + SC_TWO_PI * (0.013f + 0.038f * space_norm) * inv_sr);
 
-        float mix_l = 0.0f;
-        float mix_r = 0.0f;
+    float lfo_sub     = sinf(inst->lfo_sub_ph);
+    float lfo_formant = 0.5f + 0.5f * sinf(inst->lfo_formant_ph);
+    float lfo_space   = sinf(inst->lfo_space_ph);
 
-        for (uint32_t v = 0u; v < active_voices; ++v) {
-            sc_partial_t* p = &inst->partials[v];
-            float lfo_rate = p->lfo_rate_hz * (0.25f + 1.40f * drift_norm + 1.60f * rf_norm);
-            p->lfo_phase = wrap_two_pi(p->lfo_phase + SC_TWO_PI * lfo_rate * inv_sr);
-            float lfo_val = sinf(p->lfo_phase);
+    float base_root_hz = 52.0f + schumann_norm * 58.0f + lfo_sub * 2.2f;
+    float voice_norm_scale = 1.65f / (0.85f + 0.25f * (float)active_voices);
+    float v_ramp_a = clampf(SC_TWO_PI * 6.0f * inv_sr, 0.0005f, 0.05f);
 
-            float high_boost = (v >= 8u) ? (1.0f + rf_norm * 0.45f + inst->flare_env * 0.15f)
-                                         : (1.0f + rf_norm * 0.08f);
-            float micro_detune = 1.0f
-                               + p->drift_offset * drift_norm
-                               + lfo_val * (0.002f + 0.012f * kp_norm + 0.014f * rf_norm)
-                               + inst->kp_drift * 0.008f;
-            float freq = clampf(base_root_hz * p->ratio * high_boost * micro_detune, 35.0f, 5200.0f);
-            p->phase = wrap_two_pi(p->phase + SC_TWO_PI * freq * inv_sr);
-            float s = sinf(p->phase);
+    float mix_l = 0.0f;
+    float mix_r = 0.0f;
 
-            float rf_amp_mod = (v >= 8u) ? (0.50f + 0.55f * rf_norm + 0.15f * (0.5f + 0.5f * lfo_val))
-                                         : (0.80f + 0.20f * schumann_norm);
-            float amp = p->weight * rf_amp_mod * voice_norm_scale;
-            float pan = clampf(0.50f + (p->pan - 0.50f) * stereo_norm + lfo_val * 0.08f * stereo_norm, 0.05f, 0.95f);
+    for (uint32_t v = 0u; v < SC_PARTIAL_COUNT; ++v) {
+        sc_partial_t* p = &inst->partials[v];
+        float target_vg = (v < active_voices) ? 1.0f : 0.0f;
+        inst->voice_gain[v] += v_ramp_a * (target_vg - inst->voice_gain[v]);
+        if (inst->voice_gain[v] < 1e-5f && target_vg == 0.0f) continue;
 
-            mix_l += s * amp * (1.0f - pan);
-            mix_r += s * amp * pan;
-        }
+        float lfo_rate = p->lfo_rate_hz * (0.12f + 0.65f * drift_norm + 0.55f * rf_norm);
+        p->lfo_phase = wrap_two_pi(p->lfo_phase + SC_TWO_PI * lfo_rate * inv_sr);
+        float lfo_val = sinf(p->lfo_phase);
 
-        uint32_t delay_l = (uint32_t)clampf((float)sr * (0.045f + 0.015f * stereo_norm), 128.0f, (float)(echo_len - 4u));
-        uint32_t delay_r = (uint32_t)clampf((float)sr * (0.070f + 0.020f * stereo_norm), 128.0f, (float)(echo_len - 4u));
-        float echo_fb = clampf(0.18f + space_norm * 0.34f, 0.05f, 0.56f);
-        float echo_wet = space_norm * 0.40f;
+        float layer_weight = (v < 4u) ? (1.15f - 0.25f * lfo_formant)
+                           : ((v < 10u) ? (0.75f + 0.45f * lfo_formant)
+                                        : (0.35f + 0.55f * (0.5f + 0.5f * lfo_space) * rf_norm));
+        float high_boost = (v >= 6u) ? (0.45f + rf_norm * 0.15f + inst->flare_env * 0.04f) : (0.50f + rf_norm * 0.03f);
+        float freq = clampf(base_root_hz * p->ratio * high_boost * (1.0f + p->drift_offset * drift_norm * 0.25f + lfo_val * 0.0025f * kp_norm + inst->kp_drift * 0.0015f), 32.0f, 1180.0f);
+        p->phase = wrap_two_pi(p->phase + SC_TWO_PI * freq * inv_sr);
+        float s = sinf(p->phase);
 
-        uint32_t r_idx_l = (inst->echo_idx + echo_len - delay_l) % echo_len;
-        uint32_t r_idx_r = (inst->echo_idx + echo_len - delay_r) % echo_len;
+        float shaper_drive = 0.65f + 0.75f * lfo_formant + 0.45f * schumann_norm;
+        float voice_sig = s * 0.78f + tanhf(s * shaper_drive) * 0.22f;
+        float amp = p->weight * layer_weight * voice_norm_scale * inst->voice_gain[v];
+        float pan = clampf(0.50f + (p->pan - 0.50f) * stereo_norm + lfo_space * 0.10f * stereo_norm, 0.05f, 0.95f);
 
-        inst->echo_lp_l += 0.18f * (inst->echo_l[r_idx_l] - inst->echo_lp_l);
-        inst->echo_lp_r += 0.18f * (inst->echo_r[r_idx_r] - inst->echo_lp_r);
+        mix_l += voice_sig * amp * (1.0f - pan);
+        mix_r += voice_sig * amp * pan;
+    }
 
-        inst->echo_l[inst->echo_idx] = clampf(mix_l + (0.70f * inst->echo_lp_l + 0.30f * inst->echo_lp_r) * echo_fb, -1.2f, 1.2f);
-        inst->echo_r[inst->echo_idx] = clampf(mix_r + (0.70f * inst->echo_lp_r + 0.30f * inst->echo_lp_l) * echo_fb, -1.2f, 1.2f);
+    float pad_cut = 140.0f + 340.0f * lfo_formant + 110.0f * schumann_norm;
+    float pad_a = clampf(SC_TWO_PI * pad_cut * inv_sr, 0.001f, 0.12f);
+    inst->pad_lp_l += pad_a * (mix_l - inst->pad_lp_l);
+    inst->pad_lp_r += pad_a * (mix_r - inst->pad_lp_r);
+
+    float choir_a = clampf(SC_TWO_PI * (160.0f + 220.0f * (0.5f + 0.5f * lfo_space)) * inv_sr, 0.001f, 0.08f);
+    inst->choir_lp_l += choir_a * (tanhf(inst->pad_lp_l * 1.15f) - inst->choir_lp_l);
+    inst->choir_lp_r += choir_a * (tanhf(inst->pad_lp_r * 1.15f) - inst->choir_lp_r);
+
+    float bed_l = mix_l * 0.18f + inst->pad_lp_l * 0.54f + inst->choir_lp_l * (0.28f + 0.18f * space_norm);
+    float bed_r = mix_r * 0.18f + inst->pad_lp_r * 0.54f + inst->choir_lp_r * (0.28f + 0.18f * space_norm);
+
+    inst->chorus_phase_l = wrap_two_pi(inst->chorus_phase_l + SC_TWO_PI * (0.19f + 0.25f * drift_norm) * inv_sr);
+    inst->chorus_phase_r = wrap_two_pi(inst->chorus_phase_r + SC_TWO_PI * (0.23f + 0.29f * drift_norm) * inv_sr);
+
+    float tap_sec[4] = {
+        0.031f + 0.014f * stereo_norm + 0.006f * sinf(inst->chorus_phase_l),
+        0.057f + 0.024f * space_norm  + 0.008f * sinf(inst->chorus_phase_r),
+        0.109f + 0.048f * space_norm,
+        0.168f + 0.042f * space_norm
+    };
+    float tap_sum_l = 0.0f;
+    float tap_sum_r = 0.0f;
+    for (int t = 0; t < 4; ++t) {
+        uint32_t d = (uint32_t)clampf((float)sr * tap_sec[t], 64.0f, (float)(echo_len - 4u));
+        uint32_t idx = (inst->echo_idx + echo_len - d) % echo_len;
+        float sl = inst->echo_l[idx];
+        float sr_v = inst->echo_r[idx];
+        inst->tap_lp[t] += 0.14f * (0.5f * (sl + sr_v) - inst->tap_lp[t]);
+        float w = (t == 0) ? 0.42f : ((t == 1) ? 0.30f : ((t == 2) ? 0.18f : 0.10f));
+        tap_sum_l += (t % 2 == 0 ? sl : sr_v) * w + inst->tap_lp[t] * 0.25f * w;
+        tap_sum_r += (t % 2 == 0 ? sr_v : sl) * w + inst->tap_lp[t] * 0.25f * w;
+    }
+
+
+        float echo_fb  = clampf(0.48f + space_norm * 0.34f, 0.25f, 0.82f);
+        float echo_wet = clampf(0.45f + space_norm * 0.42f, 0.25f, 0.84f);
+
+        float lp_a = clampf(SC_TWO_PI * (240.0f + 420.0f * (1.0f - space_norm * 0.5f)) * inv_sr, 0.0015f, 0.16f);
+        inst->echo_lp_l += lp_a * (tap_sum_l - inst->echo_lp_l);
+        inst->echo_lp_r += lp_a * (tap_sum_r - inst->echo_lp_r);
+
+        float fb_l = tanhf(bed_l * 0.55f + (0.62f * inst->echo_lp_l + 0.38f * inst->echo_lp_r) * echo_fb);
+        float fb_r = tanhf(bed_r * 0.55f + (0.62f * inst->echo_lp_r + 0.32f * inst->echo_lp_l) * echo_fb);
+        inst->echo_l[inst->echo_idx] = fb_l * 0.88f;
+        inst->echo_r[inst->echo_idx] = fb_r * 0.88f;
         inst->echo_idx = (inst->echo_idx + 1u) % echo_len;
 
-        float pre_l = mix_l + inst->echo_lp_l * echo_wet;
-        float pre_r = mix_r + inst->echo_lp_r * echo_wet;
+        float pre_l = bed_l * (0.52f - 0.25f * echo_wet) + inst->echo_lp_l * (echo_wet * 1.15f) + sinf(inst->lfo_sub_ph * 4.0f) * 0.03f * (1.0f - space_norm * 0.5f);
+        float pre_r = bed_r * (0.52f - 0.25f * echo_wet) + inst->echo_lp_r * (echo_wet * 1.15f) + sinf(inst->lfo_sub_ph * 4.0f) * 0.03f * (1.0f - space_norm * 0.5f);
 
         const float dc_r = expf(-SC_TWO_PI * 20.0f * inv_sr);
         float dc_l = pre_l - inst->dc_x_l + dc_r * inst->dc_y_l;
@@ -447,9 +512,9 @@ static synaps_dsp_status_t sc_process(synaps_dsp_instance_t* instance,
         inst->dc_x_r = pre_r;
         inst->dc_y_r = dc_r_val;
 
-        float out_gain = (level_norm <= 0.01f) ? 0.0f : powf(clampf(level_norm, 0.0f, 1.0f), 0.72f) * 1.00f;
-        float sc_l = level_soft_limit((dc_l + 0.05f * dc_r_val) * out_gain, 0.70f);
-        float sc_r = level_soft_limit((dc_r_val - 0.05f * dc_l) * out_gain, 0.70f);
+        float out_gain = (level_norm <= 0.01f) ? 0.0f : powf(clampf(level_norm, 0.0f, 1.0f), 0.72f) * 1.35f;
+        float sc_l = level_soft_limit((dc_l + 0.05f * dc_r_val) * out_gain, 0.82f);
+        float sc_r = level_soft_limit((dc_r_val - 0.05f * dc_l) * out_gain, 0.82f);
         out_l[i] = sc_l;
         out_r[i] = sc_r;
     }

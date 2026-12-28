@@ -96,6 +96,7 @@ typedef struct sol_inst {
     float* echo_r;
     uint32_t echo_len;
     uint32_t echo_idx;
+    float sm_tap_near_l, sm_tap_near_r, sm_tap_far_l, sm_tap_far_r;
 
     float dc_x_l;
     float dc_x_r;
@@ -203,6 +204,7 @@ static synaps_dsp_status_t sol_realloc_echo(sol_inst_t* inst, double sr) {
     inst->echo_r = er;
     inst->echo_len = len;
     inst->echo_idx = 0u;
+    inst->sm_tap_near_l = inst->sm_tap_near_r = inst->sm_tap_far_l = inst->sm_tap_far_r = 0.0f;
     return SYNAPS_DSP_OK;
 }
 
@@ -493,7 +495,7 @@ static synaps_dsp_status_t sol_process(synaps_dsp_instance_t* instance,
 
         inst->jupiter_storm = wrap_two_pi(inst->jupiter_storm + SOL_TWO_PI * (3.5f + storm_norm * 19.0f) * inv_sr);
         float storm_wave = sinf(inst->jupiter_storm) * ((0.5f + 0.5f * inst->storm_env) * storm_norm);
-        float sat_mod = 1.0f + 0.22f * ring_mod * ring_norm;
+        float sat_mod = 1.0f + 0.10f * ring_mod * ring_norm;
 
         float dry_l = 0.0f;
         float dry_r = 0.0f;
@@ -511,7 +513,7 @@ static synaps_dsp_status_t sol_process(synaps_dsp_instance_t* instance,
 
             float phase_val = inst->phases[p];
             if (p == 5u) {
-                phase_val += storm_wave * 1.35f;
+                phase_val += storm_wave * 0.55f;
             }
 
             float fundamental = sinf(phase_val);
@@ -520,7 +522,7 @@ static synaps_dsp_status_t sol_process(synaps_dsp_instance_t* instance,
 
             float core = fundamental + sub_harm + fifth_harm;
             if (p == 6u) {
-                core = organic_sat(core * sat_mod, 1.1f + 0.8f * ring_norm);
+                core = organic_sat(core * sat_mod, 1.05f + 0.45f * ring_norm);
             }
 
             float modal_body = step_grav_modal(inst, p, core * 0.65f, target_freqs[p] * ((p % 2u == 0u) ? 1.0f : 1.5f), inv_sr, grav_norm);
@@ -548,20 +550,27 @@ static synaps_dsp_status_t sol_process(synaps_dsp_instance_t* instance,
         inst->corona_lp_l += c_a * (organic_sat(plasma_l, 1.2f) - inst->corona_lp_l);
         inst->corona_lp_r += c_a * (organic_sat(plasma_r, 1.2f) - inst->corona_lp_r);
 
-        float cor_gain = (0.02f + 0.22f * corona_norm) * corona_env;
+        float cor_gain = (0.015f + 0.16f * corona_norm) * corona_env;
         dry_l += inst->corona_lp_l * cor_gain;
         dry_r += inst->corona_lp_r * cor_gain;
 
         /* 3D-Tiefraum- & Orbital-Echo-Netzwerk */
-        uint32_t tap_near_l = (uint32_t)clampf((float)sr * (0.08f + 0.24f * space_norm), 48.0f, max_tap);
-        uint32_t tap_near_r = (uint32_t)clampf((float)sr * (0.12f + 0.31f * space_norm), 48.0f, max_tap);
-        uint32_t tap_far_l  = (uint32_t)clampf((float)sr * (0.38f + 0.78f * space_norm), 96.0f, max_tap);
-        uint32_t tap_far_r  = (uint32_t)clampf((float)sr * (0.52f + 0.98f * space_norm), 96.0f, max_tap);
-
-        float e_l = inst->echo_l[(inst->echo_idx + echo_len - tap_near_l) % echo_len];
-        float e_r = inst->echo_r[(inst->echo_idx + echo_len - tap_near_r) % echo_len];
-        float l_l = inst->echo_l[(inst->echo_idx + echo_len - tap_far_l)  % echo_len];
-        float l_r = inst->echo_r[(inst->echo_idx + echo_len - tap_far_r)  % echo_len];
+        float tgt_nl = clampf((float)sr * (0.08f + 0.24f * space_norm), 48.0f, max_tap - 2.0f);
+        float tgt_nr = clampf((float)sr * (0.12f + 0.31f * space_norm), 48.0f, max_tap - 2.0f);
+        float tgt_fl = clampf((float)sr * (0.38f + 0.78f * space_norm), 96.0f, max_tap - 2.0f);
+        float tgt_fr = clampf((float)sr * (0.52f + 0.98f * space_norm), 96.0f, max_tap - 2.0f);
+        if (inst->sm_tap_near_l <= 0.0f) { inst->sm_tap_near_l = tgt_nl; inst->sm_tap_near_r = tgt_nr; inst->sm_tap_far_l = tgt_fl; inst->sm_tap_far_r = tgt_fr; }
+        float ta = clampf(SOL_TWO_PI * 0.6f * inv_sr, 1e-6f, 0.02f);
+        inst->sm_tap_near_l += ta * (tgt_nl - inst->sm_tap_near_l);
+        inst->sm_tap_near_r += ta * (tgt_nr - inst->sm_tap_near_r);
+        inst->sm_tap_far_l  += ta * (tgt_fl - inst->sm_tap_far_l);
+        inst->sm_tap_far_r  += ta * (tgt_fr - inst->sm_tap_far_r);
+        float p_nl = (float)echo_len - inst->sm_tap_near_l, p_nr = (float)echo_len - inst->sm_tap_near_r;
+        float p_fl = (float)echo_len - inst->sm_tap_far_l,  p_fr = (float)echo_len - inst->sm_tap_far_r;
+        uint32_t i0 = (inst->echo_idx + (uint32_t)p_nl) % echo_len, i1 = (i0 + 1u) % echo_len; float e_l = inst->echo_l[i0] + (p_nl - floorf(p_nl)) * (inst->echo_l[i1] - inst->echo_l[i0]);
+        i0 = (inst->echo_idx + (uint32_t)p_nr) % echo_len; i1 = (i0 + 1u) % echo_len; float e_r = inst->echo_r[i0] + (p_nr - floorf(p_nr)) * (inst->echo_r[i1] - inst->echo_r[i0]);
+        i0 = (inst->echo_idx + (uint32_t)p_fl) % echo_len; i1 = (i0 + 1u) % echo_len; float l_l = inst->echo_l[i0] + (p_fl - floorf(p_fl)) * (inst->echo_l[i1] - inst->echo_l[i0]);
+        i0 = (inst->echo_idx + (uint32_t)p_fr) % echo_len; i1 = (i0 + 1u) % echo_len; float l_r = inst->echo_r[i0] + (p_fr - floorf(p_fr)) * (inst->echo_r[i1] - inst->echo_r[i0]);
 
         float early_cut = clampf(lerpf(1200.0f, 3200.0f, warmth_norm), 650.0f, 4200.0f);
         float late_cut  = clampf(lerpf(550.0f,  1800.0f, warmth_norm), 350.0f, 2600.0f);
@@ -573,7 +582,7 @@ static synaps_dsp_status_t sol_process(synaps_dsp_instance_t* instance,
         inst->late_lp_l  += la * (l_l - inst->late_lp_l);
         inst->late_lp_r  += la * (l_r - inst->late_lp_r);
 
-        float echo_fb = clampf(0.14f + 0.32f * space_norm, 0.04f, 0.50f);
+        float echo_fb = clampf(0.12f + 0.24f * space_norm, 0.04f, 0.42f);
         inst->echo_l[inst->echo_idx] = organic_sat(dry_l * 0.42f + inst->late_lp_r * echo_fb, 1.0f);
         inst->echo_r[inst->echo_idx] = organic_sat(dry_r * 0.42f + inst->late_lp_l * echo_fb, 1.0f);
         inst->echo_idx = (inst->echo_idx + 1u) % echo_len;
@@ -581,7 +590,7 @@ static synaps_dsp_status_t sol_process(synaps_dsp_instance_t* instance,
         float room_l = inst->early_lp_l * 0.55f + inst->late_lp_l * 0.45f;
         float room_r = inst->early_lp_r * 0.55f + inst->late_lp_r * 0.45f;
 
-        float echo_wet = clampf(0.12f + 0.42f * space_norm, 0.05f, 0.56f);
+        float echo_wet = clampf(0.10f + 0.34f * space_norm, 0.04f, 0.46f);
         float dry_mix  = 1.0f - 0.15f * echo_wet;
         float mix_l = dry_l * dry_mix + room_l * echo_wet;
         float mix_r = dry_r * dry_mix + room_r * echo_wet;
