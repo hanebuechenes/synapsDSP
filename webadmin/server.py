@@ -326,7 +326,17 @@ def brain_telemetry() -> dict[str, Any]:
             "GROUP BY module_key ORDER BY samples DESC LIMIT 40"
         )
     except Exception as exc:
-        return {"ok": False, "error": str(exc), "totals": {}, "modules": [], "seeds": []}
+        return {"ok": False, "error": str(exc), "totals": {}, "modules": [], "drop_reasons": [], "seeds": []}
+
+    try:
+        drops = _psql_json(
+            "SET LOCAL statement_timeout = '4000ms'; "
+            "SELECT code, phase, kind, count(*) AS cnt "
+            "FROM dsp_audit.audit_gate_results WHERE NOT passed "
+            "GROUP BY code, phase, kind ORDER BY cnt DESC LIMIT 12"
+        )
+    except Exception:
+        drops = []
 
     seeds_path = Path("/var/lib/synapsbrain/neuro_seeds.json")
     seeds: list[Any] = []
@@ -339,14 +349,14 @@ def brain_telemetry() -> dict[str, Any]:
                 seeds = data["seeds"][-12:]
         except Exception:
             seeds = []
+
     return {
         "ok": True,
         "totals": totals[0] if totals else {},
         "modules": per_mod,
+        "drop_reasons": drops,
         "seeds": seeds,
     }
-
-
 @app.get("/api/brain/funnel")
 def brain_funnel() -> dict[str, Any]:
     try:
