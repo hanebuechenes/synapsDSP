@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Surf",
+  "module_id": "org.synapslabs.dsp.water_ocean",
+  "seed": 2041,
+  "params": {
+    "base_hz": 56.0,
+    "rate": 0.42,
+    "timbre": 0.54,
+    "space": 0.6,
+    "level": 0.75,
+    "mode": 1.0,
+    "morph": 0.62,
+    "bubble_density": 0.48
+  }
+}

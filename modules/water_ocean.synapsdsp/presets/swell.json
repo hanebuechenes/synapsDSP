@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Swell",
+  "module_id": "org.synapslabs.dsp.water_ocean",
+  "seed": 1337,
+  "params": {
+    "base_hz": 46.0,
+    "rate": 0.2,
+    "timbre": 0.32,
+    "space": 0.72,
+    "level": 0.75,
+    "mode": 0.0,
+    "morph": 0.45,
+    "bubble_density": 0.22
+  }
+}

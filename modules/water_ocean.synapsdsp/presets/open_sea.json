@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Open Sea",
+  "module_id": "org.synapslabs.dsp.water_ocean",
+  "seed": 7717,
+  "params": {
+    "base_hz": 50.0,
+    "rate": 0.36,
+    "timbre": 0.44,
+    "space": 0.9,
+    "level": 0.76,
+    "mode": 5.0,
+    "morph": 0.64,
+    "bubble_density": 0.52
+  }
+}

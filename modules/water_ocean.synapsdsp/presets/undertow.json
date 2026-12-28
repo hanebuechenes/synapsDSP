@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Undertow",
+  "module_id": "org.synapslabs.dsp.water_ocean",
+  "seed": 4423,
+  "params": {
+    "base_hz": 42.0,
+    "rate": 0.26,
+    "timbre": 0.38,
+    "space": 0.78,
+    "level": 0.74,
+    "mode": 3.0,
+    "morph": 0.52,
+    "bubble_density": 0.3
+  }
+}
