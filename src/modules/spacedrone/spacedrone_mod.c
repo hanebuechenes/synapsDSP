@@ -572,7 +572,7 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
             harm_res_r * 0.25f
         ) * env_scale;
 
-        float out_gain = (level_norm <= 0.01f) ? 0.0f : (powf(level_norm, 0.72f) * 1.95f);
+        float out_gain = (level_norm <= 0.01f) ? 0.0f : (powf(level_norm, 0.80f) * 1.45f);
         float pre_l = soft_limit(mix_l * out_gain, 0.88f);
         float pre_r = soft_limit(mix_r * out_gain, 0.88f);
         float dc_l = pre_l - inst->dc_x_l + dc_r * inst->dc_y_l;
@@ -591,6 +591,8 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
             out_l[i] = _sl - inst->dc2_xl + dc2_r * inst->dc2_yl; inst->dc2_xl = _sl; inst->dc2_yl = out_l[i];
             out_r[i] = _sr - inst->dc2_xr + dc2_r * inst->dc2_yr; inst->dc2_xr = _sr; inst->dc2_yr = out_r[i];
         }
+        out_l[i] = clampf(out_l[i], -0.98f, 0.98f);
+        out_r[i] = clampf(out_r[i], -0.98f, 0.98f);
     }
 
     return SYNAPS_DSP_OK;
