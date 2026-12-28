@@ -1,0 +1,1841 @@
+{
+  "version": 53,
+  "ambiguity_margin": 0.08,
+  "modifiers": {
+    "drift_mode": [
+      "static",
+      "slow_lfo",
+      "evolving"
+    ],
+    "groove_feel": [
+      "straight",
+      "swung",
+      "polyrhythmic",
+      "driving_roll"
+    ]
+  },
+  "styles": [
+    {
+      "id": "acid_techno",
+      "label": "Acid Techno",
+      "rank": 1,
+      "enabled": true,
+      "color_tag": "#a3e635",
+      "roles": [
+        "synth",
+        "bassline",
+        "rhythm"
+      ],
+      "weight": 0.26,
+      "help_texts": {
+        "summary": "Von Chicago-Acid und UK-Rave geprägter Techno mit resonanter TB-303-Linie, Slides und Accents.",
+        "definition": "Filter-Sweeps, Portamento/Slides und Velocity-Akzente tragen die Identität.",
+        "includes": "4/4-Kick, harte Backbeats auf 2 & 4, hoher glide_ratio, bassline/melody mit Resonanz-Motiv.",
+        "excludes": "Keine reine Drum-Skizze ohne Filter-/Sequencer-Linie, kein wattiger Ambient-Dub."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            130,
+            146
+          ],
+          "tolerance": [
+            125,
+            152
+          ],
+          "weight": 0.26
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.8,
+          "backbeat_2_4_range": [
+            0.2,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.15,
+            1
+          ],
+          "swing_range": [
+            0.48,
+            0.58
+          ],
+          "weight": 0.2
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "bassline",
+            "melody",
+            "rhythm"
+          ],
+          "preferred_loop_types": [
+            "bassline",
+            "melody"
+          ],
+          "forbidden_loop_types": [
+            "dub_chord"
+          ],
+          "weight": 0.3
+        },
+        "content": {
+          "events_per_bar": [
+            3,
+            20
+          ],
+          "syncopation_range": [
+            0.1,
+            0.9
+          ],
+          "glide_ratio_range": [
+            0.15,
+            1
+          ],
+          "allowed_drift": [
+            "static",
+            "slow_lfo",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "straight",
+            "swung",
+            "driving_roll"
+          ],
+          "bars_allowed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.24
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": true,
+          "min_fit_verified": 0.72,
+          "quarantine_below": 0.45
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.3,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "deep_techno",
+      "label": "Deep Techno",
+      "rank": 2,
+      "enabled": true,
+      "color_tag": "#2dd4bf",
+      "roles": [
+        "synth",
+        "dub_chord",
+        "rhythm"
+      ],
+      "weight": 0.25,
+      "help_texts": {
+        "summary": "Warmer, harmonisch unterfütterter Club-Techno mit Sub-Bewegung, tiefen Pads/Stabs und rollendem Mittelbau.",
+        "definition": "Harmonischer Unterbau, kontrollierte Dynamik und tiefe Frequenzen ohne Echo-Wand wie Dub oder Pop-Hook wie Melodic.",
+        "includes": "Kick 4/4 (>= 0.85), Snare/Clap auf 2 & 4 oft gedämpft/variabel, Offbeat-Hat + dezente 16tel, moderater Swing, 2-12 Events/Bar, bassline/chord_stab/dub_chord/rhythm.",
+        "excludes": "Kein Distortion-/Clip-Rave, kein TB-303-Gequäke, keine leere Minimal-Wüste."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            122,
+            130
+          ],
+          "tolerance": [
+            118,
+            134
+          ],
+          "weight": 0.25
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.85,
+          "backbeat_2_4_range": [
+            0,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.1,
+            1
+          ],
+          "swing_range": [
+            0.48,
+            0.62
+          ],
+          "weight": 0.25
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "rhythm",
+            "bassline",
+            "chord_stab",
+            "dub_chord",
+            "melody"
+          ],
+          "preferred_loop_types": [
+            "bassline",
+            "chord_stab",
+            "dub_chord"
+          ],
+          "forbidden_loop_types": [],
+          "weight": 0.25
+        },
+        "content": {
+          "events_per_bar": [
+            2,
+            12
+          ],
+          "syncopation_range": [
+            0.05,
+            0.75
+          ],
+          "glide_ratio_range": [
+            0,
+            0.35
+          ],
+          "allowed_drift": [
+            "static",
+            "slow_lfo",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "straight",
+            "swung",
+            "polyrhythmic"
+          ],
+          "bars_allowed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.25
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": true,
+          "min_fit_verified": 0.72,
+          "quarantine_below": 0.45
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.2,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "dub_techno",
+      "label": "Dub Techno",
+      "rank": 3,
+      "enabled": true,
+      "color_tag": "#38bdf8",
+      "roles": [
+        "dub_chord",
+        "effect",
+        "processor"
+      ],
+      "weight": 0.28,
+      "help_texts": {
+        "summary": "Raum-Techno (inkl. Berlin-Dub-Wurzel) mit tiefen Akkord-Stabs, Delay-/Echo-Kaskaden und ruhiger Langzeit-Hypnose.",
+        "definition": "Von Basic Channel / Chain Reaction und jamaikanischem Dub geprägter 4/4-Puls mit viel Raumtiefe.",
+        "includes": "Gedämpfter 4/4-Kick, Snare/Rim zurückhaltend oder gefiltert, Hats kurz/bandpassiert, 1-8 Events/Bar, dub_chord/chord_stab/bassline.",
+        "excludes": "Keine 140+ BPM, keine Dauer-Ratter-Drums, kein Acid-Lead-Zentrum."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            118,
+            126
+          ],
+          "tolerance": [
+            112,
+            130
+          ],
+          "weight": 0.28
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.8,
+          "backbeat_2_4_range": [
+            0,
+            0.85
+          ],
+          "offbeat_hat_range": [
+            0,
+            0.9
+          ],
+          "swing_range": [
+            0.48,
+            0.6
+          ],
+          "weight": 0.22
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "dub_chord",
+            "chord_stab",
+            "bassline",
+            "rhythm"
+          ],
+          "preferred_loop_types": [
+            "dub_chord",
+            "chord_stab"
+          ],
+          "forbidden_loop_types": [],
+          "weight": 0.28
+        },
+        "content": {
+          "events_per_bar": [
+            1,
+            8
+          ],
+          "syncopation_range": [
+            0,
+            0.65
+          ],
+          "glide_ratio_range": [
+            0,
+            0.25
+          ],
+          "allowed_drift": [
+            "static",
+            "slow_lfo",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "straight",
+            "swung"
+          ],
+          "bars_allowed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.22
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": true,
+          "min_fit_verified": 0.72,
+          "quarantine_below": 0.45
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.25,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "minimal_techno",
+      "label": "Minimal Techno",
+      "rank": 4,
+      "enabled": true,
+      "color_tag": "#a78bfa",
+      "roles": [
+        "perc",
+        "rhythm",
+        "synth"
+      ],
+      "weight": 0.24,
+      "help_texts": {
+        "summary": "Radikale Reduktion mit Lücken, Mikro-Timing, Polymetrik und langsamer Parameter-Drift.",
+        "definition": "Detroit-Minimal-Ansatz: Negativraum, Ghost-Notes und feine Modulationen statt Schicht-Überladung.",
+        "includes": "Straffer Kick, Claps/Snares sparsam oder Rimshots, Offbeat-Hats + Ghost-Notes, 1-9 Events/Bar, drift_mode slow_lfo erlaubt.",
+        "excludes": "Keine dichten Akkordteppiche, keine Stadium-Drops, keine überfrachteten Layer."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            124,
+            132
+          ],
+          "tolerance": [
+            120,
+            136
+          ],
+          "weight": 0.24
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.75,
+          "backbeat_2_4_range": [
+            0,
+            0.8
+          ],
+          "offbeat_hat_range": [
+            0.05,
+            0.95
+          ],
+          "swing_range": [
+            0.49,
+            0.6
+          ],
+          "weight": 0.24
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "rhythm",
+            "bassline",
+            "chord_stab",
+            "melody"
+          ],
+          "preferred_loop_types": [
+            "rhythm",
+            "bassline"
+          ],
+          "forbidden_loop_types": [],
+          "weight": 0.24
+        },
+        "content": {
+          "events_per_bar": [
+            1,
+            9
+          ],
+          "syncopation_range": [
+            0.05,
+            0.8
+          ],
+          "glide_ratio_range": [
+            0,
+            0.3
+          ],
+          "allowed_drift": [
+            "static",
+            "slow_lfo",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "straight",
+            "swung",
+            "polyrhythmic"
+          ],
+          "bars_allowed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.28
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": true,
+          "min_fit_verified": 0.7,
+          "quarantine_below": 0.45
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.1,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "melodic_techno",
+      "label": "Melodic Techno",
+      "rank": 5,
+      "enabled": true,
+      "color_tag": "#60a5fa",
+      "roles": [
+        "synth",
+        "melody",
+        "dub_chord"
+      ],
+      "weight": 0.25,
+      "help_texts": {
+        "summary": "Techno mit ausgeprägten harmonischen Bögen, kurzen arpeggierten Motiven/Hooks und Spannungsdramaturgie.",
+        "definition": "Tonale Leitlinien und Phrasen-Entwicklung über 8-64 Bars ohne Kitsch-EDM.",
+        "includes": "Sauberer 4/4-Kick, kontrollierte Clap/Snare, Offbeat-Hats, melody/chord_stab/bassline.",
+        "excludes": "Kein atonaler Noise-Terror, kein Lo-Fi-Griesel ohne harmonische Mitte."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            122,
+            134
+          ],
+          "tolerance": [
+            118,
+            138
+          ],
+          "weight": 0.25
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.85,
+          "backbeat_2_4_range": [
+            0.1,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.1,
+            1
+          ],
+          "swing_range": [
+            0.48,
+            0.58
+          ],
+          "weight": 0.2
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "melody",
+            "chord_stab",
+            "bassline",
+            "rhythm"
+          ],
+          "preferred_loop_types": [
+            "melody",
+            "chord_stab"
+          ],
+          "forbidden_loop_types": [],
+          "weight": 0.32
+        },
+        "content": {
+          "events_per_bar": [
+            2,
+            14
+          ],
+          "syncopation_range": [
+            0.05,
+            0.75
+          ],
+          "glide_ratio_range": [
+            0,
+            0.5
+          ],
+          "allowed_drift": [
+            "static",
+            "slow_lfo",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "straight",
+            "swung"
+          ],
+          "bars_allowed": [
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.23
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": true,
+          "min_fit_verified": 0.72,
+          "quarantine_below": 0.45
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.35,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "industrial_techno",
+      "label": "Industrial Techno",
+      "rank": 6,
+      "enabled": true,
+      "color_tag": "#f97316",
+      "roles": [
+        "perc",
+        "effect",
+        "processor",
+        "synth"
+      ],
+      "weight": 0.26,
+      "help_texts": {
+        "summary": "Roher, mechanischer Techno mit metallischen Transienten, Kompression/Sättigung und dissonanten Texturen.",
+        "definition": "EBM-/Noise-Nähe, harte Clangs und maschineller Druck.",
+        "includes": "Jackhammer-/Distortion-Kick, harte Snares/Clangs, hohe Dichte, rhythm/bassline/chord_stab.",
+        "excludes": "Keine weichen Dub-Chords, kein leichtfüßiges Minimal, keine Zucker-Hooks."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            134,
+            146
+          ],
+          "tolerance": [
+            128,
+            154
+          ],
+          "weight": 0.26
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.75,
+          "backbeat_2_4_range": [
+            0.25,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.1,
+            1
+          ],
+          "swing_range": [
+            0.48,
+            0.57
+          ],
+          "weight": 0.24
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "rhythm",
+            "bassline",
+            "chord_stab"
+          ],
+          "preferred_loop_types": [
+            "rhythm",
+            "bassline"
+          ],
+          "forbidden_loop_types": [
+            "dub_chord"
+          ],
+          "weight": 0.24
+        },
+        "content": {
+          "events_per_bar": [
+            4,
+            24
+          ],
+          "syncopation_range": [
+            0.1,
+            0.95
+          ],
+          "glide_ratio_range": [
+            0,
+            0.6
+          ],
+          "allowed_drift": [
+            "static",
+            "slow_lfo",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "straight",
+            "driving_roll",
+            "polyrhythmic"
+          ],
+          "bars_allowed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.26
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": true,
+          "min_fit_verified": 0.72,
+          "quarantine_below": 0.45
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.1,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "detroit_techno",
+      "label": "Detroit Techno",
+      "rank": 7,
+      "enabled": true,
+      "color_tag": "#facc15",
+      "roles": [
+        "synth",
+        "dub_chord",
+        "melody"
+      ],
+      "weight": 0.25,
+      "help_texts": {
+        "summary": "Futuristische Wurzel des Genres: soulful/funky synkopierte Drum-Architektur, analoge Wärme und elegante Akkorde.",
+        "definition": "Soul-/Electro-Erbe mit harmonischer Eigenständigkeit und kontrollierter Dynamik.",
+        "includes": "4/4-Kick + synkopierte Hats/Percussion, Akkord-/Arp-Strukturen, chord_stab/melody/bassline/rhythm.",
+        "excludes": "Keine extremen Distortion-Mauern, kein monotones 2-Ton-Looping ohne Farbe."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            124,
+            134
+          ],
+          "tolerance": [
+            120,
+            138
+          ],
+          "weight": 0.25
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.8,
+          "backbeat_2_4_range": [
+            0.15,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.15,
+            1
+          ],
+          "swing_range": [
+            0.5,
+            0.62
+          ],
+          "weight": 0.23
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "chord_stab",
+            "melody",
+            "bassline",
+            "rhythm"
+          ],
+          "preferred_loop_types": [
+            "chord_stab",
+            "melody"
+          ],
+          "forbidden_loop_types": [],
+          "weight": 0.27
+        },
+        "content": {
+          "events_per_bar": [
+            2,
+            14
+          ],
+          "syncopation_range": [
+            0.15,
+            0.85
+          ],
+          "glide_ratio_range": [
+            0,
+            0.45
+          ],
+          "allowed_drift": [
+            "static",
+            "slow_lfo",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "swung",
+            "straight",
+            "polyrhythmic"
+          ],
+          "bars_allowed": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.25
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": true,
+          "min_fit_verified": 0.72,
+          "quarantine_below": 0.45
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.25,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "hypnotic_techno",
+      "label": "Hypnotic Techno",
+      "rank": 8,
+      "enabled": true,
+      "color_tag": "#818cf8",
+      "roles": [
+        "synth",
+        "rhythm",
+        "processor"
+      ],
+      "weight": 0.25,
+      "help_texts": {
+        "summary": "Tunnelartiger, repetitiver Club-Techno aus enger Loop-Kohärenz, Ghost-Notes und langsamer Modulation.",
+        "definition": "Trance-Looping und geringe Takt-Sprünge über lange Strecken.",
+        "includes": "Konstanter 4/4-Kick, eingebettete Backbeats, gleichmäßige Hat-/Perc-Verzahnung, slow_lfo/evolving.",
+        "excludes": "Keine abrupten Breakdown-Hooks, kein Stil-Springen."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            128,
+            138
+          ],
+          "tolerance": [
+            124,
+            144
+          ],
+          "weight": 0.25
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.85,
+          "backbeat_2_4_range": [
+            0.05,
+            0.9
+          ],
+          "offbeat_hat_range": [
+            0.2,
+            1
+          ],
+          "swing_range": [
+            0.49,
+            0.6
+          ],
+          "weight": 0.25
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "rhythm",
+            "bassline",
+            "melody",
+            "chord_stab"
+          ],
+          "preferred_loop_types": [
+            "rhythm",
+            "bassline"
+          ],
+          "forbidden_loop_types": [],
+          "weight": 0.22
+        },
+        "content": {
+          "events_per_bar": [
+            3,
+            16
+          ],
+          "syncopation_range": [
+            0.1,
+            0.8
+          ],
+          "glide_ratio_range": [
+            0,
+            0.45
+          ],
+          "allowed_drift": [
+            "slow_lfo",
+            "evolving",
+            "static"
+          ],
+          "allowed_groove": [
+            "straight",
+            "swung",
+            "polyrhythmic"
+          ],
+          "bars_allowed": [
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.28
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": true,
+          "min_fit_verified": 0.72,
+          "quarantine_below": 0.45
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.1,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "hardgroove",
+      "label": "Hardgroove",
+      "rank": 9,
+      "enabled": true,
+      "color_tag": "#fb7185",
+      "roles": [
+        "perc",
+        "rhythm",
+        "hat"
+      ],
+      "weight": 0.25,
+      "help_texts": {
+        "summary": "Percussion-getriebener, rollender Techno mit Swing/Shuffle, 16tel-Verzahnung und Tanzfluss.",
+        "definition": "Funky Rolls und synkopierte Akzente (inkl. Hypnotic-Groove-Tag).",
+        "includes": "Starker 4/4-Kick, prägnante Claps/Perc-Akzente, groove_feel swung/polyrhythmic/driving_roll.",
+        "excludes": "Kein steif-statischer Drone, kein reiner Noise-Industrial."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            130,
+            142
+          ],
+          "tolerance": [
+            126,
+            148
+          ],
+          "weight": 0.25
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.85,
+          "backbeat_2_4_range": [
+            0.2,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.25,
+            1
+          ],
+          "swing_range": [
+            0.52,
+            0.66
+          ],
+          "weight": 0.28
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "rhythm",
+            "bassline"
+          ],
+          "preferred_loop_types": [
+            "rhythm"
+          ],
+          "forbidden_loop_types": [
+            "dub_chord"
+          ],
+          "weight": 0.22
+        },
+        "content": {
+          "events_per_bar": [
+            4,
+            22
+          ],
+          "syncopation_range": [
+            0.25,
+            0.95
+          ],
+          "glide_ratio_range": [
+            0,
+            0.4
+          ],
+          "allowed_drift": [
+            "static",
+            "slow_lfo",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "swung",
+            "polyrhythmic",
+            "driving_roll"
+          ],
+          "bars_allowed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.25
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": true,
+          "min_fit_verified": 0.72,
+          "quarantine_below": 0.45
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.05,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "hard_techno",
+      "label": "Hard Techno",
+      "rank": 10,
+      "enabled": true,
+      "color_tag": "#ef4444",
+      "roles": [
+        "perc",
+        "synth",
+        "effect"
+      ],
+      "weight": 0.35,
+      "help_texts": {
+        "summary": "Hoch energetischer Peak-/Rave-Techno mit kompromisslosem Kick-Druck und kurzen Phrasen.",
+        "definition": "Direkte Club-Wucht ohne Schranz- oder Tekno-Label.",
+        "includes": "Dominanter 4/4-Kick, harte Backbeats, straffe Hats, rhythm und bassline.",
+        "excludes": "Kein Raum-Dub, kein filigranes Minimal-Arrangement."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            142,
+            154
+          ],
+          "tolerance": [
+            136,
+            160
+          ],
+          "weight": 0.35
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.85,
+          "backbeat_2_4_range": [
+            0.3,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.2,
+            1
+          ],
+          "swing_range": [
+            0.48,
+            0.57
+          ],
+          "weight": 0.25
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "rhythm",
+            "bassline"
+          ],
+          "preferred_loop_types": [
+            "rhythm"
+          ],
+          "forbidden_loop_types": [
+            "dub_chord"
+          ],
+          "weight": 0.2
+        },
+        "content": {
+          "events_per_bar": [
+            4,
+            26
+          ],
+          "syncopation_range": [
+            0.05,
+            0.9
+          ],
+          "glide_ratio_range": [
+            0,
+            0.5
+          ],
+          "allowed_drift": [
+            "static",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "straight",
+            "driving_roll"
+          ],
+          "bars_allowed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.2
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": true,
+          "min_fit_verified": 0.72,
+          "quarantine_below": 0.45
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "lo_fi_techno",
+      "label": "Lo-Fi Techno",
+      "rank": 11,
+      "enabled": true,
+      "color_tag": "#d97706",
+      "roles": [
+        "synth",
+        "rhythm",
+        "effect"
+      ],
+      "weight": 0.25,
+      "help_texts": {
+        "summary": "Bewusst körniger, gesättigter Underground-Techno mit Tape-/Bit-Charakter und leichter Unschärfe.",
+        "definition": "Sättigung, Korn und Timing-/Pitch-Jitter als Identität.",
+        "includes": "Gesättigter 4/4-Kick, ungeschliffene Snares/Rimshots, rhythm/bassline/dub_chord.",
+        "excludes": "Keine klinisch-sterile Mastering-Glätte, kein reines Peak-Hard ohne Korn-Identität."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            122,
+            134
+          ],
+          "tolerance": [
+            116,
+            140
+          ],
+          "weight": 0.25
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.75,
+          "backbeat_2_4_range": [
+            0.05,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.05,
+            1
+          ],
+          "swing_range": [
+            0.48,
+            0.65
+          ],
+          "weight": 0.25
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "rhythm",
+            "bassline",
+            "dub_chord",
+            "chord_stab"
+          ],
+          "preferred_loop_types": [
+            "rhythm",
+            "dub_chord"
+          ],
+          "forbidden_loop_types": [],
+          "weight": 0.25
+        },
+        "content": {
+          "events_per_bar": [
+            1.5,
+            16
+          ],
+          "syncopation_range": [
+            0.05,
+            0.9
+          ],
+          "glide_ratio_range": [
+            0,
+            0.5
+          ],
+          "allowed_drift": [
+            "static",
+            "slow_lfo",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "straight",
+            "swung",
+            "polyrhythmic"
+          ],
+          "bars_allowed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.25
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": false,
+          "hard_reject_outside_tolerance": false,
+          "min_fit_verified": 0.68,
+          "quarantine_below": 0.42
+        },
+        "export": {
+          "strict_manifest": false,
+          "min_non_rhythm_share": 0,
+          "allow_legacy_unverified": true
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "deep_house",
+      "label": "Deep House",
+      "rank": 12,
+      "enabled": true,
+      "color_tag": "#14b8a6",
+      "roles": [
+        "dub_chord",
+        "synth",
+        "rhythm"
+      ],
+      "weight": 0.25,
+      "help_texts": {
+        "summary": "Warmer, harmonischer House mit Chord-Stabs, Sub-Groove und entspanntem Club-Swing.",
+        "definition": "Akkordgetragener 4/4-Groove mit Soul-/Jazz-Harmonik und kontrollierter Dynamik.",
+        "includes": "4/4-Kick, Snare/Clap auf 2 & 4, Offbeat-Hats, Swing, chord_stab/bassline/melody/rhythm.",
+        "excludes": "Kein Distortion-Hard-Techno, kein Acid-Kreischen."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            118,
+            126
+          ],
+          "tolerance": [
+            114,
+            130
+          ],
+          "weight": 0.25
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.8,
+          "backbeat_2_4_range": [
+            0.1,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.15,
+            1
+          ],
+          "swing_range": [
+            0.5,
+            0.64
+          ],
+          "weight": 0.25
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "chord_stab",
+            "bassline",
+            "melody",
+            "rhythm"
+          ],
+          "preferred_loop_types": [
+            "chord_stab",
+            "bassline"
+          ],
+          "forbidden_loop_types": [],
+          "weight": 0.25
+        },
+        "content": {
+          "events_per_bar": [
+            2,
+            14
+          ],
+          "syncopation_range": [
+            0.1,
+            0.85
+          ],
+          "glide_ratio_range": [
+            0,
+            0.35
+          ],
+          "allowed_drift": [
+            "static",
+            "slow_lfo",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "swung",
+            "straight",
+            "polyrhythmic"
+          ],
+          "bars_allowed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.25
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": true,
+          "min_fit_verified": 0.7,
+          "quarantine_below": 0.45
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.2,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "synthwave",
+      "label": "Synthwave",
+      "rank": 13,
+      "enabled": true,
+      "color_tag": "#e879f9",
+      "roles": [
+        "synth",
+        "melody",
+        "dub_chord"
+      ],
+      "weight": 0.25,
+      "help_texts": {
+        "summary": "Retro-Synth-Ästhetik mit Arpeggien, Gated-Snare-Puls und analogen Pads.",
+        "definition": "80s-Hardware-Sequencing mit klaren Harmonien und markantem Backbeat.",
+        "includes": "4/4-Kick oder Drive-Pattern, Backbeat auf 2 & 4, melody/chord_stab/bassline.",
+        "excludes": "Kein atonaler Industrial-Noise, kein Breakcore."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            100,
+            128
+          ],
+          "tolerance": [
+            90,
+            136
+          ],
+          "weight": 0.25
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.65,
+          "backbeat_2_4_range": [
+            0.2,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.05,
+            1
+          ],
+          "swing_range": [
+            0.48,
+            0.58
+          ],
+          "weight": 0.25
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "melody",
+            "chord_stab",
+            "bassline",
+            "rhythm"
+          ],
+          "preferred_loop_types": [
+            "melody",
+            "chord_stab"
+          ],
+          "forbidden_loop_types": [],
+          "weight": 0.28
+        },
+        "content": {
+          "events_per_bar": [
+            2,
+            18
+          ],
+          "syncopation_range": [
+            0,
+            0.75
+          ],
+          "glide_ratio_range": [
+            0,
+            0.4
+          ],
+          "allowed_drift": [
+            "static",
+            "slow_lfo",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "straight",
+            "swung"
+          ],
+          "bars_allowed": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.22
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": false,
+          "min_fit_verified": 0.68,
+          "quarantine_below": 0.42
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.3,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "trance",
+      "label": "Trance",
+      "rank": 14,
+      "enabled": true,
+      "color_tag": "#38bdf8",
+      "roles": [
+        "synth",
+        "melody"
+      ],
+      "weight": 0.28,
+      "help_texts": {
+        "summary": "Hypnotische Arpeggien, Rolling-Basslines und Spannungsbögen mit 4/4-Fundament.",
+        "definition": "Melodisch-energetischer Club-Puls mit Offbeat-Bass und langen Phrasen.",
+        "includes": "4/4-Kick, Offbeat-Hats, melody/bassline/chord_stab.",
+        "excludes": "Kein lo-fi Dub-Chord-Minimalismus."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            132,
+            144
+          ],
+          "tolerance": [
+            126,
+            150
+          ],
+          "weight": 0.28
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.85,
+          "backbeat_2_4_range": [
+            0.1,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.2,
+            1
+          ],
+          "swing_range": [
+            0.48,
+            0.57
+          ],
+          "weight": 0.22
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "melody",
+            "bassline",
+            "chord_stab",
+            "rhythm"
+          ],
+          "preferred_loop_types": [
+            "melody",
+            "bassline"
+          ],
+          "forbidden_loop_types": [],
+          "weight": 0.28
+        },
+        "content": {
+          "events_per_bar": [
+            4,
+            24
+          ],
+          "syncopation_range": [
+            0.05,
+            0.8
+          ],
+          "glide_ratio_range": [
+            0,
+            0.5
+          ],
+          "allowed_drift": [
+            "evolving",
+            "slow_lfo",
+            "static"
+          ],
+          "allowed_groove": [
+            "straight",
+            "driving_roll"
+          ],
+          "bars_allowed": [
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.22
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": true,
+          "min_fit_verified": 0.7,
+          "quarantine_below": 0.45
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.25,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "uk_garage",
+      "label": "UK Garage",
+      "rank": 15,
+      "enabled": true,
+      "color_tag": "#fbbf24",
+      "roles": [
+        "perc",
+        "hat",
+        "dub_chord"
+      ],
+      "weight": 0.25,
+      "help_texts": {
+        "summary": "Synkopierter 2-Step-/Skip-Beat-Groove mit Shuffle, Sub-Slides und Vocal-/Chord-Stabs.",
+        "definition": "Gebrochene Drum-Architektur ohne starres 4/4-Kick-Raster.",
+        "includes": "Skip-Hats, Backbeat-Snare, synkopierte Basslines, rhythm/bassline/chord_stab.",
+        "excludes": "Kein stumpfer 4/4-Hard-Techno."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            128,
+            138
+          ],
+          "tolerance": [
+            124,
+            144
+          ],
+          "weight": 0.25
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0,
+          "backbeat_2_4_range": [
+            0.15,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.05,
+            1
+          ],
+          "swing_range": [
+            0.52,
+            0.68
+          ],
+          "weight": 0.25
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "rhythm",
+            "bassline",
+            "chord_stab",
+            "melody"
+          ],
+          "preferred_loop_types": [
+            "rhythm",
+            "bassline"
+          ],
+          "forbidden_loop_types": [],
+          "weight": 0.25
+        },
+        "content": {
+          "events_per_bar": [
+            3,
+            22
+          ],
+          "syncopation_range": [
+            0.25,
+            1
+          ],
+          "glide_ratio_range": [
+            0,
+            0.6
+          ],
+          "allowed_drift": [
+            "static",
+            "slow_lfo",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "swung",
+            "polyrhythmic",
+            "driving_roll"
+          ],
+          "bars_allowed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.25
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": false,
+          "hard_reject_outside_tolerance": false,
+          "min_fit_verified": 0.68,
+          "quarantine_below": 0.42
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.1,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "drum_and_bass",
+      "label": "Drum & Bass",
+      "rank": 16,
+      "enabled": true,
+      "color_tag": "#f43f5e",
+      "roles": [
+        "perc",
+        "rhythm",
+        "synth"
+      ],
+      "weight": 0.32,
+      "help_texts": {
+        "summary": "Schnelle Breakbeats (165-180 BPM) mit Reeses/Sub-Bässen und dichten Hats.",
+        "definition": "Halftime-/Doubletime-Break-Struktur mit hoher Transienten-Dichte.",
+        "includes": "Break-Drums, Sub-/Reese-Bass, rhythm/bassline/melody.",
+        "excludes": "Kein klassisches 4/4-House-Raster."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            165,
+            180
+          ],
+          "tolerance": [
+            155,
+            190
+          ],
+          "weight": 0.32
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0,
+          "backbeat_2_4_range": [
+            0.1,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.1,
+            1
+          ],
+          "swing_range": [
+            0.48,
+            0.64
+          ],
+          "weight": 0.2
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "rhythm",
+            "bassline",
+            "melody"
+          ],
+          "preferred_loop_types": [
+            "rhythm",
+            "bassline"
+          ],
+          "forbidden_loop_types": [],
+          "weight": 0.24
+        },
+        "content": {
+          "events_per_bar": [
+            4,
+            32
+          ],
+          "syncopation_range": [
+            0.2,
+            1
+          ],
+          "glide_ratio_range": [
+            0,
+            0.8
+          ],
+          "allowed_drift": [
+            "static",
+            "slow_lfo",
+            "evolving"
+          ],
+          "allowed_groove": [
+            "polyrhythmic",
+            "driving_roll",
+            "swung"
+          ],
+          "bars_allowed": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.24
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": false,
+          "hard_reject_outside_tolerance": false,
+          "min_fit_verified": 0.68,
+          "quarantine_below": 0.42
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.1,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    },
+    {
+      "id": "psytrance",
+      "label": "Psytrance",
+      "rank": 17,
+      "enabled": true,
+      "color_tag": "#22c55e",
+      "roles": [
+        "synth",
+        "rhythm",
+        "effect"
+      ],
+      "weight": 0.28,
+      "help_texts": {
+        "summary": "Treppende 16tel-Basslines, FM-/Acid-Modulationen und präzise 4/4-Kicks.",
+        "definition": "Psychedelischer Trance-Antrieb mit hoher Events/Bar-Dichte und Filter-Sweeps.",
+        "includes": "4/4-Kick, 16tel-Bass-Roll, FX/Leads, bassline/rhythm/melody.",
+        "excludes": "Kein ruhiger Dub-Akkordteppich."
+      },
+      "params": {
+        "bpm": {
+          "core": [
+            138,
+            150
+          ],
+          "tolerance": [
+            132,
+            158
+          ],
+          "weight": 0.28
+        },
+        "beat_grid": {
+          "kick_4on4_min": 0.85,
+          "backbeat_2_4_range": [
+            0,
+            1
+          ],
+          "offbeat_hat_range": [
+            0.15,
+            1
+          ],
+          "swing_range": [
+            0.48,
+            0.57
+          ],
+          "weight": 0.22
+        },
+        "roles": {
+          "allowed_loop_types": [
+            "bassline",
+            "rhythm",
+            "melody"
+          ],
+          "preferred_loop_types": [
+            "bassline",
+            "melody"
+          ],
+          "forbidden_loop_types": [
+            "dub_chord"
+          ],
+          "weight": 0.25
+        },
+        "content": {
+          "events_per_bar": [
+            8,
+            32
+          ],
+          "syncopation_range": [
+            0.1,
+            0.95
+          ],
+          "glide_ratio_range": [
+            0,
+            0.75
+          ],
+          "allowed_drift": [
+            "evolving",
+            "slow_lfo",
+            "static"
+          ],
+          "allowed_groove": [
+            "driving_roll",
+            "straight"
+          ],
+          "bars_allowed": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ],
+          "weight": 0.25
+        },
+        "gates": {
+          "hard_reject_on_forbidden_role": true,
+          "hard_reject_outside_tolerance": true,
+          "min_fit_verified": 0.7,
+          "quarantine_below": 0.45
+        },
+        "export": {
+          "strict_manifest": true,
+          "min_non_rhythm_share": 0.15,
+          "allow_legacy_unverified": false
+        }
+      },
+      "notes": "imported from style_profiles.json v53"
+    }
+  ]
+}

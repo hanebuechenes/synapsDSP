@@ -15,6 +15,8 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel
 
+from webadmin.styles_api import configure_style_providers, router as styles_router
+
 DSP_ROOT = Path(os.environ.get("SYNAPS_DSP_ROOT", "/opt/synapsDSP"))
 BRAIN_ROOT = Path("/opt/synapsBrain")
 BRAIN_PY = BRAIN_ROOT / ".venv" / "bin" / "python"
@@ -712,3 +714,14 @@ def index() -> str:
   <script src="/static/app.js?v=3"></script>
 </body>
 </html>"""
+# === STYLES_ROUTER_WIRED ===
+app.include_router(styles_router)
+def _styles_contracts_provider():
+    try:
+        return _psql_json("SELECT module_key, roles, is_active FROM dsp_audit.dsp_contracts ORDER BY module_key")
+    except Exception:
+        return []
+configure_style_providers(
+    contracts_provider=_styles_contracts_provider,
+    promoted_provider=_load_promoted_entries,
+)
