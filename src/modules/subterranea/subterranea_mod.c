@@ -500,16 +500,30 @@ static synaps_dsp_status_t sub_process(synaps_dsp_instance_t* instance,
         instance->out_lp_r += a_r * (shaped_r - instance->out_lp_r);
 
         float dc_l = instance->out_lp_l - instance->dc_x_l + dc_pole * instance->dc_y_l;
+        if (fabsf(dc_l) < 1e-20f) dc_l = 0.0f;
         instance->dc_x_l = instance->out_lp_l;
         instance->dc_y_l = dc_l;
 
         float dc_r_val = instance->out_lp_r - instance->dc_x_r + dc_pole * instance->dc_y_r;
+        if (fabsf(dc_r_val) < 1e-20f) dc_r_val = 0.0f;
         instance->dc_x_r = instance->out_lp_r;
         instance->dc_y_r = dc_r_val;
 
-        float gain = (level_n <= 0.01f) ? 0.0f : (powf(level_n, 0.72f) * 1.65f);
-        out_l[i] = soft_clip(dc_l * gain, 0.90f);
-        out_r[i] = soft_clip(dc_r_val * gain, 0.90f);
+        static float dc2_xl = 0.0f, dc2_yl = 0.0f, dc2_xr = 0.0f, dc2_yr = 0.0f;
+        const float dc2_pole = 0.9992f;
+        float dc2_l = dc_l - dc2_xl + dc2_pole * dc2_yl;
+        if (fabsf(dc2_l) < 1e-20f) dc2_l = 0.0f;
+        dc2_xl = dc_l;
+        dc2_yl = dc2_l;
+
+        float dc2_r = dc_r_val - dc2_xr + dc2_pole * dc2_yr;
+        if (fabsf(dc2_r) < 1e-20f) dc2_r = 0.0f;
+        dc2_xr = dc_r_val;
+        dc2_yr = dc2_r;
+
+        float gain = (level_n <= 0.01f) ? 0.0f : (powf(level_n, 0.75f) * 1.50f);
+        out_l[i] = clampf(soft_clip(dc2_l * gain, 0.90f), -0.98f, 0.98f);
+        out_r[i] = clampf(soft_clip(dc2_r * gain, 0.90f), -0.98f, 0.98f);
     }
 
     return SYNAPS_DSP_OK;

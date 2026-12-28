@@ -113,6 +113,15 @@
       "curve": "log"
     },
     {
+      "id": "cave_site",
+      "name": "Cave Site",
+      "group": "space",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "step": 0.01
+    },
+    {
       "index": 4,
       "id": "space",
       "name": "Space",
