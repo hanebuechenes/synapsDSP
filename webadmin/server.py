@@ -184,6 +184,24 @@ def _load_promoted_entries() -> list[dict[str, Any]]:
             "sha256": m.group(7)[:12],
             "composite_score": float(m.group(8)),
         })
+    seen = {e["module_key"] for e in out}
+    fx_dir = DSP_ROOT / "presets" / "fx_chains"
+    if fx_dir.is_dir():
+        for jf in sorted(fx_dir.glob("*.json")):
+            mod_key = jf.name.split(".synapsdsp", 1)[0]
+            if mod_key in seen:
+                continue
+            seen.add(mod_key)
+            out.append({
+                "preset_id": jf.stem,
+                "module_key": mod_key,
+                "kernel_build_tag": "fx_chain",
+                "role": "effect",
+                "style": "fx_chains",
+                "preset_path": str(jf.relative_to(DSP_ROOT)),
+                "sha256": "",
+                "composite_score": 0.0,
+            })
     return out
 
 
