@@ -307,7 +307,10 @@ def unit_control(req: UnitRequest) -> dict[str, Any]:
 
 
 
+_DROPS_CACHE: dict[str, Any] = {"ts": 0.0, "rows": []}
+
 @app.get("/api/brain/telemetry")
+
 def brain_telemetry() -> dict[str, Any]:
     try:
         totals = _psql_json(
@@ -328,15 +331,19 @@ def brain_telemetry() -> dict[str, Any]:
     except Exception as exc:
         return {"ok": False, "error": str(exc), "totals": {}, "modules": [], "drop_reasons": [], "seeds": []}
 
-    try:
-        drops = _psql_json(
-            "SET LOCAL statement_timeout = '4000ms'; "
-            "SELECT code, phase, kind, count(*) AS cnt "
-            "FROM dsp_audit.audit_gate_results WHERE NOT passed "
-            "GROUP BY code, phase, kind ORDER BY cnt DESC LIMIT 12"
-        )
-    except Exception:
-        drops = []
+    now = time.time()
+    if now - float(_DROPS_CACHE.get("ts") or 0.0) > 60.0:
+        try:
+            rows = _psql_json(
+                "SELECT code, phase, kind, count(*) AS cnt "
+                "FROM dsp_audit.audit_gate_results WHERE NOT passed "
+                "GROUP BY code, phase, kind ORDER BY cnt DESC LIMIT 12"
+            )
+            _DROPS_CACHE["ts"] = now
+            _DROPS_CACHE["rows"] = rows
+        except Exception:
+            pass
+    drops = list(_DROPS_CACHE.get("rows") or [])
 
     seeds_path = Path("/var/lib/synapsbrain/neuro_seeds.json")
     seeds: list[Any] = []
