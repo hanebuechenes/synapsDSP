@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.planetensynth",
+  "seed": 3557,
+  "params": {
+    "base_hz": 76.7,
+    "rate": 0.472,
+    "timbre": 0.59,
+    "space": 0.59,
+    "level": 0.75
+  }
+}

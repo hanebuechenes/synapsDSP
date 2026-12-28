@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "deep_kick",
+  "seed": 3557,
+  "params": {
+    "note": 38.94,
+    "decay": 0.6608,
+    "pitch_env": 0.7316,
+    "pitch_decay": 0.3776,
+    "punch": 0.6844,
+    "sub_weight": 0.8496,
+    "tone": 0.4956,
+    "drive": 0.4248,
+    "click": 0.3304,
+    "level": 0.85
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.water_core",
+  "seed": 3557,
+  "params": {
+    "base_hz": 76.7,
+    "rate": 0.413,
+    "timbre": 0.59,
+    "space": 0.649,
+    "level": 0.75,
+    "mode": 0.0,
+    "morph": 0.531,
+    "bubble_density": 0.472
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.chaos_lab",
+  "seed": 2441,
+  "params": {
+    "pitch_hz": 85.8,
+    "cutoff_hz": 1872.0,
+    "reso": 0.3276,
+    "chaos_mix": 0.5616,
+    "decay_ms": 374.4,
+    "level": 0.75,
+    "lorenz_rho": 21.84,
+    "rossler_a": 0.156,
+    "duffing_drive": 0.663,
+    "kuramoto_k": 1.248,
+    "dt_scale": 0.78,
+    "sub_steps": 3.12,
+    "voice_spread": 0.507,
+    "formant_hz": 686.4,
+    "itd_ms": 0.507,
+    "space_mix": 0.351
+  }
+}

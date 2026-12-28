@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "botanica",
+  "seed": 3557,
+  "params": {
+    "base_hz": 173.2594,
+    "scale_mode": 2.36,
+    "micro_bio": 0.6136,
+    "sap_flow": 0.8024,
+    "growth": 0.6608,
+    "cavity_res": 0.7316,
+    "wood_modal": 0.6372,
+    "leaf_canopy": 0.5192,
+    "pulse_rate": 0.4956,
+    "bio_coupling": 0.5664,
+    "warmth": 0.8968,
+    "space_3d": 0.8968,
+    "stereo_w": 1.0,
+    "level": 0.78
+  }
+}

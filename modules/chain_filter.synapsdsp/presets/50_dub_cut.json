@@ -2,11 +2,13 @@
   "name": "50_dub_cut_50",
   "seed": 14950,
   "params": {
+    "mix": 0.6,
+    "drive": 0.45,
     "cutoff_hz": 3270.0,
     "reso": 0.68,
-    "mode": 2,
-    "drive": 0.45,
-    "mix": 0.6,
-    "level": 0.8
-  }
+    "level": 0.8,
+    "mode": 2.0
+  },
+  "module_id": "chain_filter",
+  "schema_version": 1
 }

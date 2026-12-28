@@ -14,5 +14,8 @@
     "trig": 0.0,
     "gate": 1.0,
     "accent": 0.25
-  }
+  },
+  "module_id": "mi_clouds",
+  "schema_version": 1,
+  "params": {}
 }

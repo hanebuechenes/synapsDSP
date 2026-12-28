@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.elektro_statik",
+  "seed": 2441,
+  "params": {
+    "base_hz": 50.7,
+    "rate": 0.312,
+    "timbre": 0.39,
+    "space": 0.39,
+    "level": 0.75
+  }
+}

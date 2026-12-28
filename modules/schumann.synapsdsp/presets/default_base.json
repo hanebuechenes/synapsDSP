@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.schumann",
+  "seed": 1337,
+  "params": {
+    "schumann": 0.55,
+    "solar_kp": 0.32,
+    "prox_rf": 0.2,
+    "voices": 10.0,
+    "drift": 0.45,
+    "stereo": 0.8,
+    "space": 0.52,
+    "level": 0.65,
+    "seed": 783.0
+  }
+}

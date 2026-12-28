@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "deep_snare",
+  "seed": 3557,
+  "params": {
+    "note": 61.36,
+    "decay": 0.3304,
+    "snap": 0.6608,
+    "noise": 0.7316,
+    "tone": 0.5664,
+    "metal": 0.5428,
+    "dub_tail": 0.4248,
+    "stereo": 0.4484,
+    "drive": 0.3776,
+    "level": 0.85
+  }
+}

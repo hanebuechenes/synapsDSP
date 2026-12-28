@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.magma",
+  "seed": 1337,
+  "params": {
+    "lava_spd": 0.36,
+    "crackle": 0.42,
+    "plasma": 0.48,
+    "heat_lp": 780.0,
+    "plasma_hz": 540.0,
+    "erupt_dec": 0.55,
+    "magma_zone": 1.0,
+    "echo_fb": 0.42,
+    "space": 0.56,
+    "stereo_w": 0.78,
+    "level": 0.68
+  }
+}

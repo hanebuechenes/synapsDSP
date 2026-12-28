@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "deep_sub",
+  "seed": 3557,
+  "params": {
+    "note": 38.94,
+    "decay": 0.826,
+    "warmth": 0.4012,
+    "cutoff": 0.4484,
+    "glide": 0.2124,
+    "drive": 0.3304,
+    "sub_boost": 0.767,
+    "sub_oct": 0.413,
+    "pulse_rate": 0.354,
+    "stereo_detune": 0.2596,
+    "level": 0.85
+  }
+}

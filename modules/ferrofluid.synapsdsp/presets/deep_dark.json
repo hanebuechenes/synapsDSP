@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.ferrofluid",
+  "seed": 2441,
+  "params": {
+    "field_hz": 187.2,
+    "spike_dens": 0.4836,
+    "viscosity": 0.4212,
+    "flux_mod": 0.4524,
+    "space": 0.4992,
+    "stereo_w": 0.6396,
+    "glide_amt": 0.4056,
+    "reso_q": 0.3744,
+    "room_fb": 0.3588,
+    "hp_hz": 20.28,
+    "level": 0.74
+  }
+}

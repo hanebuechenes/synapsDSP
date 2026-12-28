@@ -2,16 +2,18 @@
   "name": "Polarlicht Diffus Feld",
   "seed": 2213,
   "params": {
+    "chamber_mode": 3.0,
+    "damp_hz": 4600.0,
     "base_hz": 110.0,
     "rate": 0.25,
-    "timbre": 0.59,
-    "chamber_mode": 3.0,
-    "diffusion": 0.94,
-    "damp_hz": 4600.0,
     "feedback": 0.68,
-    "width": 0.98,
     "impulse": 0.04,
-    "space": 0.86,
-    "level": 0.71
-  }
+    "diffusion": 0.94,
+    "level": 0.71,
+    "timbre": 0.59,
+    "width": 0.98,
+    "space": 0.86
+  },
+  "module_id": "org.synapslabs.dsp.diffus_kammer",
+  "schema_version": 1
 }

@@ -2,10 +2,12 @@
   "name": "48_deep_swell_48",
   "seed": 22916,
   "params": {
-    "sens": 0.72,
-    "depth": 0.49,
+    "level": 0.82,
     "atk_ms": 25.5,
-    "rel_ms": 168.0,
-    "level": 0.82
-  }
+    "depth": 0.49,
+    "sens": 0.72,
+    "rel_ms": 168.0
+  },
+  "module_id": "chain_duck",
+  "schema_version": 1
 }

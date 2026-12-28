@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.air",
+  "seed": 2441,
+  "params": {
+    "wind_spd": 0.351,
+    "gust_amt": 0.39,
+    "reso": 0.312,
+    "tone_hz": 386.1,
+    "space": 0.429,
+    "stereo_w": 0.585,
+    "level": 0.7
+  }
+}

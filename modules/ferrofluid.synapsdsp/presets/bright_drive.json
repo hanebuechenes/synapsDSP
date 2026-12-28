@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.ferrofluid",
+  "seed": 3557,
+  "params": {
+    "field_hz": 283.2,
+    "spike_dens": 0.7316,
+    "viscosity": 0.6372,
+    "flux_mod": 0.6844,
+    "space": 0.7552,
+    "stereo_w": 0.9676,
+    "glide_amt": 0.6136,
+    "reso_q": 0.5664,
+    "room_fb": 0.5428,
+    "hp_hz": 30.68,
+    "level": 0.74
+  }
+}

@@ -1,10 +1,12 @@
 {
   "params": {
-    "size": 0.65,
-    "decay_s": 4.5,
-    "freeze": 0.0,
-    "damp_hz": 3400.0,
     "hp_hz": 140.0,
-    "mix": 0.45
-  }
+    "mix": 0.45,
+    "damp_hz": 3400.0,
+    "size": 0.65,
+    "freeze": 0.0,
+    "decay_s": 4.5
+  },
+  "module_id": "org.synapslabs.dsp.cloud_reverb",
+  "schema_version": 1
 }

@@ -2,16 +2,18 @@
   "name": "Eis Kuppel Klangstaub",
   "seed": 2417,
   "params": {
+    "chamber_mode": 3.0,
+    "damp_hz": 6300.0,
     "base_hz": 186.0,
     "rate": 0.48,
-    "timbre": 0.74,
-    "chamber_mode": 3.0,
-    "diffusion": 0.89,
-    "damp_hz": 6300.0,
     "feedback": 0.57,
-    "width": 0.96,
     "impulse": 0.58,
-    "space": 0.8,
-    "level": 0.69
-  }
+    "diffusion": 0.89,
+    "level": 0.69,
+    "timbre": 0.74,
+    "width": 0.96,
+    "space": 0.8
+  },
+  "module_id": "org.synapslabs.dsp.diffus_kammer",
+  "schema_version": 1
 }

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "name": "Thermocline",
+  "module_id": "org.synapslabs.dsp.water_hydro",
+  "seed": 2111,
+  "params": {}
+}

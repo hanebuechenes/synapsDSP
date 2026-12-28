@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Cathedral FB",
+  "module_id": "org.synapslabs.dsp.magnetband",
+  "seed": 1777,
+  "params": {
+    "tone_hz": 82.0,
+    "wow_flt": 0.4,
+    "flutter_spd": 0.2,
+    "sat_drive": 0.46,
+    "hiss_lp": 1450.0,
+    "hiss_amt": 0.12,
+    "tape_stage": 3.0,
+    "splice": 0.14,
+    "drift": 0.55,
+    "loop_fb": 0.58,
+    "loop_sp": 0.88,
+    "stereo_w": 0.64,
+    "level": 0.65
+  }
+}

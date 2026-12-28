@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.magma",
+  "seed": 3557,
+  "params": {
+    "lava_spd": 0.4248,
+    "crackle": 0.4956,
+    "plasma": 0.5664,
+    "heat_lp": 920.4,
+    "plasma_hz": 637.2,
+    "erupt_dec": 0.649,
+    "magma_zone": 1.18,
+    "echo_fb": 0.4956,
+    "space": 0.6608,
+    "stereo_w": 0.9204,
+    "level": 0.68
+  }
+}

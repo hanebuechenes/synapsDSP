@@ -2,12 +2,14 @@
   "name": "50_echo_chamber_50",
   "seed": 12950,
   "params": {
-    "root_hz": 405.0,
-    "time_ms": 170.0,
-    "feedback": 0.31,
     "wow": 0.15,
+    "root_hz": 405.0,
+    "feedback": 0.31,
+    "time_ms": 170.0,
     "lp_hz": 990.0,
     "wet_dry": 0.66,
     "level": 0.72
-  }
+  },
+  "module_id": "tape_echo",
+  "schema_version": 1
 }

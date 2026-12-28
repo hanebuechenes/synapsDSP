@@ -2,11 +2,13 @@
   "name": "11_svf_lp_11",
   "seed": 14287,
   "params": {
+    "mix": 0.47,
+    "drive": 0.41,
     "cutoff_hz": 2749.0,
     "reso": 0.29,
-    "mode": 2,
-    "drive": 0.41,
-    "mix": 0.47,
-    "level": 0.8
-  }
+    "level": 0.8,
+    "mode": 2.0
+  },
+  "module_id": "chain_filter",
+  "schema_version": 1
 }

@@ -2,11 +2,13 @@
   "name": "43_plate_tail_43",
   "seed": 15831,
   "params": {
-    "room": 0.57,
     "damp": 0.54,
+    "level": 0.8,
     "predelay_ms": 99.0,
     "width": 0.59,
     "wet": 0.71,
-    "level": 0.8
-  }
+    "room": 0.57
+  },
+  "module_id": "chain_reverb",
+  "schema_version": 1
 }

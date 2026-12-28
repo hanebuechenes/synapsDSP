@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "solaris",
+  "seed": 3557,
+  "params": {
+    "warp_spd": 0.4956,
+    "doppler": 0.531,
+    "focus": 0.0,
+    "proxim": 0.7316,
+    "corona": 0.5192,
+    "storm_jup": 0.4956,
+    "ring_sat": 0.6136,
+    "gravity_res": 0.6372,
+    "trans": 0.0,
+    "warmth": 0.8496,
+    "space_3d": 0.8496,
+    "stereo_w": 1.0,
+    "level": 0.68
+  }
+}

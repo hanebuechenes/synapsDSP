@@ -1,21 +1,23 @@
 {
   "name": "02_ratchet_comb_echo",
   "params": {
-    "pitch_hz": 196.0,
-    "cutoff_hz": 3600.0,
-    "reso": 0.58,
-    "mod": 0.72,
-    "decay_ms": 240.0,
-    "level": 0.74,
     "clock_div": 5.0,
+    "cutoff_hz": 3600.0,
+    "layer_mix": 0.74,
+    "pitch_hz": 196.0,
+    "reso": 0.58,
     "ratchet": 0.82,
     "swing_drift": 0.4,
-    "drift_depth": 0.35,
-    "tape_wow": 0.3,
-    "echo_taps": 0.76,
+    "level": 0.74,
     "resonator": 0.84,
-    "layer_mix": 0.74,
+    "decay_ms": 240.0,
     "depth_spread": 0.85,
-    "room_mix": 0.55
-  }
+    "tape_wow": 0.3,
+    "room_mix": 0.55,
+    "echo_taps": 0.76,
+    "mod": 0.72,
+    "drift_depth": 0.35
+  },
+  "module_id": "org.synapslabs.dsp.chrono_drift",
+  "schema_version": 1
 }

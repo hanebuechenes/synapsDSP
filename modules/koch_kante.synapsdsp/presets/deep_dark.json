@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.koch_kante",
+  "seed": 2441,
+  "params": {
+    "base_hz": 101.4,
+    "stages": 2.34,
+    "morph": 0.39,
+    "evolution": 0.2184,
+    "edge_amt": 0.4056,
+    "fractal_split": 0.351,
+    "detune_amt": 0.2964,
+    "lp_cutoff": 2418.0,
+    "echo_fb": 0.3744,
+    "room_depth": 0.5616,
+    "azimuth_3d": 0.0,
+    "elevation_3d": 0.156,
+    "stereo_w": 0.6864,
+    "level": 0.72
+  }
+}

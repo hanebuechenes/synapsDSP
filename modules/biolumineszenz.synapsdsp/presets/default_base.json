@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.biolumineszenz",
+  "seed": 1337,
+  "params": {
+    "drift": 0.45,
+    "glow_hz": 260.0,
+    "shimmer": 0.52,
+    "pulse": 0.46,
+    "space": 0.64,
+    "stereo_w": 0.82,
+    "level": 0.72
+  }
+}

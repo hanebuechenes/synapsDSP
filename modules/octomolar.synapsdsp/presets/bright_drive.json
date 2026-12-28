@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.octomolar",
+  "seed": 3557,
+  "params": {
+    "chord_semis": 56.64,
+    "detune": 0.2596,
+    "sub_mix": 0.413,
+    "cutoff": 0.531,
+    "decay": 1.652,
+    "level": 0.65
+  }
+}

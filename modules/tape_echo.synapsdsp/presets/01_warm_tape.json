@@ -2,12 +2,14 @@
   "name": "01_warm_tape_1",
   "seed": 12117,
   "params": {
-    "root_hz": 88.0,
-    "time_ms": 107.0,
-    "feedback": 0.23,
     "wow": 0.14,
+    "root_hz": 88.0,
+    "feedback": 0.23,
+    "time_ms": 107.0,
     "lp_hz": 419.0,
     "wet_dry": 0.27,
     "level": 0.72
-  }
+  },
+  "module_id": "tape_echo",
+  "schema_version": 1
 }

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.leafs",
+  "seed": 1337,
+  "params": {
+    "density": 0.55,
+    "grain_ms": 48.0,
+    "wind_tilt": -0.25,
+    "resonator": 0.35,
+    "spread": 0.75,
+    "level": 0.65
+  }
+}

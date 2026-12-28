@@ -2,11 +2,13 @@
   "name": "48_dub_swirl_48",
   "seed": 19916,
   "params": {
-    "rate_hz": 2.48,
-    "depth": 0.77,
+    "mix": 0.41,
     "feedback": 0.22,
     "spread": 0.63,
-    "mix": 0.41,
-    "level": 0.8
-  }
+    "level": 0.8,
+    "rate_hz": 2.48,
+    "depth": 0.77
+  },
+  "module_id": "chain_phaser",
+  "schema_version": 1
 }

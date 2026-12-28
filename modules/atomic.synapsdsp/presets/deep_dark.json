@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.atomic",
+  "seed": 2441,
+  "params": {
+    "world": 0.0,
+    "flux": 0.39,
+    "car_hz": 171.6,
+    "fm_idx": 0.351,
+    "decay": 0.3276,
+    "chaos": 0.351,
+    "space": 0.4524,
+    "stereo_w": 0.6084,
+    "level": 0.72
+  }
+}

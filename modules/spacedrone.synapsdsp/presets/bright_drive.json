@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "spacedrone",
+  "seed": 3557,
+  "params": {
+    "drone": 0.6844,
+    "detune": 0.4956,
+    "sub": 0.59,
+    "space": 0.7316,
+    "sweep": 0.5428,
+    "root": 0.0,
+    "stereo": 0.826,
+    "level": 0.74
+  }
+}

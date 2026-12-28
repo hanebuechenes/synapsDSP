@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Flood Drain",
+  "module_id": "org.synapslabs.dsp.stochastik_regen",
+  "seed": 1823,
+  "params": {
+    "base_hz": 46.0,
+    "rate": 0.3,
+    "timbre": 0.34,
+    "space": 0.86,
+    "level": 0.76,
+    "mode": 5.0,
+    "morph": 0.6,
+    "drop_density": 0.44
+  }
+}

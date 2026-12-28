@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.membran_feld",
+  "seed": 3557,
+  "params": {
+    "base_hz": 129.8,
+    "tension": 0.6844,
+    "damping": 0.5428,
+    "impulse": 0.7552,
+    "bend_amt": 0.531,
+    "lp_cutoff": 2832.0,
+    "echo_fb": 0.4484,
+    "space": 0.708,
+    "stereo_w": 0.9676,
+    "level": 0.74
+  }
+}

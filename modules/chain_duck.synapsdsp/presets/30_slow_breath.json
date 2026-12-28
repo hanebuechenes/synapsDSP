@@ -2,10 +2,12 @@
   "name": "30_slow_breath_30",
   "seed": 22610,
   "params": {
-    "sens": 0.6,
-    "depth": 0.49,
+    "level": 0.82,
     "atk_ms": 3.5,
-    "rel_ms": 290.0,
-    "level": 0.82
-  }
+    "depth": 0.49,
+    "sens": 0.6,
+    "rel_ms": 290.0
+  },
+  "module_id": "chain_duck",
+  "schema_version": 1
 }

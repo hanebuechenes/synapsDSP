@@ -2,10 +2,12 @@
   "name": "16_lo_fi_grit_16",
   "seed": 21372,
   "params": {
-    "sr_div": 2.5,
-    "bits": 7.5,
-    "tone_hz": 4306.0,
     "mix": 0.74,
-    "level": 0.78
-  }
+    "bits": 7.5,
+    "sr_div": 2.5,
+    "level": 0.78,
+    "tone_hz": 4306.0
+  },
+  "module_id": "chain_bitcrusher",
+  "schema_version": 1
 }

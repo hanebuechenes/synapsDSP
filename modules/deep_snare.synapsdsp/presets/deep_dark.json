@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "deep_snare",
+  "seed": 2441,
+  "params": {
+    "note": 40.56,
+    "decay": 0.2184,
+    "snap": 0.4368,
+    "noise": 0.4836,
+    "tone": 0.3744,
+    "metal": 0.3588,
+    "dub_tail": 0.2808,
+    "stereo": 0.2964,
+    "drive": 0.2496,
+    "level": 0.85
+  }
+}

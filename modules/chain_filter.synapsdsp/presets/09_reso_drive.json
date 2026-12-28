@@ -2,11 +2,13 @@
   "name": "09_reso_drive_9",
   "seed": 14253,
   "params": {
+    "mix": 0.98,
+    "drive": 0.19,
     "cutoff_hz": 2271.0,
     "reso": 0.11,
-    "mode": 0,
-    "drive": 0.19,
-    "mix": 0.98,
-    "level": 0.8
-  }
+    "level": 0.8,
+    "mode": 0.0
+  },
+  "module_id": "chain_filter",
+  "schema_version": 1
 }

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "org.synapslabs.dsp.water_hydro",
+  "name": "Water Hydro",
+  "version": "1.0.0",
+  "category": "hydro_ambient",
+  "library": "bin/linux_x86_64/libwater_hydro.so",
+  "entrypoint": "synaps_dsp_get_api",
+  "io": {
+    "audio_inputs": 0,
+    "audio_outputs": 2,
+    "mod_inputs": 4,
+    "mod_outputs": 0
+  },
+  "params": [
+    "base_hz",
+    "rate",
+    "timbre",
+    "space",
+    "level",
+    "mode",
+    "morph",
+    "hydro_density"
+  ]
+}

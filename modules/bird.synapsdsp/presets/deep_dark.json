@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.bird",
+  "seed": 2441,
+  "params": {
+    "base_hz": 50.7,
+    "species": 0.0,
+    "rate": 0.351,
+    "contour": 0.429,
+    "trill": 0.351,
+    "syrinx_fm": 0.273,
+    "syrinx_nl": 0.2964,
+    "formant": 0.4212,
+    "breath": 0.468,
+    "dialog": 0.468,
+    "stereo_w": 0.624,
+    "space": 0.4524,
+    "level": 0.75
+  }
+}

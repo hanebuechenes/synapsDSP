@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.aether",
+  "seed": 2441,
+  "params": {
+    "aurora_hz": 135.72,
+    "whistler": 0.4056,
+    "solar_wnd": 0.351,
+    "shimmer": 0.468,
+    "space": 0.546,
+    "stereo_w": 0.663,
+    "level": 0.72
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.plaits_voice",
+  "seed": 3557,
+  "params": {
+    "note": 70.8,
+    "harmonics": 0.59,
+    "timbre": 0.59,
+    "morph": 0.59,
+    "lpg_colour": 0.59,
+    "decay": 0.59,
+    "engine": 0.0,
+    "level": 0.75
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.mechanica",
+  "seed": 3557,
+  "params": {
+    "tempo": 0.5664,
+    "mechanics": 0.7552,
+    "percussion": 0.7316,
+    "space_3d": 0.8968,
+    "warmth": 0.767,
+    "stereo_w": 1.0,
+    "level": 0.8,
+    "base_hz": 259.6
+  }
+}

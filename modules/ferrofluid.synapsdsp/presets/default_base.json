@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.ferrofluid",
+  "seed": 1337,
+  "params": {
+    "field_hz": 240.0,
+    "spike_dens": 0.62,
+    "viscosity": 0.54,
+    "flux_mod": 0.58,
+    "space": 0.64,
+    "stereo_w": 0.82,
+    "glide_amt": 0.52,
+    "reso_q": 0.48,
+    "room_fb": 0.46,
+    "hp_hz": 26.0,
+    "level": 0.74
+  }
+}

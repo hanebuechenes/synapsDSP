@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.lorenz_rauschen",
+  "seed": 1337,
+  "params": {
+    "chaos_spd": 0.52,
+    "noise_amt": 0.62,
+    "filter_hz": 1450.0,
+    "rho_drift": 0.48,
+    "sigma_amt": 0.5,
+    "kick_decay": 0.45,
+    "echo_fb": 0.4,
+    "space": 0.66,
+    "stereo_w": 0.84,
+    "level": 0.74
+  }
+}

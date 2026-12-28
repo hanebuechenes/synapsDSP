@@ -2,11 +2,13 @@
   "name": "26_svf_lp_26",
   "seed": 14542,
   "params": {
+    "mix": 0.87,
+    "drive": 0.36,
     "cutoff_hz": 6334.0,
     "reso": 0.08,
-    "mode": 2,
-    "drive": 0.36,
-    "mix": 0.87,
-    "level": 0.8
-  }
+    "level": 0.8,
+    "mode": 2.0
+  },
+  "module_id": "chain_filter",
+  "schema_version": 1
 }

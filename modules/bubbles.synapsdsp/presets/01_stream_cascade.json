@@ -1,22 +1,24 @@
 {
   "name": "01_stream_cascade",
   "params": {
-    "rate_hz": 7.5,
-    "chirp_oct": 1.6,
-    "viscosity": 0.42,
-    "jitter": 0.45,
-    "wet": 0.88,
-    "level": 0.68,
-    "regime": 0.0,
-    "burst_rate": 0.55,
-    "size_min": 0.14,
     "size_max": 0.85,
-    "tension": 0.5,
+    "jitter": 0.45,
     "drift": 0.4,
     "sub_mix": 0.62,
-    "fizz_mix": 0.42,
+    "viscosity": 0.42,
+    "level": 0.68,
+    "burst_rate": 0.55,
     "pop_amount": 0.35,
     "depth_spread": 0.78,
-    "room_mix": 0.4
-  }
+    "rate_hz": 7.5,
+    "tension": 0.5,
+    "room_mix": 0.4,
+    "regime": 0.0,
+    "chirp_oct": 1.6,
+    "wet": 0.88,
+    "fizz_mix": 0.42,
+    "size_min": 0.14
+  },
+  "module_id": "org.synapslabs.dsp.bubbles",
+  "schema_version": 1
 }

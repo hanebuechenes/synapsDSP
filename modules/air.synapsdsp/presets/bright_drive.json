@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.air",
+  "seed": 3557,
+  "params": {
+    "wind_spd": 0.531,
+    "gust_amt": 0.59,
+    "reso": 0.472,
+    "tone_hz": 584.1,
+    "space": 0.649,
+    "stereo_w": 0.885,
+    "level": 0.7
+  }
+}

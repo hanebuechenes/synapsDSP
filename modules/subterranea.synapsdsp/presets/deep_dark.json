@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.subterranea",
+  "seed": 2441,
+  "params": {
+    "sub_hz": 37.44,
+    "fifth": 0.273,
+    "drip_rt": 0.351,
+    "cave_lp": 374.4,
+    "cave_site": 0.39,
+    "space": 0.507,
+    "stereo_w": 0.468,
+    "level": 0.72
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.koch_kante",
+  "seed": 3557,
+  "params": {
+    "base_hz": 153.4,
+    "stages": 3.54,
+    "morph": 0.59,
+    "evolution": 0.3304,
+    "edge_amt": 0.6136,
+    "fractal_split": 0.531,
+    "detune_amt": 0.4484,
+    "lp_cutoff": 3658.0,
+    "echo_fb": 0.5664,
+    "room_depth": 0.8496,
+    "azimuth_3d": 0.0,
+    "elevation_3d": 0.236,
+    "stereo_w": 1.0,
+    "level": 0.72
+  }
+}

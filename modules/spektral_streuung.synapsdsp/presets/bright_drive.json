@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.spektral_streuung",
+  "seed": 3557,
+  "params": {
+    "center_hz": 1038.4,
+    "spread_rt": 0.6372,
+    "chaos_mod": 0.59,
+    "res_q": 0.5428,
+    "space": 0.7788,
+    "stereo_w": 1.0,
+    "level": 0.72
+  }
+}

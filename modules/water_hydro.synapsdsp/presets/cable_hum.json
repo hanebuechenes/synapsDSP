@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "name": "Cable Hum",
+  "module_id": "org.synapslabs.dsp.water_hydro",
+  "seed": 2207,
+  "params": {}
+}

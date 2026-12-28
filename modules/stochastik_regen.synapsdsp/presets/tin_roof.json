@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Tin Roof",
+  "module_id": "org.synapslabs.dsp.stochastik_regen",
+  "seed": 1613,
+  "params": {
+    "base_hz": 92.0,
+    "rate": 0.58,
+    "timbre": 0.82,
+    "space": 0.56,
+    "level": 0.74,
+    "mode": 3.0,
+    "morph": 0.72,
+    "drop_density": 0.7
+  }
+}

@@ -2,12 +2,14 @@
   "name": "08_wow_delay_8",
   "seed": 12236,
   "params": {
-    "root_hz": 257.6,
-    "time_ms": 436.0,
-    "feedback": 0.15,
     "wow": 0.77,
+    "root_hz": 257.6,
+    "feedback": 0.15,
+    "time_ms": 436.0,
     "lp_hz": 1672.0,
     "wet_dry": 0.76,
     "level": 0.72
-  }
+  },
+  "module_id": "tape_echo",
+  "schema_version": 1
 }

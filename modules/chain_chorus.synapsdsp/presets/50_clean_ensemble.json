@@ -2,11 +2,13 @@
   "name": "50_clean_ensemble_50",
   "seed": 20950,
   "params": {
+    "mix": 0.5,
+    "spread": 0.3,
+    "level": 0.8,
     "rate_hz": 4.65,
     "depth": 0.2,
-    "delay_ms": 19.0,
-    "spread": 0.3,
-    "mix": 0.5,
-    "level": 0.8
-  }
+    "delay_ms": 19.0
+  },
+  "module_id": "chain_chorus",
+  "schema_version": 1
 }

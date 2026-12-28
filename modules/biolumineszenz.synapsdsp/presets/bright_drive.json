@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.biolumineszenz",
+  "seed": 3557,
+  "params": {
+    "drift": 0.531,
+    "glow_hz": 306.8,
+    "shimmer": 0.6136,
+    "pulse": 0.5428,
+    "space": 0.7552,
+    "stereo_w": 0.9676,
+    "level": 0.72
+  }
+}

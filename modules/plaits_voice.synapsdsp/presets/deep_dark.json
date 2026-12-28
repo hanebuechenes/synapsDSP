@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.plaits_voice",
+  "seed": 2441,
+  "params": {
+    "note": 46.8,
+    "harmonics": 0.39,
+    "timbre": 0.39,
+    "morph": 0.39,
+    "lpg_colour": 0.39,
+    "decay": 0.39,
+    "engine": 0.0,
+    "level": 0.75
+  }
+}

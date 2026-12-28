@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Prime Lattice",
+  "module_id": "org.synapslabs.dsp.zeta",
+  "seed": 1511,
+  "params": {
+    "base_hz": 96.0,
+    "rate": 0.44,
+    "timbre": 0.68,
+    "space": 0.64,
+    "level": 0.74,
+    "mode": 2.0,
+    "morph": 0.78,
+    "zeros_density": 0.82
+  }
+}

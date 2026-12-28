@@ -2,11 +2,13 @@
   "name": "44_deep_notches_44",
   "seed": 19848,
   "params": {
-    "rate_hz": 2.88,
-    "depth": 0.41,
+    "mix": 0.78,
     "feedback": 0.52,
     "spread": 0.19,
-    "mix": 0.78,
-    "level": 0.8
-  }
+    "level": 0.8,
+    "rate_hz": 2.88,
+    "depth": 0.41
+  },
+  "module_id": "chain_phaser",
+  "schema_version": 1
 }

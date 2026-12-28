@@ -2,11 +2,13 @@
   "name": "25_limiter_lite_25",
   "seed": 18525,
   "params": {
-    "thresh": 0.15,
+    "mix": 0.75,
     "ratio": 9.5,
+    "level": 0.82,
     "atk_ms": 71.5,
     "rel_ms": 470.0,
-    "mix": 0.75,
-    "level": 0.82
-  }
+    "thresh": 0.15
+  },
+  "module_id": "chain_comp",
+  "schema_version": 1
 }

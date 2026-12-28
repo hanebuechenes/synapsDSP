@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Worn Capstan",
+  "module_id": "org.synapslabs.dsp.magnetband",
+  "seed": 1553,
+  "params": {
+    "tone_hz": 92.0,
+    "wow_flt": 0.78,
+    "flutter_spd": 0.62,
+    "sat_drive": 0.5,
+    "hiss_lp": 1200.0,
+    "hiss_amt": 0.22,
+    "tape_stage": 2.0,
+    "splice": 0.34,
+    "drift": 0.76,
+    "loop_fb": 0.36,
+    "loop_sp": 0.74,
+    "stereo_w": 0.58,
+    "level": 0.64
+  }
+}

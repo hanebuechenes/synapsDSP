@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "tectonic",
+  "seed": 2441,
+  "params": {
+    "drift_rt": 0.351,
+    "plate_hz": 29.64,
+    "magma_bl": 0.39,
+    "scree_lp": 327.6,
+    "space": 0.4836,
+    "stereo_w": 0.585,
+    "level": 0.76
+  }
+}

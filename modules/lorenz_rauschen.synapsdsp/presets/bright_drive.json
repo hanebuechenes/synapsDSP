@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.lorenz_rauschen",
+  "seed": 3557,
+  "params": {
+    "chaos_spd": 0.6136,
+    "noise_amt": 0.7316,
+    "filter_hz": 1711.0,
+    "rho_drift": 0.5664,
+    "sigma_amt": 0.59,
+    "kick_decay": 0.531,
+    "echo_fb": 0.472,
+    "space": 0.7788,
+    "stereo_w": 0.9912,
+    "level": 0.74
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.chaos_lab",
+  "seed": 1337,
+  "params": {
+    "pitch_hz": 110.0,
+    "cutoff_hz": 2400.0,
+    "reso": 0.42,
+    "chaos_mix": 0.72,
+    "decay_ms": 480.0,
+    "level": 0.75,
+    "lorenz_rho": 28.0,
+    "rossler_a": 0.2,
+    "duffing_drive": 0.85,
+    "kuramoto_k": 1.6,
+    "dt_scale": 1.0,
+    "sub_steps": 4.0,
+    "voice_spread": 0.65,
+    "formant_hz": 880.0,
+    "itd_ms": 0.65,
+    "space_mix": 0.45
+  }
+}

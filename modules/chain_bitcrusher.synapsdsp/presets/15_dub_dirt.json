@@ -2,10 +2,12 @@
   "name": "15_dub_dirt_15",
   "seed": 21355,
   "params": {
-    "sr_div": 26.0,
-    "bits": 14.5,
-    "tone_hz": 4065.0,
     "mix": 0.67,
-    "level": 0.78
-  }
+    "bits": 14.5,
+    "sr_div": 26.0,
+    "level": 0.78,
+    "tone_hz": 4065.0
+  },
+  "module_id": "chain_bitcrusher",
+  "schema_version": 1
 }

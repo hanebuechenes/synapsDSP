@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.octomolar",
+  "seed": 1337,
+  "params": {
+    "chord_semis": 48.0,
+    "detune": 0.22,
+    "sub_mix": 0.35,
+    "cutoff": 0.45,
+    "decay": 1.4,
+    "level": 0.65
+  }
+}

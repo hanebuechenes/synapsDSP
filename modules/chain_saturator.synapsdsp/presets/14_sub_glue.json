@@ -2,10 +2,12 @@
   "name": "14_sub_glue_14",
   "seed": 17338,
   "params": {
-    "drive": 0.79,
     "fold": 0.43,
-    "tone_hz": 4048.0,
     "mix": 0.64,
-    "level": 0.78
-  }
+    "drive": 0.79,
+    "level": 0.78,
+    "tone_hz": 4048.0
+  },
+  "module_id": "chain_saturator",
+  "schema_version": 1
 }

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.biolumineszenz",
+  "seed": 2441,
+  "params": {
+    "drift": 0.351,
+    "glow_hz": 202.8,
+    "shimmer": 0.4056,
+    "pulse": 0.3588,
+    "space": 0.4992,
+    "stereo_w": 0.6396,
+    "level": 0.72
+  }
+}

@@ -2,10 +2,12 @@
   "name": "19_warm_crush_19",
   "seed": 21423,
   "params": {
-    "sr_div": 19.0,
-    "bits": 9.5,
-    "tone_hz": 5029.0,
     "mix": 0.95,
-    "level": 0.78
-  }
+    "bits": 9.5,
+    "sr_div": 19.0,
+    "level": 0.78,
+    "tone_hz": 5029.0
+  },
+  "module_id": "chain_bitcrusher",
+  "schema_version": 1
 }

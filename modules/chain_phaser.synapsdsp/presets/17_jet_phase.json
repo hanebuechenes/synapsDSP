@@ -2,11 +2,13 @@
   "name": "17_jet_phase_17",
   "seed": 19389,
   "params": {
-    "rate_hz": 0.18,
-    "depth": 0.23,
+    "mix": 0.84,
     "feedback": 0.22,
     "spread": 0.42,
-    "mix": 0.84,
-    "level": 0.8
-  }
+    "level": 0.8,
+    "rate_hz": 0.18,
+    "depth": 0.23
+  },
+  "module_id": "chain_phaser",
+  "schema_version": 1
 }

@@ -2,16 +2,18 @@
   "name": "Kuppel Schwebung",
   "seed": 1597,
   "params": {
+    "chamber_mode": 1.0,
+    "damp_hz": 3100.0,
     "base_hz": 98.0,
     "rate": 0.46,
-    "timbre": 0.56,
-    "chamber_mode": 1.0,
-    "diffusion": 0.84,
-    "damp_hz": 3100.0,
     "feedback": 0.66,
-    "width": 0.9,
     "impulse": 0.14,
-    "space": 0.8,
-    "level": 0.72
-  }
+    "diffusion": 0.84,
+    "level": 0.72,
+    "timbre": 0.56,
+    "width": 0.9,
+    "space": 0.8
+  },
+  "module_id": "org.synapslabs.dsp.diffus_kammer",
+  "schema_version": 1
 }

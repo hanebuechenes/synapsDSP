@@ -2,11 +2,13 @@
   "name": "18_hp_clean_18",
   "seed": 14406,
   "params": {
+    "mix": 0.96,
+    "drive": 0.33,
     "cutoff_hz": 4422.0,
     "reso": 0.14,
-    "mode": 0,
-    "drive": 0.33,
-    "mix": 0.96,
-    "level": 0.8
-  }
+    "level": 0.8,
+    "mode": 0.0
+  },
+  "module_id": "chain_filter",
+  "schema_version": 1
 }

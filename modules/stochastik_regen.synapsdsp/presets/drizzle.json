@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Drizzle",
+  "module_id": "org.synapslabs.dsp.stochastik_regen",
+  "seed": 1337,
+  "params": {
+    "base_hz": 58.0,
+    "rate": 0.25,
+    "timbre": 0.42,
+    "space": 0.78,
+    "level": 0.74,
+    "mode": 0.0,
+    "morph": 0.7,
+    "drop_density": 0.35
+  }
+}

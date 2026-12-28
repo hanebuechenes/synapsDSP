@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "deep_perc",
+  "seed": 2441,
+  "params": {
+    "note": 46.8,
+    "decay": 0.1872,
+    "fm_amt": 0.4056,
+    "reso": 0.4056,
+    "freq_hz": 0.39,
+    "noise": 0.2808,
+    "dub_tail": 0.2496,
+    "stereo": 0.234,
+    "drive": 0.234,
+    "level": 0.85
+  }
+}

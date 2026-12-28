@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.pulsar",
+  "seed": 1337,
+  "params": {
+    "spin_rt": 0.5,
+    "sub_hz": 40.0,
+    "sweep_amt": 0.48,
+    "beam_tone": 740.0,
+    "space": 0.66,
+    "stereo_w": 0.8,
+    "level": 0.72
+  }
+}

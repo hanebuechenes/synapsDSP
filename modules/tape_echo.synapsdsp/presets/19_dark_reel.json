@@ -2,12 +2,14 @@
   "name": "19_dark_reel_19",
   "seed": 12423,
   "params": {
-    "root_hz": 234.0,
-    "time_ms": 953.0,
-    "feedback": 0.39,
     "wow": 0.88,
+    "root_hz": 234.0,
+    "feedback": 0.39,
+    "time_ms": 953.0,
     "lp_hz": 3641.0,
     "wet_dry": 0.77,
     "level": 0.72
-  }
+  },
+  "module_id": "tape_echo",
+  "schema_version": 1
 }

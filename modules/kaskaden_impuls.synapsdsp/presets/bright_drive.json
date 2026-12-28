@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.kaskaden_impuls",
+  "seed": 3557,
+  "params": {
+    "feed_chaos": 0.6608,
+    "pop_pitch": 967.6,
+    "noise_burst": 0.5664,
+    "decay_rt": 0.6372,
+    "pitch_spread": 0.531,
+    "burst_lp": 1475.0,
+    "echo_fb": 0.4956,
+    "space": 0.8024,
+    "stereo_w": 1.0,
+    "level": 0.74
+  }
+}

@@ -13,5 +13,8 @@
     "gate": 0.0,
     "trig": 0.0,
     "accent": 0.5
-  }
+  },
+  "module_id": "mi_warps",
+  "schema_version": 1,
+  "params": {}
 }

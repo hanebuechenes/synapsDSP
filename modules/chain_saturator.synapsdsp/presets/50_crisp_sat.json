@@ -2,10 +2,12 @@
   "name": "50_crisp_sat_50",
   "seed": 17950,
   "params": {
-    "drive": 0.5,
     "fold": 0.15,
-    "tone_hz": 4100.0,
     "mix": 0.4,
-    "level": 0.78
-  }
+    "drive": 0.5,
+    "level": 0.78,
+    "tone_hz": 4100.0
+  },
+  "module_id": "chain_saturator",
+  "schema_version": 1
 }

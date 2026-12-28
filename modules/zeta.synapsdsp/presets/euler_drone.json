@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Euler Drone",
+  "module_id": "org.synapslabs.dsp.zeta",
+  "seed": 1409,
+  "params": {
+    "base_hz": 52.0,
+    "rate": 0.2,
+    "timbre": 0.42,
+    "space": 0.84,
+    "level": 0.76,
+    "mode": 1.0,
+    "morph": 0.74,
+    "zeros_density": 0.45
+  }
+}

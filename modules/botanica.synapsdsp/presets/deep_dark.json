@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "botanica",
+  "seed": 2441,
+  "params": {
+    "base_hz": 114.5274,
+    "scale_mode": 1.56,
+    "micro_bio": 0.4056,
+    "sap_flow": 0.5304,
+    "growth": 0.4368,
+    "cavity_res": 0.4836,
+    "wood_modal": 0.4212,
+    "leaf_canopy": 0.3432,
+    "pulse_rate": 0.3276,
+    "bio_coupling": 0.3744,
+    "warmth": 0.5928,
+    "space_3d": 0.5928,
+    "stereo_w": 0.702,
+    "level": 0.78
+  }
+}

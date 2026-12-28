@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.quantum_radio",
+  "seed": 2441,
+  "params": {
+    "tuning": 0.2808,
+    "fading": 0.4212,
+    "cw_rtty": 0.3588,
+    "ssb_vox": 0.312,
+    "static_amt": 0.2964,
+    "num_stn": 0.3432,
+    "band_bw": 0.4524,
+    "space": 0.3744,
+    "stereo_w": 0.585,
+    "level": 0.65
+  }
+}

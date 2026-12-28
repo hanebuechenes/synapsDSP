@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.biorhythm",
+  "seed": 3557,
+  "params": {
+    "world": 0.0,
+    "base_hz": 103.84,
+    "breath_rt": 0.649,
+    "pulse_rt": 0.5664,
+    "cell_fuse": 0.767,
+    "drift_mix": 0.708,
+    "sub_depth": 0.6608,
+    "fluid_flow": 0.5664,
+    "chamber_lp": 1014.8,
+    "chorus_mix": 0.413,
+    "space": 0.7552,
+    "feedback": 0.472,
+    "stereo_w": 1.0,
+    "level": 0.8
+  }
+}

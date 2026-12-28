@@ -2,16 +2,18 @@
   "name": "Betonschacht Ferne Rufe",
   "seed": 1901,
   "params": {
+    "chamber_mode": 2.0,
+    "damp_hz": 2460.0,
     "base_hz": 76.0,
     "rate": 0.34,
-    "timbre": 0.55,
-    "chamber_mode": 2.0,
-    "diffusion": 0.88,
-    "damp_hz": 2460.0,
     "feedback": 0.76,
-    "width": 0.92,
     "impulse": 0.52,
-    "space": 0.88,
-    "level": 0.72
-  }
+    "diffusion": 0.88,
+    "level": 0.72,
+    "timbre": 0.55,
+    "width": 0.92,
+    "space": 0.88
+  },
+  "module_id": "org.synapslabs.dsp.diffus_kammer",
+  "schema_version": 1
 }

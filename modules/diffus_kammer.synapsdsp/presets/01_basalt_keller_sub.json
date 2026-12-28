@@ -2,16 +2,18 @@
   "name": "Basalt Keller Sub",
   "seed": 1041,
   "params": {
+    "chamber_mode": 0.0,
+    "damp_hz": 720.0,
     "base_hz": 38.0,
     "rate": 0.16,
-    "timbre": 0.28,
-    "chamber_mode": 0.0,
-    "diffusion": 0.42,
-    "damp_hz": 720.0,
     "feedback": 0.36,
-    "width": 0.38,
     "impulse": 0.08,
-    "space": 0.28,
-    "level": 0.78
-  }
+    "diffusion": 0.42,
+    "level": 0.78,
+    "timbre": 0.28,
+    "width": 0.38,
+    "space": 0.28
+  },
+  "module_id": "org.synapslabs.dsp.diffus_kammer",
+  "schema_version": 1
 }

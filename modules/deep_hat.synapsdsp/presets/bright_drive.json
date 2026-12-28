@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "deep_hat",
+  "seed": 3557,
+  "params": {
+    "note": 84.96,
+    "decay": 0.2596,
+    "metal": 0.6844,
+    "noise": 0.7788,
+    "hpf": 0.6608,
+    "lpf": 0.8732,
+    "inharm": 0.5192,
+    "stereo": 0.4248,
+    "drive": 0.2596,
+    "level": 0.8
+  }
+}

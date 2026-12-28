@@ -2,11 +2,13 @@
   "name": "32_dark_room_32",
   "seed": 15644,
   "params": {
-    "room": 0.28,
     "damp": 0.41,
+    "level": 0.8,
     "predelay_ms": 10.0,
     "width": 0.5,
     "wet": 0.55,
-    "level": 0.8
-  }
+    "room": 0.28
+  },
+  "module_id": "chain_reverb",
+  "schema_version": 1
 }

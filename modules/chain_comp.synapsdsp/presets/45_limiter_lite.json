@@ -2,11 +2,13 @@
   "name": "45_limiter_lite_45",
   "seed": 18865,
   "params": {
-    "thresh": 0.45,
+    "mix": 0.75,
     "ratio": 4.5,
+    "level": 0.82,
     "atk_ms": 76.5,
     "rel_ms": 250.0,
-    "mix": 0.75,
-    "level": 0.82
-  }
+    "thresh": 0.45
+  },
+  "module_id": "chain_comp",
+  "schema_version": 1
 }

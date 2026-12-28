@@ -2,10 +2,12 @@
   "name": "20_crisp_sat_20",
   "seed": 17440,
   "params": {
-    "drive": 0.6,
     "fold": 0.09,
-    "tone_hz": 5590.0,
     "mix": 0.4,
-    "level": 0.78
-  }
+    "drive": 0.6,
+    "level": 0.78,
+    "tone_hz": 5590.0
+  },
+  "module_id": "chain_saturator",
+  "schema_version": 1
 }

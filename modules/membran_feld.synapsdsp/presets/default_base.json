@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.membran_feld",
+  "seed": 1337,
+  "params": {
+    "base_hz": 110.0,
+    "tension": 0.58,
+    "damping": 0.46,
+    "impulse": 0.64,
+    "bend_amt": 0.45,
+    "lp_cutoff": 2400.0,
+    "echo_fb": 0.38,
+    "space": 0.6,
+    "stereo_w": 0.82,
+    "level": 0.74
+  }
+}

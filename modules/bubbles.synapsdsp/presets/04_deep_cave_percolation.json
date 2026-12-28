@@ -1,22 +1,24 @@
 {
   "name": "04_deep_cave_percolation",
   "params": {
-    "rate_hz": 2.4,
-    "chirp_oct": 2.1,
-    "viscosity": 0.68,
-    "jitter": 0.3,
-    "wet": 0.95,
-    "level": 0.72,
-    "regime": 3.0,
-    "burst_rate": 0.42,
-    "size_min": 0.42,
     "size_max": 0.98,
-    "tension": 0.38,
+    "jitter": 0.3,
     "drift": 0.72,
     "sub_mix": 0.95,
-    "fizz_mix": 0.18,
+    "viscosity": 0.68,
+    "level": 0.72,
+    "burst_rate": 0.42,
     "pop_amount": 0.22,
     "depth_spread": 0.88,
-    "room_mix": 0.74
-  }
+    "rate_hz": 2.4,
+    "tension": 0.38,
+    "room_mix": 0.74,
+    "regime": 3.0,
+    "chirp_oct": 2.1,
+    "wet": 0.95,
+    "fizz_mix": 0.18,
+    "size_min": 0.42
+  },
+  "module_id": "org.synapslabs.dsp.bubbles",
+  "schema_version": 1
 }

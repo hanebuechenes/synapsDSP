@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.octomolar",
+  "seed": 2441,
+  "params": {
+    "chord_semis": 37.44,
+    "detune": 0.1716,
+    "sub_mix": 0.273,
+    "cutoff": 0.351,
+    "decay": 1.092,
+    "level": 0.65
+  }
+}

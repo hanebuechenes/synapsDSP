@@ -2,10 +2,12 @@
   "name": "47_sr_step_47",
   "seed": 21899,
   "params": {
-    "sr_div": 28.0,
-    "bits": 9.0,
-    "tone_hz": 3177.0,
     "mix": 0.87,
-    "level": 0.78
-  }
+    "bits": 9.0,
+    "sr_div": 28.0,
+    "level": 0.78,
+    "tone_hz": 3177.0
+  },
+  "module_id": "chain_bitcrusher",
+  "schema_version": 1
 }

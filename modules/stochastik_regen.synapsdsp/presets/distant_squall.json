@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Distant Squall",
+  "module_id": "org.synapslabs.dsp.stochastik_regen",
+  "seed": 1721,
+  "params": {
+    "base_hz": 60.0,
+    "rate": 0.62,
+    "timbre": 0.56,
+    "space": 0.84,
+    "level": 0.75,
+    "mode": 4.0,
+    "morph": 0.78,
+    "drop_density": 0.76
+  }
+}

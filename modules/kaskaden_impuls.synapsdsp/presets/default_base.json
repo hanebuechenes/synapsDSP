@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.kaskaden_impuls",
+  "seed": 1337,
+  "params": {
+    "feed_chaos": 0.56,
+    "pop_pitch": 820.0,
+    "noise_burst": 0.48,
+    "decay_rt": 0.54,
+    "pitch_spread": 0.45,
+    "burst_lp": 1250.0,
+    "echo_fb": 0.42,
+    "space": 0.68,
+    "stereo_w": 0.86,
+    "level": 0.74
+  }
+}

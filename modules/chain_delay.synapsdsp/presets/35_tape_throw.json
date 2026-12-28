@@ -2,11 +2,13 @@
   "name": "35_tape_throw_35",
   "seed": 16695,
   "params": {
-    "time_ms": 930.0,
-    "feedback": 0.47,
-    "lp_hz": 1225.0,
     "pingpong": 0.55,
+    "feedback": 0.47,
+    "time_ms": 930.0,
     "wet_dry": 0.4,
+    "lp_hz": 1225.0,
     "level": 0.8
-  }
+  },
+  "module_id": "chain_delay",
+  "schema_version": 1
 }

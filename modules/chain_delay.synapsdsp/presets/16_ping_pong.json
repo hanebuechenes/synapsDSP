@@ -2,11 +2,13 @@
   "name": "16_ping_pong_16",
   "seed": 16372,
   "params": {
-    "time_ms": 989.0,
-    "feedback": 0.19,
-    "lp_hz": 3616.0,
     "pingpong": 0.16,
+    "feedback": 0.19,
+    "time_ms": 989.0,
     "wet_dry": 0.57,
+    "lp_hz": 3616.0,
     "level": 0.8
-  }
+  },
+  "module_id": "chain_delay",
+  "schema_version": 1
 }

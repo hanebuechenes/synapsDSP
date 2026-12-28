@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.spektral_streuung",
+  "seed": 1337,
+  "params": {
+    "center_hz": 880.0,
+    "spread_rt": 0.54,
+    "chaos_mod": 0.5,
+    "res_q": 0.46,
+    "space": 0.66,
+    "stereo_w": 0.86,
+    "level": 0.72
+  }
+}

@@ -1,22 +1,24 @@
 {
   "name": "03_soap_bubbles_air",
   "params": {
-    "rate_hz": 4.2,
-    "chirp_oct": 0.9,
-    "viscosity": 0.3,
-    "jitter": 0.35,
-    "wet": 0.92,
-    "level": 0.7,
-    "regime": 2.0,
-    "burst_rate": 0.35,
-    "size_min": 0.28,
     "size_max": 0.9,
-    "tension": 0.88,
+    "jitter": 0.35,
     "drift": 0.65,
     "sub_mix": 0.1,
-    "fizz_mix": 0.22,
+    "viscosity": 0.3,
+    "level": 0.7,
+    "burst_rate": 0.35,
     "pop_amount": 0.72,
     "depth_spread": 0.9,
-    "room_mix": 0.58
-  }
+    "rate_hz": 4.2,
+    "tension": 0.88,
+    "room_mix": 0.58,
+    "regime": 2.0,
+    "chirp_oct": 0.9,
+    "wet": 0.92,
+    "fizz_mix": 0.22,
+    "size_min": 0.28
+  },
+  "module_id": "org.synapslabs.dsp.bubbles",
+  "schema_version": 1
 }

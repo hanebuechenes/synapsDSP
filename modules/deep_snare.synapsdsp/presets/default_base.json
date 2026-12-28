@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "deep_snare",
+  "seed": 1337,
+  "params": {
+    "note": 52.0,
+    "decay": 0.28,
+    "snap": 0.56,
+    "noise": 0.62,
+    "tone": 0.48,
+    "metal": 0.46,
+    "dub_tail": 0.36,
+    "stereo": 0.38,
+    "drive": 0.32,
+    "level": 0.85
+  }
+}

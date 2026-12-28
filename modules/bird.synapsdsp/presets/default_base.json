@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.bird",
+  "seed": 1337,
+  "params": {
+    "base_hz": 65.0,
+    "species": 0.0,
+    "rate": 0.45,
+    "contour": 0.55,
+    "trill": 0.45,
+    "syrinx_fm": 0.35,
+    "syrinx_nl": 0.38,
+    "formant": 0.54,
+    "breath": 0.6,
+    "dialog": 0.6,
+    "stereo_w": 0.8,
+    "space": 0.58,
+    "level": 0.75
+  }
+}

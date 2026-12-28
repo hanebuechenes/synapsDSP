@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.jungle",
+  "seed": 2441,
+  "params": {
+    "base_hz": 85.8,
+    "morph": 0.351,
+    "evolution": 0.195,
+    "canopy_wind": 0.4836,
+    "wood_res": 0.3276,
+    "fauna_amt": 0.2652,
+    "humidity": 0.3744,
+    "frost_lp": 2808.0,
+    "echo_fb": 0.3588,
+    "room_depth": 0.5616,
+    "azimuth_3d": 0.0,
+    "elevation_3d": 0.117,
+    "stereo_w": 0.6864,
+    "level": 0.72
+  }
+}

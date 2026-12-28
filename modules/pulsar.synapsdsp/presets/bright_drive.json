@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.pulsar",
+  "seed": 3557,
+  "params": {
+    "spin_rt": 0.59,
+    "sub_hz": 47.2,
+    "sweep_amt": 0.5664,
+    "beam_tone": 873.2,
+    "space": 0.7788,
+    "stereo_w": 0.944,
+    "level": 0.72
+  }
+}

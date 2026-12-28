@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.subterranea",
+  "seed": 3557,
+  "params": {
+    "sub_hz": 56.64,
+    "fifth": 0.413,
+    "drip_rt": 0.531,
+    "cave_lp": 566.4,
+    "cave_site": 0.59,
+    "space": 0.767,
+    "stereo_w": 0.708,
+    "level": 0.72
+  }
+}

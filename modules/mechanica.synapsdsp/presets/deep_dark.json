@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.mechanica",
+  "seed": 2441,
+  "params": {
+    "tempo": 0.3744,
+    "mechanics": 0.4992,
+    "percussion": 0.4836,
+    "space_3d": 0.5928,
+    "warmth": 0.507,
+    "stereo_w": 0.7488,
+    "level": 0.8,
+    "base_hz": 171.6
+  }
+}

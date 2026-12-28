@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Downpour",
+  "module_id": "org.synapslabs.dsp.stochastik_regen",
+  "seed": 1423,
+  "params": {
+    "base_hz": 72.0,
+    "rate": 0.78,
+    "timbre": 0.68,
+    "space": 0.62,
+    "level": 0.76,
+    "mode": 1.0,
+    "morph": 0.65,
+    "drop_density": 0.88
+  }
+}

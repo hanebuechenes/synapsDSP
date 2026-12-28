@@ -2,11 +2,13 @@
   "name": "17_band_sweep_17",
   "seed": 14389,
   "params": {
+    "mix": 0.89,
+    "drive": 0.22,
     "cutoff_hz": 4183.0,
     "reso": 0.83,
-    "mode": 2,
-    "drive": 0.22,
-    "mix": 0.89,
-    "level": 0.8
-  }
+    "level": 0.8,
+    "mode": 2.0
+  },
+  "module_id": "chain_filter",
+  "schema_version": 1
 }

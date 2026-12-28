@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Oxide Hiss",
+  "module_id": "org.synapslabs.dsp.magnetband",
+  "seed": 1667,
+  "params": {
+    "tone_hz": 175.0,
+    "wow_flt": 0.26,
+    "flutter_spd": 0.32,
+    "sat_drive": 0.34,
+    "hiss_lp": 2800.0,
+    "hiss_amt": 0.34,
+    "tape_stage": 1.0,
+    "splice": 0.18,
+    "drift": 0.3,
+    "loop_fb": 0.24,
+    "loop_sp": 0.62,
+    "stereo_w": 0.5,
+    "level": 0.62
+  }
+}

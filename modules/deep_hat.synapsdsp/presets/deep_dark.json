@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "deep_hat",
+  "seed": 2441,
+  "params": {
+    "note": 56.16,
+    "decay": 0.1716,
+    "metal": 0.4524,
+    "noise": 0.5148,
+    "hpf": 0.4368,
+    "lpf": 0.5772,
+    "inharm": 0.3432,
+    "stereo": 0.2808,
+    "drive": 0.1716,
+    "level": 0.8
+  }
+}

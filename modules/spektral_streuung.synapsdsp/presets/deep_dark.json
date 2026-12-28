@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.spektral_streuung",
+  "seed": 2441,
+  "params": {
+    "center_hz": 686.4,
+    "spread_rt": 0.4212,
+    "chaos_mod": 0.39,
+    "res_q": 0.3588,
+    "space": 0.5148,
+    "stereo_w": 0.6708,
+    "level": 0.72
+  }
+}

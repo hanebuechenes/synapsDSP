@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "name": "Silt Echo",
+  "module_id": "org.synapslabs.dsp.water_hydro",
+  "seed": 2411,
+  "params": {}
+}

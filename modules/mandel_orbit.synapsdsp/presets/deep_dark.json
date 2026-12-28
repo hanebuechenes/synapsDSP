@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.mandel_orbit",
+  "seed": 2441,
+  "params": {
+    "base_hz": 101.4,
+    "orbit_spd": 0.4056,
+    "c_space": 0.4836,
+    "fract_harm": 0.5304,
+    "escape_dec": 0.351,
+    "lp_cutoff": 1716.0,
+    "echo_fb": 0.3432,
+    "space": 0.5616,
+    "stereo_w": 0.6708,
+    "level": 0.74
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.jungle",
+  "seed": 1337,
+  "params": {
+    "base_hz": 110.0,
+    "morph": 0.45,
+    "evolution": 0.25,
+    "canopy_wind": 0.62,
+    "wood_res": 0.42,
+    "fauna_amt": 0.34,
+    "humidity": 0.48,
+    "frost_lp": 3600.0,
+    "echo_fb": 0.46,
+    "room_depth": 0.72,
+    "azimuth_3d": 0.0,
+    "elevation_3d": 0.15,
+    "stereo_w": 0.88,
+    "level": 0.72
+  }
+}

@@ -2,10 +2,12 @@
   "name": "44_warm_crush_44",
   "seed": 21848,
   "params": {
-    "sr_div": 11.5,
-    "bits": 7.0,
-    "tone_hz": 2454.0,
     "mix": 0.66,
-    "level": 0.78
-  }
+    "bits": 7.0,
+    "sr_div": 11.5,
+    "level": 0.78,
+    "tone_hz": 2454.0
+  },
+  "module_id": "chain_bitcrusher",
+  "schema_version": 1
 }

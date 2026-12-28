@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.schumann",
+  "seed": 3557,
+  "params": {
+    "schumann": 0.649,
+    "solar_kp": 0.3776,
+    "prox_rf": 0.236,
+    "voices": 11.8,
+    "drift": 0.531,
+    "stereo": 0.944,
+    "space": 0.6136,
+    "level": 0.65,
+    "seed": 923.94
+  }
+}

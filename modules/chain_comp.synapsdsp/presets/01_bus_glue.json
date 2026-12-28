@@ -2,11 +2,13 @@
   "name": "01_bus_glue_1",
   "seed": 18117,
   "params": {
-    "thresh": 0.24,
+    "mix": 0.55,
     "ratio": 2.2,
+    "level": 0.82,
     "atk_ms": 14.5,
     "rel_ms": 62.0,
-    "mix": 0.55,
-    "level": 0.82
-  }
+    "thresh": 0.24
+  },
+  "module_id": "chain_comp",
+  "schema_version": 1
 }

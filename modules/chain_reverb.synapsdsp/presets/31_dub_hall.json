@@ -2,11 +2,13 @@
   "name": "31_dub_hall_31",
   "seed": 15627,
   "params": {
-    "room": 0.89,
     "damp": 0.33,
+    "level": 0.8,
     "predelay_ms": 111.0,
     "width": 0.43,
     "wet": 0.47,
-    "level": 0.8
-  }
+    "room": 0.89
+  },
+  "module_id": "chain_reverb",
+  "schema_version": 1
 }

@@ -2,11 +2,13 @@
   "name": "18_plate_tail_18",
   "seed": 15406,
   "params": {
-    "room": 0.42,
     "damp": 0.79,
+    "level": 0.8,
     "predelay_ms": 104.0,
     "width": 0.88,
     "wet": 0.15,
-    "level": 0.8
-  }
+    "room": 0.42
+  },
+  "module_id": "chain_reverb",
+  "schema_version": 1
 }

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.glitch",
+  "seed": 2441,
+  "params": {
+    "pitch": 113.1,
+    "chaos": 0.351,
+    "entangle": 0.39,
+    "glitch": 0.2964,
+    "rate": 0.3276,
+    "tone": 0.4524,
+    "fm_depth": 0.3744,
+    "slice_len": 0.4056,
+    "echo_fb": 0.3276,
+    "space": 0.3744,
+    "level": 0.72
+  }
+}

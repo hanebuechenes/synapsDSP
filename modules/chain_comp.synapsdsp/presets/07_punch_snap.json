@@ -2,11 +2,13 @@
   "name": "07_punch_snap_7",
   "seed": 18219,
   "params": {
-    "thresh": 0.78,
+    "mix": 0.85,
     "ratio": 6.4,
+    "level": 0.82,
     "atk_ms": 7.5,
     "rel_ms": 284.0,
-    "mix": 0.85,
-    "level": 0.82
-  }
+    "thresh": 0.78
+  },
+  "module_id": "chain_comp",
+  "schema_version": 1
 }

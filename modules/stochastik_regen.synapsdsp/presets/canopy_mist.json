@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Canopy Mist",
+  "module_id": "org.synapslabs.dsp.stochastik_regen",
+  "seed": 1517,
+  "params": {
+    "base_hz": 64.0,
+    "rate": 0.38,
+    "timbre": 0.48,
+    "space": 0.88,
+    "level": 0.75,
+    "mode": 2.0,
+    "morph": 0.82,
+    "drop_density": 0.52
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.bird",
+  "seed": 3557,
+  "params": {
+    "base_hz": 76.7,
+    "species": 0.0,
+    "rate": 0.531,
+    "contour": 0.649,
+    "trill": 0.531,
+    "syrinx_fm": 0.413,
+    "syrinx_nl": 0.4484,
+    "formant": 0.6372,
+    "breath": 0.708,
+    "dialog": 0.708,
+    "stereo_w": 0.944,
+    "space": 0.6844,
+    "level": 0.75
+  }
+}

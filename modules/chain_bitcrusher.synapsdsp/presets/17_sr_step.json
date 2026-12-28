@@ -2,10 +2,12 @@
   "name": "17_sr_step_17",
   "seed": 21389,
   "params": {
-    "sr_div": 8.0,
-    "bits": 12.0,
-    "tone_hz": 4547.0,
     "mix": 0.81,
-    "level": 0.78
-  }
+    "bits": 12.0,
+    "sr_div": 8.0,
+    "level": 0.78,
+    "tone_hz": 4547.0
+  },
+  "module_id": "chain_bitcrusher",
+  "schema_version": 1
 }

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.lorenz_rauschen",
+  "seed": 2441,
+  "params": {
+    "chaos_spd": 0.4056,
+    "noise_amt": 0.4836,
+    "filter_hz": 1131.0,
+    "rho_drift": 0.3744,
+    "sigma_amt": 0.39,
+    "kick_decay": 0.351,
+    "echo_fb": 0.312,
+    "space": 0.5148,
+    "stereo_w": 0.6552,
+    "level": 0.74
+  }
+}

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "id": "org.synapslabs.dsp.magnetband",
   "name": "Magnetband",
-  "version": "0.1.0",
-  "category": "generator",
+  "version": "2.0.0",
+  "category": "tape_loop",
   "tags": [
     "magnetband",
     "synapsdsp",
@@ -226,5 +226,5 @@
   },
   "presets_dir": "presets",
   "type": "synthesizer",
-  "style": "none"
+  "style": "magnetic"
 }

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Riemann Fog",
+  "module_id": "org.synapslabs.dsp.zeta",
+  "seed": 1607,
+  "params": {
+    "base_hz": 72.0,
+    "rate": 0.28,
+    "timbre": 0.58,
+    "space": 0.9,
+    "level": 0.75,
+    "mode": 3.0,
+    "morph": 0.85,
+    "zeros_density": 0.64
+  }
+}

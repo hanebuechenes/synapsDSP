@@ -2,10 +2,12 @@
   "name": "12_wave_fold_12",
   "seed": 17304,
   "params": {
-    "drive": 0.57,
     "fold": 0.25,
-    "tone_hz": 3534.0,
     "mix": 0.52,
-    "level": 0.78
-  }
+    "drive": 0.57,
+    "level": 0.78,
+    "tone_hz": 3534.0
+  },
+  "module_id": "chain_saturator",
+  "schema_version": 1
 }

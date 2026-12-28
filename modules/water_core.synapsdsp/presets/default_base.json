@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.water_core",
+  "seed": 1337,
+  "params": {
+    "base_hz": 65.0,
+    "rate": 0.35,
+    "timbre": 0.5,
+    "space": 0.55,
+    "level": 0.75,
+    "mode": 0.0,
+    "morph": 0.45,
+    "bubble_density": 0.4
+  }
+}

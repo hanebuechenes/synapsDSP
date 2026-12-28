@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "mycelium",
+  "seed": 2441,
+  "params": {
+    "moisture": 0.429,
+    "toxicity": 0.273,
+    "space_3d": 0.5616,
+    "spore_rm": 0.585,
+    "fm_depth": 0.4056,
+    "spores": 0.4056,
+    "root": 0.0,
+    "stereo_w": 0.6864,
+    "orbit_3d": 0.5772,
+    "wave_pulse": 0.4836,
+    "level": 0.68
+  }
+}

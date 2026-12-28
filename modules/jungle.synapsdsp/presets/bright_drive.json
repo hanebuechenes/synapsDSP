@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.jungle",
+  "seed": 3557,
+  "params": {
+    "base_hz": 129.8,
+    "morph": 0.531,
+    "evolution": 0.295,
+    "canopy_wind": 0.7316,
+    "wood_res": 0.4956,
+    "fauna_amt": 0.4012,
+    "humidity": 0.5664,
+    "frost_lp": 4248.0,
+    "echo_fb": 0.5428,
+    "room_depth": 0.8496,
+    "azimuth_3d": 0.0,
+    "elevation_3d": 0.177,
+    "stereo_w": 1.0,
+    "level": 0.72
+  }
+}

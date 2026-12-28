@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.planetensynth",
+  "seed": 1337,
+  "params": {
+    "base_hz": 65.0,
+    "rate": 0.4,
+    "timbre": 0.5,
+    "space": 0.5,
+    "level": 0.75
+  }
+}

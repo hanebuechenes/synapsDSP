@@ -2,10 +2,12 @@
   "name": "29_tight_duck_29",
   "seed": 22593,
   "params": {
-    "sens": 0.51,
-    "depth": 0.41,
+    "level": 0.82,
     "atk_ms": 48.5,
-    "rel_ms": 259.0,
-    "level": 0.82
-  }
+    "depth": 0.41,
+    "sens": 0.51,
+    "rel_ms": 259.0
+  },
+  "module_id": "chain_duck",
+  "schema_version": 1
 }

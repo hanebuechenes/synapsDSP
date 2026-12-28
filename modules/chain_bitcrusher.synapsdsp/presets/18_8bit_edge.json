@@ -2,10 +2,12 @@
   "name": "18_8bit_edge_18",
   "seed": 21406,
   "params": {
-    "sr_div": 13.5,
-    "bits": 5.0,
-    "tone_hz": 4788.0,
     "mix": 0.88,
-    "level": 0.78
-  }
+    "bits": 5.0,
+    "sr_div": 13.5,
+    "level": 0.78,
+    "tone_hz": 4788.0
+  },
+  "module_id": "chain_bitcrusher",
+  "schema_version": 1
 }

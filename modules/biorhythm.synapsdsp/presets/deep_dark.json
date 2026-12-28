@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.biorhythm",
+  "seed": 2441,
+  "params": {
+    "world": 0.0,
+    "base_hz": 68.64,
+    "breath_rt": 0.429,
+    "pulse_rt": 0.3744,
+    "cell_fuse": 0.507,
+    "drift_mix": 0.468,
+    "sub_depth": 0.4368,
+    "fluid_flow": 0.3744,
+    "chamber_lp": 670.8,
+    "chorus_mix": 0.273,
+    "space": 0.4992,
+    "feedback": 0.312,
+    "stereo_w": 0.6708,
+    "level": 0.8
+  }
+}

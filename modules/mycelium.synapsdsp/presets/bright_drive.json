@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "mycelium",
+  "seed": 3557,
+  "params": {
+    "moisture": 0.649,
+    "toxicity": 0.413,
+    "space_3d": 0.8496,
+    "spore_rm": 0.885,
+    "fm_depth": 0.6136,
+    "spores": 0.6136,
+    "root": 0.0,
+    "stereo_w": 1.0,
+    "orbit_3d": 0.8732,
+    "wave_pulse": 0.7316,
+    "level": 0.68
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "deep_perc",
+  "seed": 3557,
+  "params": {
+    "note": 70.8,
+    "decay": 0.2832,
+    "fm_amt": 0.6136,
+    "reso": 0.6136,
+    "freq_hz": 0.59,
+    "noise": 0.4248,
+    "dub_tail": 0.3776,
+    "stereo": 0.354,
+    "drive": 0.354,
+    "level": 0.85
+  }
+}

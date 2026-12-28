@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "botanica",
+  "seed": 1337,
+  "params": {
+    "base_hz": 146.83,
+    "scale_mode": 2.0,
+    "micro_bio": 0.52,
+    "sap_flow": 0.68,
+    "growth": 0.56,
+    "cavity_res": 0.62,
+    "wood_modal": 0.54,
+    "leaf_canopy": 0.44,
+    "pulse_rate": 0.42,
+    "bio_coupling": 0.48,
+    "warmth": 0.76,
+    "space_3d": 0.76,
+    "stereo_w": 0.9,
+    "level": 0.78
+  }
+}

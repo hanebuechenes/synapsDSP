@@ -2,11 +2,13 @@
   "name": "08_soft_level_8",
   "seed": 18236,
   "params": {
-    "thresh": 0.87,
+    "mix": 0.9,
     "ratio": 7.1,
+    "level": 0.82,
     "atk_ms": 20.5,
     "rel_ms": 321.0,
-    "mix": 0.9,
-    "level": 0.82
-  }
+    "thresh": 0.87
+  },
+  "module_id": "chain_comp",
+  "schema_version": 1
 }

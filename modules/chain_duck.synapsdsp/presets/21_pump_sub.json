@@ -2,10 +2,12 @@
   "name": "21_pump_sub_21",
   "seed": 22457,
   "params": {
-    "sens": 0.54,
-    "depth": 0.49,
+    "level": 0.82,
     "atk_ms": 44.5,
-    "rel_ms": 691.0,
-    "level": 0.82
-  }
+    "depth": 0.49,
+    "sens": 0.54,
+    "rel_ms": 691.0
+  },
+  "module_id": "chain_duck",
+  "schema_version": 1
 }

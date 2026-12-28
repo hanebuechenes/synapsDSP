@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.magma",
+  "seed": 2441,
+  "params": {
+    "lava_spd": 0.2808,
+    "crackle": 0.3276,
+    "plasma": 0.3744,
+    "heat_lp": 608.4,
+    "plasma_hz": 421.2,
+    "erupt_dec": 0.429,
+    "magma_zone": 0.78,
+    "echo_fb": 0.3276,
+    "space": 0.4368,
+    "stereo_w": 0.6084,
+    "level": 0.68
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "deep_sub",
+  "seed": 2441,
+  "params": {
+    "note": 25.74,
+    "decay": 0.546,
+    "warmth": 0.2652,
+    "cutoff": 0.2964,
+    "glide": 0.1404,
+    "drive": 0.2184,
+    "sub_boost": 0.507,
+    "sub_oct": 0.273,
+    "pulse_rate": 0.234,
+    "stereo_detune": 0.1716,
+    "level": 0.85
+  }
+}

@@ -2,16 +2,18 @@
   "name": "Nebel Kuppel Schleier",
   "seed": 2713,
   "params": {
+    "chamber_mode": 3.0,
+    "damp_hz": 3600.0,
     "base_hz": 94.0,
     "rate": 0.2,
-    "timbre": 0.47,
-    "chamber_mode": 3.0,
-    "diffusion": 0.9,
-    "damp_hz": 3600.0,
     "feedback": 0.69,
-    "width": 0.91,
     "impulse": 0.06,
-    "space": 0.83,
-    "level": 0.71
-  }
+    "diffusion": 0.9,
+    "level": 0.71,
+    "timbre": 0.47,
+    "width": 0.91,
+    "space": 0.83
+  },
+  "module_id": "org.synapslabs.dsp.diffus_kammer",
+  "schema_version": 1
 }

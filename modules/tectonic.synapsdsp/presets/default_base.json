@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "tectonic",
+  "seed": 1337,
+  "params": {
+    "drift_rt": 0.45,
+    "plate_hz": 38.0,
+    "magma_bl": 0.5,
+    "scree_lp": 420.0,
+    "space": 0.62,
+    "stereo_w": 0.75,
+    "level": 0.76
+  }
+}

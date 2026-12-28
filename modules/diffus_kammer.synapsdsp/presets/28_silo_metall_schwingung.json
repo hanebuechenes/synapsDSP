@@ -2,16 +2,18 @@
   "name": "Silo Metall Schwingung",
   "seed": 2081,
   "params": {
+    "chamber_mode": 2.0,
+    "damp_hz": 2760.0,
     "base_hz": 68.0,
     "rate": 0.55,
-    "timbre": 0.71,
-    "chamber_mode": 2.0,
-    "diffusion": 0.72,
-    "damp_hz": 2760.0,
     "feedback": 0.72,
-    "width": 0.84,
     "impulse": 0.76,
-    "space": 0.83,
-    "level": 0.73
-  }
+    "diffusion": 0.72,
+    "level": 0.73,
+    "timbre": 0.71,
+    "width": 0.84,
+    "space": 0.83
+  },
+  "module_id": "org.synapslabs.dsp.diffus_kammer",
+  "schema_version": 1
 }

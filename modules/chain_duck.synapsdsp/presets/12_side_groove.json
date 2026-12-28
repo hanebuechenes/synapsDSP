@@ -2,10 +2,12 @@
   "name": "12_side_groove_12",
   "seed": 22304,
   "params": {
-    "sens": 0.48,
-    "depth": 0.49,
+    "level": 0.82,
     "atk_ms": 33.5,
-    "rel_ms": 412.0,
-    "level": 0.82
-  }
+    "depth": 0.49,
+    "sens": 0.48,
+    "rel_ms": 412.0
+  },
+  "module_id": "chain_duck",
+  "schema_version": 1
 }

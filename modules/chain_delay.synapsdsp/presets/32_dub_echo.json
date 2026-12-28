@@ -2,11 +2,13 @@
   "name": "32_dub_echo_32",
   "seed": 16644,
   "params": {
-    "time_ms": 753.0,
-    "feedback": 0.23,
-    "lp_hz": 592.0,
     "pingpong": 0.22,
+    "feedback": 0.23,
+    "time_ms": 753.0,
     "wet_dry": 0.94,
+    "lp_hz": 592.0,
     "level": 0.8
-  }
+  },
+  "module_id": "chain_delay",
+  "schema_version": 1
 }

@@ -1,22 +1,24 @@
 {
   "name": "02_micro_foam_fizz",
   "params": {
-    "rate_hz": 18.0,
-    "chirp_oct": 1.1,
-    "viscosity": 0.25,
-    "jitter": 0.6,
-    "wet": 0.9,
-    "level": 0.62,
-    "regime": 1.0,
-    "burst_rate": 0.78,
-    "size_min": 0.05,
     "size_max": 0.4,
-    "tension": 0.65,
+    "jitter": 0.6,
     "drift": 0.55,
     "sub_mix": 0.15,
-    "fizz_mix": 0.95,
+    "viscosity": 0.25,
+    "level": 0.62,
+    "burst_rate": 0.78,
     "pop_amount": 0.55,
     "depth_spread": 0.85,
-    "room_mix": 0.32
-  }
+    "rate_hz": 18.0,
+    "tension": 0.65,
+    "room_mix": 0.32,
+    "regime": 1.0,
+    "chirp_oct": 1.1,
+    "wet": 0.9,
+    "fizz_mix": 0.95,
+    "size_min": 0.05
+  },
+  "module_id": "org.synapslabs.dsp.bubbles",
+  "schema_version": 1
 }

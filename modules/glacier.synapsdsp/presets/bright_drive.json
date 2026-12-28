@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "glacier",
+  "seed": 3557,
+  "params": {
+    "base_hz": 259.6,
+    "drift": 0.472,
+    "shimmer": 0.59,
+    "crack_amt": 0.4956,
+    "calve_amt": 0.5664,
+    "frost_hz": 2832.0,
+    "echo_decay": 0.649,
+    "chaos_rate": 0.59,
+    "space": 0.8024,
+    "stereo_w": 1.0,
+    "level": 0.72
+  }
+}

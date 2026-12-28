@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.leafs",
+  "seed": 2441,
+  "params": {
+    "density": 0.429,
+    "grain_ms": 37.44,
+    "wind_tilt": -0.195,
+    "resonator": 0.273,
+    "spread": 0.585,
+    "level": 0.65
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Iron Crush",
+  "module_id": "org.synapslabs.dsp.magnetband",
+  "seed": 1889,
+  "params": {
+    "tone_hz": 110.0,
+    "wow_flt": 0.58,
+    "flutter_spd": 0.54,
+    "sat_drive": 0.78,
+    "hiss_lp": 1900.0,
+    "hiss_amt": 0.2,
+    "tape_stage": 3.0,
+    "splice": 0.5,
+    "drift": 0.58,
+    "loop_fb": 0.42,
+    "loop_sp": 0.58,
+    "stereo_w": 0.46,
+    "level": 0.62
+  }
+}

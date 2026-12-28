@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.koch_kante",
+  "seed": 1337,
+  "params": {
+    "base_hz": 130.0,
+    "stages": 3.0,
+    "morph": 0.5,
+    "evolution": 0.28,
+    "edge_amt": 0.52,
+    "fractal_split": 0.45,
+    "detune_amt": 0.38,
+    "lp_cutoff": 3100.0,
+    "echo_fb": 0.48,
+    "room_depth": 0.72,
+    "azimuth_3d": 0.0,
+    "elevation_3d": 0.2,
+    "stereo_w": 0.88,
+    "level": 0.72
+  }
+}

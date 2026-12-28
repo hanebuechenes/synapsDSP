@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "glacier",
+  "seed": 1337,
+  "params": {
+    "base_hz": 220.0,
+    "drift": 0.4,
+    "shimmer": 0.5,
+    "crack_amt": 0.42,
+    "calve_amt": 0.48,
+    "frost_hz": 2400.0,
+    "echo_decay": 0.55,
+    "chaos_rate": 0.5,
+    "space": 0.68,
+    "stereo_w": 0.85,
+    "level": 0.72
+  }
+}

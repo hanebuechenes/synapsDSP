@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.quantum_radio",
+  "seed": 1337,
+  "params": {
+    "tuning": 0.36,
+    "fading": 0.54,
+    "cw_rtty": 0.46,
+    "ssb_vox": 0.4,
+    "static_amt": 0.38,
+    "num_stn": 0.44,
+    "band_bw": 0.58,
+    "space": 0.48,
+    "stereo_w": 0.75,
+    "level": 0.65
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.aether",
+  "seed": 3557,
+  "params": {
+    "aurora_hz": 205.32,
+    "whistler": 0.6136,
+    "solar_wnd": 0.531,
+    "shimmer": 0.708,
+    "space": 0.826,
+    "stereo_w": 1.0,
+    "level": 0.72
+  }
+}

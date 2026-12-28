@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "deep_hat",
+  "seed": 1337,
+  "params": {
+    "note": 72.0,
+    "decay": 0.22,
+    "metal": 0.58,
+    "noise": 0.66,
+    "hpf": 0.56,
+    "lpf": 0.74,
+    "inharm": 0.44,
+    "stereo": 0.36,
+    "drive": 0.22,
+    "level": 0.8
+  }
+}

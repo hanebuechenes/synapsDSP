@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Reel Warmth",
+  "module_id": "org.synapslabs.dsp.magnetband",
+  "seed": 1337,
+  "params": {
+    "tone_hz": 120.0,
+    "wow_flt": 0.35,
+    "flutter_spd": 0.25,
+    "sat_drive": 0.42,
+    "hiss_lp": 1650.0,
+    "hiss_amt": 0.14,
+    "tape_stage": 1.0,
+    "splice": 0.12,
+    "drift": 0.32,
+    "loop_fb": 0.32,
+    "loop_sp": 0.66,
+    "stereo_w": 0.55,
+    "level": 0.66
+  }
+}

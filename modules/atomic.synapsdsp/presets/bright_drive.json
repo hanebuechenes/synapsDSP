@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.atomic",
+  "seed": 3557,
+  "params": {
+    "world": 0.0,
+    "flux": 0.59,
+    "car_hz": 259.6,
+    "fm_idx": 0.531,
+    "decay": 0.4956,
+    "chaos": 0.531,
+    "space": 0.6844,
+    "stereo_w": 0.9204,
+    "level": 0.72
+  }
+}

@@ -2,11 +2,13 @@
   "name": "39_dub_pump_39",
   "seed": 18763,
   "params": {
-    "thresh": 0.66,
+    "mix": 0.95,
     "ratio": 9.8,
+    "level": 0.82,
     "atk_ms": 83.5,
     "rel_ms": 28.0,
-    "mix": 0.95,
-    "level": 0.82
-  }
+    "thresh": 0.66
+  },
+  "module_id": "chain_comp",
+  "schema_version": 1
 }

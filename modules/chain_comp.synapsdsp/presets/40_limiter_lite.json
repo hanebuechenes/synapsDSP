@@ -2,11 +2,13 @@
   "name": "40_limiter_lite_40",
   "seed": 18780,
   "params": {
-    "thresh": 0.75,
+    "mix": 0.5,
     "ratio": 10.5,
+    "level": 0.82,
     "atk_ms": 11.5,
     "rel_ms": 65.0,
-    "mix": 0.5,
-    "level": 0.82
-  }
+    "thresh": 0.75
+  },
+  "module_id": "chain_comp",
+  "schema_version": 1
 }

@@ -2,10 +2,12 @@
   "name": "16_warm_tape_16",
   "seed": 17372,
   "params": {
-    "drive": 0.16,
     "fold": 0.61,
-    "tone_hz": 4562.0,
     "mix": 0.76,
-    "level": 0.78
-  }
+    "drive": 0.16,
+    "level": 0.78,
+    "tone_hz": 4562.0
+  },
+  "module_id": "chain_saturator",
+  "schema_version": 1
 }

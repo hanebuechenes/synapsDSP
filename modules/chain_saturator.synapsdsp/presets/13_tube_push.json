@@ -2,10 +2,12 @@
   "name": "13_tube_push_13",
   "seed": 17321,
   "params": {
-    "drive": 0.68,
     "fold": 0.34,
-    "tone_hz": 3791.0,
     "mix": 0.58,
-    "level": 0.78
-  }
+    "drive": 0.68,
+    "level": 0.78,
+    "tone_hz": 3791.0
+  },
+  "module_id": "chain_saturator",
+  "schema_version": 1
 }

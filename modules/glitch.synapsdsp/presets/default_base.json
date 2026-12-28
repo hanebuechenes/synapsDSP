@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.glitch",
+  "seed": 1337,
+  "params": {
+    "pitch": 145.0,
+    "chaos": 0.45,
+    "entangle": 0.5,
+    "glitch": 0.38,
+    "rate": 0.42,
+    "tone": 0.58,
+    "fm_depth": 0.48,
+    "slice_len": 0.52,
+    "echo_fb": 0.42,
+    "space": 0.48,
+    "level": 0.72
+  }
+}

@@ -2,11 +2,13 @@
   "name": "24_sub_doubler_24",
   "seed": 20508,
   "params": {
+    "mix": 0.63,
+    "spread": 0.56,
+    "level": 0.8,
     "rate_hz": 3.85,
     "depth": 0.86,
-    "delay_ms": 5.0,
-    "spread": 0.56,
-    "mix": 0.63,
-    "level": 0.8
-  }
+    "delay_ms": 5.0
+  },
+  "module_id": "chain_chorus",
+  "schema_version": 1
 }

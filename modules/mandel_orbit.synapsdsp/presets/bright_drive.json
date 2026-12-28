@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.mandel_orbit",
+  "seed": 3557,
+  "params": {
+    "base_hz": 153.4,
+    "orbit_spd": 0.6136,
+    "c_space": 0.7316,
+    "fract_harm": 0.8024,
+    "escape_dec": 0.531,
+    "lp_cutoff": 2596.0,
+    "echo_fb": 0.5192,
+    "space": 0.8496,
+    "stereo_w": 1.0,
+    "level": 0.74
+  }
+}

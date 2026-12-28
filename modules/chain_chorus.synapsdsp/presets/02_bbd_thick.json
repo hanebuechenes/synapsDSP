@@ -2,11 +2,13 @@
   "name": "02_bbd_thick_2",
   "seed": 20134,
   "params": {
+    "mix": 0.39,
+    "spread": 0.36,
+    "level": 0.8,
     "rate_hz": 2.75,
     "depth": 0.38,
-    "delay_ms": 19.0,
-    "spread": 0.36,
-    "mix": 0.39,
-    "level": 0.8
-  }
+    "delay_ms": 19.0
+  },
+  "module_id": "chain_chorus",
+  "schema_version": 1
 }

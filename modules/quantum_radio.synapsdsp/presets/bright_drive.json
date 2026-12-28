@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.quantum_radio",
+  "seed": 3557,
+  "params": {
+    "tuning": 0.4248,
+    "fading": 0.6372,
+    "cw_rtty": 0.5428,
+    "ssb_vox": 0.472,
+    "static_amt": 0.4484,
+    "num_stn": 0.5192,
+    "band_bw": 0.6844,
+    "space": 0.5664,
+    "stereo_w": 0.885,
+    "level": 0.65
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "glacier",
+  "seed": 2441,
+  "params": {
+    "base_hz": 171.6,
+    "drift": 0.312,
+    "shimmer": 0.39,
+    "crack_amt": 0.3276,
+    "calve_amt": 0.3744,
+    "frost_hz": 1872.0,
+    "echo_decay": 0.429,
+    "chaos_rate": 0.39,
+    "space": 0.5304,
+    "stereo_w": 0.663,
+    "level": 0.72
+  }
+}

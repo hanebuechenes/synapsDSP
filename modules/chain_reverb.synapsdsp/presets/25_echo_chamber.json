@@ -2,11 +2,13 @@
   "name": "25_echo_chamber_25",
   "seed": 15525,
   "params": {
-    "room": 0.35,
     "damp": 0.6,
+    "level": 0.8,
     "predelay_ms": 117.0,
     "width": 0.69,
     "wet": 0.71,
-    "level": 0.8
-  }
+    "room": 0.35
+  },
+  "module_id": "chain_reverb",
+  "schema_version": 1
 }

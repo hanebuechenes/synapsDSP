@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Splice Loop",
+  "module_id": "org.synapslabs.dsp.magnetband",
+  "seed": 1441,
+  "params": {
+    "tone_hz": 146.0,
+    "wow_flt": 0.52,
+    "flutter_spd": 0.42,
+    "sat_drive": 0.54,
+    "hiss_lp": 2100.0,
+    "hiss_amt": 0.18,
+    "tape_stage": 2.0,
+    "splice": 0.68,
+    "drift": 0.48,
+    "loop_fb": 0.4,
+    "loop_sp": 0.56,
+    "stereo_w": 0.52,
+    "level": 0.64
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.aether",
+  "seed": 1337,
+  "params": {
+    "aurora_hz": 174.0,
+    "whistler": 0.52,
+    "solar_wnd": 0.45,
+    "shimmer": 0.6,
+    "space": 0.7,
+    "stereo_w": 0.85,
+    "level": 0.72
+  }
+}

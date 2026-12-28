@@ -2,10 +2,12 @@
   "name": "38_tube_push_38",
   "seed": 17746,
   "params": {
-    "drive": 0.88,
     "fold": 0.83,
-    "tone_hz": 1016.0,
     "mix": 0.88,
-    "level": 0.78
-  }
+    "drive": 0.88,
+    "level": 0.78,
+    "tone_hz": 1016.0
+  },
+  "module_id": "chain_saturator",
+  "schema_version": 1
 }

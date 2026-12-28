@@ -2,11 +2,13 @@
   "name": "39_wide_space_39",
   "seed": 15763,
   "params": {
-    "room": 0.21,
     "damp": 0.22,
+    "level": 0.8,
     "predelay_ms": 23.0,
     "width": 0.31,
     "wet": 0.39,
-    "level": 0.8
-  }
+    "room": 0.21
+  },
+  "module_id": "chain_reverb",
+  "schema_version": 1
 }

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.schumann",
+  "seed": 2441,
+  "params": {
+    "schumann": 0.429,
+    "solar_kp": 0.2496,
+    "prox_rf": 0.156,
+    "voices": 7.8,
+    "drift": 0.351,
+    "stereo": 0.624,
+    "space": 0.4056,
+    "level": 0.65,
+    "seed": 610.74
+  }
+}

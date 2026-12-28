@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.kaskaden_impuls",
+  "seed": 2441,
+  "params": {
+    "feed_chaos": 0.4368,
+    "pop_pitch": 639.6,
+    "noise_burst": 0.3744,
+    "decay_rt": 0.4212,
+    "pitch_spread": 0.351,
+    "burst_lp": 975.0,
+    "echo_fb": 0.3276,
+    "space": 0.5304,
+    "stereo_w": 0.6708,
+    "level": 0.74
+  }
+}

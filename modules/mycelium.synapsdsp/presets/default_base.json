@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "mycelium",
+  "seed": 1337,
+  "params": {
+    "moisture": 0.55,
+    "toxicity": 0.35,
+    "space_3d": 0.72,
+    "spore_rm": 0.75,
+    "fm_depth": 0.52,
+    "spores": 0.52,
+    "root": 0.0,
+    "stereo_w": 0.88,
+    "orbit_3d": 0.74,
+    "wave_pulse": 0.62,
+    "level": 0.68
+  }
+}

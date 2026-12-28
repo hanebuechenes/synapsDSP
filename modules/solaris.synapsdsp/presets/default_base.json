@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "solaris",
+  "seed": 1337,
+  "params": {
+    "warp_spd": 0.42,
+    "doppler": 0.45,
+    "focus": 0.0,
+    "proxim": 0.62,
+    "corona": 0.44,
+    "storm_jup": 0.42,
+    "ring_sat": 0.52,
+    "gravity_res": 0.54,
+    "trans": 0.0,
+    "warmth": 0.72,
+    "space_3d": 0.72,
+    "stereo_w": 0.88,
+    "level": 0.68
+  }
+}

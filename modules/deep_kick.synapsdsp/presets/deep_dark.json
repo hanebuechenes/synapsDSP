@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "deep_kick",
+  "seed": 2441,
+  "params": {
+    "note": 25.74,
+    "decay": 0.4368,
+    "pitch_env": 0.4836,
+    "pitch_decay": 0.2496,
+    "punch": 0.4524,
+    "sub_weight": 0.5616,
+    "tone": 0.3276,
+    "drive": 0.2808,
+    "click": 0.2184,
+    "level": 0.85
+  }
+}

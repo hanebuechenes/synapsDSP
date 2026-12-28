@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.tibetan_bowls",
+  "seed": 1337,
+  "params": {
+    "pitch_hz": 220.0,
+    "cutoff_hz": 1800.0,
+    "reso": 0.35,
+    "mod": 0.4,
+    "decay_ms": 320.0,
+    "level": 0.8
+  }
+}

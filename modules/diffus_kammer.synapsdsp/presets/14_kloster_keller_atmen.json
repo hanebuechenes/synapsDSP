@@ -2,16 +2,18 @@
   "name": "Kloster Keller Atmen",
   "seed": 1559,
   "params": {
+    "chamber_mode": 1.0,
+    "damp_hz": 1520.0,
     "base_hz": 64.0,
     "rate": 0.15,
-    "timbre": 0.4,
-    "chamber_mode": 1.0,
-    "diffusion": 0.7,
-    "damp_hz": 1520.0,
     "feedback": 0.64,
-    "width": 0.75,
     "impulse": 0.0,
-    "space": 0.7,
-    "level": 0.74
-  }
+    "diffusion": 0.7,
+    "level": 0.74,
+    "timbre": 0.4,
+    "width": 0.75,
+    "space": 0.7
+  },
+  "module_id": "org.synapslabs.dsp.diffus_kammer",
+  "schema_version": 1
 }

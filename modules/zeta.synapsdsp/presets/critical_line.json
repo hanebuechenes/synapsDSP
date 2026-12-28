@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Critical Line",
+  "module_id": "org.synapslabs.dsp.zeta",
+  "seed": 1337,
+  "params": {
+    "base_hz": 65.0,
+    "rate": 0.32,
+    "timbre": 0.5,
+    "space": 0.72,
+    "level": 0.75,
+    "mode": 0.0,
+    "morph": 0.68,
+    "zeros_density": 0.55
+  }
+}

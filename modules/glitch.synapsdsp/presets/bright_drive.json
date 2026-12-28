@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.glitch",
+  "seed": 3557,
+  "params": {
+    "pitch": 171.1,
+    "chaos": 0.531,
+    "entangle": 0.59,
+    "glitch": 0.4484,
+    "rate": 0.4956,
+    "tone": 0.6844,
+    "fm_depth": 0.5664,
+    "slice_len": 0.6136,
+    "echo_fb": 0.4956,
+    "space": 0.5664,
+    "level": 0.72
+  }
+}

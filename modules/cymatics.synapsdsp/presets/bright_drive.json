@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "org.synapslabs.dsp.cymatics",
+  "seed": 3557,
+  "params": {
+    "pitch_hz": 259.6,
+    "cutoff_hz": 2124.0,
+    "reso": 0.413,
+    "mod": 0.472,
+    "decay_ms": 377.6,
+    "level": 0.8
+  }
+}

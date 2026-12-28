@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Deep Dark",
+  "module_id": "org.synapslabs.dsp.water_core",
+  "seed": 2441,
+  "params": {
+    "base_hz": 50.7,
+    "rate": 0.273,
+    "timbre": 0.39,
+    "space": 0.429,
+    "level": 0.75,
+    "mode": 0.0,
+    "morph": 0.351,
+    "bubble_density": 0.312
+  }
+}

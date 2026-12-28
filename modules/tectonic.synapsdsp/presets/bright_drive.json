@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Bright Drive",
+  "module_id": "tectonic",
+  "seed": 3557,
+  "params": {
+    "drift_rt": 0.531,
+    "plate_hz": 44.84,
+    "magma_bl": 0.59,
+    "scree_lp": 495.6,
+    "space": 0.7316,
+    "stereo_w": 0.885,
+    "level": 0.76
+  }
+}

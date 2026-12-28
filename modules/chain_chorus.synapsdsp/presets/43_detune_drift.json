@@ -2,11 +2,13 @@
   "name": "43_detune_drift_43",
   "seed": 20831,
   "params": {
+    "mix": 0.66,
+    "spread": 0.52,
+    "level": 0.8,
     "rate_hz": 1.05,
     "depth": 0.32,
-    "delay_ms": 26.0,
-    "spread": 0.52,
-    "mix": 0.66,
-    "level": 0.8
-  }
+    "delay_ms": 26.0
+  },
+  "module_id": "chain_chorus",
+  "schema_version": 1
 }

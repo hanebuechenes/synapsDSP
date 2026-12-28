@@ -2,11 +2,13 @@
   "name": "44_dark_repeats_44",
   "seed": 16848,
   "params": {
-    "time_ms": 281.0,
-    "feedback": 0.57,
-    "lp_hz": 3124.0,
     "pingpong": 0.69,
+    "feedback": 0.57,
+    "time_ms": 281.0,
     "wet_dry": 0.28,
+    "lp_hz": 3124.0,
     "level": 0.8
-  }
+  },
+  "module_id": "chain_delay",
+  "schema_version": 1
 }

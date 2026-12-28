@@ -2,11 +2,13 @@
   "name": "47_dub_echo_47",
   "seed": 16899,
   "params": {
-    "time_ms": 458.0,
-    "feedback": 0.19,
-    "lp_hz": 3757.0,
     "pingpong": 0.17,
+    "feedback": 0.19,
+    "time_ms": 458.0,
     "wet_dry": 0.49,
+    "lp_hz": 3757.0,
     "level": 0.8
-  }
+  },
+  "module_id": "chain_delay",
+  "schema_version": 1
 }

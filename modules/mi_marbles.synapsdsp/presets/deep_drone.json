@@ -13,5 +13,8 @@
     "gate": 1.0,
     "trig": 0.0,
     "accent": 0.25
-  }
+  },
+  "module_id": "mi_marbles",
+  "schema_version": 1,
+  "params": {}
 }

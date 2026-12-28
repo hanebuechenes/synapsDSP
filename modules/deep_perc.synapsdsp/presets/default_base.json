@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "deep_perc",
+  "seed": 1337,
+  "params": {
+    "note": 60.0,
+    "decay": 0.24,
+    "fm_amt": 0.52,
+    "reso": 0.52,
+    "freq_hz": 0.5,
+    "noise": 0.36,
+    "dub_tail": 0.32,
+    "stereo": 0.3,
+    "drive": 0.3,
+    "level": 0.85
+  }
+}

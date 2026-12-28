@@ -2,11 +2,13 @@
   "name": "35_fast_pulse_35",
   "seed": 19695,
   "params": {
-    "rate_hz": 1.98,
-    "depth": 0.35,
+    "mix": 0.8,
     "feedback": 0.42,
     "spread": 0.8,
-    "mix": 0.8,
-    "level": 0.8
-  }
+    "level": 0.8,
+    "rate_hz": 1.98,
+    "depth": 0.35
+  },
+  "module_id": "chain_phaser",
+  "schema_version": 1
 }

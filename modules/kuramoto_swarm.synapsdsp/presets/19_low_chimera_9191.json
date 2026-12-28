@@ -3,5 +3,7 @@
   "coupling": 0.13,
   "space": 0.598,
   "lfo_hz": 0.649,
-  "freq": 116.88
+  "freq": 116.88,
+  "schema_version": 1,
+  "params": {}
 }

@@ -12,5 +12,8 @@
     "dry_wet": 0.5,
     "freeze": 0.0,
     "trig": 0.0
-  }
+  },
+  "module_id": "mi_clouds",
+  "schema_version": 1,
+  "params": {}
 }

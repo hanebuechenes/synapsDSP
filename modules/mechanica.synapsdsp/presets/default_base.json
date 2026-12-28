@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Default Base",
+  "module_id": "org.synapslabs.dsp.mechanica",
+  "seed": 1337,
+  "params": {
+    "tempo": 0.48,
+    "mechanics": 0.64,
+    "percussion": 0.62,
+    "space_3d": 0.76,
+    "warmth": 0.65,
+    "stereo_w": 0.96,
+    "level": 0.8,
+    "base_hz": 220.0
+  }
+}
