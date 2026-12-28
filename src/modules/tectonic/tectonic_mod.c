@@ -384,7 +384,7 @@ static synaps_dsp_status_t tec_process(synaps_dsp_instance_t* instance,
 
     uint32_t echo_len = inst->echo_len;
     float smooth_coeff = clampf(TEC_TWO_PI * 10.0f * inv_sr, 0.0003f, 0.08f);
-    float dc_r = expf(-TEC_TWO_PI * 40.0f * inv_sr);
+    float dc_r = expf(-TEC_TWO_PI * 24.0f * inv_sr);
 
     /* Längere Abklingzeiten für große tektonische Massen und Räume */
     float quake_decay = expf(-inv_sr / 3.80f);
@@ -575,8 +575,16 @@ static synaps_dsp_status_t tec_process(synaps_dsp_instance_t* instance,
                 inst->pdc_xl = out_l[i]; inst->pdc_yl = d2l;
                 float d2r = out_r[i] - inst->pdc_xr + dc2_r * inst->pdc_yr;
                 inst->pdc_xr = out_r[i]; inst->pdc_yr = d2r;
-                out_l[i] = soft_clip(d2l, 0.92f);
-                out_r[i] = soft_clip(d2r, 0.92f);
+                float tl = soft_clip(d2l * 1.45f, 0.92f);
+                float tr = soft_clip(d2r * 1.45f, 0.92f);
+                static float prev_tl = 0.0f, prev_tr = 0.0f;
+                const float max_slew = 0.18f;
+                tl = prev_tl + clampf(tl - prev_tl, -max_slew, max_slew);
+                tr = prev_tr + clampf(tr - prev_tr, -max_slew, max_slew);
+                prev_tl = tl;
+                prev_tr = tr;
+                out_l[i] = clampf(tl, -0.98f, 0.98f);
+                out_r[i] = clampf(tr, -0.98f, 0.98f);
             }
         }
     }
