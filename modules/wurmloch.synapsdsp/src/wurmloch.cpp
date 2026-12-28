@@ -158,8 +158,8 @@ void WurmlochModule::apply_ms_sub(float& l, float& r) noexcept {
     // Psy-Tech High-Shelf / Spulen-Exciter auf den oberen Bändern
     const float exc_l = hl - apl_[kAllpassStages - 1].process(hl, 0.55f);
     const float exc_r = hr - apr_[kAllpassStages - 1].process(hr, -0.55f);
-    l = sub + (mid + side) + exc_l * 0.35f;
-    r = sub + (mid - side) + exc_r * 0.35f;
+    l = sub * 1.45f + (mid + side) * 1.15f + exc_l * 0.25f;
+    r = sub * 1.45f + (mid - side) * 1.15f + exc_r * 0.25f;
 }
 void WurmlochModule::process_block(float* l, float* r, size_t n) noexcept {
     if (!l || !r || !n) return;
@@ -181,7 +181,7 @@ void WurmlochModule::process_block(float* l, float* r, size_t n) noexcept {
         apply_smear(ol, or_, sm);
         apply_ms_sub(ol, or_);
         env_ *= dec;
-        const float g = params_.gain * (0.25f + 0.75f * env_);
+        const float g = params_.gain * (0.55f + 0.45f * env_);
         l[i] = dcl_.process(soft_clip(ol * g));
         r[i] = dcr_.process(soft_clip(or_ * g));
     }
