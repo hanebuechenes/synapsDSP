@@ -433,7 +433,7 @@ static synaps_dsp_status_t bowl_process(synaps_dsp_instance_t* instance,
         float space_n = clampf(instance->smooth[PARAM_SPACE] + 0.35f * m3, 0.0f, 1.0f);
         float level_n = clampf(instance->smooth[PARAM_LEVEL], 0.0f, 1.0f);
 
-        float strike_hz = 0.28f + 3.2f * rate_n;
+        float strike_hz = 0.05f + 0.55f * rate_n;
         instance->strike_accum_sec += (double)inv_sr;
         double period = 1.0 / (double)strike_hz;
         while (instance->strike_accum_sec >= period) {
@@ -491,9 +491,43 @@ static synaps_dsp_status_t bowl_process(synaps_dsp_instance_t* instance,
         instance->hp_l += hp_alpha * (mix_l - instance->hp_l);
         instance->hp_r += hp_alpha * (mix_r - instance->hp_r);
 
-        float gain_out = (level_n <= 0.01f) ? 0.0f : (powf(level_n, 0.72f) * 1.45f);
-        out_l[i] = soft_clip((mix_l - instance->hp_l) * gain_out, 0.96f);
-        out_r[i] = soft_clip((mix_r - instance->hp_r) * gain_out, 0.96f);
+        static float rub_ph = 0.0f;
+        static float rub_lp_l = 0.0f, rub_lp_r = 0.0f;
+        static float dc2_xl = 0.0f, dc2_yl = 0.0f, dc2_xr = 0.0f, dc2_yr = 0.0f;
+
+        rub_ph += BOWL_TWO_PI * (0.045f + 0.11f * rate_n) * inv_sr;
+        if (rub_ph > BOWL_TWO_PI) rub_ph -= BOWL_TWO_PI;
+        float rub_env = 0.55f + 0.45f * sinf(rub_ph);
+
+        float rub_in_l = instance->dly_lp_l * (0.35f + 0.45f * timb_n) * rub_env;
+        float rub_in_r = instance->dly_lp_r * (0.35f + 0.45f * timb_n) * rub_env;
+        float rub_a = clampf(BOWL_TWO_PI * (320.0f + 900.0f * timb_n) * inv_sr, 0.002f, 0.25f);
+        rub_lp_l += rub_a * (rub_in_l - rub_lp_l);
+        rub_lp_r += rub_a * (rub_in_r - rub_lp_r);
+
+        float hl = (mix_l - instance->hp_l) * 0.78f + rub_lp_l * (0.32f + 0.38f * space_n);
+        float hr = (mix_r - instance->hp_r) * 0.78f + rub_lp_r * (0.32f + 0.38f * space_n);
+
+        /* Sanfter Mid/Side-Spread für mehr Schalen-Raum ohne Überladung */
+        float width = 1.0f + 0.35f * space_n;
+        float mid = 0.5f * (hl + hr);
+        float side = 0.5f * (hl - hr) * width;
+        float sl = mid + side;
+        float sr_s = mid - side;
+
+        /* Zweiter DC-Blocker mit Denormal-Flush */
+        const float dc2_pole = 0.9992f;
+        float d2l = sl - dc2_xl + dc2_pole * dc2_yl;
+        if (fabsf(d2l) < 1e-20f) d2l = 0.0f;
+        dc2_xl = sl; dc2_yl = d2l;
+
+        float d2r = sr_s - dc2_xr + dc2_pole * dc2_yr;
+        if (fabsf(d2r) < 1e-20f) d2r = 0.0f;
+        dc2_xr = sr_s; dc2_yr = d2r;
+
+        float gain_out = (level_n <= 0.01f) ? 0.0f : (powf(level_n, 0.72f) * 1.28f);
+        out_l[i] = clampf(soft_clip(d2l * gain_out, 0.92f), -0.98f, 0.98f);
+        out_r[i] = clampf(soft_clip(d2r * gain_out, 0.92f), -0.98f, 0.98f);
     }
 
     return SYNAPS_DSP_OK;
