@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Percolate",
+  "module_id": "org.synapslabs.dsp.water_bubbles",
+  "seed": 1337,
+  "params": {
+    "base_hz": 230.0,
+    "rate": 0.24,
+    "timbre": 0.46,
+    "space": 0.76,
+    "level": 0.75,
+    "mode": 0.0,
+    "morph": 0.78,
+    "bubble_density": 0.34
+  }
+}

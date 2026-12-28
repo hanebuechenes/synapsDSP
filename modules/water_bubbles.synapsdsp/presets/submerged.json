@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Submerged",
+  "module_id": "org.synapslabs.dsp.water_bubbles",
+  "seed": 6637,
+  "params": {
+    "base_hz": 175.0,
+    "rate": 0.14,
+    "timbre": 0.32,
+    "space": 0.94,
+    "level": 0.72,
+    "mode": 5.0,
+    "morph": 0.82,
+    "bubble_density": 0.22
+  }
+}

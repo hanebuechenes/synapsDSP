@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Foam",
+  "module_id": "org.synapslabs.dsp.water_bubbles",
+  "seed": 5527,
+  "params": {
+    "base_hz": 330.0,
+    "rate": 0.36,
+    "timbre": 0.52,
+    "space": 0.82,
+    "level": 0.74,
+    "mode": 4.0,
+    "morph": 0.86,
+    "bubble_density": 0.48
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Cavitation",
+  "module_id": "org.synapslabs.dsp.water_bubbles",
+  "seed": 3319,
+  "params": {
+    "base_hz": 155.0,
+    "rate": 0.18,
+    "timbre": 0.42,
+    "space": 0.88,
+    "level": 0.76,
+    "mode": 2.0,
+    "morph": 0.76,
+    "bubble_density": 0.28
+  }
+}

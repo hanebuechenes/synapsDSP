@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Kettle",
+  "module_id": "org.synapslabs.dsp.water_bubbles",
+  "seed": 4409,
+  "params": {
+    "base_hz": 285.0,
+    "rate": 0.32,
+    "timbre": 0.56,
+    "space": 0.78,
+    "level": 0.74,
+    "mode": 3.0,
+    "morph": 0.8,
+    "bubble_density": 0.4
+  }
+}

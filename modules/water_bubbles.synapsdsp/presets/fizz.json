@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Fizz",
+  "module_id": "org.synapslabs.dsp.water_bubbles",
+  "seed": 2203,
+  "params": {
+    "base_hz": 380.0,
+    "rate": 0.42,
+    "timbre": 0.62,
+    "space": 0.68,
+    "level": 0.72,
+    "mode": 1.0,
+    "morph": 0.82,
+    "bubble_density": 0.46
+  }
+}
