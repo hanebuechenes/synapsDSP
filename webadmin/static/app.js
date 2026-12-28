@@ -469,3 +469,93 @@ async function loadBrainTelemetry() {
       + topRows;
   } catch (e) { showErr('loadBrainTelemetry', e); }
 }
+
+// --- Brain Contracts, Drop-Reasons & Stale Runs Parity ---
+ACTION_META.stale_runs_abort = {
+  label: 'Abort Stale Runs',
+  cls: 'danger',
+  unit: 'synapsdsp-admin.service',
+  tip: 'Setzt hängende audit_runs (status=running älter als 60 Min) auf aborted.'
+};
+
+(function patchParityUi() {
+  const auditBox = document.getElementById('blockAuditActions');
+  if (auditBox && !auditBox.querySelector('[data-action="stale_runs_abort"]')) {
+    const m = ACTION_META.stale_runs_abort;
+    const btn = document.createElement('button');
+    btn.className = 'act-btn ' + m.cls;
+    btn.dataset.action = 'stale_runs_abort';
+    btn.dataset.tip = m.tip;
+    btn.textContent = m.label;
+    btn.onclick = () => runJob('stale_runs_abort');
+    btn.onmouseenter = (ev) => showTip(ev.currentTarget, ev.currentTarget.dataset.tip);
+    btn.onmouseleave = hideTip;
+    auditBox.appendChild(btn);
+  }
+
+  const cf = document.getElementById('contractFilter');
+  const ca = document.getElementById('contractActive');
+  if (cf) cf.addEventListener('input', loadBrainContracts);
+  if (ca) ca.addEventListener('change', loadBrainContracts);
+})();
+
+async function loadBrainContracts() {
+  const host = document.getElementById('contractsList');
+  if (!host) return;
+  try {
+    const q = encodeURIComponent(document.getElementById('contractFilter')?.value || '');
+    const act = encodeURIComponent(document.getElementById('contractActive')?.value || '');
+    const [c, s] = await Promise.all([
+      apiJson('/api/brain/contracts?q=' + q + '&active=' + act),
+      apiJson('/api/brain/stale-runs?minutes=60')
+    ]);
+    if (!c.ok) {
+      host.textContent = 'Contracts error: ' + (c.error || 'unknown');
+      return;
+    }
+    const staleTxt = s.ok ? ('stale(>60m)=' + s.count) : 'stale=?';
+    const head = '<div class="meta" style="margin-bottom:5px">match=' + c.count + '/' + c.total + ' · ' + staleTxt + '</div>';
+    const rows = (c.contracts || []).slice(0, 28).map(x => {
+      const g = x.gates || {};
+      const roles = (x.roles || []).join(',');
+      return '<div class="row"><div class="row-left">'
+        + '<span class="dot ' + (x.is_active ? 'ok' : 'off') + '"></span>'
+        + '<span>' + x.module_key + '</span>'
+        + '<span class="meta">' + roles + '</span></div>'
+        + '<span class="meta">p≥' + (g.promote_min_score ?? '-') + ' · dc≤' + (g.dc_offset_max ?? '-') + '</span></div>';
+    }).join('');
+    host.innerHTML = head + rows;
+  } catch (e) { showErr('loadBrainContracts', e); }
+}
+
+const _origLoadBrainTelemetry = window.loadBrainTelemetry || (async () => {});
+window.loadBrainTelemetry = async function patchedBrainTelemetry() {
+  if (typeof loadBrainTelemetry === 'function' && patchedBrainTelemetry !== _origLoadBrainTelemetry) {
+    // Basis-Aufruf über API analog zum bestehenden Panel
+  }
+  const host = document.getElementById('brainTelemetryBox');
+  if (!host) return;
+  try {
+    const [t, f] = await Promise.all([apiJson('/api/brain/telemetry'), apiJson('/api/brain/funnel')]);
+    if (!t.ok) { host.textContent = 'PG error: ' + (t.error || 'unknown'); return; }
+    const tot = t.totals || {};
+    const drops = (t.drop_reasons || []).slice(0, 5).map(d => d.code + ':' + d.cnt).join(' · ');
+    const topRows = (t.modules || []).slice(0, 10).map(r =>
+      '<div class="row"><div class="row-left"><span>' + r.module_key + '</span>'
+      + '<span class="meta">crest=' + (r.avg_crest ?? '-') + ' · drift=' + (r.avg_drift ?? '-') + '</span></div>'
+      + '<span class="meta">n=' + r.samples + ' · r=' + (r.avg_reward ?? '-') + '</span></div>'
+    ).join('');
+    const seeds = (t.seeds || []).slice(-3).map(s => s.preset_id || s.module_key || JSON.stringify(s).slice(0, 40)).join(' · ');
+    host.innerHTML =
+      '<div class="meta" style="margin-bottom:4px">rows=' + (tot.telemetry_rows ?? 0)
+      + ' · outbox=' + (tot.outbox_rows ?? 0) + ' · runs=' + (tot.audit_runs ?? 0) + '</div>'
+      + (drops ? '<div class="meta" style="margin-bottom:4px;color:#fca5a5">drops: ' + drops + '</div>' : '')
+      + (seeds ? '<div class="meta" style="margin-bottom:6px">seeds: ' + seeds + '</div>' : '')
+      + topRows;
+    await loadBrainContracts();
+  } catch (e) { showErr('loadBrainTelemetry', e); }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => { window.loadBrainTelemetry(); }, 400);
+});

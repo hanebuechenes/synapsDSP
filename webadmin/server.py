@@ -53,6 +53,7 @@ ALLOWED_ACTIONS: dict[str, list[str]] = {
     "sync_so": ["bash", "scripts/sync_so_from_audio.sh"],
     "brain_dsp_audit_once": ["systemctl", "start", "--no-block", "synapsbrain-dsp-audit.service"],
     "db_checkpoint": ["psql", PG_DSN, "-c", "VACUUM (ANALYZE) dsp_audit.neuro_telemetry, dsp_audit.presets;"],
+    "stale_runs_abort": ["psql", PG_DSN, "-c", "UPDATE dsp_audit.audit_runs SET status='aborted', finished_at=COALESCE(finished_at, now()) WHERE status='running' AND started_at < now() - interval '60 minutes';"],
     "sync_brain_presets_dry": [
         PY_RUNNER, str(BRAIN_ROOT / "scripts" / "sync_brain_to_dsp_repo.py"),
         "--dsp-root", str(DSP_ROOT), "--dry-run",
@@ -362,16 +363,51 @@ def brain_funnel() -> dict[str, Any]:
         return {"ok": False, "error": str(exc), "runs": [], "gates": []}
 
 
-@app.get("/api/brain/contracts")
-def brain_contracts() -> dict[str, Any]:
+@app.get("/api/brain/stale-runs")
+def brain_stale_runs(minutes: int = Query(60, ge=1, le=10080)) -> dict[str, Any]:
     try:
         rows = _psql_json(
-            "SELECT * FROM dsp_audit.dsp_contracts LIMIT 120"
+            f"SELECT run_id, module_key, mode, status, started_at, "
+            f"round(extract(epoch from (now() - started_at)) / 60.0)::int AS age_min "
+            f"FROM dsp_audit.audit_runs "
+            f"WHERE status = 'running' AND started_at < now() - interval '{int(minutes)} minutes' "
+            f"ORDER BY started_at ASC LIMIT 100"
         )
-        return {"ok": True, "count": len(rows), "contracts": rows}
+        return {"ok": True, "minutes": minutes, "count": len(rows), "runs": rows}
     except Exception as exc:
-        return {"ok": False, "error": str(exc), "count": 0, "contracts": []}
+        return {"ok": False, "error": str(exc), "count": 0, "runs": []}
 
+
+@app.get("/api/brain/contracts")
+def brain_contracts(
+    role: str = Query(""),
+    active: str = Query(""),
+    q: str = Query(""),
+) -> dict[str, Any]:
+    try:
+        rows = _psql_json(
+            "SELECT module_key, kernel_build_tag, sample_rate_hz, channels, roles, is_active, updated_at, "
+            "contract_json->'gates' AS gates "
+            "FROM dsp_audit.dsp_contracts ORDER BY module_key ASC LIMIT 300"
+        )
+        r_low = role.strip().lower()
+        q_low = q.strip().lower()
+        filtered = []
+        for c in rows:
+            roles = [str(x).lower() for x in (c.get("roles") or [])]
+            is_act = bool(c.get("is_active"))
+            if active == "true" and not is_act:
+                continue
+            if active == "false" and is_act:
+                continue
+            if r_low and r_low not in roles:
+                continue
+            if q_low and q_low not in str(c.get("module_key", "")).lower() and q_low not in str(c.get("kernel_build_tag", "")).lower():
+                continue
+            filtered.append(c)
+        return {"ok": True, "total": len(rows), "count": len(filtered), "contracts": filtered}
+    except Exception as exc:
+        return {"ok": False, "error": str(exc), "total": 0, "count": 0, "contracts": []}
 @app.get("/api/audit/latest")
 def audit_latest() -> JSONResponse:
     for candidate in ("reports/dc_audit_16k_web.json", "reports/dc_audit_latest.json"):
@@ -607,6 +643,18 @@ def index() -> str:
         <div class="panel-bd" id="modulesList" style="flex:1.3"></div>
         <div class="panel-hd" style="border-top:1px solid var(--border)"><span>Brain Telemetry &amp; Funnel</span><span class="meta">PG</span></div>
         <div class="panel-bd" id="brainTelemetryBox" style="flex:0.9"></div>
+        <div class="panel-hd" style="border-top:1px solid var(--border)">
+          <span>Contracts &amp; Gates</span>
+          <div class="acts">
+            <select id="contractActive">
+              <option value="">alle</option>
+              <option value="true">aktiv</option>
+              <option value="false">inaktiv</option>
+            </select>
+            <input id="contractFilter" placeholder="role/mod..." style="width:105px" />
+          </div>
+        </div>
+        <div class="panel-bd" id="contractsList" style="flex:0.85"></div>
       </div>
     </div>
   </div>
