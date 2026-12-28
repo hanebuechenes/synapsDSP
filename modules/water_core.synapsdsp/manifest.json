@@ -70,8 +70,8 @@
       "name": "Base Hz",
       "group": "Core",
       "unit": "Hz",
-      "min": 36.0,
-      "max": 240.0,
+      "min": 28.0,
+      "max": 420.0,
       "default": 65.0,
       "step": 1.0,
       "curve": "log"
@@ -84,7 +84,7 @@
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.4,
+      "default": 0.35,
       "step": 0.01,
       "curve": "linear"
     },
@@ -108,7 +108,7 @@
       "unit": "",
       "min": 0.0,
       "max": 1.0,
-      "default": 0.5,
+      "default": 0.55,
       "step": 0.01,
       "curve": "linear"
     },
@@ -121,6 +121,42 @@
       "min": 0.0,
       "max": 1.0,
       "default": 0.75,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 5,
+      "id": "mode",
+      "name": "Water Mode",
+      "group": "Core",
+      "unit": "",
+      "min": 0.0,
+      "max": 5.0,
+      "default": 0.0,
+      "step": 1.0,
+      "curve": "linear"
+    },
+    {
+      "index": 6,
+      "id": "morph",
+      "name": "Stereo Morph",
+      "group": "Space",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "step": 0.01,
+      "curve": "linear"
+    },
+    {
+      "index": 7,
+      "id": "bubble_density",
+      "name": "Bubble Density",
+      "group": "Hydro",
+      "unit": "",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.4,
       "step": 0.01,
       "curve": "linear"
     }

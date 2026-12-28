@@ -8,6 +8,9 @@
     "level": 0.1811,
     "space": 0.6086,
     "timbre": 0.5377,
-    "base_hz": 147.6503
+    "base_hz": 147.6503,
+    "mode": 1.0,
+    "morph": 0.7,
+    "bubble_density": 0.85
   }
 }
