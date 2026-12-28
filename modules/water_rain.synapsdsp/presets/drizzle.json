@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Drizzle",
+  "module_id": "org.synapslabs.dsp.water_rain",
+  "seed": 1337,
+  "params": {
+    "base_hz": 110.0,
+    "rate": 0.3,
+    "timbre": 0.45,
+    "space": 0.35,
+    "level": 0.75,
+    "mode": 0.0,
+    "morph": 0.55,
+    "bubble_density": 0.4
+  }
+}

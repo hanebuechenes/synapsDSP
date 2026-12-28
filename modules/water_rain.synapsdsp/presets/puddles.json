@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Puddles",
+  "module_id": "org.synapslabs.dsp.water_rain",
+  "seed": 1337,
+  "params": {
+    "base_hz": 125.0,
+    "rate": 0.5,
+    "timbre": 0.6,
+    "space": 0.45,
+    "level": 0.75,
+    "mode": 3.0,
+    "morph": 0.8,
+    "bubble_density": 0.75
+  }
+}

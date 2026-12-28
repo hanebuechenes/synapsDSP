@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Downpour",
+  "module_id": "org.synapslabs.dsp.water_rain",
+  "seed": 1337,
+  "params": {
+    "base_hz": 140.0,
+    "rate": 0.75,
+    "timbre": 0.7,
+    "space": 0.5,
+    "level": 0.75,
+    "mode": 1.0,
+    "morph": 0.65,
+    "bubble_density": 0.9
+  }
+}
