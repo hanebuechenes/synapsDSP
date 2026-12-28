@@ -1,0 +1,1 @@
+{"module":"wurmloch","name":"Paraphon Drone","params":{"core_mix":0.55,"pitch_semi":0.0,"paraphony_spread":0.85,"topology_id":5,"topo_morph":0.70,"feedback_amt":0.50,"trig_mode":1,"seed_base":0.73,"drift_amt":0.30,"plock_depth":0.40,"phase_smear":0.75,"ms_width":1.40,"sub_mono_hz":110.0,"gain":0.82}}

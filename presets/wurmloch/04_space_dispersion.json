@@ -1,0 +1,1 @@
+{"module":"wurmloch","name":"Space Dispersion","params":{"core_mix":0.70,"pitch_semi":12.0,"paraphony_spread":0.50,"topology_id":3,"topo_morph":0.80,"feedback_amt":0.45,"trig_mode":2,"seed_base":0.91,"drift_amt":0.45,"plock_depth":0.70,"phase_smear":0.92,"ms_width":1.80,"sub_mono_hz":85.0,"gain":0.85}}
