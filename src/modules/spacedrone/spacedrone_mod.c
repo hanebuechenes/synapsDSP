@@ -35,6 +35,7 @@ typedef struct sd_inst {
 
     float params[PARAM_COUNT];
     float smooth[PARAM_COUNT];
+    float pitch_offset_st;
 
     float osc_phase[SD_OSC_COUNT];
     float osc_pace_target[SD_OSC_COUNT];
@@ -63,10 +64,13 @@ typedef struct sd_inst {
     float bass_lp_r;
     float harm_lp_l;
     float harm_lp_r;
+    float damp_l;
+    float damp_r;
 
     float swell_env;
     float gate_env;
     int last_trig_high;
+    uint32_t trig_cooldown;
 
     float* del_l;
     float* del_r;
@@ -92,8 +96,8 @@ static const synaps_dsp_param_info_t g_params[PARAM_COUNT] = {
 };
 
 static const float g_chord_offsets[4] = { 0.0f, 7.0f, -5.0f, 12.0f };
-static const float g_ratio_base[SD_OSC_COUNT] = { 1.0f, 1.0f, 1.5f, 2.0f, 0.5f, 1.002f };
-static const float g_spread_cents[SD_OSC_COUNT] = { -7.0f, 7.0f, -4.5f, 5.5f, 0.0f, 9.0f };
+static const float g_ratio_base[SD_OSC_COUNT] = { 1.0f, 1.0f, 1.5f, 2.0f, 0.5f, 1.0045f };
+static const float g_spread_cents[SD_OSC_COUNT] = { -8.5f, 6.5f, -4.5f, 5.5f, 0.0f, 12.5f };
 
 static inline float flush_denormal(float x) {
     if (!isfinite(x) || fabsf(x) < 1.0e-30f) return 0.0f;
@@ -131,6 +135,19 @@ static inline float soft_limit(float x, float ceiling) {
     float over = ax - knee;
     float span = lim - knee;
     return sign * (knee + span * (over / (over + span)));
+}
+
+static inline float delay_read_linear(const float* buf, uint32_t len, uint32_t write_idx, float delay_samples) {
+    if (!buf || len == 0u) return 0.0f;
+    float max_d = (len > 4u) ? (float)(len - 2u) : 1.0f;
+    float d = clampf(delay_samples, 1.0f, max_d);
+    uint32_t d0 = (uint32_t)d;
+    float frac = d - (float)d0;
+    uint32_t i0 = (write_idx + len - d0) % len;
+    uint32_t i1 = (i0 + len - 1u) % len;
+    float s0 = flush_denormal(buf[i0]);
+    float s1 = flush_denormal(buf[i1]);
+    return s0 + (s1 - s0) * frac;
 }
 
 static inline uint64_t splitmix64_next(uint64_t* state) {
@@ -184,6 +201,7 @@ static synaps_dsp_status_t sd_realloc_buffers(sd_inst_t* inst, double sr) {
 static void sd_reset_state(sd_inst_t* inst, uint64_t seed) {
     inst->seed = (seed != 0ULL) ? seed : SD_DEFAULT_SEED;
     inst->rng_state = inst->seed;
+    inst->pitch_offset_st = 0.0f;
 
     for (uint32_t i = 0u; i < PARAM_COUNT; ++i) {
         inst->smooth[i] = inst->params[i];
@@ -218,10 +236,13 @@ static void sd_reset_state(sd_inst_t* inst, uint64_t seed) {
     inst->bass_lp_r = 0.0f;
     inst->harm_lp_l = 0.0f;
     inst->harm_lp_r = 0.0f;
+    inst->damp_l = 0.0f;
+    inst->damp_r = 0.0f;
 
     inst->swell_env = 0.45f;
     inst->gate_env = 0.0f;
     inst->last_trig_high = 0;
+    inst->trig_cooldown = 0u;
 
     inst->dc_x_l = 0.0f;
     inst->dc_x_r = 0.0f;
@@ -330,15 +351,19 @@ static float sd_get_param(const synaps_dsp_instance_t* instance, uint32_t index)
 
 static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
                                     const synaps_dsp_process_ctx_t* ctx) {
+    if (!instance) return SYNAPS_DSP_ERR_INVALID_ARG;
+    sd_inst_t* inst = (sd_inst_t*)instance;
     if (ctx && ctx->events && ctx->num_events > 0u) {
         for (uint32_t _ev_i = 0u; _ev_i < ctx->num_events; ++_ev_i) {
             const synaps_dsp_event_t* _ev = &ctx->events[_ev_i];
             if (_ev->type == SYNAPS_DSP_EVENT_NOTE_ON && (_ev->data2 > 0 || _ev->value > 0.0f)) {
-                const float _p = (_ev->data1 > 0 && _ev->data1 < 128) ? ((float)_ev->data1 / 127.0f) : 0.5f;
-                sd_set_param(instance, 0u, _p);
+                if (_ev->data1 > 0 && _ev->data1 < 128) {
+                    inst->pitch_offset_st = clampf((float)(_ev->data1 - 60), -24.0f, 24.0f);
+                }
+                sd_trigger_pulse(inst);
             } else if (_ev->type == SYNAPS_DSP_EVENT_PITCH_CV) {
-                sd_set_param(instance, 0u, _ev->value);
-            } else if (_ev->type == SYNAPS_DSP_EVENT_CC && _ev->data1 >= 0) {
+                inst->pitch_offset_st = clampf(_ev->value * 12.0f, -24.0f, 24.0f);
+            } else if (_ev->type == SYNAPS_DSP_EVENT_CC && _ev->data1 >= 0 && (uint32_t)_ev->data1 < PARAM_COUNT) {
                 sd_set_param(instance, (uint32_t)_ev->data1, _ev->value);
             }
         }
@@ -347,7 +372,6 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
     if (!instance || !ctx || !ctx->audio_out || !ctx->audio_out[0] || !ctx->audio_out[1]) {
         return SYNAPS_DSP_ERR_INVALID_ARG;
     }
-    sd_inst_t* inst = (sd_inst_t*)instance;
     uint32_t frames = ctx->num_frames;
     if (frames == 0u) return SYNAPS_DSP_OK;
 
@@ -367,7 +391,10 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
     uint32_t max_delay = (del_len > 40u) ? (del_len - 8u) : 32u;
 
     float smooth_coeff = clampf(SD_TWO_PI * 16.0f * inv_sr, 0.0005f, 0.14f);
-    float dc_r = expf(-SD_TWO_PI * 60.0f * inv_sr);
+    float dc_r = expf(-SD_TWO_PI * 12.0f * inv_sr);
+    float dc2_r = expf(-SD_TWO_PI * 22.0f * inv_sr);
+    float damp_alpha = clampf((SD_TWO_PI * 4200.0f) / (sr + SD_TWO_PI * 4200.0f), 0.01f, 0.90f);
+    uint32_t cooldown_samples = (uint32_t)(sr * 0.25);
     float swell_decay = 1.0f - (inv_sr / 2.2f);
     float gate_decay = powf(0.997f, 48000.0f * inv_sr);
 
@@ -381,9 +408,11 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
         float cv2 = m2 ? clampf(m2[i], -1.5f, 1.5f) : 0.0f;
         float cv3 = m3 ? clampf(m3[i], -1.5f, 1.5f) : 0.0f;
 
-        int trig_high = (fabsf(cv2) > 0.85f || cv1 > 0.90f) ? 1 : 0;
+        if (inst->trig_cooldown > 0u) inst->trig_cooldown--;
+        int trig_high = (fabsf(cv2) > 0.96f && inst->trig_cooldown == 0u) ? 1 : 0;
         if (trig_high && !inst->last_trig_high) {
             sd_trigger_pulse(inst);
+            inst->trig_cooldown = cooldown_samples;
         }
         inst->last_trig_high = trig_high;
 
@@ -392,7 +421,7 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
         float sub_norm    = clampf(inst->smooth[PARAM_SUB] + cv0 * 0.15f, 0.0f, 1.0f);
         float space_norm  = clampf(inst->smooth[PARAM_SPACE] + cv3 * 0.20f, 0.0f, 1.0f);
         float sweep_norm  = clampf(inst->smooth[PARAM_SWEEP] + cv1 * 0.15f, 0.0f, 1.0f);
-        float root_semis  = roundf(clampf(inst->smooth[PARAM_ROOT] + cv0 * 6.0f, -24.0f, 24.0f));
+        float root_semis  = roundf(clampf(inst->smooth[PARAM_ROOT] + inst->pitch_offset_st + cv0 * 6.0f, -24.0f, 24.0f));
         float stereo_norm = clampf(inst->smooth[PARAM_STEREO], 0.0f, 1.0f);
         float level_norm  = clampf(inst->smooth[PARAM_LEVEL], 0.0f, 1.0f);
         if (level_norm <= 0.005f) level_norm = 0.0f;
@@ -407,6 +436,7 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
             inst->target_drift_l = clampf(inst->target_drift_l + rng_signed(inst) * 0.12f, -0.45f, 0.45f);
             inst->target_drift_r = clampf(inst->target_drift_r + rng_signed(inst) * 0.12f, -0.45f, 0.45f);
             uint32_t pick = (uint32_t)(rng01(inst) * (float)SD_OSC_COUNT) % SD_OSC_COUNT;
+            (void)pick;
             inst->osc_pace_target[pick] = clampf(1.0f + rng_signed(inst) * (0.03f + detune_norm * 0.05f), 0.92f, 1.08f);
         }
 
@@ -513,17 +543,17 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
 
         uint32_t d_samp_l = (uint32_t)clampf(del_sec_l * (float)sr, (float)min_delay, (float)max_delay);
         uint32_t d_samp_r = (uint32_t)clampf(del_sec_r * (float)sr, (float)min_delay, (float)max_delay);
-        uint32_t r_idx_l = (inst->del_idx + del_len - d_samp_l) % del_len;
-        uint32_t r_idx_r = (inst->del_idx + del_len - d_samp_r) % del_len;
 
-        float d_val_l = inst->del_l[r_idx_l];
-        float d_val_r = inst->del_r[r_idx_r];
+        float d_val_l = delay_read_linear(inst->del_l, del_len, inst->del_idx, (float)d_samp_l);
+        float d_val_r = delay_read_linear(inst->del_r, del_len, inst->del_idx, (float)d_samp_r);
+        inst->damp_l += damp_alpha * (d_val_l - inst->damp_l);
+        inst->damp_r += damp_alpha * (d_val_r - inst->damp_r);
 
-        float fb = clampf(0.14f + space_norm * 0.32f, 0.0f, 0.48f);
+        float fb = clampf(0.14f + space_norm * 0.30f, 0.0f, 0.44f);
         float wet = clampf(0.14f + space_norm * 0.36f, 0.0f, 0.52f);
 
-        float fb_l = flush_denormal(d_val_r) * fb * 0.85f;
-        float fb_r = flush_denormal(d_val_l) * fb * 0.85f;
+        float fb_l = flush_denormal(inst->damp_r) * fb * 0.80f;
+        float fb_r = flush_denormal(inst->damp_l) * fb * 0.80f;
         inst->del_l[inst->del_idx] = soft_limit(flush_denormal(inst->lp1) * 0.75f + fb_l + harm_res_r * 0.12f * space_norm, 0.90f);
         inst->del_r[inst->del_idx] = soft_limit(flush_denormal(inst->lp2) * 0.75f + fb_r + harm_res_l * 0.12f * space_norm, 0.90f);
         inst->del_idx = (inst->del_idx + 1u) % del_len;
@@ -557,7 +587,7 @@ static synaps_dsp_status_t sd_process(synaps_dsp_instance_t* instance,
         {
             float _sl = soft_limit(out_l[i], 0.88f);
             float _sr = soft_limit(out_r[i], 0.88f);
-            float dc2_r = expf(-SD_TWO_PI * 60.0f * inv_sr);
+            // dc2_r already computed per block at 22 Hz
             out_l[i] = _sl - inst->dc2_xl + dc2_r * inst->dc2_yl; inst->dc2_xl = _sl; inst->dc2_yl = out_l[i];
             out_r[i] = _sr - inst->dc2_xr + dc2_r * inst->dc2_yr; inst->dc2_xr = _sr; inst->dc2_yr = out_r[i];
         }
