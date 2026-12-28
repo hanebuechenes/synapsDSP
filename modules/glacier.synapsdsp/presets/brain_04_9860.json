@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (9860)",
+  "module_id": "glacier",
+  "seed": 213054099,
+  "params": {
+    "drift": 0.2503,
+    "level": 0.0234,
+    "space": 0.2894,
+    "base_hz": 862.3212,
+    "shimmer": 0.005,
+    "frost_hz": 5035.9866,
+    "stereo_w": 0.0491,
+    "calve_amt": 0.5184,
+    "crack_amt": 0.3988,
+    "chaos_rate": 0.5065,
+    "echo_decay": 0.1427
+  }
+}

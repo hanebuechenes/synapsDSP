@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (073b)",
+  "module_id": "org.synapslabs.dsp.dub_hat_engine",
+  "seed": 595265381,
+  "params": {
+    "mix": 0.5811,
+    "decay": 0.0631,
+    "drive": 0.1226,
+    "pitch": 0.0156
+  }
+}

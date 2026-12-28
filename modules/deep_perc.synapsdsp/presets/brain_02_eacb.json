@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (eacb)",
+  "module_id": "deep_perc",
+  "seed": 1439401960,
+  "params": {
+    "note": 119.0554,
+    "reso": 0.2656,
+    "decay": 0.0664,
+    "drive": 0.5344,
+    "level": 1.2519,
+    "noise": 0.3223,
+    "fm_amt": 0.1747,
+    "stereo": 0.4383,
+    "freq_hz": 0.0005,
+    "dub_tail": 0.1937
+  }
+}

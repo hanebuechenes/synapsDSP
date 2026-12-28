@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (0e49)",
+  "module_id": "deep_snare",
+  "seed": 1323491648,
+  "params": {
+    "snap": 0.8493,
+    "tone": 0.5467,
+    "decay": 0.5982,
+    "drive": 0.4797,
+    "level": 0.5338
+  }
+}

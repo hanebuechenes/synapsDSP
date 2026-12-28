@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (8531)",
+  "module_id": "peaks_fm_drum",
+  "seed": 1584313370,
+  "params": {
+    "gain": 0.0627,
+    "decay": 0.939,
+    "noise": 0.188,
+    "fm_amount": 0.3988,
+    "frequency": 0.5208
+  }
+}

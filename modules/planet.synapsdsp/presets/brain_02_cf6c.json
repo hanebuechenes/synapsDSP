@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (cf6c)",
+  "module_id": "planet",
+  "seed": 1530013525,
+  "params": {
+    "mod": 0.417,
+    "reso": 0.4229,
+    "level": 0.2463,
+    "decay_ms": 827.8178,
+    "pitch_hz": 1775.6612,
+    "cutoff_hz": 1657.4639
+  }
+}

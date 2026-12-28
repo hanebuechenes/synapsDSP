@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (fbce)",
+  "module_id": "org.synapslabs.dsp.chaos_lab",
+  "seed": 1140804873,
+  "params": {
+    "mod": 0.0565,
+    "reso": 0.2975,
+    "level": 0.7553,
+    "decay_ms": 583.6424,
+    "pitch_hz": 83.0192,
+    "cutoff_hz": 825.3974
+  }
+}

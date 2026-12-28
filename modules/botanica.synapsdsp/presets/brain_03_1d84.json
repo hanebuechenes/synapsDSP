@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (1d84)",
+  "module_id": "botanica",
+  "seed": 86672053,
+  "params": {
+    "level": 0.4328,
+    "growth": 0.8853,
+    "warmth": 0.259,
+    "base_hz": 366.3494,
+    "sap_flow": 0.2383,
+    "space_3d": 0.0701,
+    "stereo_w": 0.9907,
+    "micro_bio": 0.6767,
+    "cavity_res": 0.2201,
+    "pulse_rate": 0.3512,
+    "scale_mode": 2.9541,
+    "wood_modal": 0.6634,
+    "leaf_canopy": 0.8808,
+    "bio_coupling": 0.826
+  }
+}

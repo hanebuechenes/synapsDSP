@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (2442)",
+  "module_id": "org.synapslabs.dsp.mandel_orbit",
+  "seed": 234500855,
+  "params": {
+    "level": 0.995,
+    "space": 0.851,
+    "base_hz": 291.3033,
+    "c_space": 0.0948,
+    "echo_fb": 0.9201,
+    "stereo_w": 0.1992,
+    "lp_cutoff": 4580.7983,
+    "orbit_spd": 0.3492,
+    "escape_dec": 0.2179,
+    "fract_harm": 0.2057
+  }
+}

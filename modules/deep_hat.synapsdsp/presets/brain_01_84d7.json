@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (84d7)",
+  "module_id": "deep_hat",
+  "seed": 282668433,
+  "params": {
+    "hpf": 0.4689,
+    "lpf": 0.872,
+    "note": 72.339,
+    "decay": 0.434,
+    "drive": 0.9782,
+    "level": 0.6669,
+    "metal": 0.8756,
+    "noise": 0.346,
+    "inharm": 0.3097,
+    "stereo": 0.0301
+  }
+}

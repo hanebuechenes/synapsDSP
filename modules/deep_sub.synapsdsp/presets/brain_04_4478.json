@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (4478)",
+  "module_id": "deep_sub",
+  "seed": 736893057,
+  "params": {
+    "note": 0.8755,
+    "decay": 0.9616,
+    "level": 0.794,
+    "cutoff": 0.4647,
+    "warmth": 0.169
+  }
+}

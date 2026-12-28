@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (297f)",
+  "module_id": "deep_hat",
+  "seed": 535761635,
+  "params": {
+    "hpf": 0.9272,
+    "lpf": 0.2265,
+    "note": 93.0093,
+    "decay": 0.5107,
+    "drive": 0.4394,
+    "level": 0.7411,
+    "metal": 0.0084,
+    "noise": 0.8792,
+    "inharm": 0.3612,
+    "stereo": 0.8044
+  }
+}

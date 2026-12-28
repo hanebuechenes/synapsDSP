@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (b430)",
+  "module_id": "org.synapslabs.dsp.glitch",
+  "seed": 1667891057,
+  "params": {
+    "rate": 0.9172,
+    "tone": 0.2582,
+    "chaos": 0.669,
+    "level": 0.0214,
+    "pitch": 768.4711,
+    "space": 0.0093,
+    "glitch": 0.8572,
+    "echo_fb": 0.5207,
+    "entangle": 0.1456,
+    "fm_depth": 0.353,
+    "slice_len": 0.9879
+  }
+}

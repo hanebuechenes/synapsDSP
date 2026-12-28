@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (348c)",
+  "module_id": "org.synapslabs.dsp.aether",
+  "seed": 1963634497,
+  "params": {
+    "level": 0.7065,
+    "space": 0.6126,
+    "shimmer": 0.6533,
+    "stereo_w": 0.9819,
+    "whistler": 0.7891,
+    "aurora_hz": 269.4585,
+    "solar_wnd": 0.1682
+  }
+}

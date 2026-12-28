@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (b4bc)",
+  "module_id": "org.synapslabs.dsp.kaskaden_impuls",
+  "seed": 322738208,
+  "params": {
+    "level": 0.332,
+    "space": 0.4911,
+    "echo_fb": 0.4505,
+    "burst_lp": 1313.7663,
+    "decay_rt": 0.7152,
+    "stereo_w": 0.7853,
+    "pop_pitch": 1063.8848,
+    "feed_chaos": 0.3406,
+    "noise_burst": 0.858,
+    "pitch_spread": 0.8095
+  }
+}

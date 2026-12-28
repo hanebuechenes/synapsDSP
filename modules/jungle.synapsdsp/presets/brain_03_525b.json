@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (525b)",
+  "module_id": "org.synapslabs.dsp.jungle",
+  "seed": 1800774617,
+  "params": {
+    "rate": 0.0438,
+    "chirp": 0.772,
+    "level": 0.9777,
+    "space": 0.1425,
+    "echo_fb": 0.1139,
+    "humidity": 0.6852,
+    "pitch_hz": 328.8546,
+    "stereo_w": 0.6702,
+    "sweep_amt": 0.3527,
+    "ambient_lp": 1608.7163
+  }
+}

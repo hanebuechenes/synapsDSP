@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (33ee)",
+  "module_id": "org.synapslabs.dsp.minimal_perc_engine",
+  "seed": 179630605,
+  "params": {
+    "mix": 0.3346,
+    "decay": 0.2394,
+    "drive": 0.652,
+    "pitch": 0.4892
+  }
+}

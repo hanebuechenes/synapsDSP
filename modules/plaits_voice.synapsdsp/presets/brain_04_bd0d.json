@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (bd0d)",
+  "module_id": "org.synapslabs.dsp.plaits_voice",
+  "seed": 1795356338,
+  "params": {
+    "note": 26.7511,
+    "decay": 0.9819,
+    "level": 0.465,
+    "morph": 0.097,
+    "engine": 5.1878,
+    "timbre": 0.9197,
+    "harmonics": 0.3497,
+    "lpg_colour": 0.0769
+  }
+}

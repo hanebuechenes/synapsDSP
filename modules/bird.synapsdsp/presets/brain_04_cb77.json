@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (cb77)",
+  "module_id": "org.synapslabs.dsp.bird",
+  "seed": 1501028129,
+  "params": {
+    "rate": 0.9208,
+    "level": 0.2557,
+    "space": 0.877,
+    "trill": 0.5371,
+    "breath": 0.3319,
+    "dialog": 0.6455,
+    "base_hz": 75.3594,
+    "contour": 0.601,
+    "formant": 0.891,
+    "species": 3.0761,
+    "stereo_w": 0.5993,
+    "syrinx_fm": 0.9367,
+    "syrinx_nl": 0.3659
+  }
+}

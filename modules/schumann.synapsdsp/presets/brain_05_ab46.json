@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (ab46)",
+  "module_id": "org.synapslabs.dsp.schumann",
+  "seed": 2002466848,
+  "params": {
+    "seed": 8505.3935,
+    "drift": 0.9246,
+    "level": 0.3055,
+    "space": 0.5571,
+    "stereo": 0.6167,
+    "voices": 8.5812,
+    "prox_rf": 0.0105,
+    "schumann": 0.469,
+    "solar_kp": 0.5685
+  }
+}

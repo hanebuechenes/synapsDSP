@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (0b4c)",
+  "module_id": "org.synapslabs.dsp.cymatics",
+  "seed": 2091438471,
+  "params": {
+    "mod": 0.2011,
+    "reso": 0.5113,
+    "level": 0.8976,
+    "decay_ms": 1913.1454,
+    "pitch_hz": 1695.2026,
+    "cutoff_hz": 6434.5581
+  }
+}

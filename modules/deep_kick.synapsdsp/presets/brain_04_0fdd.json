@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (0fdd)",
+  "module_id": "deep_kick",
+  "seed": 73209377,
+  "params": {
+    "note": 39.1516,
+    "tone": 0.2954,
+    "click": 0.5171,
+    "decay": 0.8858,
+    "drive": 0.6405,
+    "level": 0.7621,
+    "punch": 0.6782,
+    "pitch_env": 0.8723,
+    "sub_weight": 0.9295,
+    "pitch_decay": 0.298
+  }
+}

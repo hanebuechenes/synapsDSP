@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (c140)",
+  "module_id": "org.synapslabs.dsp.leafs",
+  "seed": 1086385922,
+  "params": {
+    "level": 0.5286,
+    "spread": 0.6046,
+    "density": 0.7706,
+    "grain_ms": 58.0528,
+    "resonator": 0.7142,
+    "wind_tilt": 0.0099
+  }
+}

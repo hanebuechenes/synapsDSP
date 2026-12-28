@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (cc95)",
+  "module_id": "org.synapslabs.dsp.water_core",
+  "seed": 2140085345,
+  "params": {
+    "rate": 0.0583,
+    "level": 0.7217,
+    "space": 0.4178,
+    "timbre": 0.2805,
+    "base_hz": 137.67
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (6295)",
+  "module_id": "deep_kick",
+  "seed": 74497642,
+  "params": {
+    "note": 87.8401,
+    "tone": 0.3059,
+    "click": 0.9111,
+    "decay": 0.8764,
+    "drive": 0.2149,
+    "level": 1.4237,
+    "punch": 0.9951,
+    "pitch_env": 0.3684,
+    "sub_weight": 0.7277,
+    "pitch_decay": 0.4036
+  }
+}

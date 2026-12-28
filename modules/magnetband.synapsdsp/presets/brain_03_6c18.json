@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (6c18)",
+  "module_id": "org.synapslabs.dsp.magnetband",
+  "seed": 116080611,
+  "params": {
+    "drift": 0.0393,
+    "level": 0.8823,
+    "splice": 0.393,
+    "hiss_lp": 3208.2366,
+    "loop_fb": 0.831,
+    "loop_sp": 0.2157,
+    "tone_hz": 190.7609,
+    "wow_flt": 0.0356,
+    "hiss_amt": 0.9365,
+    "stereo_w": 0.1749,
+    "sat_drive": 0.4885,
+    "tape_stage": 1.7769,
+    "flutter_spd": 0.1767
+  }
+}

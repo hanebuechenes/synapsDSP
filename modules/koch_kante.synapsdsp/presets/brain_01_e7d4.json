@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (e7d4)",
+  "module_id": "org.synapslabs.dsp.koch_kante",
+  "seed": 725505779,
+  "params": {
+    "level": 0.0251,
+    "space": 0.385,
+    "stages": 2.9998,
+    "base_hz": 74.8153,
+    "echo_fb": 0.7958,
+    "drift_rt": 0.2029,
+    "edge_amt": 0.6805,
+    "stereo_w": 0.3498,
+    "lp_cutoff": 3019.2092,
+    "detune_amt": 0.4979
+  }
+}

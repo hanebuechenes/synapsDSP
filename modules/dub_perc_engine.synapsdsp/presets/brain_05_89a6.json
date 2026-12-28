@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (89a6)",
+  "module_id": "org.synapslabs.dsp.dub_perc_engine",
+  "seed": 441047989,
+  "params": {
+    "mix": 0.4495,
+    "decay": 0.5193,
+    "drive": 0.8134,
+    "pitch": 0.6333
+  }
+}

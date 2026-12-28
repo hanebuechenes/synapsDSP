@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (0f6c)",
+  "module_id": "daisysp_ladder_bass",
+  "seed": 367878125,
+  "params": {
+    "gain": 0.9299,
+    "param_1": 0.9828,
+    "param_2": 0.4839,
+    "param_3": 0.3888
+  }
+}

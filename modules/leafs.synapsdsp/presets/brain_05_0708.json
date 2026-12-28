@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (0708)",
+  "module_id": "org.synapslabs.dsp.leafs",
+  "seed": 892634522,
+  "params": {
+    "level": 0.3062,
+    "spread": 0.6301,
+    "density": 0.4704,
+    "grain_ms": 46.9616,
+    "resonator": 0.7515,
+    "wind_tilt": 0.5359
+  }
+}

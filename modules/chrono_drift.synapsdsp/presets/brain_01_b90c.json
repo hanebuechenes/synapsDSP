@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (b90c)",
+  "module_id": "org.synapslabs.dsp.chrono_drift",
+  "seed": 251761119,
+  "params": {
+    "mod": 0.6248,
+    "reso": 0.2083,
+    "level": 0.6559,
+    "decay_ms": 2478.1449,
+    "pitch_hz": 2323.1364,
+    "cutoff_hz": 2074.0887
+  }
+}

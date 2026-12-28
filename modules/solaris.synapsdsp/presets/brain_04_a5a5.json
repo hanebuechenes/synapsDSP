@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (a5a5)",
+  "module_id": "solaris",
+  "seed": 1422968066,
+  "params": {
+    "focus": 3.0743,
+    "level": 0.5384,
+    "trans": 6.2415,
+    "corona": 0.9079,
+    "proxim": 0.0782,
+    "warmth": 0.2174,
+    "doppler": 0.8562,
+    "ring_sat": 0.1884,
+    "space_3d": 0.1684,
+    "stereo_w": 0.4949,
+    "warp_spd": 0.0576,
+    "storm_jup": 0.7354,
+    "gravity_res": 0.2498
+  }
+}

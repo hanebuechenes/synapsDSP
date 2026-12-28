@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (cff5)",
+  "module_id": "org.synapslabs.dsp.electronic",
+  "seed": 1910057747,
+  "params": {
+    "mod": 0.0243,
+    "reso": 0.7731,
+    "level": 0.5712,
+    "decay_ms": 50.3838,
+    "pitch_hz": 523.6075,
+    "cutoff_hz": 10551.286
+  }
+}

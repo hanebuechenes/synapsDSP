@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (abc7)",
+  "module_id": "org.synapslabs.dsp.minimal_perc_engine",
+  "seed": 1650251013,
+  "params": {
+    "mix": 0.3506,
+    "decay": 0.8512,
+    "drive": 0.733,
+    "pitch": 0.2304
+  }
+}

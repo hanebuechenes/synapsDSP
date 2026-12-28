@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (4981)",
+  "module_id": "org.synapslabs.dsp.biolumineszenz",
+  "seed": 1145247966,
+  "params": {
+    "drift": 0.8352,
+    "level": 0.0699,
+    "pulse": 0.9381,
+    "space": 0.0887,
+    "glow_hz": 676.7838,
+    "shimmer": 0.9937,
+    "stereo_w": 0.5464
+  }
+}

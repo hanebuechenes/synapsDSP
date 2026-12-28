@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (5b5b)",
+  "module_id": "glacier",
+  "seed": 257837174,
+  "params": {
+    "drift": 0.8718,
+    "level": 0.8962,
+    "space": 0.5199,
+    "base_hz": 325.7055,
+    "shimmer": 0.5975,
+    "frost_hz": 4214.9702,
+    "stereo_w": 0.5489,
+    "calve_amt": 0.1672,
+    "crack_amt": 0.7017,
+    "chaos_rate": 0.5554,
+    "echo_decay": 0.9758
+  }
+}

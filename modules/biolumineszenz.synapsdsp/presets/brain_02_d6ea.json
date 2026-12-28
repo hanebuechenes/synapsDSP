@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (d6ea)",
+  "module_id": "org.synapslabs.dsp.biolumineszenz",
+  "seed": 242888599,
+  "params": {
+    "drift": 0.9959,
+    "level": 0.6956,
+    "pulse": 0.777,
+    "space": 0.2204,
+    "glow_hz": 1031.6837,
+    "shimmer": 0.8147,
+    "stereo_w": 0.3821
+  }
+}

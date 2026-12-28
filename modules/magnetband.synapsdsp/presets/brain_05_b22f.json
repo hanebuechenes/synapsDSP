@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (b22f)",
+  "module_id": "org.synapslabs.dsp.magnetband",
+  "seed": 338645757,
+  "params": {
+    "drift": 0.6453,
+    "level": 0.1765,
+    "splice": 0.3302,
+    "hiss_lp": 4182.9128,
+    "loop_fb": 0.6531,
+    "loop_sp": 0.7848,
+    "tone_hz": 122.2591,
+    "wow_flt": 0.7461,
+    "hiss_amt": 0.8382,
+    "stereo_w": 0.6642,
+    "sat_drive": 0.0196,
+    "tape_stage": 1.8585,
+    "flutter_spd": 0.5691
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (1697)",
+  "module_id": "org.synapslabs.dsp.dub_perc_engine",
+  "seed": 1836020630,
+  "params": {
+    "mix": 0.0199,
+    "decay": 0.221,
+    "drive": 0.1993,
+    "pitch": 0.8589
+  }
+}

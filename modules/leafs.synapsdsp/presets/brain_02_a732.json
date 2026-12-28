@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (a732)",
+  "module_id": "org.synapslabs.dsp.leafs",
+  "seed": 1665040222,
+  "params": {
+    "level": 0.6232,
+    "spread": 0.2469,
+    "density": 0.4338,
+    "grain_ms": 39.2359,
+    "resonator": 0.4459,
+    "wind_tilt": -0.0498
+  }
+}

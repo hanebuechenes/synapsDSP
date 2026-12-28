@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (90a4)",
+  "module_id": "mi_tides",
+  "seed": 746261590,
+  "params": {
+    "freq": 0.4726,
+    "gain": 0.6509,
+    "gate": 0.481,
+    "mode": 0.6739,
+    "trig": 0.2665,
+    "range": 0.7146,
+    "shape": 0.8425,
+    "slope": 0.1909,
+    "accent": 0.6063,
+    "smooth": 0.2464,
+    "note_midi": 9.7441
+  }
+}

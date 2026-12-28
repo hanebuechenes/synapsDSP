@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (ce4c)",
+  "module_id": "org.synapslabs.dsp.bird",
+  "seed": 374232082,
+  "params": {
+    "rate": 0.4327,
+    "level": 0.7507,
+    "space": 0.9146,
+    "trill": 0.0427,
+    "breath": 0.4982,
+    "dialog": 0.8193,
+    "base_hz": 76.9176,
+    "contour": 0.9554,
+    "formant": 0.2097,
+    "species": 1.5746,
+    "stereo_w": 0.8794,
+    "syrinx_fm": 0.4217,
+    "syrinx_nl": 0.4392
+  }
+}

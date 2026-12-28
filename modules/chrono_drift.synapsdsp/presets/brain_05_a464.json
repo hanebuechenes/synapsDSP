@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (a464)",
+  "module_id": "org.synapslabs.dsp.chrono_drift",
+  "seed": 1677760375,
+  "params": {
+    "mod": 0.1445,
+    "reso": 0.834,
+    "level": 0.9058,
+    "decay_ms": 2480.3894,
+    "pitch_hz": 3290.3356,
+    "cutoff_hz": 5288.8104
+  }
+}

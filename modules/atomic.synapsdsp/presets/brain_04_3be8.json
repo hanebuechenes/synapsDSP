@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (3be8)",
+  "module_id": "org.synapslabs.dsp.atomic",
+  "seed": 1301508529,
+  "params": {
+    "flux": 0.9265,
+    "chaos": 0.9202,
+    "decay": 0.0673,
+    "level": 0.4247,
+    "space": 0.0431,
+    "world": 1.0591,
+    "car_hz": 274.3087,
+    "fm_idx": 0.8801,
+    "stereo_w": 0.7209
+  }
+}

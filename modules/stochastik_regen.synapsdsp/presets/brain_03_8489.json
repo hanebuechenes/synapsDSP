@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (8489)",
+  "module_id": "org.synapslabs.dsp.stochastik_regen",
+  "seed": 299973375,
+  "params": {
+    "rate": 0.2843,
+    "level": 0.9662,
+    "space": 0.5535,
+    "timbre": 0.0582,
+    "base_hz": 178.0806
+  }
+}

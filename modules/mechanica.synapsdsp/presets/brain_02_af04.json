@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (af04)",
+  "module_id": "org.synapslabs.dsp.mechanica",
+  "seed": 919799571,
+  "params": {
+    "level": 0.043,
+    "tempo": 0.3789,
+    "warmth": 0.1947,
+    "base_hz": 152.1739,
+    "space_3d": 0.3566,
+    "stereo_w": 0.8447,
+    "mechanics": 0.3821,
+    "percussion": 0.7002
+  }
+}

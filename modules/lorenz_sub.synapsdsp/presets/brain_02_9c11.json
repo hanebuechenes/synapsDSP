@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (9c11)",
+  "module_id": "org.synapslabs.dsp.lorenz_sub",
+  "seed": 811175866,
+  "params": {
+    "sub": 0.3553,
+    "chaos": 0.7109,
+    "decay": 0.5069,
+    "drive": 0.4008,
+    "pitch": 0.1844,
+    "width": 0.0971,
+    "cutoff": 0.4312
+  }
+}

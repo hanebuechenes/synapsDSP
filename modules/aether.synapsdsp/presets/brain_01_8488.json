@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (8488)",
+  "module_id": "org.synapslabs.dsp.aether",
+  "seed": 1411865730,
+  "params": {
+    "level": 0.785,
+    "space": 0.4626,
+    "shimmer": 0.8545,
+    "stereo_w": 0.0711,
+    "whistler": 0.2517,
+    "aurora_hz": 332.1152,
+    "solar_wnd": 0.8738
+  }
+}

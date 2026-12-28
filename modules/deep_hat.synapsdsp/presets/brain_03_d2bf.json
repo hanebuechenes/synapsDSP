@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (d2bf)",
+  "module_id": "deep_hat",
+  "seed": 558276198,
+  "params": {
+    "hpf": 0.011,
+    "lpf": 0.6528,
+    "note": 52.284,
+    "decay": 0.5964,
+    "drive": 0.1935,
+    "level": 0.4144,
+    "metal": 0.1544,
+    "noise": 0.7794,
+    "inharm": 0.6071,
+    "stereo": 0.369
+  }
+}

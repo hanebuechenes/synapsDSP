@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (5457)",
+  "module_id": "org.synapslabs.dsp.minimal_kick_engine",
+  "seed": 2104678803,
+  "params": {
+    "mix": 0.5914,
+    "decay": 0.7211,
+    "drive": 0.7311,
+    "pitch": 0.3529
+  }
+}

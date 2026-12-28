@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (7b20)",
+  "module_id": "mycelium",
+  "seed": 1664659579,
+  "params": {
+    "root": 11.1231,
+    "level": 0.4001,
+    "spores": 0.9553,
+    "fm_depth": 0.7975,
+    "moisture": 0.4218,
+    "orbit_3d": 0.1615,
+    "space_3d": 0.5196,
+    "spore_rm": 0.3129,
+    "stereo_w": 0.2552,
+    "toxicity": 0.7049,
+    "wave_pulse": 0.4517
+  }
+}

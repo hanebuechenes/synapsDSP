@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (cec4)",
+  "module_id": "org.synapslabs.dsp.magma",
+  "seed": 101862126,
+  "params": {
+    "level": 0.2776,
+    "space": 0.5248,
+    "plasma": 0.6349,
+    "crackle": 0.14,
+    "echo_fb": 0.4998,
+    "heat_lp": 2368.376,
+    "lava_spd": 0.4485,
+    "stereo_w": 0.9557,
+    "erupt_dec": 0.0646,
+    "plasma_hz": 3539.6008,
+    "magma_zone": 1.0
+  }
+}

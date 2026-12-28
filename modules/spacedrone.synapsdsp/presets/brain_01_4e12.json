@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (4e12)",
+  "module_id": "spacedrone",
+  "seed": 14070476,
+  "params": {
+    "sub": 0.0748,
+    "root": 1.4605,
+    "drone": 0.4317,
+    "level": 0.0898,
+    "space": 0.5926,
+    "sweep": 0.6854,
+    "detune": 0.7025,
+    "stereo": 0.9392
+  }
+}

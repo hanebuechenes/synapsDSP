@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (b6b0)",
+  "module_id": "org.synapslabs.dsp.minimal_snare_engine",
+  "seed": 1830476400,
+  "params": {
+    "fm": 0.3826,
+    "tone": 0.2976,
+    "wire": 0.1262,
+    "decay": 0.141,
+    "drive": 0.7814,
+    "level": 0.0801,
+    "pitch": 0.2496,
+    "width": 0.7156
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (bf52)",
+  "module_id": "org.synapslabs.dsp.cymatics",
+  "seed": 86676775,
+  "params": {
+    "mod": 0.1191,
+    "reso": 0.776,
+    "level": 0.2074,
+    "decay_ms": 2234.1428,
+    "pitch_hz": 3300.0083,
+    "cutoff_hz": 9188.5862
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (dfed)",
+  "module_id": "org.synapslabs.dsp.quantum_radio",
+  "seed": 1445898132,
+  "params": {
+    "level": 0.0576,
+    "space": 0.4208,
+    "fading": 0.0414,
+    "tuning": 0.2377,
+    "band_bw": 0.2265,
+    "cw_rtty": 0.0475,
+    "num_stn": 0.7746,
+    "ssb_vox": 0.7836,
+    "stereo_w": 0.1562,
+    "static_amt": 0.1117
+  }
+}

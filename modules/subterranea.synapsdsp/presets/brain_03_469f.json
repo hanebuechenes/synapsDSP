@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (469f)",
+  "module_id": "org.synapslabs.dsp.subterranea",
+  "seed": 1351684782,
+  "params": {
+    "fifth": 0.0851,
+    "level": 0.3256,
+    "space": 0.5865,
+    "sub_hz": 46.642,
+    "cave_lp": 1429.4623,
+    "drip_rt": 0.0634,
+    "stereo_w": 0.2708
+  }
+}

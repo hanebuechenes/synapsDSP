@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (12d6)",
+  "module_id": "org.synapslabs.dsp.dub_perc_engine",
+  "seed": 1582865939,
+  "params": {
+    "mix": 0.3476,
+    "decay": 0.926,
+    "drive": 0.7519,
+    "pitch": 0.0856
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (cdbc)",
+  "module_id": "deep_perc",
+  "seed": 660552514,
+  "params": {
+    "note": 24.727,
+    "reso": 0.2493,
+    "decay": 0.5054,
+    "drive": 0.4697,
+    "level": 1.2055,
+    "noise": 0.5644,
+    "fm_amt": 0.1602,
+    "stereo": 0.4261,
+    "freq_hz": 0.0107,
+    "dub_tail": 0.1643
+  }
+}

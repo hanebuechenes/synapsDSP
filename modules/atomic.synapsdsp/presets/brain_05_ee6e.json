@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (ee6e)",
+  "module_id": "org.synapslabs.dsp.atomic",
+  "seed": 707334072,
+  "params": {
+    "flux": 0.087,
+    "chaos": 0.2158,
+    "decay": 0.4064,
+    "level": 0.777,
+    "space": 0.4941,
+    "world": 2.8419,
+    "car_hz": 346.1684,
+    "fm_idx": 0.4535,
+    "stereo_w": 0.1407
+  }
+}

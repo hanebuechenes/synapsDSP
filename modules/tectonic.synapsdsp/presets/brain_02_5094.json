@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (5094)",
+  "module_id": "tectonic",
+  "seed": 1136551912,
+  "params": {
+    "level": 0.2436,
+    "space": 0.5436,
+    "drift_rt": 0.7239,
+    "magma_bl": 0.3648,
+    "plate_hz": 64.9776,
+    "scree_lp": 572.2388,
+    "stereo_w": 0.4399
+  }
+}

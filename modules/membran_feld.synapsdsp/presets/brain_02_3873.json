@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (3873)",
+  "module_id": "org.synapslabs.dsp.membran_feld",
+  "seed": 223101581,
+  "params": {
+    "level": 0.9429,
+    "space": 0.625,
+    "base_hz": 341.867,
+    "damping": 0.3348,
+    "echo_fb": 0.0777,
+    "impulse": 0.9903,
+    "tension": 0.3054,
+    "bend_amt": 0.8635,
+    "stereo_w": 0.6348,
+    "lp_cutoff": 310.1662
+  }
+}

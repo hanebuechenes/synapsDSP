@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (95d7)",
+  "module_id": "org.synapslabs.dsp.water_core",
+  "seed": 184152000,
+  "params": {
+    "rate": 0.9295,
+    "level": 0.1811,
+    "space": 0.6086,
+    "timbre": 0.5377,
+    "base_hz": 147.6503
+  }
+}

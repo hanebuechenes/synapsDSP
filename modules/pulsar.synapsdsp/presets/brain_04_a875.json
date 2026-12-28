@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (a875)",
+  "module_id": "org.synapslabs.dsp.pulsar",
+  "seed": 1748490547,
+  "params": {
+    "level": 0.3688,
+    "space": 0.5353,
+    "sub_hz": 64.5443,
+    "spin_rt": 0.1187,
+    "stereo_w": 0.2868,
+    "beam_tone": 2006.4177,
+    "sweep_amt": 0.3846
+  }
+}

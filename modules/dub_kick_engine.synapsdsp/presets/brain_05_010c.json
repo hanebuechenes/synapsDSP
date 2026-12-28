@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (010c)",
+  "module_id": "org.synapslabs.dsp.dub_kick_engine",
+  "seed": 1186311748,
+  "params": {
+    "dub": 0.196,
+    "sub": 0.6582,
+    "chord": 0.283,
+    "click": 0.4027,
+    "decay": 0.3546,
+    "drive": 0.2803,
+    "pitch": 0.2903,
+    "sweep": 0.7526
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (a85d)",
+  "module_id": "org.synapslabs.dsp.water_core",
+  "seed": 37604574,
+  "params": {
+    "rate": 0.2161,
+    "level": 0.8351,
+    "space": 0.2841,
+    "timbre": 0.1483,
+    "base_hz": 83.1217
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (401e)",
+  "module_id": "mi_plaits",
+  "seed": 1600022004,
+  "params": {
+    "gain": 0.2848,
+    "gate": 0.6647,
+    "trig": 0.519,
+    "decay": 0.0847,
+    "morph": 0.5818,
+    "pitch": 0.1645,
+    "accent": 0.1856,
+    "engine": 0.451,
+    "timbre": 0.4082,
+    "harmonics": 0.0185,
+    "note_midi": 56.5011
+  }
+}

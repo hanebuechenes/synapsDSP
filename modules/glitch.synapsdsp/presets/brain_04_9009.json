@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (9009)",
+  "module_id": "org.synapslabs.dsp.glitch",
+  "seed": 2070403122,
+  "params": {
+    "rate": 0.4375,
+    "tone": 0.7525,
+    "chaos": 0.089,
+    "level": 0.2511,
+    "pitch": 271.2279,
+    "space": 0.5052,
+    "glitch": 0.3479,
+    "echo_fb": 0.6473,
+    "entangle": 0.1255,
+    "fm_depth": 0.8625,
+    "slice_len": 0.3544
+  }
+}

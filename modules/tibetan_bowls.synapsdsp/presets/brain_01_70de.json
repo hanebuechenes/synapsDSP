@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (70de)",
+  "module_id": "org.synapslabs.dsp.tibetan_bowls",
+  "seed": 239243734,
+  "params": {
+    "mod": 0.1369,
+    "reso": 0.8321,
+    "level": 0.8959,
+    "decay_ms": 1241.0267,
+    "pitch_hz": 3295.368,
+    "cutoff_hz": 6033.4967
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (dae4)",
+  "module_id": "org.synapslabs.dsp.planetensynth",
+  "seed": 1205458381,
+  "params": {
+    "rate": 0.8826,
+    "level": 0.0822,
+    "space": 0.0818,
+    "timbre": 0.2546,
+    "base_hz": 198.2486
+  }
+}

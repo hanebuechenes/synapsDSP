@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (3cf4)",
+  "module_id": "org.synapslabs.dsp.dub_kick_engine",
+  "seed": 1394104864,
+  "params": {
+    "dub": 0.3223,
+    "sub": 0.8519,
+    "chord": 0.5632,
+    "click": 0.0323,
+    "decay": 0.9803,
+    "drive": 0.8725,
+    "pitch": 0.0669,
+    "sweep": 0.2308
+  }
+}

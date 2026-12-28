@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (5bce)",
+  "module_id": "tectonic",
+  "seed": 882559252,
+  "params": {
+    "level": 0.2411,
+    "space": 0.5067,
+    "drift_rt": 0.4365,
+    "magma_bl": 0.075,
+    "plate_hz": 71.0098,
+    "scree_lp": 1318.6304,
+    "stereo_w": 0.7368
+  }
+}

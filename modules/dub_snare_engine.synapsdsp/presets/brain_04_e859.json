@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (e859)",
+  "module_id": "org.synapslabs.dsp.dub_snare_engine",
+  "seed": 58671063,
+  "params": {
+    "mix": 0.4648,
+    "decay": 0.0684,
+    "drive": 0.2123,
+    "pitch": 0.0043
+  }
+}

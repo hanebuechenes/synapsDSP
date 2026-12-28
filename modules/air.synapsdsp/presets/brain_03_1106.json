@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (1106)",
+  "module_id": "org.synapslabs.dsp.air",
+  "seed": 415171085,
+  "params": {
+    "reso": 0.2731,
+    "level": 0.7948,
+    "space": 0.8497,
+    "tone_hz": 2000.8246,
+    "gust_amt": 0.1711,
+    "stereo_w": 0.0405,
+    "wind_spd": 0.9041
+  }
+}

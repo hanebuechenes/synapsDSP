@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (9a10)",
+  "module_id": "org.synapslabs.dsp.mandel_orbit",
+  "seed": 1699622851,
+  "params": {
+    "level": 0.8952,
+    "space": 0.0842,
+    "base_hz": 356.4531,
+    "c_space": 0.6615,
+    "echo_fb": 0.7016,
+    "stereo_w": 0.4952,
+    "lp_cutoff": 1541.3758,
+    "orbit_spd": 0.6096,
+    "escape_dec": 0.0754,
+    "fract_harm": 0.272
+  }
+}

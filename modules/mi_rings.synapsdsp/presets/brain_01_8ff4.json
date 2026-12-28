@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (8ff4)",
+  "module_id": "mi_rings",
+  "seed": 477548563,
+  "params": {
+    "gain": 0.5959,
+    "gate": 0.9726,
+    "trig": 0.2939,
+    "pitch": 0.1282,
+    "accent": 0.2841,
+    "damping": 0.7071,
+    "position": 0.8957,
+    "note_midi": 49.8036,
+    "polyphony": 0.5254,
+    "structure": 0.7821,
+    "brightness": 0.3714
+  }
+}

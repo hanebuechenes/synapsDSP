@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (85ce)",
+  "module_id": "org.synapslabs.dsp.dub_snare_engine",
+  "seed": 1300812399,
+  "params": {
+    "mix": 0.0076,
+    "decay": 0.8261,
+    "drive": 0.838,
+    "pitch": 0.0263
+  }
+}

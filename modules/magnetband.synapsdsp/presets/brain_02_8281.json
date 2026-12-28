@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (8281)",
+  "module_id": "org.synapslabs.dsp.magnetband",
+  "seed": 1174734810,
+  "params": {
+    "drift": 0.3624,
+    "level": 0.7411,
+    "splice": 0.5384,
+    "hiss_lp": 2694.1765,
+    "loop_fb": 0.9082,
+    "loop_sp": 0.6909,
+    "tone_hz": 73.8166,
+    "wow_flt": 0.7563,
+    "hiss_amt": 0.095,
+    "stereo_w": 0.2422,
+    "sat_drive": 0.226,
+    "tape_stage": 0.1909,
+    "flutter_spd": 0.1442
+  }
+}

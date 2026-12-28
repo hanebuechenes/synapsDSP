@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (d24b)",
+  "module_id": "spacedrone",
+  "seed": 439462201,
+  "params": {
+    "sub": 0.2694,
+    "root": 6.1679,
+    "drone": 0.0009,
+    "level": 0.9369,
+    "space": 0.5341,
+    "sweep": 0.0348,
+    "detune": 0.1897,
+    "stereo": 0.4446
+  }
+}

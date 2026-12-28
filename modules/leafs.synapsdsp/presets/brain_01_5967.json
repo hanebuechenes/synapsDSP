@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (5967)",
+  "module_id": "org.synapslabs.dsp.leafs",
+  "seed": 1249350622,
+  "params": {
+    "level": 0.173,
+    "spread": 0.4411,
+    "density": 0.388,
+    "grain_ms": 64.1434,
+    "resonator": 0.2366,
+    "wind_tilt": 0.7148
+  }
+}

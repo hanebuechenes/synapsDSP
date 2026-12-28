@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (0047)",
+  "module_id": "mi_plaits",
+  "seed": 576351511,
+  "params": {
+    "gain": 0.3408,
+    "gate": 0.5136,
+    "trig": 0.1321,
+    "decay": 0.9718,
+    "morph": 0.6229,
+    "pitch": 0.3321,
+    "accent": 0.9707,
+    "engine": 0.7212,
+    "timbre": 0.9573,
+    "harmonics": 0.0501,
+    "note_midi": 87.0735
+  }
+}

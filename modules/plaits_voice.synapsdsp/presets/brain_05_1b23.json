@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (1b23)",
+  "module_id": "org.synapslabs.dsp.plaits_voice",
+  "seed": 1970222911,
+  "params": {
+    "note": 32.0115,
+    "decay": 0.9376,
+    "level": 0.5992,
+    "morph": 0.2175,
+    "engine": 14.097,
+    "timbre": 0.5054,
+    "harmonics": 0.2465,
+    "lpg_colour": 0.2397
+  }
+}

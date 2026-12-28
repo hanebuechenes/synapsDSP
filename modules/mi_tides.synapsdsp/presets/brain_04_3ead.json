@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (3ead)",
+  "module_id": "mi_tides",
+  "seed": 1337706700,
+  "params": {
+    "freq": 0.6646,
+    "gain": 0.2318,
+    "gate": 0.1733,
+    "mode": 0.4869,
+    "trig": 0.5573,
+    "range": 0.3818,
+    "shape": 0.8025,
+    "slope": 0.5421,
+    "accent": 0.0353,
+    "smooth": 0.612,
+    "note_midi": 85.7313
+  }
+}

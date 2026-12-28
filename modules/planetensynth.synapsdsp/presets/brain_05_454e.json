@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (454e)",
+  "module_id": "org.synapslabs.dsp.planetensynth",
+  "seed": 1477947805,
+  "params": {
+    "rate": 0.3423,
+    "level": 0.9507,
+    "space": 0.2665,
+    "timbre": 0.1291,
+    "base_hz": 208.4759
+  }
+}

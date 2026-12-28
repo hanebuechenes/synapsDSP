@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (e3c4)",
+  "module_id": "org.synapslabs.dsp.dub_hat_engine",
+  "seed": 983482491,
+  "params": {
+    "mix": 0.4349,
+    "decay": 0.5907,
+    "drive": 0.1621,
+    "pitch": 0.6134
+  }
+}

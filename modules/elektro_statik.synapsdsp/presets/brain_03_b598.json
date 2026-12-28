@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (b598)",
+  "module_id": "org.synapslabs.dsp.elektro_statik",
+  "seed": 1853323525,
+  "params": {
+    "rate": 0.5617,
+    "level": 0.6709,
+    "space": 0.7997,
+    "timbre": 0.5549,
+    "base_hz": 37.0376
+  }
+}

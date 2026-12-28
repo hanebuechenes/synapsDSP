@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (c04c)",
+  "module_id": "org.synapslabs.dsp.chaos_lab",
+  "seed": 1829310295,
+  "params": {
+    "mod": 0.9989,
+    "reso": 0.8267,
+    "level": 0.875,
+    "decay_ms": 495.4711,
+    "pitch_hz": 2339.5839,
+    "cutoff_hz": 3952.0831
+  }
+}

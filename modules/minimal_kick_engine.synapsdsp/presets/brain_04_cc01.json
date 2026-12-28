@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (cc01)",
+  "module_id": "org.synapslabs.dsp.minimal_kick_engine",
+  "seed": 150078532,
+  "params": {
+    "mix": 0.0826,
+    "decay": 0.4572,
+    "drive": 0.3233,
+    "pitch": 0.0637
+  }
+}

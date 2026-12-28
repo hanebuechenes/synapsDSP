@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (b4a9)",
+  "module_id": "planet",
+  "seed": 1175698551,
+  "params": {
+    "mod": 0.1515,
+    "reso": 0.3535,
+    "level": 0.5077,
+    "decay_ms": 498.0551,
+    "pitch_hz": 631.6578,
+    "cutoff_hz": 7587.0622
+  }
+}

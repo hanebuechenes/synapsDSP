@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (0cba)",
+  "module_id": "deep_kick",
+  "seed": 792860527,
+  "params": {
+    "note": 25.7712,
+    "tone": 0.6427,
+    "click": 0.1895,
+    "decay": 0.5173,
+    "drive": 0.9118,
+    "level": 1.0811,
+    "punch": 0.5721,
+    "pitch_env": 0.5488,
+    "sub_weight": 0.3344,
+    "pitch_decay": 0.59
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (2e15)",
+  "module_id": "org.synapslabs.dsp.biorhythm",
+  "seed": 1380582965,
+  "params": {
+    "level": 0.7232,
+    "space": 0.3288,
+    "world": 1.1247,
+    "base_hz": 60.0021,
+    "feedback": 0.3355,
+    "pulse_rt": 0.4493,
+    "stereo_w": 0.4008,
+    "breath_rt": 0.1382,
+    "cell_fuse": 0.562,
+    "drift_mix": 0.0207,
+    "sub_depth": 0.1023,
+    "chamber_lp": 1423.6507,
+    "chorus_mix": 0.0874,
+    "fluid_flow": 0.2929
+  }
+}

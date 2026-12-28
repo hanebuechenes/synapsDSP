@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (8089)",
+  "module_id": "org.synapslabs.dsp.lorenz_rauschen",
+  "seed": 1242448882,
+  "params": {
+    "level": 0.5958,
+    "space": 0.3348,
+    "echo_fb": 0.1945,
+    "stereo_w": 0.735,
+    "chaos_spd": 0.1723,
+    "filter_hz": 1386.0205,
+    "noise_amt": 0.6398,
+    "rho_drift": 0.306,
+    "sigma_amt": 0.2887,
+    "kick_decay": 0.362
+  }
+}

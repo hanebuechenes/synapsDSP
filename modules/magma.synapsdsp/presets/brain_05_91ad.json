@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (91ad)",
+  "module_id": "org.synapslabs.dsp.magma",
+  "seed": 745013876,
+  "params": {
+    "level": 0.5857,
+    "space": 0.935,
+    "plasma": 0.2917,
+    "crackle": 0.9112,
+    "echo_fb": 0.3777,
+    "heat_lp": 2685.8464,
+    "lava_spd": 0.3655,
+    "stereo_w": 0.0377,
+    "erupt_dec": 0.5223,
+    "plasma_hz": 2329.1678,
+    "magma_zone": 1.0
+  }
+}

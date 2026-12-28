@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (01f9)",
+  "module_id": "org.synapslabs.dsp.biolumineszenz",
+  "seed": 922457199,
+  "params": {
+    "drift": 0.4633,
+    "level": 0.2258,
+    "pulse": 0.976,
+    "space": 0.9133,
+    "glow_hz": 617.1364,
+    "shimmer": 0.1856,
+    "stereo_w": 0.9897
+  }
+}

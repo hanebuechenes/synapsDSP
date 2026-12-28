@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (a681)",
+  "module_id": "org.synapslabs.dsp.mandel_orbit",
+  "seed": 935725722,
+  "params": {
+    "level": 0.4502,
+    "space": 0.1151,
+    "base_hz": 175.71,
+    "c_space": 0.8115,
+    "echo_fb": 0.5026,
+    "stereo_w": 0.0049,
+    "lp_cutoff": 1214.2299,
+    "orbit_spd": 0.1228,
+    "escape_dec": 0.7044,
+    "fract_harm": 0.2226
+  }
+}

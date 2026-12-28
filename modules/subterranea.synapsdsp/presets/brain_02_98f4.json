@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (98f4)",
+  "module_id": "org.synapslabs.dsp.subterranea",
+  "seed": 832919494,
+  "params": {
+    "fifth": 0.2285,
+    "level": 0.2253,
+    "space": 0.2968,
+    "sub_hz": 41.2972,
+    "cave_lp": 1340.2186,
+    "drip_rt": 0.0546,
+    "stereo_w": 0.715
+  }
+}

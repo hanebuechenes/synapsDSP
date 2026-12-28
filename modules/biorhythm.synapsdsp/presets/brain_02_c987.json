@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (c987)",
+  "module_id": "org.synapslabs.dsp.biorhythm",
+  "seed": 1340309682,
+  "params": {
+    "level": 0.5169,
+    "space": 0.9614,
+    "world": 1.4847,
+    "base_hz": 139.5227,
+    "feedback": 0.8337,
+    "pulse_rt": 0.6886,
+    "stereo_w": 0.3561,
+    "breath_rt": 0.5701,
+    "cell_fuse": 0.092,
+    "drift_mix": 0.4182,
+    "sub_depth": 0.2236,
+    "chamber_lp": 2045.5479,
+    "chorus_mix": 0.5568,
+    "fluid_flow": 0.9826
+  }
+}

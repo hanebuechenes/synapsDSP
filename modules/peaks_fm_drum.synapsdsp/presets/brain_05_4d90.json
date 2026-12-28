@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (4d90)",
+  "module_id": "peaks_fm_drum",
+  "seed": 2032803963,
+  "params": {
+    "gain": 0.9075,
+    "decay": 0.0695,
+    "noise": 0.8481,
+    "fm_amount": 0.066,
+    "frequency": 0.1405
+  }
+}

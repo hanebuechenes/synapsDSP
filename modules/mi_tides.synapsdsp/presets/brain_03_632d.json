@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (632d)",
+  "module_id": "mi_tides",
+  "seed": 1653126041,
+  "params": {
+    "freq": 0.289,
+    "gain": 0.2008,
+    "gate": 0.3526,
+    "mode": 0.5956,
+    "trig": 0.947,
+    "range": 0.6308,
+    "shape": 0.1235,
+    "slope": 0.626,
+    "accent": 0.5383,
+    "smooth": 0.1938,
+    "note_midi": 52.9404
+  }
+}

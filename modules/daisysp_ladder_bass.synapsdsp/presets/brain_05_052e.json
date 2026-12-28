@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (052e)",
+  "module_id": "daisysp_ladder_bass",
+  "seed": 570970338,
+  "params": {
+    "gain": 0.1723,
+    "param_1": 0.3927,
+    "param_2": 0.5407,
+    "param_3": 0.3663
+  }
+}

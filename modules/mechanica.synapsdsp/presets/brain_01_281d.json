@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (281d)",
+  "module_id": "org.synapslabs.dsp.mechanica",
+  "seed": 1403459254,
+  "params": {
+    "level": 0.2107,
+    "tempo": 0.3961,
+    "warmth": 0.6465,
+    "base_hz": 212.6607,
+    "space_3d": 0.7714,
+    "stereo_w": 0.3217,
+    "mechanics": 0.0511,
+    "percussion": 0.2766
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (b76b)",
+  "module_id": "org.synapslabs.dsp.schumann",
+  "seed": 777315972,
+  "params": {
+    "seed": 7210.8313,
+    "drift": 0.3737,
+    "level": 0.595,
+    "space": 0.6106,
+    "stereo": 0.7729,
+    "voices": 8.1485,
+    "prox_rf": 0.5673,
+    "schumann": 0.6582,
+    "solar_kp": 0.8495
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (e989)",
+  "module_id": "org.synapslabs.dsp.spektral_streuung",
+  "seed": 1582851641,
+  "params": {
+    "level": 0.1987,
+    "res_q": 0.0133,
+    "space": 0.4662,
+    "stereo_w": 0.8254,
+    "center_hz": 2210.8112,
+    "chaos_mod": 0.5601,
+    "spread_rt": 0.3593
+  }
+}

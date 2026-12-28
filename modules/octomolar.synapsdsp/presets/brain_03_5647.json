@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (5647)",
+  "module_id": "org.synapslabs.dsp.octomolar",
+  "seed": 620683313,
+  "params": {
+    "decay": 1.4319,
+    "level": 0.6446,
+    "cutoff": 0.4435,
+    "detune": 0.811,
+    "sub_mix": 0.6916,
+    "chord_semis": 61.2226
+  }
+}

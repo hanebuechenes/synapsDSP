@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (fc4b)",
+  "module_id": "org.synapslabs.dsp.biorhythm",
+  "seed": 1021711907,
+  "params": {
+    "level": 0.8874,
+    "space": 0.5671,
+    "world": 0.9348,
+    "base_hz": 82.836,
+    "feedback": 0.6866,
+    "pulse_rt": 0.2546,
+    "stereo_w": 0.4505,
+    "breath_rt": 0.9678,
+    "cell_fuse": 0.317,
+    "drift_mix": 0.777,
+    "sub_depth": 0.2658,
+    "chamber_lp": 2034.2407,
+    "chorus_mix": 0.7268,
+    "fluid_flow": 0.7089
+  }
+}

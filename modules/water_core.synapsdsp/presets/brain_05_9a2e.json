@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (9a2e)",
+  "module_id": "org.synapslabs.dsp.water_core",
+  "seed": 1285551162,
+  "params": {
+    "rate": 0.4311,
+    "level": 0.687,
+    "space": 0.4736,
+    "timbre": 0.2206,
+    "base_hz": 135.8748
+  }
+}

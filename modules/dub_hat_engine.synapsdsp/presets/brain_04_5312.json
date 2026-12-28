@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (5312)",
+  "module_id": "org.synapslabs.dsp.dub_hat_engine",
+  "seed": 694702779,
+  "params": {
+    "mix": 0.8005,
+    "decay": 0.6244,
+    "drive": 0.1366,
+    "pitch": 0.0417
+  }
+}

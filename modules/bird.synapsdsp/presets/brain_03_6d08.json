@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (6d08)",
+  "module_id": "org.synapslabs.dsp.bird",
+  "seed": 282335715,
+  "params": {
+    "rate": 0.0907,
+    "level": 0.5777,
+    "space": 0.257,
+    "trill": 0.2745,
+    "breath": 0.596,
+    "dialog": 0.2082,
+    "base_hz": 89.6645,
+    "contour": 0.7672,
+    "formant": 0.226,
+    "species": 6.8153,
+    "stereo_w": 0.6043,
+    "syrinx_fm": 0.9496,
+    "syrinx_nl": 0.7103
+  }
+}

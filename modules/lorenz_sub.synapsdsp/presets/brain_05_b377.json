@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (b377)",
+  "module_id": "org.synapslabs.dsp.lorenz_sub",
+  "seed": 1225079877,
+  "params": {
+    "sub": 0.465,
+    "chaos": 0.4071,
+    "decay": 0.6862,
+    "drive": 0.0889,
+    "pitch": 0.3071,
+    "width": 0.5086,
+    "cutoff": 0.7684
+  }
+}

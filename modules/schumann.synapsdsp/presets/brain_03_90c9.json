@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (90c9)",
+  "module_id": "org.synapslabs.dsp.schumann",
+  "seed": 1997670337,
+  "params": {
+    "seed": 6522.4189,
+    "drift": 0.3225,
+    "level": 0.5032,
+    "space": 0.0373,
+    "stereo": 0.3536,
+    "voices": 14.5546,
+    "prox_rf": 0.4322,
+    "schumann": 0.5884,
+    "solar_kp": 0.2197
+  }
+}

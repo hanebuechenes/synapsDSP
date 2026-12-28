@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (7584)",
+  "module_id": "deep_kick",
+  "seed": 1749469601,
+  "params": {
+    "note": 49.9219,
+    "tone": 0.2042,
+    "click": 0.903,
+    "decay": 0.9616,
+    "drive": 0.7554,
+    "level": 0.3202,
+    "punch": 0.925,
+    "pitch_env": 0.8259,
+    "sub_weight": 0.3573,
+    "pitch_decay": 0.3602
+  }
+}

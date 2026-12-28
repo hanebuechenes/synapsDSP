@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (86e4)",
+  "module_id": "deep_snare",
+  "seed": 1657435006,
+  "params": {
+    "snap": 0.3924,
+    "tone": 0.9009,
+    "decay": 0.9012,
+    "drive": 0.3168,
+    "level": 0.7739
+  }
+}

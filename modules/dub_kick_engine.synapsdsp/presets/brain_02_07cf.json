@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (07cf)",
+  "module_id": "org.synapslabs.dsp.dub_kick_engine",
+  "seed": 249740813,
+  "params": {
+    "dub": 0.3719,
+    "sub": 0.8785,
+    "chord": 0.705,
+    "click": 0.4242,
+    "decay": 0.1432,
+    "drive": 0.2564,
+    "pitch": 0.4562,
+    "sweep": 0.3899
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (ec30)",
+  "module_id": "org.synapslabs.dsp.zeta",
+  "seed": 1388718466,
+  "params": {
+    "rate": 0.3676,
+    "level": 0.5771,
+    "space": 0.2991,
+    "timbre": 0.2371,
+    "base_hz": 103.1489
+  }
+}

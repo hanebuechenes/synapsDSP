@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (5472)",
+  "module_id": "org.synapslabs.dsp.bubbles",
+  "seed": 1426689454,
+  "params": {
+    "wet": 0.3479,
+    "level": 0.4908,
+    "jitter": 0.436,
+    "rate_hz": 4.0757,
+    "chirp_oct": 2.4781,
+    "viscosity": 0.7746
+  }
+}

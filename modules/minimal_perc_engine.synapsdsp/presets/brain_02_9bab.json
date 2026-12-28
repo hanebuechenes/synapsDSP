@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (9bab)",
+  "module_id": "org.synapslabs.dsp.minimal_perc_engine",
+  "seed": 1406040069,
+  "params": {
+    "mix": 0.0741,
+    "decay": 0.0059,
+    "drive": 0.3621,
+    "pitch": 0.4687
+  }
+}

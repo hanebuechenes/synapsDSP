@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (983d)",
+  "module_id": "org.synapslabs.dsp.glitch",
+  "seed": 1513405957,
+  "params": {
+    "rate": 0.4203,
+    "tone": 0.1435,
+    "chaos": 0.6913,
+    "level": 0.0115,
+    "pitch": 195.2511,
+    "space": 0.0824,
+    "glitch": 0.9709,
+    "echo_fb": 0.8597,
+    "entangle": 0.7967,
+    "fm_depth": 0.2233,
+    "slice_len": 0.3322
+  }
+}

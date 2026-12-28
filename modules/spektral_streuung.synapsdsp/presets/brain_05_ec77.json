@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (ec77)",
+  "module_id": "org.synapslabs.dsp.spektral_streuung",
+  "seed": 1812625520,
+  "params": {
+    "level": 0.8969,
+    "res_q": 0.9192,
+    "space": 0.0376,
+    "stereo_w": 0.0865,
+    "center_hz": 569.6144,
+    "chaos_mod": 0.9879,
+    "spread_rt": 0.4027
+  }
+}

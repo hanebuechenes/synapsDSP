@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (a0df)",
+  "module_id": "mi_tides",
+  "seed": 922325489,
+  "params": {
+    "freq": 0.8158,
+    "gain": 0.3075,
+    "gate": 0.1977,
+    "mode": 0.4737,
+    "trig": 0.8048,
+    "range": 0.2065,
+    "shape": 0.8469,
+    "slope": 0.6503,
+    "accent": 0.2369,
+    "smooth": 0.4643,
+    "note_midi": 29.6227
+  }
+}

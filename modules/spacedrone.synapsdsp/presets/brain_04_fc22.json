@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (fc22)",
+  "module_id": "spacedrone",
+  "seed": 1223692466,
+  "params": {
+    "sub": 0.8838,
+    "root": 18.083,
+    "drone": 0.7006,
+    "level": 0.3821,
+    "space": 0.2358,
+    "sweep": 0.0689,
+    "detune": 0.4551,
+    "stereo": 0.9985
+  }
+}

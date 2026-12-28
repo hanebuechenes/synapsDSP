@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (dfbf)",
+  "module_id": "org.synapslabs.dsp.air",
+  "seed": 391471666,
+  "params": {
+    "reso": 0.9333,
+    "level": 0.5217,
+    "space": 0.1603,
+    "tone_hz": 1474.3745,
+    "gust_amt": 0.1195,
+    "stereo_w": 0.2784,
+    "wind_spd": 0.8974
+  }
+}

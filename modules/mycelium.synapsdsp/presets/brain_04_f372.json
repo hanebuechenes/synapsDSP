@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (f372)",
+  "module_id": "mycelium",
+  "seed": 585372211,
+  "params": {
+    "root": -8.2132,
+    "level": 0.284,
+    "spores": 0.99,
+    "fm_depth": 0.3961,
+    "moisture": 0.1638,
+    "orbit_3d": 0.1883,
+    "space_3d": 0.1646,
+    "spore_rm": 0.8111,
+    "stereo_w": 0.3733,
+    "toxicity": 0.3727,
+    "wave_pulse": 0.0976
+  }
+}

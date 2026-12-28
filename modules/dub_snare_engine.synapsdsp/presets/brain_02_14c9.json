@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (14c9)",
+  "module_id": "org.synapslabs.dsp.dub_snare_engine",
+  "seed": 1950068030,
+  "params": {
+    "mix": 0.1782,
+    "decay": 0.1704,
+    "drive": 0.3091,
+    "pitch": 0.9265
+  }
+}

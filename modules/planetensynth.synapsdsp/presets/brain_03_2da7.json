@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (2da7)",
+  "module_id": "org.synapslabs.dsp.planetensynth",
+  "seed": 495949865,
+  "params": {
+    "rate": 0.6614,
+    "level": 0.3064,
+    "space": 0.3708,
+    "timbre": 0.9367,
+    "base_hz": 208.5459
+  }
+}

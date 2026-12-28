@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (58fe)",
+  "module_id": "spacedrone",
+  "seed": 1674701503,
+  "params": {
+    "sub": 0.7294,
+    "root": -1.8667,
+    "drone": 0.2384,
+    "level": 0.4382,
+    "space": 0.9286,
+    "sweep": 0.9197,
+    "detune": 0.9108,
+    "stereo": 0.1417
+  }
+}

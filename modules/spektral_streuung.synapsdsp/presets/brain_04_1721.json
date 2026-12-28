@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (1721)",
+  "module_id": "org.synapslabs.dsp.spektral_streuung",
+  "seed": 1192788531,
+  "params": {
+    "level": 0.874,
+    "res_q": 0.5465,
+    "space": 0.9523,
+    "stereo_w": 0.9307,
+    "center_hz": 1177.2387,
+    "chaos_mod": 0.9509,
+    "spread_rt": 0.4998
+  }
+}

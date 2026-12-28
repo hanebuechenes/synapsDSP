@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (6836)",
+  "module_id": "org.synapslabs.dsp.planetensynth",
+  "seed": 845358189,
+  "params": {
+    "rate": 0.1363,
+    "level": 0.8311,
+    "space": 0.0133,
+    "timbre": 0.2308,
+    "base_hz": 195.901
+  }
+}

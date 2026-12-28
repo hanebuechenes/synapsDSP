@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (6813)",
+  "module_id": "org.synapslabs.dsp.ferrofluid",
+  "seed": 758373543,
+  "params": {
+    "hp_hz": 89.8633,
+    "level": 0.6914,
+    "space": 0.5284,
+    "reso_q": 0.2239,
+    "room_fb": 0.9821,
+    "field_hz": 366.6654,
+    "flux_mod": 0.6514,
+    "stereo_w": 0.67,
+    "glide_amt": 0.7802,
+    "viscosity": 0.5043,
+    "spike_dens": 0.3116
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (a7d5)",
+  "module_id": "org.synapslabs.dsp.octomolar",
+  "seed": 1922318034,
+  "params": {
+    "decay": 2.2589,
+    "level": 0.5584,
+    "cutoff": 0.5121,
+    "detune": 0.4858,
+    "sub_mix": 0.1932,
+    "chord_semis": 29.7251
+  }
+}

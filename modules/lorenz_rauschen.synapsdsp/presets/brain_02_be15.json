@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (be15)",
+  "module_id": "org.synapslabs.dsp.lorenz_rauschen",
+  "seed": 207635063,
+  "params": {
+    "level": 0.3072,
+    "space": 0.8592,
+    "echo_fb": 0.8484,
+    "stereo_w": 0.0221,
+    "chaos_spd": 0.2875,
+    "filter_hz": 2212.7355,
+    "noise_amt": 0.1843,
+    "rho_drift": 0.5983,
+    "sigma_amt": 0.6517,
+    "kick_decay": 0.449
+  }
+}

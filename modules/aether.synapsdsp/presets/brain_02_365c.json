@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (365c)",
+  "module_id": "org.synapslabs.dsp.aether",
+  "seed": 1117101336,
+  "params": {
+    "level": 0.897,
+    "space": 0.4885,
+    "shimmer": 0.4539,
+    "stereo_w": 0.0899,
+    "whistler": 0.2639,
+    "aurora_hz": 322.3976,
+    "solar_wnd": 0.3734
+  }
+}

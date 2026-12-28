@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (f4bb)",
+  "module_id": "org.synapslabs.dsp.stochastik_regen",
+  "seed": 1272600749,
+  "params": {
+    "rate": 0.4636,
+    "level": 0.9178,
+    "space": 0.039,
+    "timbre": 0.6802,
+    "base_hz": 177.5299
+  }
+}

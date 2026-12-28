@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (fc15)",
+  "module_id": "org.synapslabs.dsp.chrono_drift",
+  "seed": 516520841,
+  "params": {
+    "mod": 0.9651,
+    "reso": 0.6373,
+    "level": 0.5448,
+    "decay_ms": 1436.2383,
+    "pitch_hz": 1609.3294,
+    "cutoff_hz": 4069.4097
+  }
+}

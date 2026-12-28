@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (8ad6)",
+  "module_id": "org.synapslabs.dsp.magnetband",
+  "seed": 1074439242,
+  "params": {
+    "drift": 0.2227,
+    "level": 0.253,
+    "splice": 0.0652,
+    "hiss_lp": 685.4766,
+    "loop_fb": 0.5687,
+    "loop_sp": 0.4646,
+    "tone_hz": 336.1477,
+    "wow_flt": 0.9641,
+    "hiss_amt": 0.2573,
+    "stereo_w": 0.3551,
+    "sat_drive": 0.4971,
+    "tape_stage": 1.0978,
+    "flutter_spd": 0.7651
+  }
+}

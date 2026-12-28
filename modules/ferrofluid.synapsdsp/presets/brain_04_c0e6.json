@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (c0e6)",
+  "module_id": "org.synapslabs.dsp.ferrofluid",
+  "seed": 1949672816,
+  "params": {
+    "hp_hz": 124.1302,
+    "level": 0.9671,
+    "space": 0.6853,
+    "reso_q": 0.0818,
+    "room_fb": 0.9088,
+    "field_hz": 736.2089,
+    "flux_mod": 0.2177,
+    "stereo_w": 0.3156,
+    "glide_amt": 0.3718,
+    "viscosity": 0.7682,
+    "spike_dens": 0.1329
+  }
+}

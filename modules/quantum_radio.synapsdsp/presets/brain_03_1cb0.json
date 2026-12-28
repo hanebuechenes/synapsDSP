@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (1cb0)",
+  "module_id": "org.synapslabs.dsp.quantum_radio",
+  "seed": 228752143,
+  "params": {
+    "level": 0.8297,
+    "space": 0.8567,
+    "fading": 0.6717,
+    "tuning": 0.7302,
+    "band_bw": 0.4976,
+    "cw_rtty": 0.2329,
+    "num_stn": 0.7266,
+    "ssb_vox": 0.904,
+    "stereo_w": 0.8669,
+    "static_amt": 0.4364
+  }
+}

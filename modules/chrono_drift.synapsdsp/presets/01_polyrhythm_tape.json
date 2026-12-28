@@ -1,0 +1,21 @@
+{
+  "name": "01_polyrhythm_tape",
+  "params": {
+    "pitch_hz": 110.0,
+    "cutoff_hz": 2200.0,
+    "reso": 0.42,
+    "mod": 0.55,
+    "decay_ms": 340.0,
+    "level": 0.78,
+    "clock_div": 3.0,
+    "ratchet": 0.45,
+    "swing_drift": 0.52,
+    "drift_depth": 0.48,
+    "tape_wow": 0.62,
+    "echo_taps": 0.68,
+    "resonator": 0.35,
+    "layer_mix": 0.66,
+    "depth_spread": 0.8,
+    "room_mix": 0.48
+  }
+}

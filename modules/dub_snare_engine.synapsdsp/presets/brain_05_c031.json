@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (c031)",
+  "module_id": "org.synapslabs.dsp.dub_snare_engine",
+  "seed": 1395208955,
+  "params": {
+    "mix": 0.206,
+    "decay": 0.2271,
+    "drive": 0.4989,
+    "pitch": 0.1448
+  }
+}

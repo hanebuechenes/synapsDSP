@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (941f)",
+  "module_id": "org.synapslabs.dsp.cymatics",
+  "seed": 1763971746,
+  "params": {
+    "mod": 0.9861,
+    "reso": 0.2097,
+    "level": 0.6282,
+    "decay_ms": 1343.9279,
+    "pitch_hz": 81.7646,
+    "cutoff_hz": 4791.7791
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (08fa)",
+  "module_id": "org.synapslabs.dsp.membran_feld",
+  "seed": 609132456,
+  "params": {
+    "level": 0.0789,
+    "space": 0.1673,
+    "base_hz": 655.9993,
+    "damping": 0.0114,
+    "echo_fb": 0.8113,
+    "impulse": 0.5512,
+    "tension": 0.6106,
+    "bend_amt": 0.6086,
+    "stereo_w": 0.3199,
+    "lp_cutoff": 3427.2167
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (8ff0)",
+  "module_id": "org.synapslabs.dsp.cantor_gitter",
+  "seed": 1355942860,
+  "params": {
+    "level": 0.48
+  }
+}

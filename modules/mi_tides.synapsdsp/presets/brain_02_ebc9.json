@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (ebc9)",
+  "module_id": "mi_tides",
+  "seed": 830670592,
+  "params": {
+    "freq": 0.4633,
+    "gain": 0.1192,
+    "gate": 0.9504,
+    "mode": 0.7866,
+    "trig": 0.5284,
+    "range": 0.5381,
+    "shape": 0.9819,
+    "slope": 0.4123,
+    "accent": 0.0399,
+    "smooth": 0.7614,
+    "note_midi": 91.4047
+  }
+}

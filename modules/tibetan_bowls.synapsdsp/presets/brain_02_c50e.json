@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (c50e)",
+  "module_id": "org.synapslabs.dsp.tibetan_bowls",
+  "seed": 509157153,
+  "params": {
+    "mod": 0.5377,
+    "reso": 0.678,
+    "level": 0.6962,
+    "decay_ms": 755.9582,
+    "pitch_hz": 1418.4895,
+    "cutoff_hz": 2065.1172
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (593c)",
+  "module_id": "peaks_fm_drum",
+  "seed": 523794567,
+  "params": {
+    "gain": 0.2316,
+    "decay": 0.3621,
+    "noise": 0.4367,
+    "fm_amount": 0.7584,
+    "frequency": 0.3437
+  }
+}

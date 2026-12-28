@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (68e8)",
+  "module_id": "org.synapslabs.dsp.spektral_streuung",
+  "seed": 13773010,
+  "params": {
+    "level": 0.3198,
+    "res_q": 0.2745,
+    "space": 0.9447,
+    "stereo_w": 0.3205,
+    "center_hz": 1755.0746,
+    "chaos_mod": 0.499,
+    "spread_rt": 0.1743
+  }
+}

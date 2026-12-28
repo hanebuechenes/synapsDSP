@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (e15f)",
+  "module_id": "org.synapslabs.dsp.water_core",
+  "seed": 1802854783,
+  "params": {
+    "rate": 0.5417,
+    "level": 0.6836,
+    "space": 0.3276,
+    "timbre": 0.6827,
+    "base_hz": 146.1027
+  }
+}

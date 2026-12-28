@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (47ec)",
+  "module_id": "org.synapslabs.dsp.biolumineszenz",
+  "seed": 957147532,
+  "params": {
+    "drift": 0.9603,
+    "level": 0.2283,
+    "pulse": 0.1254,
+    "space": 0.9465,
+    "glow_hz": 125.6846,
+    "shimmer": 0.7828,
+    "stereo_w": 0.5324
+  }
+}

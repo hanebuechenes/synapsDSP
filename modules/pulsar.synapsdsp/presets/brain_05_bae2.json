@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (bae2)",
+  "module_id": "org.synapslabs.dsp.pulsar",
+  "seed": 371220967,
+  "params": {
+    "level": 0.3949,
+    "space": 0.8193,
+    "sub_hz": 46.2294,
+    "spin_rt": 0.349,
+    "stereo_w": 0.2659,
+    "beam_tone": 2339.9069,
+    "sweep_amt": 0.2367
+  }
+}

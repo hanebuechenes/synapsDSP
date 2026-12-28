@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 2 (02de)",
+  "module_id": "deep_sub",
+  "seed": 2000388480,
+  "params": {
+    "note": 0.9604,
+    "decay": 0.2824,
+    "level": 0.865,
+    "cutoff": 0.6681,
+    "warmth": 0.2452
+  }
+}

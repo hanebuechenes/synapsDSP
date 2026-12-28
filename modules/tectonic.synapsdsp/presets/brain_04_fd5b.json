@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (fd5b)",
+  "module_id": "tectonic",
+  "seed": 1971804401,
+  "params": {
+    "level": 0.2675,
+    "space": 0.3643,
+    "drift_rt": 0.6641,
+    "magma_bl": 0.7855,
+    "plate_hz": 81.691,
+    "scree_lp": 931.3329,
+    "stereo_w": 0.3156
+  }
+}

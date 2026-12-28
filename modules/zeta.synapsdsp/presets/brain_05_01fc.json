@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (01fc)",
+  "module_id": "org.synapslabs.dsp.zeta",
+  "seed": 1365882266,
+  "params": {
+    "rate": 0.7844,
+    "level": 0.4565,
+    "space": 0.4397,
+    "timbre": 0.2452,
+    "base_hz": 120.5705
+  }
+}

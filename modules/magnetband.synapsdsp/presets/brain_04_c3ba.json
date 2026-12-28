@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (c3ba)",
+  "module_id": "org.synapslabs.dsp.magnetband",
+  "seed": 695325688,
+  "params": {
+    "drift": 0.8136,
+    "level": 0.8264,
+    "splice": 0.8325,
+    "hiss_lp": 3303.8161,
+    "loop_fb": 0.7224,
+    "loop_sp": 0.4819,
+    "tone_hz": 366.7028,
+    "wow_flt": 0.6179,
+    "hiss_amt": 0.4006,
+    "stereo_w": 0.8486,
+    "sat_drive": 0.3656,
+    "tape_stage": 1.6334,
+    "flutter_spd": 0.3347
+  }
+}

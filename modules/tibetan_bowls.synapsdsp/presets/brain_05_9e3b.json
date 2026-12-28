@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 5 (9e3b)",
+  "module_id": "org.synapslabs.dsp.tibetan_bowls",
+  "seed": 982042051,
+  "params": {
+    "mod": 0.0459,
+    "reso": 0.6981,
+    "level": 0.1256,
+    "decay_ms": 613.1934,
+    "pitch_hz": 55.1409,
+    "cutoff_hz": 1583.4002
+  }
+}

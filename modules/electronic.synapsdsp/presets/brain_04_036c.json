@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (036c)",
+  "module_id": "org.synapslabs.dsp.electronic",
+  "seed": 2012062764,
+  "params": {
+    "mod": 0.2717,
+    "reso": 0.1767,
+    "level": 0.3886,
+    "decay_ms": 549.2169,
+    "pitch_hz": 2598.9226,
+    "cutoff_hz": 5894.6524
+  }
+}

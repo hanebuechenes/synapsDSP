@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (8f60)",
+  "module_id": "org.synapslabs.dsp.plaits_voice",
+  "seed": 1449029173,
+  "params": {
+    "note": 13.0065,
+    "decay": 0.2629,
+    "level": 0.4788,
+    "morph": 0.5403,
+    "engine": 7.4828,
+    "timbre": 0.0271,
+    "harmonics": 0.6374,
+    "lpg_colour": 0.0857
+  }
+}

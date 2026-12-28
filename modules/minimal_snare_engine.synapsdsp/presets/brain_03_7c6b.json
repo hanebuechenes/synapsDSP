@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Brain 3 (7c6b)",
+  "module_id": "org.synapslabs.dsp.minimal_snare_engine",
+  "seed": 374948937,
+  "params": {
+    "fm": 0.6607,
+    "tone": 0.882,
+    "wire": 0.9177,
+    "decay": 0.0377,
+    "drive": 0.7254,
+    "level": 0.8878,
+    "pitch": 0.9187,
+    "width": 0.9489
+  }
+}

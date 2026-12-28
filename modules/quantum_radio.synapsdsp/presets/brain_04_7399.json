@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (7399)",
+  "module_id": "org.synapslabs.dsp.quantum_radio",
+  "seed": 520659593,
+  "params": {
+    "level": 0.5693,
+    "space": 0.1523,
+    "fading": 0.8986,
+    "tuning": 0.9235,
+    "band_bw": 0.5339,
+    "cw_rtty": 0.571,
+    "num_stn": 0.0618,
+    "ssb_vox": 0.0972,
+    "stereo_w": 0.8661,
+    "static_amt": 0.0363
+  }
+}

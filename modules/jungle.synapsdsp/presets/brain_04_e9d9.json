@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (e9d9)",
+  "module_id": "org.synapslabs.dsp.jungle",
+  "seed": 187965182,
+  "params": {
+    "rate": 0.7197,
+    "chirp": 0.2542,
+    "level": 0.5824,
+    "space": 0.951,
+    "echo_fb": 0.101,
+    "humidity": 0.7766,
+    "pitch_hz": 881.9504,
+    "stereo_w": 0.3364,
+    "sweep_amt": 0.3612,
+    "ambient_lp": 1569.9824
+  }
+}

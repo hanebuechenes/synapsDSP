@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "Brain 4 (61a8)",
+  "module_id": "org.synapslabs.dsp.chaos_lab",
+  "seed": 502995777,
+  "params": {
+    "mod": 0.0369,
+    "reso": 0.5149,
+    "level": 0.203,
+    "decay_ms": 1956.6342,
+    "pitch_hz": 3725.6773,
+    "cutoff_hz": 5831.2881
+  }
+}

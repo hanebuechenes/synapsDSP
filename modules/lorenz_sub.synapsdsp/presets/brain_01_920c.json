@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Brain 1 (920c)",
+  "module_id": "org.synapslabs.dsp.lorenz_sub",
+  "seed": 1546735713,
+  "params": {
+    "sub": 0.3893,
+    "chaos": 0.3814,
+    "decay": 0.5726,
+    "drive": 0.6513,
+    "pitch": 0.0857,
+    "width": 0.4982,
+    "cutoff": 0.5231
+  }
+}

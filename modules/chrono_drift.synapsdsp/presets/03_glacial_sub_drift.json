@@ -1,0 +1,21 @@
+{
+  "name": "03_glacial_sub_drift",
+  "params": {
+    "pitch_hz": 65.0,
+    "cutoff_hz": 920.0,
+    "reso": 0.32,
+    "mod": 0.3,
+    "decay_ms": 1400.0,
+    "level": 0.8,
+    "clock_div": 8.0,
+    "ratchet": 0.12,
+    "swing_drift": 0.68,
+    "drift_depth": 0.88,
+    "tape_wow": 0.75,
+    "echo_taps": 0.62,
+    "resonator": 0.5,
+    "layer_mix": 0.6,
+    "depth_spread": 0.9,
+    "room_mix": 0.72
+  }
+}
