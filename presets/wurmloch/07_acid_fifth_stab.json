@@ -1,0 +1,10 @@
+{
+  "name": "Acid Fifth Stab",
+  "params": {
+    "core_mix": 0.72, "pitch_semi": -7.0, "paraphony_spread": 0.16,
+    "topology_id": 2, "topo_morph": 0.46, "feedback_amt": 0.08,
+    "trig_mode": 1, "seed_base": 0.63, "drift_amt": 0.14,
+    "plock_depth": 0.52, "phase_smear": 0.28, "ms_width": 0.88,
+    "sub_mono_hz": 110.0, "gain": 0.94
+  }
+}

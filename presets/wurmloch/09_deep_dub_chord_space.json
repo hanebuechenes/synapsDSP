@@ -1,0 +1,10 @@
+{
+  "name": "Deep Dub Chord Space",
+  "params": {
+    "core_mix": 0.38, "pitch_semi": 3.0, "paraphony_spread": 0.44,
+    "topology_id": 1, "topo_morph": 0.40, "feedback_amt": 0.06,
+    "trig_mode": 2, "seed_base": 0.91, "drift_amt": 0.26,
+    "plock_depth": 0.30, "phase_smear": 0.62, "ms_width": 1.08,
+    "sub_mono_hz": 95.0, "gain": 0.90
+  }
+}

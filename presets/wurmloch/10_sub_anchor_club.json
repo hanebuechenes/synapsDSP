@@ -1,0 +1,10 @@
+{
+  "name": "Sub Anchor Club",
+  "params": {
+    "core_mix": 0.25, "pitch_semi": -17.0, "paraphony_spread": 0.10,
+    "topology_id": 0, "topo_morph": 0.22, "feedback_amt": 0.03,
+    "trig_mode": 0, "seed_base": 0.11, "drift_amt": 0.08,
+    "plock_depth": 0.20, "phase_smear": 0.14, "ms_width": 0.55,
+    "sub_mono_hz": 130.0, "gain": 0.98
+  }
+}

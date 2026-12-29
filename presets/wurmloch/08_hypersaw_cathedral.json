@@ -1,0 +1,10 @@
+{
+  "name": "Hypersaw Cathedral",
+  "params": {
+    "core_mix": 0.48, "pitch_semi": 7.0, "paraphony_spread": 0.62,
+    "topology_id": 3, "topo_morph": 0.60, "feedback_amt": 0.05,
+    "trig_mode": 0, "seed_base": 0.77, "drift_amt": 0.32,
+    "plock_depth": 0.24, "phase_smear": 0.75, "ms_width": 1.18,
+    "sub_mono_hz": 80.0, "gain": 0.90
+  }
+}

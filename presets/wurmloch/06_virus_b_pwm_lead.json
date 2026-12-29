@@ -1,0 +1,10 @@
+{
+  "name": "Virus B PWM Lead",
+  "params": {
+    "core_mix": 0.52, "pitch_semi": 0.0, "paraphony_spread": 0.38,
+    "topology_id": 1, "topo_morph": 0.52, "feedback_amt": 0.07,
+    "trig_mode": 1, "seed_base": 0.41, "drift_amt": 0.24,
+    "plock_depth": 0.36, "phase_smear": 0.42, "ms_width": 1.00,
+    "sub_mono_hz": 95.0, "gain": 0.92
+  }
+}
