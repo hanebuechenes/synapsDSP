@@ -559,3 +559,150 @@ window.loadBrainTelemetry = async function patchedBrainTelemetry() {
 document.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => { window.loadBrainTelemetry(); }, 400);
 });
+
+(() => {
+  if (window.__synapsDspAuditBound) return;
+  window.__synapsDspAuditBound = true;
+  const host = document.getElementById("dsp-audit");
+  if (!host) return;
+  async function loadDspAudit(mode = "all") {
+    const res = await fetch(`/api/dsp-audit?filter_mode=${encodeURIComponent(mode)}`);
+    const data = await res.json();
+    const srcEl = document.getElementById("dsp-audit-source");
+    const cntEl = document.getElementById("dsp-audit-counts");
+    const tbody = document.getElementById("dsp-audit-rows");
+    if (srcEl) srcEl.textContent = data.source || "unknown";
+    const c = data.counts || {};
+    if (cntEl) {
+      cntEl.textContent = `${c.present_bundles}/${c.registry_keys} bundles · ${c.missing_non_banned} missing · ${c.extra_on_disk} extra · ${c.quarantined} quarantined · pg=${c.neuro_runs_sampled}`;
+    }
+    if (tbody) {
+      tbody.innerHTML = (data.items || []).map(it => `
+        <tr>
+          <td>${it.bundle_key}</td>
+          <td><code>${(it.sha256 || "").slice(0, 8)}</code></td>
+          <td>${it.quarantined ? "QUARANTINED" : it.status}</td>
+          <td>${it.drift_state}</td>
+          <td style="text-align:right;">${it.rms ?? "-"}</td>
+          <td style="text-align:right;">${it.crest_db ?? "-"}</td>
+          <td>${it.best_seed !== null && it.best_seed !== undefined ? `${it.best_seed} (${it.best_score})` : "-"}</td>
+          <td>${it.quarantine_reason || ""}</td>
+        </tr>
+      `).join("");
+    }
+  }
+  host.querySelectorAll(".filters button").forEach(btn => {
+    btn.addEventListener("click", () => loadDspAudit(btn.dataset.filter || "all"));
+  });
+  loadDspAudit("all");
+})();
+
+(() => {
+  if (window.__synapsDspAuditBound) return;
+  window.__synapsDspAuditBound = true;
+  const host = document.getElementById("dsp-audit");
+  if (!host) return;
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const fmt = (v, n = 4) => (typeof v === "number" && Number.isFinite(v)) ? v.toFixed(n) : "-";
+  async function loadDspAudit(mode = "all") {
+    host.querySelectorAll(".filters button").forEach((b) => {
+      b.classList.toggle("is-active", (b.dataset.filter || "all") === mode);
+    });
+    const res = await fetch(`/api/dsp-audit?filter_mode=${encodeURIComponent(mode)}`);
+    const data = await res.json();
+    const srcEl = document.getElementById("dsp-audit-source");
+    const cntEl = document.getElementById("dsp-audit-counts");
+    const dotEl = document.getElementById("dsp-audit-dot");
+    const tbody = document.getElementById("dsp-audit-rows");
+    if (srcEl) {
+      srcEl.textContent = data.source || "unknown";
+      srcEl.className = "tag " + (data.source === "pg" ? "ok" : "run");
+    }
+    const c = data.counts || {};
+    if (dotEl) {
+      dotEl.className = "dot " + ((c.quarantined || 0) > 0 ? "off" : "ok");
+    }
+    if (cntEl) {
+      cntEl.textContent = `${c.present_bundles ?? 0}/${c.registry_keys ?? 0} bundles · ${c.missing_non_banned ?? 0} missing · ${c.extra_on_disk ?? 0} extra · ${c.quarantined ?? 0} q · pg=${c.neuro_runs_sampled ?? 0}`;
+    }
+    if (!tbody) return;
+    tbody.innerHTML = (data.items || []).map((it) => {
+      const st = it.quarantined ? "QUARANTINED" : (it.status || "-");
+      const stCls = it.quarantined ? "st-err" : (st === "ok" ? "st-ok" : "st-warn");
+      const best = (it.best_seed !== null && it.best_seed !== undefined && it.best_score !== null && it.best_score !== undefined)
+        ? `${esc(it.best_seed)} · ${fmt(it.best_score, 3)}`
+        : "—";
+      return `<tr>
+        <td title="${esc(it.bundle_key)}">${esc(it.bundle_key)}</td>
+        <td class="sha">${esc((it.sha256 || "").slice(0, 8) || "-")}</td>
+        <td class="${stCls}">${esc(st)}</td>
+        <td style="color:var(--muted);">${esc(it.drift_state || "-")}</td>
+        <td class="num">${fmt(it.rms, 3)}</td>
+        <td class="num">${fmt(it.crest_db, 1)}</td>
+        <td style="color:var(--muted);">${best}</td>
+        <td class="st-warn" title="${esc(it.quarantine_reason || "")}">${esc(it.quarantine_reason || "")}</td>
+      </tr>`;
+    }).join("");
+  }
+  host.querySelectorAll(".filters button").forEach((btn) => {
+    btn.addEventListener("click", () => loadDspAudit(btn.dataset.filter || "all"));
+  });
+  loadDspAudit("all");
+})();
+
+(() => {
+  const host = document.getElementById("dsp-audit");
+  const sweepBtn = document.getElementById("dsp-audit-sweep-top");
+  if (!host || !sweepBtn || sweepBtn.dataset.bound) return;
+  sweepBtn.dataset.bound = "1";
+
+  let activeMode = "all";
+  host.querySelectorAll(".filters button[data-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => { activeMode = btn.dataset.filter || "all"; });
+  });
+
+  async function waitJob(jobId) {
+    for (let i = 0; i < 60; i++) {
+      await new Promise((r) => setTimeout(r, 1500));
+      const res = await fetch("/api/jobs");
+      if (!res.ok) continue;
+      const data = await res.json();
+      const jobs = Array.isArray(data) ? data : (data.jobs || []);
+      const job = jobs.find((j) => j && j.id === jobId);
+      if (!job || (job.status && job.status !== "queued" && job.status !== "running")) return job;
+    }
+    return null;
+  }
+
+  sweepBtn.addEventListener("click", async () => {
+    const orig = sweepBtn.textContent;
+    sweepBtn.disabled = true;
+    sweepBtn.textContent = "Sweeping…";
+    try {
+      const res = await fetch("/api/jobs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "neuro_patch_sweep" }),
+      });
+      if (res.status === 409) {
+        sweepBtn.textContent = "Busy (409)";
+        return;
+      }
+      if (!res.ok) {
+        sweepBtn.textContent = `Err ${res.status}`;
+        return;
+      }
+      const created = await res.json();
+      if (created && created.id) await waitJob(created.id);
+      const auditRes = await fetch(`/api/dsp-audit?filter_mode=${encodeURIComponent(activeMode)}`);
+      if (auditRes.ok) {
+        host.querySelector(`.filters button[data-filter="${activeMode}"]`)?.click();
+      }
+    } finally {
+      setTimeout(() => {
+        sweepBtn.disabled = false;
+        sweepBtn.textContent = orig;
+      }, 1200);
+    }
+  });
+})();

@@ -1,0 +1,19 @@
+{
+  "schema": "synaps.neuro_candidate.v1",
+  "exported_at": "2026-12-29T09:01:34.973528+00:00",
+  "bundle_key": "wurmloch",
+  "bundle": "wurmloch.synapsdsp",
+  "bundle_sha256": "d6d231fae4932c2f",
+  "rank": 1,
+  "seed": 4500,
+  "score": 0.5,
+  "source_job_id": "1798534893_wurmloch_452eeefc",
+  "metrics": {
+    "rms": 0.285472,
+    "peak": 0.8138,
+    "crest_db": 9.099,
+    "clip_ratio": 0.0,
+    "nan_inf_count": 0,
+    "dc_offset": 0.0
+  }
+}

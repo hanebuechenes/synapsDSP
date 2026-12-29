@@ -1,0 +1,19 @@
+{
+  "schema": "synaps.neuro_candidate.v1",
+  "exported_at": "2026-12-29T09:01:34.973528+00:00",
+  "bundle_key": "solaris",
+  "bundle": "solaris.synapsdsp",
+  "bundle_sha256": "b7d9c246e753223f",
+  "rank": 2,
+  "seed": 4203,
+  "score": 0.9887,
+  "source_job_id": "1798534889_solaris_e5af6281",
+  "metrics": {
+    "rms": 0.122648,
+    "peak": 0.521169,
+    "crest_db": 12.566,
+    "clip_ratio": 0.0,
+    "nan_inf_count": 0,
+    "dc_offset": 1.2e-05
+  }
+}

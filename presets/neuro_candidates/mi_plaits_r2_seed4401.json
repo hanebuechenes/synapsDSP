@@ -1,0 +1,19 @@
+{
+  "schema": "synaps.neuro_candidate.v1",
+  "exported_at": "2026-12-29T09:01:34.973528+00:00",
+  "bundle_key": "mi_plaits",
+  "bundle": "mi_plaits.synapsdsp",
+  "bundle_sha256": "77baa00f144b6f6c",
+  "rank": 2,
+  "seed": 4401,
+  "score": 0.9637,
+  "source_job_id": "1798534892_mi_plaits_8d5c11cf",
+  "metrics": {
+    "rms": 0.117434,
+    "peak": 0.325102,
+    "crest_db": 8.845,
+    "clip_ratio": 0.0,
+    "nan_inf_count": 0,
+    "dc_offset": 1e-06
+  }
+}

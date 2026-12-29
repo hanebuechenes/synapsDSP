@@ -1,0 +1,48 @@
+<section id="dsp-audit" class="rack-card">
+  <header class="rack-head">
+    <span>DSP AUDIT</span>
+    <span id="dsp-audit-source" class="led">loading</span>
+    <div class="filters">
+      <button type="button" data-filter="all">All</button>
+      <button type="button" data-filter="quarantined">Quarantined</button>
+      <button type="button" data-filter="drift">Drift</button>
+      <button type="button" data-filter="top_score">Top Score</button>
+    </div>
+  </header>
+  <div id="dsp-audit-counts" class="rack-counts"></div>
+  <div class="rack-table-wrap">
+    <table class="rack-table">
+      <thead>
+        <tr><th>Bundle</th><th>SHA</th><th>Status</th><th>Drift</th><th>RMS</th><th>Crest</th><th>Best Seed</th><th>Reason</th></tr>
+      </thead>
+      <tbody id="dsp-audit-rows"></tbody>
+    </table>
+  </div>
+</section>
+<script>
+async function loadDspAudit(mode = "all") {
+  const res = await fetch(`/api/dsp-audit?filter_mode=${encodeURIComponent(mode)}`);
+  const data = await res.json();
+  document.getElementById("dsp-audit-source").textContent = data.source;
+  const c = data.counts || {};
+  document.getElementById("dsp-audit-counts").textContent =
+    `${c.present_bundles}/${c.registry_keys} bundles · ${c.missing_non_banned} missing · ${c.extra_on_disk} extra · ${c.quarantined} quarantined`;
+  const tbody = document.getElementById("dsp-audit-rows");
+  tbody.innerHTML = (data.items || []).map(it => `
+    <tr>
+      <td>${it.bundle_key}</td>
+      <td><code>${(it.sha256 || "").slice(0, 8)}</code></td>
+      <td>${it.quarantined ? "QUARANTINED" : it.status}</td>
+      <td>${it.drift_state}</td>
+      <td>${it.rms ?? "-"}</td>
+      <td>${it.crest_db ?? "-"}</td>
+      <td>${it.best_seed !== null && it.best_seed !== undefined ? `${it.best_seed} (${it.best_score})` : "-"}</td>
+      <td>${it.quarantine_reason || ""}</td>
+    </tr>
+  `).join("");
+}
+document.querySelectorAll("#dsp-audit .filters button").forEach(btn => {
+  btn.addEventListener("click", () => loadDspAudit(btn.dataset.filter));
+});
+loadDspAudit("all");
+</script>

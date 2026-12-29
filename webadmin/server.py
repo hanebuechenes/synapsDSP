@@ -55,6 +55,9 @@ ALLOWED_ACTIONS: dict[str, list[str]] = {
     ],
     "stress_test": [sys.executable, "tools/stress_test_modules.py"],
     "sync_so": ["bash", "scripts/sync_so_from_audio.sh"],
+    "neuro_patch_sweep": [
+        "/opt/synapsNEURO/tools/sweep_and_export.sh",
+    ],
     "brain_dsp_audit_once": ["systemctl", "start", "--no-block", "synapsbrain-dsp-audit.service"],
     "db_checkpoint": ["psql", PG_DSN, "-c", "VACUUM (ANALYZE) dsp_audit.neuro_telemetry, dsp_audit.presets;"],
     "stale_runs_abort": ["psql", PG_DSN, "-c", "UPDATE dsp_audit.audit_runs SET status='aborted', finished_at=COALESCE(finished_at, now()) WHERE status='running' AND started_at < now() - interval '60 minutes';"],
@@ -447,6 +450,106 @@ def brain_contracts(
         return {"ok": True, "total": len(rows), "count": len(filtered), "contracts": filtered}
     except Exception as exc:
         return {"ok": False, "error": str(exc), "total": 0, "count": 0, "contracts": []}
+
+@app.get("/api/dsp-audit")
+def api_dsp_audit(filter_mode: str = Query("all", pattern="^(all|quarantined|drift|top_score)$")) -> dict[str, Any]:
+    neuro_storage = Path("/opt/synapsNEURO/storage")
+    drift_fp = neuro_storage / "bundle_drift_report.json"
+    quar_fp = neuro_storage / "quarantine_hashes.json"
+    cand_fp = neuro_storage / "patch_gen_candidates.json"
+    base_fp = neuro_storage / "baseline_96_report.json"
+
+    def _read_json(fp: Path, default: Any) -> Any:
+        try:
+            if fp.exists():
+                return json.loads(fp.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+        return default
+
+    drift = _read_json(drift_fp, {})
+    quar_data = _read_json(quar_fp, {})
+    quar_bundles = quar_data.get("bundles") if isinstance(quar_data, dict) else {}
+    if not isinstance(quar_bundles, dict):
+        quar_bundles = {}
+    candidates = _read_json(cand_fp, {})
+    if not isinstance(candidates, dict):
+        candidates = {}
+
+    source = "pg"
+    rows_by_bundle: dict[str, dict[str, Any]] = {}
+    pg_rows = _psql_json(
+        "SELECT DISTINCT ON (bundle) bundle, job_id, bundle_sha256, status, exit_code, "
+        "duration_ms, quarantine_reason, rms, peak, crest_db, clip_ratio, nan_inf_count, created_at "
+        "FROM dsp_audit.neuro_runs ORDER BY bundle, created_at DESC LIMIT 300"
+    )
+    if pg_rows:
+        for r in pg_rows:
+            b = str(r.get("bundle") or "").removesuffix(".synapsdsp")
+            if b:
+                rows_by_bundle[b] = {**r, "bundle_key": b}
+    else:
+        source = "json_fallback"
+        for r in _read_json(base_fp, []):
+            if isinstance(r, dict) and r.get("bundle"):
+                b = str(r["bundle"]).removesuffix(".synapsdsp")
+                rows_by_bundle[b] = {**r, "bundle_key": b}
+
+    missing_set = set(drift.get("missing_non_banned") or [])
+    extra_set = set(drift.get("extra_on_disk") or [])
+    items: list[dict[str, Any]] = []
+
+    all_keys = sorted(set(rows_by_bundle.keys()) | missing_set | extra_set)
+    for key in all_keys:
+        row = rows_by_bundle.get(key, {})
+        bname = f"{key}.synapsdsp"
+        q_entry = quar_bundles.get(bname)
+        is_quar = isinstance(q_entry, dict) or (row.get("status") == "quarantined")
+        is_drift = (key in missing_set) or (key in extra_set)
+        cands = candidates.get(key) or []
+        best_cand = cands[0] if (isinstance(cands, list) and cands) else None
+
+        item = {
+            "bundle_key": key,
+            "bundle": bname,
+            "sha256": (row.get("bundle_sha256") or (q_entry or {}).get("sha256") or ""),
+            "status": row.get("status") or ("drift_missing" if key in missing_set else "unknown"),
+            "quarantined": bool(is_quar),
+            "drift_state": "missing" if key in missing_set else ("extra" if key in extra_set else "ok"),
+            "quarantine_reason": row.get("quarantine_reason") or (q_entry or {}).get("reason"),
+            "duration_ms": row.get("duration_ms"),
+            "rms": row.get("rms"),
+            "peak": row.get("peak"),
+            "crest_db": row.get("crest_db"),
+            "clip_ratio": row.get("clip_ratio"),
+            "nan_inf_count": row.get("nan_inf_count"),
+            "best_seed": (best_cand or {}).get("seed"),
+            "best_score": (best_cand or {}).get("score"),
+        }
+        if filter_mode == "quarantined" and not item["quarantined"]:
+            continue
+        if filter_mode == "drift" and item["drift_state"] == "ok":
+            continue
+        if filter_mode == "top_score" and item["best_score"] is None:
+            continue
+        items.append(item)
+
+    if filter_mode == "top_score":
+        items.sort(key=lambda x: float(x["best_score"] or -1.0), reverse=True)
+
+    return {
+        "source": source,
+        "counts": {
+            "present_bundles": drift.get("present_bundles", 96),
+            "registry_keys": drift.get("registry_keys", 135),
+            "missing_non_banned": drift.get("missing_non_banned_count", len(missing_set)),
+            "extra_on_disk": drift.get("extra_on_disk_count", len(extra_set)),
+            "quarantined": len(quar_bundles),
+            "neuro_runs_sampled": len(rows_by_bundle),
+        },
+        "items": items[:250],
+    }
+
 @app.get("/api/audit/latest")
 def audit_latest() -> JSONResponse:
     for candidate in ("reports/dc_audit_16k_web.json", "reports/dc_audit_latest.json"):
@@ -591,6 +694,25 @@ def index() -> str:
       padding:6px 8px; font-size:11px; line-height:1.35; opacity:0; transition:opacity .12s;
     }
     .tooltip.show { opacity:1; }
+  
+    #dsp-audit { margin:8px 12px 10px; color-scheme:dark; }
+    #dsp-audit .audit-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:6px 10px; border-bottom:1px solid var(--border); background:var(--panel2); }
+    #dsp-audit .audit-meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; }
+    #dsp-audit .audit-title { font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--acc); }
+    #dsp-audit .filters { display:flex; gap:5px; flex-wrap:wrap; }
+    #dsp-audit .filters button { padding:2px 8px; font-size:10px; border-radius:3px; background:var(--panel); border:1px solid var(--border); color:var(--text); }
+    #dsp-audit .filters button.is-active { color:var(--acc); border-color:var(--acc); box-shadow:0 0 6px rgba(56,189,248,0.25); }
+    #dsp-audit .audit-scroll { max-height:210px; overflow:auto; background:#070b10; color-scheme:dark; scrollbar-color:#243447 #070b10; scrollbar-width:thin; }
+    #dsp-audit table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:11px; font-variant-numeric:tabular-nums; }
+    #dsp-audit thead th { position:sticky; top:0; background:var(--panel); color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.04em; padding:5px 8px; border-bottom:1px solid var(--border); z-index:1; }
+    #dsp-audit tbody td { padding:4px 8px; border-bottom:1px solid #111923; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    #dsp-audit tbody tr:hover { background:rgba(56,189,248,0.05); }
+    #dsp-audit .st-ok { color:var(--ok); font-weight:600; }
+    #dsp-audit .st-warn { color:var(--warn); font-weight:600; }
+    #dsp-audit .st-err { color:var(--err); font-weight:600; }
+    #dsp-audit .sha { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted); }
+    #dsp-audit .num { text-align:right; color:var(--text); }
+
   </style>
 </head>
 <body>
@@ -715,7 +837,43 @@ def index() -> str:
   </div>
 
   <div id="hoverTip" class="tooltip"></div>
-  <script src="/static/app.js?v=3"></script>
+  
+<section id="dsp-audit" class="panel">
+  <div class="audit-head">
+    <div class="audit-meta">
+      <span class="dot ok" id="dsp-audit-dot"></span>
+      <span class="audit-title">DSP Audit</span>
+      <span id="dsp-audit-source" class="tag">loading</span>
+      <span id="dsp-audit-counts"></span>
+    </div>
+    <div class="filters">
+      <button type="button" id="dsp-audit-sweep-top" class="warn">Sweep Top</button>
+      <button type="button" data-filter="all" class="is-active">All</button>
+      <button type="button" data-filter="quarantined">Quarantined</button>
+      <button type="button" data-filter="drift">Drift</button>
+      <button type="button" data-filter="top_score">Top Score</button>
+    </div>
+  </div>
+  <div class="audit-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:left;width:25%;">Bundle</th>
+          <th style="text-align:left;width:10%;">SHA</th>
+          <th style="text-align:left;width:12%;">Status</th>
+          <th style="text-align:left;width:10%;">Drift</th>
+          <th style="text-align:right;width:9%;">RMS</th>
+          <th style="text-align:right;width:8%;">Crest</th>
+          <th style="text-align:left;width:12%;">Best Seed</th>
+          <th style="text-align:left;width:14%;">Reason</th>
+        </tr>
+      </thead>
+      <tbody id="dsp-audit-rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<script src="/static/app.js?v=3"></script>
 </body>
 </html>"""
 # === STYLES_ROUTER_WIRED ===
