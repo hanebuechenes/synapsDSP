@@ -146,8 +146,8 @@ static int wl_process(void* ptr, SynapsProcessCtx* ctx) {
     const float dl = static_cast<float>(mean_l / ctx->num_frames);
     const float dr = static_cast<float>(mean_r / ctx->num_frames);
     for (uint32_t i = 0; i < ctx->num_frames; ++i) {
-        out_l[i] = (out_l[i] - dl) * 1.4f;
-        out_r[i] = (out_r[i] - dr) * 1.4f;
+        out_l[i] = (out_l[i] - dl) * 0.90f;
+        out_r[i] = (out_r[i] - dr) * 0.90f;
     }
     return 0;
 }
