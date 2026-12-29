@@ -16,6 +16,8 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel
 
 from webadmin.styles_api import configure_style_providers, router as styles_router
+from webadmin.styles_ui import router as styles_ui_router
+from webadmin.tester_ui import router as tester_ui_router
 
 DSP_ROOT = Path(os.environ.get("SYNAPS_DSP_ROOT", "/opt/synapsDSP"))
 BRAIN_ROOT = Path("/opt/synapsBrain")
@@ -601,6 +603,8 @@ def index() -> str:
     </div>
     <div class="acts">
       <button id="refreshBtn">refresh</button>
+      <a href="/tester" style="display:inline-flex;align-items:center;padding:4px 10px;border:1px solid #38bdf8;border-radius:6px;color:#bae6fd;background:rgba(56,189,248,.14);text-decoration:none;font-size:12px;font-weight:600;">Modul-Tester</a>
+      <a href="/styles" style="display:inline-flex;align-items:center;padding:4px 10px;border:1px solid #2dd4bf;border-radius:6px;color:#99f6e4;background:rgba(45,212,191,.14);text-decoration:none;font-size:12px;font-weight:600;">Stile-Editor</a>
     </div>
   </header>
 
@@ -725,3 +729,7 @@ configure_style_providers(
     contracts_provider=_styles_contracts_provider,
     promoted_provider=_load_promoted_entries,
 )
+
+# === STYLES_UI_WIRED ===
+app.include_router(styles_ui_router)
+app.include_router(tester_ui_router)
